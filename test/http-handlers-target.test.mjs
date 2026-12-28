@@ -1,12 +1,12 @@
-// 对应 PR #102 owner 2026-11-01「Changes requested」第 5 条与 CI 失败日志（1.txt）：
-//   脚本先把 DSH_BASE 设成归档路径，再要求 status / diagnose / selfcheck 三个
-//   实际 handler 都落到物理 app；旧实现在这里返回 app.asar。
+// Covers item 5 of the owner’s 2026-11-01 change request on PR #102 and the CI failure in 1.txt.
+//   The script points DSH_BASE at the archive and expects the real status, diagnose and selfcheck
+//   handlers to resolve to the physical app directory. They used to return app.asar.
 //
-// 这里不用 mock status：真的起 Cordis、真的 installWebServer、真的走路由 handler。
-// 与 scripts/check-electron-diagnostic-target.mjs 的 eval 段同语义，
-// 差别只是不需要 Electron —— 归档/物理映射走的是路径正则 + 物理目录 stat。
+// Start Cordis and call installWebServer to exercise the actual route handlers without mocking status.
+// This matches the eval block in scripts/check-electron-diagnostic-target.mjs.
+// A path regex and a stat call map the archive path to disk without Electron.
 //
-// 运行：node --test test/http-handlers-target.test.mjs
+// Run node --test test/http-handlers-target.test.mjs
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { manualApplyProfileError } from "../lib/apply-gate.js";
@@ -44,7 +44,7 @@ function write(file, text = "") {
   return file;
 }
 
-/** 造 asar：header 里写入与磁盘相同的条目，让 desktopIdentity 能认包证据 */
+/** Build an ASAR whose header mirrors the files on disk so desktopIdentity can identify the package. */
 function buildAsar(target, entries) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   const files = {};
@@ -71,7 +71,7 @@ function buildAsar(target, entries) {
 }
 
 /**
- * 造一台桌面安装。
+ * Create a desktop installation.
  * layout: "next"  → resources/app/node_modules/@deepseek-ai
  *         "official" → resources/app/dsh/node_modules/@deepseek-ai
  */
@@ -99,8 +99,8 @@ function makeInstall(root, { layout = "next", complete = true, identity = null, 
   if (complete) {
     write(path.join(physicalHost, "dsh-agent-instructions", "lib", "index.js"), "// diagnostic fixture");
   } else {
-    // 「scope 存在但不完整」：目录和 package.json 都在，只缺 lib。
-    // 注意 asar 条目也写进了 app 目录，这里必须把 lib 删掉，否则夹具其实并不缺件。
+    // The scope is incomplete. The directory and package.json exist, but lib is missing.
+    // The archive entries were also written to app, so remove lib to make the fixture incomplete.
     fs.rmSync(path.join(physicalHost, "dsh-agent-instructions", "lib"), { recursive: true, force: true });
   }
 
@@ -118,7 +118,7 @@ async function boot(fx, { maintenanceOnly = false, startup = false, config = {},
     DSH_SURFACE: process.env.DSH_SURFACE,
   };
   process.env.DSH_HOME = fx.home;
-  process.env.DSH_BASE = fx.sealedHost; // CI 的触发条件：显式指向归档里的宿主
+  process.env.DSH_BASE = fx.sealedHost; // Reproduce the CI failure by explicitly selecting the archived host.
   process.env.DSH_PROFILE = "desktop";
   process.env.DSH_SURFACE = maintenanceOnly ? "web" : "desktop";
 
@@ -147,7 +147,7 @@ async function boot(fx, { maintenanceOnly = false, startup = false, config = {},
 
   const read = async (name, { method = "GET", expected = 200, body = {} } = {}) => {
     const spec = ctx.webServer.routes.get("/dsh-purge/" + name);
-    assert.ok(spec, `路由 /dsh-purge/${name} 未注册`);
+    assert.ok(spec, `Route /dsh-purge/${name} is not registered`);
     const response = {
       headers: {},
       setHeader() {},
@@ -176,7 +176,7 @@ async function boot(fx, { maintenanceOnly = false, startup = false, config = {},
   return { read, dispose, routes:ctx.webServer.routes };
 }
 
-test("NEXT 布局：DSH_BASE 指向归档时，三个 handler 都落到物理 app", async () => {
+test("all three handlers resolve to the physical app in a NEXT layout when DSH_BASE points to the archive", async () => {
   const fx = makeInstall(path.join(TMP, "next"));
   const { read, dispose } = await boot(fx);
   try {
@@ -184,22 +184,22 @@ test("NEXT 布局：DSH_BASE 指向归档时，三个 handler 都落到物理 ap
     const check = await read("selfcheck");
     const diagnose = await read("diagnose");
 
-    assert.equal(same(status.ai_base, fx.physicalHost), true, "status 必须读物理 app");
-    assert.equal(same(check.host, fx.physicalHost), true, "selfcheck 必须读物理 app");
-    assert.equal(same(diagnose.ai_base, fx.physicalHost), true, "diagnose 必须读物理 app");
+    assert.equal(same(status.ai_base, fx.physicalHost), true, "status must read the physical app");
+    assert.equal(same(check.host, fx.physicalHost), true, "selfcheck must read the physical app");
+    assert.equal(same(diagnose.ai_base, fx.physicalHost), true, "diagnose must read the physical app");
 
-    // 三者彼此一致，而不是各读各的
+    // All three handlers must agree on the path.
     assert.equal(same(status.ai_base, check.host), true);
     assert.equal(same(check.host, diagnose.ai_base), true);
 
-    // 归档仍在磁盘上：这个证据要留着，不能因为落到物理 app 就消失
-    assert.equal(status.asar_still_sealed, true, "归档仍在时必须如实呈现");
+    // Resolving to the physical app must preserve evidence that the archive is still on disk.
+    assert.equal(status.asar_still_sealed, true, "status must report that the archive still exists");
   } finally {
     await dispose();
   }
 });
 
-test("官方布局（dsh/node_modules）：同样落到物理 app", async () => {
+test("the official layout (dsh/node_modules) also resolves to the physical app", async () => {
   const fx = makeInstall(path.join(TMP, "official"), { layout: "official", identity: "@deepseek-ai/dsh-desktop-host" });
   const { read, dispose } = await boot(fx);
   try {
@@ -214,7 +214,7 @@ test("官方布局（dsh/node_modules）：同样落到物理 app", async () => 
   }
 });
 
-test("物理 app 缺组件：三个 handler 报同一个缺失目标，不偷偷退回归档", async () => {
+test("all three handlers report the same incomplete physical app without falling back to the archive", async () => {
   const fx = makeInstall(path.join(TMP, "missing"), { complete: false });
   const { read, dispose } = await boot(fx);
   try {
@@ -222,40 +222,40 @@ test("物理 app 缺组件：三个 handler 报同一个缺失目标，不偷偷
     const check = await read("selfcheck");
     const diagnose = await read("diagnose");
 
-    assert.equal(same(status.ai_base, fx.physicalHost), true, "缺失诊断也要落在物理 app 上");
+    assert.equal(same(status.ai_base, fx.physicalHost), true, "diagnostics for missing components must also target the physical app");
     assert.equal(same(check.host, fx.physicalHost), true);
     assert.equal(same(diagnose.ai_base, fx.physicalHost), true);
 
-    // 缺失必须是可见的 broken，而不是被当成 no-host 或静默通过
+    // Missing components must show up as broken. Reporting no-host or silently passing would hide the failure.
     const layoutLayer = (check.layers || []).find((layer) => layer.kind === "layout");
-    assert.ok(layoutLayer, "selfcheck 必须给出 layout 层");
-    assert.notEqual(layoutLayer.state, "ok", "缺组件的夹具不得报 ok");
+    assert.ok(layoutLayer, "selfcheck must include the layout layer");
+    assert.notEqual(layoutLayer.state, "ok", "an incomplete fixture must never report ok");
 
-    // 缺件时仍要交出目标（不是「未定位」），缺件结论由 compatibility 表达
-    assert.notEqual(status.ai_base, "", "缺件时仍应给出目标");
-    assert.equal(status.compatibility.layout_found, false, "缺件必须被承认");
+    // Keep the target path even when components are missing. Report the missing components in compatibility.
+    assert.notEqual(status.ai_base, "", "report the target even when components are missing");
+    assert.equal(status.compatibility.layout_found, false, "report the missing components");
   } finally {
     await dispose();
   }
 });
 
-test("status 接口的资格结论来自真实判定，不是常量", async () => {
-  // 夹具内层是 0.2.1-rc.2（在内核清单里），宿主家族是 next
+test("the status endpoint computes qualification from the actual host", async () => {
+  // The fixture uses a listed core version (0.2.1-rc.2) and the next host family.
   const fx = makeInstall(path.join(TMP, "compat"));
   const { read, dispose } = await boot(fx);
   try {
     const status = await read("status");
     const compat = status.compatibility;
-    assert.ok(compat, "status 必须返回 compatibility");
+    assert.ok(compat, "status must return compatibility");
 
     assert.equal(compat.kernel.version, "0.2.1-rc.2");
-    assert.equal(compat.kernel.qualified, true, "rc.2 命中内核清单");
+    assert.equal(compat.kernel.qualified, true, "rc.2 is on the list of verified core versions");
     assert.equal(compat.host_family, "next");
-    assert.equal(compat.family_qualified, false, "NEXT 家族整体未验证");
-    assert.equal(compat.qualified, false, "两层都过才算 qualified");
-    assert.equal(compat.level, "kernel-verified", "不能报 qualified，也不能笼统报 unverified");
+    assert.equal(compat.family_qualified, false, "the NEXT family as a whole is unverified");
+    assert.equal(compat.qualified, false, "both layers must pass to qualify");
+    assert.equal(compat.level, "kernel-verified", "neither qualified nor unverified reflects verification of just the core");
 
-    // diagnose 用同一套判定，不能各算各的
+    // diagnose must use the same qualification criteria.
     const diagnose = await read("diagnose");
     assert.equal(diagnose.compatibility.qualified, compat.qualified);
     assert.equal(diagnose.compatibility.level, compat.level);
@@ -265,7 +265,7 @@ test("status 接口的资格结论来自真实判定，不是常量", async () =
   }
 });
 
-test("缺失诊断在三个 handler 之间交叉一致", async () => {
+test("all three handlers agree on diagnostics for missing components", async () => {
   const fx = makeInstall(path.join(TMP, "cross"), { complete: false });
   const { read, dispose } = await boot(fx);
   try {
@@ -273,31 +273,31 @@ test("缺失诊断在三个 handler 之间交叉一致", async () => {
     const check = await read("selfcheck");
     const diagnose = await read("diagnose");
 
-    // 1) 目标一致
+    // 1) All three select the same target.
     assert.equal(same(status.ai_base, check.host), true);
     assert.equal(same(check.host, diagnose.ai_base), true);
 
-    // 2) 缺件结论一致：宿主是定位到的，只是不完整 —— 该由 layout 层报缺，
-    //    而不是退回「未定位」（missing_ai_base 表示的是后者）。
-    assert.notEqual(status.ai_base, "", "缺件时仍应给出目标，而不是当成未定位");
-    assert.equal(status.compatibility.layout_found, false, "status 必须承认缺件");
+    // 2) The host was located but is incomplete. The layout layer must report missing components.
+    //    Reserve missing_ai_base for a host that could not be located.
+    assert.notEqual(status.ai_base, "", "report the target even when components are missing");
+    assert.equal(status.compatibility.layout_found, false, "status must report missing components");
     const layout = (check.layers || []).find((l) => l.kind === "layout");
-    assert.ok(layout, "selfcheck 必须给出 layout 层");
-    assert.notEqual(layout.state, "ok", "selfcheck 不得把缺件报成 ok");
+    assert.ok(layout, "selfcheck must include the layout layer");
+    assert.notEqual(layout.state, "ok", "selfcheck must never report ok when components are missing");
 
-    // 3) 三方对「缺件」的判断必须一致：都认这个物理目标，也都认它不完整
+    // 3) All three must identify the same physical target and agree that it is incomplete.
     const diag = await read("diagnose");
-    assert.equal(same(diag.ai_base, status.ai_base), true, "diagnose 必须与 status 同目标");
+    assert.equal(same(diag.ai_base, status.ai_base), true, "diagnose and status must select the same target");
     assert.equal(
       diag.compatibility.layout_found,
       status.compatibility.layout_found,
-      "diagnose 与 status 的缺件判断必须一致",
+      "diagnose and status must agree on missing components",
     );
-    assert.equal(diag.compatibility.layout_found, false, "缺件夹具必须被判为 layout 缺失");
+    assert.equal(diag.compatibility.layout_found, false, "an incomplete fixture must report a missing layout");
     assert.equal(
       diag.compatibility.level,
       status.compatibility.level,
-      "diagnose 与 status 的兼容级别必须一致",
+      "diagnose and status must report the same compatibility level",
     );
   } finally {
     await dispose();
@@ -461,7 +461,7 @@ test("#378 desktop Apply rejects ambiguous and non-desktop profiles before extra
       else delete process.env.DSH_PROFILE;
       const result = await read("apply", {method:"POST", expected:409});
       assert.equal(result.ok, false);
-      assert.match(result.error, name ? new RegExp("profile 为 " + name) : /无法唯一确定/);
+      assert.match(result.error, name ? new RegExp("profile is " + name) : /Cannot uniquely determine/);
       assert.deepEqual(fs.readFileSync(archive), before);
       assert.equal(fs.readFileSync(sentinel, "utf8"), "existing app");
       assert.equal(fs.readFileSync(path.join(fx.home, "prompt-inject.md"), "utf8"), "fixture\n");
@@ -469,23 +469,23 @@ test("#378 desktop Apply rejects ambiguous and non-desktop profiles before extra
     }
     // #641. The same bundled CLI has no authority to restore a desktop.
     process.argv = [savedArgv[0],path.join(fx.sealedHost,"dsh-desktop-host/lib/cli.js"),"web","--no-open"];
-    assert.match((await read("restart",{method:"POST",expected:409})).error,/已阻止向桌面/);
+    assert.match((await read("restart",{method:"POST",expected:409})).error,/writes to the desktop installation are blocked/);
     const body = {presetMode:"allowlist", includePresets:["Work"], applyScope:true, base:(await read("presets")).base};
     const submit = expected => read("presets",{method:"POST",body,expected});
-    assert.match((await submit(409)).error, /共享补丁/);
+    assert.match((await submit(409)).error, /shared patches/);
     assert.equal(fs.readFileSync(sentinel,"utf8"),"existing app");
     fs.renameSync(path.join(fx.resources,"app"),path.join(fx.resources,"previous"));
     write(path.join(fx.resources,"app.asar.unpacked","native","addon.node"),"native module");
     delete process.env.DSH_PROFILE;
     profileContext.dir = path.join(fx.home, "profiles", "desktop");
-    assert.match((await submit(409)).error, /配置目录/);
+    assert.match((await submit(409)).error, /config directory/);
     profileContext.dir = web;
     const other = makeInstall(path.join(TMP, "foreign-web"), {layout:"official",webCli:true});
     process.env.DSH_BASE = other.sealedHost;
-    assert.match((await submit(409)).error, /共享补丁/);
+    assert.match((await submit(409)).error, /shared patches/);
     process.env.DSH_BASE = fx.sealedHost;
     process.env.DSH_PROFILE = "desktop";
-    assert.match((await submit(409)).error, /不一致/);
+    assert.match((await submit(409)).error, /does not match/);
     delete process.env.DSH_PROFILE;
     assert.equal(edits, 0);
     const selection = await submit(200);
@@ -493,13 +493,13 @@ test("#378 desktop Apply rejects ambiguous and non-desktop profiles before extra
     assert.equal(selection.restart_required, false);
     assert.deepEqual((await read("presets")).config.includePresets, ["Work"]);
     assert.equal(saved.custom, "keep");
-    assert.match((await submit(409)).error, /刷新/);
+    assert.match((await submit(409)).error, /Refresh/i);
     process.env.DSH_PROFILE = "web";
     body.base = selection.base;
     body.includePresets = [];
     assert.deepEqual((await submit(200)).config.includePresets, []);
     assert.equal(edits, 2);
-    assert.match((await read("apply",{method:"POST",expected:409})).error, /白名单/);
+    assert.match((await read("apply",{method:"POST",expected:409})).error, /Allowlist/);
     assert.equal(fs.existsSync(path.join(fx.resources,"app")),false);
     assert.deepEqual(fs.readFileSync(archive),before);
     assert.equal(fs.readFileSync(path.join(fx.home,"prompt-inject.md"),"utf8"),"fixture\n");
@@ -517,12 +517,12 @@ test("#378 preflight keeps the selected desktop and npm Web profiles separate", 
     write(path.join(fx.home, "profiles", name, "package.json"), "{}");
   assert.equal(check("desktop"), "");
   assert.equal(check("bili-duty"), "");
-  for (const name of ["web", "tui", "headless"]) assert.match(check(name), /已阻止/);
-  assert.match(check("desktop", "web"), /已阻止/);
-  assert.match(check("missing"), /未找到/);
+  for (const name of ["web", "tui", "headless"]) assert.match(check(name), /are blocked/);
+  assert.match(check("desktop", "web"), /are blocked/);
+  assert.match(check("missing"), /not found/);
   const web = {surface:"web", ai_base:path.join(TMP, "npm"), dsh_home:fx.home};
   assert.equal(check("web", "web", web), "");
-  assert.match(check("web", "desktop", web), /不一致/);
+  assert.match(check("web", "desktop", web), /does not match/);
 });
 
 test("pause restores the selected desktop, keeps personal files and stops all five entries after reload", async () => {
@@ -598,7 +598,7 @@ test("partial restore, missing backup and interrupted resume stay visible and re
     assert.equal((await read("lifecycle")).pause_phase,"restoring");
     write(backup,"// [dsh-purge] stale");
     const stale = await read("pause", {method:"POST",expected:500});
-    assert.match(stale.error,/备份内仍有/);
+    assert.match(stale.error,/backup still contains/);
     assert.equal(fs.readFileSync(file,"utf8"),"// [dsh-purge] fixture");
     write(backup,"// fixed");
     assert.equal((await read("pause",{method:"POST"})).complete,true);
@@ -606,12 +606,12 @@ test("partial restore, missing backup and interrupted resume stay visible and re
     const finish = beginTransition(null,"applying");
     assert.equal((await read("lifecycle")).pause_phase,"applying");
     assert.equal((await read("pause",{method:"POST"})).complete,true);
-    assert.throws(finish,/停用状态已改变/);
+    assert.throws(finish,/The pause status has changed/);
     const resume = beginTransition(null,"applying");
     resume();
     assert.equal((await read("lifecycle")).paused,false);
     write(pauseFile(),"{");
-    assert.match((await read("lifecycle")).pause_error,/停用标记/);
+    assert.match((await read("lifecycle")).pause_error,/pause marker/);
     assert.equal((await read("pause",{method:"POST",expected:500})).ok,false);
     assert.equal(fs.readFileSync(pauseFile(),"utf8"),"{");
   } finally {await dispose();}
@@ -649,7 +649,7 @@ test("allowlist blocks shared writes, distinguishes native matches and preserves
     assert.equal(status.preset_count,1);
     write(file,"// [dsh-purge] fixture");
     assert.equal((await first.read("status")).shared_patch_detected,true);
-    assert.match((await first.read("apply",{method:"POST",expected:409})).error,/白名单/);
+    assert.match((await first.read("apply",{method:"POST",expected:409})).error,/Allowlist/);
     const {reapplyInstalled}=await import("../lib/reapply.js");
     assert.equal((await reapplyInstalled()).skipped,"preset-allowlist");
     assert.equal(fs.readFileSync(file,"utf8"),"// [dsh-purge] fixture");
@@ -698,13 +698,13 @@ test("preset save preflights the whole host, rolls back failed edits and preserv
     const {base}=await read("presets");
     const body={presetMode:"allowlist",includePresets:["Work"],base,applyScope:true};
     const submit=(changes={},expected=409)=>read("presets",{method:"POST",expected,body:{...body,...changes}});
-    assert.match((await submit({applyScope:false})).error,/刷新/);
-    assert.match((await submit()).error,/缺少.*备份/);
+    assert.match((await submit({applyScope:false})).error,/Refresh/);
+    assert.match((await submit()).error,/Missing.*backup/);
     write(backup,"");
     assert.match((await submit()).error,/Invalid backup/);
     write(backup,pattern);
     write(file,replace+" personal edit");
-    assert.match((await submit()).error,/不一致|不匹配/);
+    assert.match((await submit()).error,/does not match|mismatch/);
     assert.equal(edits,0);
     write(file,replace);
     assert.match((await submit()).error,/editor refused/);
@@ -717,7 +717,7 @@ test("preset save preflights the whole host, rolls back failed edits and preserv
     assert.equal((await read("presets")).restart_required,true);
     assert.equal(saved.custom,"untouched");
     assert.deepEqual(saved.includePresets,["Work"]);
-    assert.match((await submit()).error,/刷新/);
+    assert.match((await submit()).error,/Refresh/i);
     const again=await submit({base:first.base, includePresets:[]},200);
     assert.equal(again.transition.restored,0);
     assert.equal(again.restart_required,true);

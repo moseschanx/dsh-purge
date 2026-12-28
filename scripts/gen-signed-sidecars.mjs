@@ -30,14 +30,14 @@ function checkWindowsSignature(file, signer) {
     env: { ...process.env, PURGE_SIGNATURE_FILE: file, PURGE_SIGNATURE_SIGNER: signer },
     windowsHide: true, stdio: "pipe",
   });
-  if (result.status !== 0) throw new Error("Authenticode 校验失败或发布者不匹配");
+  if (result.status !== 0) throw new Error("Authenticode verification failed or the publisher does not match");
 }
 
 function checkMacSignature(file, signer, deep = false) {
   execFileSync("/usr/bin/codesign", ["--verify", "--strict", ...(deep ? ["--deep"] : []), file], { stdio: "pipe" });
   const result = spawnSync("/usr/bin/codesign", ["-dv", "--verbose=4", file], { encoding: "utf8" });
   if (result.status !== 0 || !result.stderr.split(/\r?\n/).includes(`TeamIdentifier=${signer}`)) {
-    throw new Error("TeamIdentifier 不匹配");
+    throw new Error("TeamIdentifier mismatch");
   }
 }
 
@@ -49,16 +49,16 @@ function checkBundle(asar, signer) {
     if (exe) checkWindowsSignature(exe, signer);
   } else if (process.platform === "darwin") {
     const app = path.dirname(root);
-    if (!app.endsWith(".app") || path.join(app, "Contents/Resources/app.asar") !== asar) throw new Error("需要完整的 .app");
+    if (!app.endsWith(".app") || path.join(app, "Contents/Resources/app.asar") !== asar) throw new Error("A complete .app is required");
     checkMacSignature(app, signer, true);
   } else {
-    throw new Error("当前平台不支持 --accept-signer");
+    throw new Error("The current platform does not support --accept-signer");
   }
 }
 
 async function candidateDigest(file, signer) {
   if (!signer) return sha256File(file);
-  if (!file.endsWith(".node")) throw new Error("仅支持对原生 .node 模块逐项验签");
+  if (!file.endsWith(".node")) throw new Error("Only per-file verification of native .node modules is supported");
   // Give the Windows signature provider a recognized PE extension. Hash the very
   // same private copy that passed verification, never a second read of the source.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "purge-signature-"));
@@ -80,27 +80,27 @@ async function main() {
   const source = values["source-sha256"]?.toLowerCase();
   const signer = values["accept-signer"];
   if (positionals.length !== 1 || !source || !/^[0-9a-f]{64}$/.test(source)) {
-    throw new Error("用法：node scripts/gen-signed-sidecars.mjs <app.asar> --source-sha256 <已核验 ASAR 摘要> [--accept-signer <发布者全名或 Team ID>] [--json]");
+    throw new Error("Usage: node scripts/gen-signed-sidecars.mjs <app.asar> --source-sha256 <verified ASAR digest> [--accept-signer <publisher full name or Team ID>] [--json]");
   }
-  if (!signer && (!values.json || signer !== undefined)) throw new Error("未提供 --accept-signer 时只能用 --json 查看未验签的候选摘要");
+  if (!signer && (!values.json || signer !== undefined)) throw new Error("Without --accept-signer, only --json can show unverified candidate digests");
   const asar = path.resolve(positionals[0]);
-  if (!fs.lstatSync(asar).isFile() || await sha256File(asar) !== source) throw new Error("--source-sha256 与归档不符");
+  if (!fs.lstatSync(asar).isFile() || await sha256File(asar) !== source) throw new Error("--source-sha256 does not match the archive");
   if (signer) checkBundle(asar, signer);
 
   const { headerSha, stale } = scanStaleUnpacked(asar);
   const entries = Object.create(null);
   const root = `${asar}.unpacked`;
   for (const { rel, problem } of stale) {
-    if (problem) throw new Error(`无法为 ${rel} 生成摘要：${problem}`);
+    if (problem) throw new Error(`Cannot generate a digest for ${rel}: ${problem}`);
     const file = assertNoLinkedDescendants(root, path.join(root, rel));
     try {
       entries[rel] = await candidateDigest(file, signer);
     } catch (error) {
-      throw new Error(`${rel} 读取或验签失败：${error.message}`);
+      throw new Error(`Could not read or verify ${rel}: ${error.message}`);
     }
   }
 
-  const warning = "仅供复核。请用已核验的官方安装包独立确认每个候选文件和版本归属，勿直接登记。";
+  const warning = "For review only. Independently confirm each candidate file and version attribution with a verified official installer; do not register directly.";
   if (values.json) {
     console.log(JSON.stringify({ candidateOnly: true, headerSha, asarSha: source, signer: signer ?? null, entries }, null, 2));
   } else if (stale.length) {
@@ -109,7 +109,7 @@ async function main() {
     for (const [rel, digest] of Object.entries(entries)) console.log(`    ${JSON.stringify(rel)}: "${digest}",`);
     console.log("  }))],");
   }
-  console.error(stale.length ? warning : "没有与 header 元数据不符的 unpacked 条目。");
+  console.error(stale.length ? warning : "No unpacked entries disagree with the header metadata.");
 }
 
 main().catch(error => {

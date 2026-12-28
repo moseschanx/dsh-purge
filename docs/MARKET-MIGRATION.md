@@ -1,33 +1,33 @@
-# 从插件市场安装或迁移 Purge
+# Installing or migrating Purge from the plugin market
 
-首次安装时，在 DSH「插件 → 发现 → 添加索引源」中填入 `https://kingcharleslzy-ai.github.io/dsh-purge/index.json`，搜索 `dsh-purge-community`，核对作者为 `kingcharleslzy-ai`。如果从第三方市场进入，先核对卡片给出的版本和安装来源。卡片过时或搜索不到时，可以直接添加上述索引。[安装窗口填写示例](INSTALLATION.md#install-addresses)
+For a first install, in DSH go to Plugins → Discover → Add index source, enter `https://kingcharleslzy-ai.github.io/dsh-purge/index.json`, search for `dsh-purge-community`, and check that the author is `kingcharleslzy-ai`. If you arrive from a third-party market, first check the version and install source shown on the card. If the card is out of date or the search finds nothing, add the index above directly. [Example of how to fill in the install dialog](INSTALLATION.md#install-addresses)
 
-## 第三方市场如何跟随稳定发行
+## How third-party markets follow stable releases
 
-- **对接 DSH 索引**：每次刷新时，从上述索引的 `plugins` 中按完整包名 `dsh-purge-community` 和 `repository.url` 匹配。选择目标宿主兼容的稳定版本，保留**同一条**版本记录的 `source.url`、完整 `source.commit` 和 `engines`。目录还有其他插件，不能取首条作为社区版。
-- **展示 TGZ 安装按钮**：刷新时从 [GitHub 最新稳定发行](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest) 读取 tag，选择该发行中名称含相同版本号的 TGZ，将它的完整下载地址交给 DSH。用户指定版本时使用对应 tag。长期收录请链接发行页，或在刷新时重新解析；复制 README 某一版的命令作为永久条目会安装旧包。
-- **保留可复现的安装来源**：将固定版本 TGZ 或固定提交传给 DSH。直接把 `releases/latest/download/…` 写进 profile 会留下浮动依赖，后续离线安装其他插件时 pnpm 也可能重新请求它。[已有浮动依赖的迁移说明](INSTALLATION.md#旧-profile-的浮动下载地址阻塞其他插件164)
+- **Integrating with the DSH index**: on each refresh, match the full package name `dsh-purge-community` and `repository.url` in the `plugins` of the index above. Choose a stable version compatible with the target host, and keep the `source.url`, full `source.commit`, and `engines` from **the same** version record. The catalog also has other plugins, so the first entry must not be taken as the community edition.
+- **Showing a TGZ install button**: on refresh, read the tag from the [latest stable GitHub release](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest), pick the TGZ in that release whose name contains the same version number, and give DSH its full download URL. When the user specifies a version, use the matching tag. For a long-lived listing, link to the release page or re-resolve at refresh time; copying a command for one README version as a permanent entry will install an old package.
+- **Keep a reproducible install source**: pass a pinned-version TGZ or a fixed commit to DSH. Writing `releases/latest/download/…` directly into a profile leaves a floating dependency, and pnpm may request it again when later installing other plugins offline. [Migration notes for existing floating dependencies](INSTALLATION.md#a-floating-download-url-in-an-old-profile-blocks-other-plugins-164)
 
-## 已装旧版：直接迁移，不先卸载
+## Old version installed: migrate directly, do not uninstall first
 
-市场提示“已以 dsh-purge 安装”时，不代表社区版已经装好。两个包沿用相同的入口 ID，强行同时启用会冲突。请使用 [README 的 macOS / Windows 安装入口](../README.md)；它会校验来源与 SHA256、先备份，再迁移到当前 profile。**不要先卸载、删除 DSH_HOME 或清空提示词。**
+A market message saying "already installed as dsh-purge" does not mean the community edition is installed. Both packages use the same entry ID; forcing both on at once conflicts. Use the [README's macOS / Windows install entry](../README.md); it verifies the source and SHA256, backs up first, and then migrates the current profile. **Do not uninstall first, delete DSH_HOME, or clear your prompts.**
 
-1. 确认目标 DSH、数据目录及 profile。运行安装器的 `--dry-run`（Windows `-DryRun`）核对；路径不唯一时明确指定。不要拿其他用户的目录照抄。
-2. 去掉 dry-run 执行迁移。需要提前结束其他安装操作；不必停止聊天或自动重启 DSH。
-3. 安装器保留提示词、规则、更新偏好、权限、其他插件及旧包文件。仅切换 Purge bundle 和已识别的旧包 `name` 引用，配置值与注释保留。
-4. 成功后记录 `backup_id`。用户方便时手动退出重开，核对加载版本；安装、应用宿主补丁、重启是三个独立动作，不自动执行后两项。
+1. Confirm the target DSH, data directory, and profile. Run the installer's `--dry-run` (Windows `-DryRun`) to check; when the path is ambiguous, specify it explicitly. Do not copy another user's paths.
+2. Drop dry-run and perform the migration. Other installs must finish first; there is no need to stop chats or auto-restart DSH.
+3. The installer preserves prompts, rules, update preferences, permissions, other plugins, and old package files. It only switches the Purge bundle and recognized old-package `name` references; configuration values and comments are preserved.
+4. After success, record `backup_id`. When convenient, the user manually quits and reopens and checks the loaded version; install, apply host patches, and restart are three separate actions, and the latter two are not automatic.
 
-### Agent 必须注意
+### Agent must note
 
-- 官方宿主 CLI 的安装规则一致，但第三方市场可能增加目录筛选、重复安装保护、来源转换和加载验证。市场网页列出插件，不等于其 `index.json` 包含该插件。
-- 缺少 npm 发布不等于没有安装包。独立索引是 <https://kingcharleslzy-ai.github.io/dsh-purge/index.json>，Git 版本固定完整提交 SHA。第三方索引遗漏应修生成器，不能伪造 npm 元数据或降低完整性校验。
-- 迁移仅识别 `dsh-purge`、redteam、presets、store、ui 的标准入口。手动 `insert`、未知 ID、动态包名、错误 YAML 保持失败并恢复依赖；报告具体入口冲突，不能删参数或盲目禁用来消除错误。
-- `migrated_references` 是实际改写的包引用数量。0 不代表失败：没有显式旧包覆盖时无需改配置。成功后还需检查启用列表只有社区包、配置合成无重复 ID、用户配置值仍在。
-- 回滚使用 `purge-community rollback <backup_id>`，恢复旧包入口并保留当前配置值。配置被并发修改、迁移记录损坏、恢复失败应明确报告并保留恢复目录；不能把备份存在当作回滚成功。
-- 失败时只索取脱敏的市场名/版本、DSH 版本、系统、安装来源和错误码；不要收集完整提示词、密钥、配置或备份。
+- The official host's install rules are consistent, but third-party markets may add catalog filtering, duplicate-install protection, source conversion, and load verification. A plugin listed on the market's web page does not mean its `index.json` contains the plugin.
+- No npm publication does not mean there is no install package. The standalone index is <https://kingcharleslzy-ai.github.io/dsh-purge/index.json>, and Git versions pin a full commit SHA. A missing third-party index entry should be fixed in its generator; do not fake npm metadata or weaken integrity checks.
+- Migration recognizes only the standard entries `dsh-purge`, redteam, presets, store, and ui. Manual `insert`, unknown IDs, dynamic package names, and invalid YAML stay failed and restore dependencies; report the specific entry conflict, and do not delete parameters or blindly disable things to make the error go away.
+- `migrated_references` is the number of package references actually rewritten. 0 does not mean failure: when there is no explicit old-package override, no configuration needs changing. After success, also check that the enabled list contains only the community package, that config composition has no duplicate IDs, and that user configuration values are still present.
+- Roll back with `purge-community rollback <backup_id>`, which restores the old package entry and keeps current configuration values. Concurrent configuration changes, a corrupt migration record, or a failed restore must be reported explicitly with the recovery directory kept; the existence of a backup must not be taken as rollback success.
+- On failure, request only the sanitized market name/version, DSH version, OS, install source, and error code; do not collect full prompts, secrets, configuration, or backups.
 
-## 测试与边界
+## Tests and boundaries
 
-`scripts/check-market-migration-runtime.mjs <官方CLI> <旧版tgz> <候选tgz>` 创建全新隔离 home，执行真实安装、配置合成、回滚、再升级和失败恢复，并检查私有内容哨兵。它不启动宿主或运行插件 apply，不代表完整模型行为测试。Mac 与 Windows 均需运行。
+`scripts/check-market-migration-runtime.mjs <official CLI> <old tgz> <candidate tgz>` creates a fresh isolated home, performs real install, config composition, rollback, re-upgrade, and failure recovery, and checks private-content sentinels. It does not start the host or run the plugin apply, and it is not a full model-behavior test. It must be run on both Mac and Windows.
 
-第三方 dsh-market 的迁移提示与社区索引生成器需由其维护者合并发布。我们的新版独立安装器可先用于迁移；不能声称更新 Purge 就能改掉尚未加载 Purge 的市场拦截逻辑。
+The third-party dsh-market's migration hint and community index generator need to be merged and released by their maintainers. Our new standalone installer can be used for migration first; updating Purge cannot change market interception logic that runs before Purge is loaded.

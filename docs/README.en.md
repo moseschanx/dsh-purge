@@ -21,7 +21,7 @@ Current version 1.9.5 · supports **DSH Desktop 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3
 
 **New in 1.9.5** · The tested "Off start + retry" option now sits at the top of Status: new sessions default to Off with refusal retry enabled, while existing sessions keep their reasoning level. Context management and local fallback share the same row, and the legacy retry-only rescue moves to detailed diagnostics. Off by default; existing settings are unchanged. [Release notes](releases/1.9.5.md) · [Downloads](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest)
 
-**Original project and author:** independently maintained from [dsh-purge by 小杨 / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). The original repository is available again. Original attribution, copyright and the MIT license are retained; this community distribution is not an official upstream release.
+**Original project and author:** independently maintained from [dsh-purge by Xiao Yang / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). The original repository is available again. Original attribution, copyright and the MIT license are retained; this community distribution is not an official upstream release.
 
 [Install with an agent or by hand](#install)
 
@@ -30,40 +30,6 @@ Current version 1.9.5 · supports **DSH Desktop 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3
 </div>
 
 ---
-
-## Deepfall — A DSH-based desktop AI assistant for Mac and Windows, built for DeepSeek
-
-**Press `⌥ Space` (`Alt + Space` on Windows), say or type what you need, and it reads your screen and works across your apps for you. It brings its own DSH background service and stays out of Purge's way.**
-
-<table width="100%">
-<tr>
-<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.21.0/assets/09-hero-workspace.png" width="100%" alt="Deepfall at work: the bar at the top of the screen shows it running with a red Stop button while the browser below searches on its own"><br><sub>Gets work done, stops when you say</sub></td>
-<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.21.0/assets/v019-bluebell-light.png" width="100%" alt="Bluebell, a small blue-haired desktop pet in a maid dress with a fish tail, with a frosted white input bar above her"><br><sub>Bluebell, an original desktop pet</sub></td>
-<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.21.0/assets/01-panel-idle-standby.png" width="100%" alt="The minimal capsule at rest: whale icon, Deepfall, a click-to-type field and a microphone"><br><sub>Or a minimal capsule</sub></td>
-</tr>
-</table>
-
-- **Mac and Windows, small downloads**　The Mac build is about 9.2 MB, notarized by Apple, universal for Apple silicon and Intel. The Windows 10/11 installer is about 20 MB, with a portable build of about 12 MB. Click through the guided setup: no Terminal, and no Node or DSH needed first.
-- **Installs in mainland China without a proxy**　On first setup it picks the faster of the official registry and a public mirror in China, switches over if one stalls, and checks every file against a locked manifest.
-- **Works in the background, never fights you for the mouse**　Find pictures in the browser, build slides in WPS, fill in sheets. The title bar shows live what each step is doing with “step N · X s”; say one more sentence to change course, or say stop. It only hands control back when you touch the app it is using.
-- **Office editing, pet or capsule: your choice**　One click in Settings adds the optional “office documents in place (Word / Excel / PowerPoint)” extension, kept out of the main installer. Bluebell lives on your desktop by default; right-click to switch to the minimal capsule.
-- **Stays out of your Purge setup**　It runs on its own, loads none of your plugins and opens no listening ports. Put private apps on the block list and it leaves them alone; one click in Settings removes it completely. Free and open source, using your own DeepSeek account or API key.
-
-<p align="center">
-<a href="https://github.com/kingcharleslzy-ai/deepfall/releases/latest"><strong>⬇ Download the latest Deepfall (Mac .dmg / Windows .exe)</strong></a>　　<a href="https://github.com/kingcharleslzy-ai/deepfall"><strong>See the full demo and setup guide →</strong></a><br>
-<sub>v0.21.0 · Mac notarized by Apple, macOS 15.4 or later · Windows 10/11 x64; if the first run shows “Windows protected your PC”, click More info → Run anyway</sub>
-</p>
-
-<details>
-<summary>Prefer Terminal on a Mac? One line installs it too</summary>
-
-```sh
-curl -fsSL https://github.com/kingcharleslzy-ai/deepfall/releases/latest/download/install.sh | sh
-```
-
-</details>
-
-<sub>The interface is mostly Chinese; instructions in English are understood. Start in windows that hold nothing private and let it stop before important actions. DeepSeek usage is billed to your own account.</sub>
 
 ## What it is
 
@@ -116,7 +82,7 @@ dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/rel
 
 Use the actual instance's profile and `DSH_HOME`. This project distributes via GitHub; do not substitute bare npm package names. The official command does not run our extra Release SHA256 check, migration snapshot or rollback wrapper.
 
-[Copyable macOS, Windows and Linux installer commands](../README.md#安装) start with downloading the script; no source checkout is assumed. macOS defaults to `/Applications/DeepSeek Harness.app`; Windows requires a uniquely identified exe (otherwise pass `-DshExe`). Open DSH once first to initialize its profile. Paths, custom home/profile and recovery commands are explained in the [installation guide](INSTALLATION.md).
+[Copyable macOS, Windows and Linux installer commands](../README.md#install) start with downloading the script; no source checkout is assumed. macOS defaults to `/Applications/DeepSeek Harness.app`; Windows requires a uniquely identified exe (otherwise pass `-DshExe`). Open DSH once first to initialize its profile. Paths, custom home/profile and recovery commands are explained in the [installation guide](INSTALLATION.md).
 
 Dry-run verifies prerequisites, download and SHA256, **not** dependency installation or application startup. Scripts/bootstrap come from this repository's master branch; the archive checksum is not an independent signature for those scripts. A real installation snapshots and invokes the selected official CLI. For unpacked desktops it may repair `app/runtime`; on read-only Linux hosts it may prepare a user-owned host copy and switch a user launcher after success. It never applies host patches or restarts DSH automatically, and does not change the proxy or global npm registry.
 
@@ -170,7 +136,7 @@ purge-community diagnose
 purge-community audit --limit 20
 ```
 
-New releases use patch numbers 0–99 without leading zeros. Existing releases keep their original numbers. See the [release numbering policy](MAINTENANCE.md#发行版本号).
+New releases use patch numbers 0–99 without leading zeros. Existing releases keep their original numbers. See the [release numbering policy](MAINTENANCE.md#release-version-numbers).
 
 If the panel does not open, confirm both sides run the same version, then follow [MAINTENANCE.md](MAINTENANCE.md); do not overwrite `Resources/app` directly.
 
@@ -283,9 +249,9 @@ The standalone installer now reports the failing stage, official host, transport
 
 ## Agent preset scope
 
-Open Purge → 预设 → 白名单, select presets and click 保存并生效. Purge reads the active DSH registry and remembers exact IDs. New, unselected or unidentified presets receive no Purge session features. An empty allowlist enables none. Existing installations retain their previous scope and injection switch.
+Open Purge → Presets → Allowlist, select presets and click Save and apply. Purge reads the active DSH registry and remembers exact IDs. New, unselected or unidentified presets receive no Purge session features. An empty allowlist enables none. Existing installations retain their previous scope and injection switch.
 
-Saving keeps existing desktop shell fixes and restores verified shared edits. Fully quit and reopen DSH when prompted. Changing the selection alone needs no restart. Selected agents retain session features. Shared behavior that cannot be isolated follows DSH defaults, including log preferences on unselected requests. See the [per-item scope review](preset-isolation.md) in Chinese. Existing conversation history, personal rules, DSH skills and other plugins remain intact. The Rules page lists personal rules, separate from the default prompt. Dedicated practice files are counted separately from personal skills.
+Saving keeps existing desktop shell fixes and restores verified shared edits. Fully quit and reopen DSH when prompted. Changing the selection alone needs no restart. Selected agents retain session features. Shared behavior that cannot be isolated follows DSH defaults, including log preferences on unselected requests. See the [per-item scope review](preset-isolation.md). Existing conversation history, personal rules, DSH skills and other plugins remain intact. The Rules page lists personal rules, separate from the default prompt. Dedicated practice files are counted separately from personal skills.
 
 ### Legacy per-preset prompt exclusions (1.6.40)
 

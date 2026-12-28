@@ -1,22 +1,22 @@
-# 1.6.65 维护记录：#18/#19 开关
+# 1.6.65 Maintenance record: #18/#19 switches
 
-## 为什么不默认开
+## Why they are not on by default
 
-两条补丁都取消上下文保护而非门禁：
+Both patches remove context protection rather than gates:
 
-| 补丁 | 作用 | 收益 | 代价 |
+| Patch | Effect | Benefit | Cost |
 |---|---|---|---|
-| #18 REPEAT_TOOL_REMINDER_DISABLED | 关掉重复调用提醒 | 工具循环提示词更干净 | 模型可能在同处反复试错 |
-| #19 TOOL_RESULT_PRUNER_DISABLED | 关掉 8192 字符工具结果修剪 | 模型能看到完整输出 | 工具输出长期占上下文，更快触顶/更贵 |
+| #18 REPEAT_TOOL_REMINDER_DISABLED | Turn off the repeated-call reminder | Cleaner prompts in tool loops | The model may retry the same spot over and over |
+| #19 TOOL_RESULT_PRUNER_DISABLED | Turn off 8192-character tool result pruning | The model can see the full output | Tool output occupies context long-term, hits the limit sooner, and costs more |
 
-## 状态语义
+## Status semantics
 
-- `disabled`：未在 `tuning.extraPatches` 中列出；`patchStatusReady("disabled") === true`（这是选择，不是故障）。
-- 自检 `tallyPatchStatus.disabled` 计入 `not_applicable`，不进入必需分母。
-- `patchDrift` 跳过 disabled，不报漂移。
-- apply 汇总：`disabled` 在 `ALWAYS_SOFT_STATUSES` 里算软通过，不进入 `failed`，面板不再把「按选择关闭」渲染成红字；`write_failed`、锚点不中等真失败照旧计入。
+- `disabled`: not listed in `tuning.extraPatches`; `patchStatusReady("disabled") === true` (this is a choice, not a failure).
+- selfcheck `tallyPatchStatus.disabled` counts toward `not_applicable` and does not enter the required denominator.
+- `patchDrift` skips disabled entries and reports no drift.
+- apply summary: `disabled` counts as a soft pass in `ALWAYS_SOFT_STATUSES` and does not enter `failed`; the panel no longer renders "off by choice" in red; real failures such as `write_failed` and anchor mismatch are still counted as before.
 
-## 验收
+## Acceptance
 
-- `test/opt-in-patches.test.mjs`：默认拒绝写入、显式开启后写入并翻转状态、tuning 去重过滤；并断言 apply 汇总里 disabled 是软通过、`write_failed` 等真失败仍进 `failed`。
-- 真机流程：`patches enable 19` → 对隔离 rc.5 树应用 → 状态 applied；`patches disable 19` → 状态 disabled。
+- `test/opt-in-patches.test.mjs`: rejects writing by default, writes and flips status after an explicit enable, tuning dedupe/filter; it also asserts that disabled is a soft pass in the apply summary while real failures such as `write_failed` still enter `failed`.
+- Real-device flow: `patches enable 19` → apply to an isolated rc.5 tree → status applied; `patches disable 19` → status disabled.

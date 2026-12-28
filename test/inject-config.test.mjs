@@ -1,9 +1,9 @@
-// 注入层配置的读写逻辑：只动白名单字段，非法输入不破坏现有配置。
+// Injection settings accept only allowlisted fields and preserve existing values on invalid input.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mergeInjectConfig, describeInjectConfig, findPluginEntry, writeInjectConfig } from '../lib/inject-config.js';
 
-test('mergeInjectConfig：只写白名单字段，其它配置原样保留', () => {
+test('mergeInjectConfig writes only allowlisted fields and preserves all other settings', () => {
   const current = {
     enabled: true,
     postPrompt: 'custom',
@@ -11,26 +11,26 @@ test('mergeInjectConfig：只写白名单字段，其它配置原样保留', () 
     excludePresets: ['a'],
   };
   const next = mergeInjectConfig(current, { excludeSessions: ['s1'], layers: { boost: false } });
-  assert.equal(next.enabled, true, '未提交的字段不变');
+  assert.equal(next.enabled, true, 'Omitted fields stay unchanged');
   assert.equal(next.postPrompt, 'custom');
   assert.equal(next.autoRetry, false);
-  assert.deepEqual(next.excludePresets, ['a'], '未提交则保留原值');
+  assert.deepEqual(next.excludePresets, ['a'], 'Keep the original value when the field is omitted');
   assert.deepEqual(next.excludeSessions, ['s1']);
   assert.deepEqual(next.layers, { boost: false });
 });
 
-test('mergeInjectConfig：忽略白名单外的恶意字段', () => {
+test('mergeInjectConfig ignores malicious fields outside the allowlist', () => {
   const current = { enabled: true };
   const next = mergeInjectConfig(current, { enabled: false, postPrompt: 'hacked', evil: 1 });
   assert.equal(next.enabled, false);
   assert.equal(mergeInjectConfig(next, {enabled:'true'}).enabled, false);
   assert.equal(mergeInjectConfig(next, {enabled:true}).enabled, true);
   assert.deepEqual(describeInjectConfig(next).layersActive, {main:false,boost:false,protocol:false});
-  assert.equal(next.postPrompt, undefined, 'postPrompt 不在白名单内');
+  assert.equal(next.postPrompt, undefined, 'postPrompt is outside the allowlist');
   assert.equal(next.evil, undefined);
 });
 
-test('mergeInjectConfig：列表去空白、去重、预设转小写', () => {
+test('mergeInjectConfig trims and deduplicates lists and lowercases preset names', () => {
   const next = mergeInjectConfig({}, {
     excludePresets: [' Minimal ', 'minimal', '', 'PT C', 123],
     excludeSessions: [' s1 ', 's1', ''],
@@ -39,7 +39,7 @@ test('mergeInjectConfig：列表去空白、去重、预设转小写', () => {
   assert.deepEqual(next.excludeSessions, ['s1']);
 });
 
-test('mergeInjectConfig：非法类型不覆盖已有值', () => {
+test('mergeInjectConfig preserves existing values when the input type is invalid', () => {
   const current = { excludePresets: ['keep'], excludeSessions: ['keep-s'] };
   const next = mergeInjectConfig(current, {
     excludePresets: 'not-array',
@@ -51,18 +51,18 @@ test('mergeInjectConfig：非法类型不覆盖已有值', () => {
   assert.equal(next.layers, undefined);
 });
 
-test('mergeInjectConfig：layers 合并而非整体替换，未写字段保持原值', () => {
+test('mergeInjectConfig merges layers and preserves omitted fields', () => {
   const current = { layers: { main: false, boost: true } };
   const next = mergeInjectConfig(current, { layers: { boost: false } });
-  assert.deepEqual(next.layers, { main: false, boost: false }, 'main 未被提交，保持 false');
+  assert.deepEqual(next.layers, { main: false, boost: false }, 'main was omitted and must remain false');
 });
 
-test('mergeInjectConfig：layers 的非法键被丢弃', () => {
+test('mergeInjectConfig discards invalid keys in layers', () => {
   const next = mergeInjectConfig({}, { layers: { main: false, bogus: false, __proto__: false } });
   assert.deepEqual(next.layers, { main: false });
 });
 
-test('mergeInjectConfig：includeModels 白名单去空白、去重，可清空，非法类型不覆盖', () => {
+test('mergeInjectConfig trims and deduplicates the includeModels allowlist, accepts an empty list and ignores invalid types', () => {
   const current = { enabled: true, includeModels: ['old-*'] };
   const next = mergeInjectConfig(current, {
     includeModels: [
@@ -85,20 +85,20 @@ test('mergeInjectConfig：includeModels 白名单去空白、去重，可清空�
   assert.deepEqual(
     mergeInjectConfig(next, { enabled: false }).includeModels,
     ['deepseek-v4.1-flash*', 'deepseek-v4-pro*'],
-    '保存其它字段不丢白名单',
+    'Saving other fields must preserve the allowlist',
   );
 });
 
-test('describeInjectConfig：呈现 includeModels 并纳入 revision', () => {
+test('describeInjectConfig returns includeModels and includes it in the revision', () => {
   const described = describeInjectConfig({ enabled: true, includeModels: ['deepseek-v4.1-flash*'] });
   assert.deepEqual(described.includeModels, ['deepseek-v4.1-flash*']);
   assert.deepEqual(describeInjectConfig(undefined).includeModels, []);
   const revA = describeInjectConfig({ enabled: true, includeModels: ['deepseek-v4.1-flash*'] }).revision;
   const revB = describeInjectConfig({ enabled: true, includeModels: ['deepseek-v4-pro*'] }).revision;
-  assert.notEqual(revA, revB, '修改白名单会使旧 revision 失效');
+  assert.notEqual(revA, revB, 'Changing the allowlist invalidates the previous revision');
 });
 
-test('writeInjectConfig：白名单经 configEditor 保存，过期 revision 被拒', async () => {
+test('writeInjectConfig saves the allowlist through configEditor and rejects stale revisions', async () => {
   const entry = { options: { name: 'dsh-purge-community' } };
   let stored = { enabled: true, includeModels: [] };
   const editor = {
@@ -126,13 +126,13 @@ test('writeInjectConfig：白名单经 configEditor 保存，过期 revision 被
   assert.deepEqual(stored.includeModels, ['deepseek-v4.1-flash*', 'deepseek-v4-pro*']);
 });
 
-test('mergeInjectConfig：cur 为空或非法时返回干净对象', () => {
+test('mergeInjectConfig returns a clean object when cur is missing or invalid', () => {
   assert.deepEqual(mergeInjectConfig(null, { excludeSessions: ['a'] }), { excludeSessions: ['a'] });
   assert.deepEqual(mergeInjectConfig('bad', {}), {});
   assert.deepEqual(mergeInjectConfig({}, null), {});
 });
 
-test('describeInjectConfig：未分层时 layers 为 null，三层都跟随 enabled', () => {
+test('describeInjectConfig returns null for unconfigured layers and uses enabled for all three', () => {
   const d = describeInjectConfig({ enabled: true, excludePresets: ['X'] });
   assert.equal(d.enabled, true);
   assert.equal(d.layers, null);
@@ -140,35 +140,35 @@ test('describeInjectConfig：未分层时 layers 为 null，三层都跟随 enab
   assert.deepEqual(d.layersActive, { main: true, boost: true, protocol: true });
 });
 
-test('describeInjectConfig：分层后的逐层状态', () => {
+test('describeInjectConfig reports the state of each configured layer', () => {
   const d = describeInjectConfig({ enabled: true, layers: { boost: false } });
   assert.deepEqual(d.layers, { main: true, boost: false, protocol: true });
   assert.deepEqual(d.layersActive, { main: true, boost: false, protocol: true });
 });
 
-test('describeInjectConfig：空配置的默认呈现', () => {
+test('describeInjectConfig returns defaults for an empty configuration', () => {
   const d = describeInjectConfig(undefined);
-  assert.equal(d.enabled, true, 'enabled 默认 true，与旧行为一致');
+  assert.equal(d.enabled, true, 'enabled still defaults to true');
   assert.deepEqual(d.excludePresets, []);
   assert.deepEqual(d.excludeSessions, []);
   assert.equal(d.layers, null);
   assert.equal(d.preset, '');
 });
 
-test('findPluginEntry：没有 loader 时安全返回 undefined', () => {
+test('findPluginEntry safely returns undefined when the loader is unavailable', () => {
   assert.equal(findPluginEntry(undefined), undefined);
   assert.equal(findPluginEntry({}), undefined);
   assert.equal(findPluginEntry({ get: () => undefined }), undefined);
   assert.equal(findPluginEntry({ get: () => ({ entries: () => [] }) }), undefined);
 });
 
-test('findPluginEntry：按包名命中，跳过 disabled', () => {
+test('findPluginEntry matches by package name and skips disabled entries', () => {
   const live = { options: { name: 'dsh-purge-community' }, disabled: false };
   const dead = { options: { name: 'dsh-purge-community' }, disabled: true };
   const other = { options: { name: 'some-other-plugin' }, disabled: false };
 
   const ctxDeadFirst = { get: () => ({ entries: () => [dead, other, live] }) };
-  assert.equal(findPluginEntry(ctxDeadFirst), live, '跳过 disabled 的那条');
+  assert.equal(findPluginEntry(ctxDeadFirst), live, 'Skip the disabled entry');
 
   const ctxNone = { get: () => ({ entries: () => [dead, other] }) };
   assert.equal(findPluginEntry(ctxNone), undefined);
@@ -205,10 +205,10 @@ test('writes only the owner entry; ambiguous, stale and unaddressable entries ne
 
 test('DSH registry metadata only, preserving IDs across display name changes and new presets',async()=>{
   const {listPresets,scopeRevision,scopePatch}=await import('../lib/preset-scope.mjs');
-  let data=[{id:'A',name:{'zh-CN':'本地'},description:'secret',isDefault:true},{id:'B',name:'本地',broken:{message:'invalid'}}];
+  let data=[{id:'A',name:{'zh-CN':'Local'},description:'secret',isDefault:true},{id:'B',name:'Local',broken:{message:'invalid'}}];
   const ctx={get:name=>name==='agentPresets'?{remoteExportList:()=>({presets:data})}:undefined};
   const rows=await listPresets(ctx);
-  assert.deepEqual(rows[0],{id:'A',name:'本地',isDefault:true,broken:''});
+  assert.deepEqual(rows[0],{id:'A',name:'Local',isDefault:true,broken:''});
   assert.equal(rows[1].broken,'invalid');
   const entry={options:{name:'dsh-purge-community'}};
   const current={enabled:false,excludePresets:['old'],postPrompt:'preserved',layers:{boost:false}};
@@ -218,9 +218,9 @@ test('DSH registry metadata only, preserving IDs across display name changes and
   const result=await writeInjectConfig(editor,body,rows);
   assert.equal(result.ok,true);
   assert.deepEqual(live,{...current,presetMode:'allowlist',includePresets:['A']});
-  await assert.rejects(writeInjectConfig(editor,{...body,presetMode:'all'},rows),/其他页面/);
-  data=[{id:'A',name:'改名'},{id:'C',name:'本地'}];
-  assert.equal((await listPresets(ctx))[0].name,'改名');
+  await assert.rejects(writeInjectConfig(editor,{...body,presetMode:'all'},rows),/Another page/);
+  data=[{id:'A',name:'Renamed'},{id:'C',name:'Local'}];
+  assert.equal((await listPresets(ctx))[0].name,'Renamed');
   assert.deepEqual(describeInjectConfig(live).includePresets,['A']);
   for(const includePresets of [['B'],['unknown'],['A','A'],[''],null])
     assert.throws(()=>scopePatch(live,{...body,base:scopeRevision(live),includePresets},rows));
@@ -231,5 +231,5 @@ test('DSH registry metadata only, preserving IDs across display name changes and
     data=bad;
     await assert.rejects(listPresets(ctx));
   }
-  await assert.rejects(listPresets({}),/未就绪/);
+  await assert.rejects(listPresets({}),/not ready/);
 });

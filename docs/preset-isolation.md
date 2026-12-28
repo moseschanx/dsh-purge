@@ -1,91 +1,91 @@
-# 白名单中的 61 项宿主状态
+# The 61 host statuses in the allowlist
 
-以 DSH Desktop 0.3.0-rc.3 的一次扫描为例。61 是该安装显示「已写入」的条目数。相同文件可能对应多条，原生行为符合预期也可能计入。别的宿主、操作系统和设置会改变这个数。
+Taking one scan of DSH Desktop 0.3.0-rc.3 as the example. 61 is the number of entries that installation shows as "written". The same file may correspond to several entries, and native behavior that already works as expected may also be counted. Other hosts, operating systems and settings change this number.
 
-## 如何切换
+## How to switch
 
-1. 打开「Purge → 预设 → 白名单」，勾选后点一次「保存并生效」。空名单不启用任何预设。新 ID、无法识别的 ID 和未选 ID 沿用 DSH 会话行为。子 Agent 单独判断。总开关、分层设置和会话排除仍有效。
-2. 保存会预检当前宿主。只还原有可核实原始备份、能用已知改动解释现有内容的共享文件。保留现有桌面外壳修复、备份、个人预设、规则、技能及其他插件。检测到文件冲突或备份异常会停止并报出路径。写入或配置编辑失败会尝试撤回本次修改，遇到外部并发编辑时保留现场并报告未恢复的文件。
-3. 有文件变更才弹重启提示。先保存工作，再完整退出重开 DSH。只刷新面板无法卸载进程中的旧模块。仅改选择且无宿主改动时无需重启。尚未重启时，状态页保留提醒。切回全部或排除模式不会自动重装补丁。
-4. 建议用新会话比较。切换不会改写已有记录，个人预设、其他插件和工作区文件仍按原设置加载。共享安装上的其他 profile 如再次改写宿主，当前会话也可能受影响。还原后未选会话的日志按 DSH 设置处理，若不希望上传，请核对 DSH 自身的日志选项。一次请求被排除不会删除历史记录。
+1. Open "Purge → Preset → Allowlist", tick the entries and click "Save and apply" once. An empty list enables no preset. New IDs, unrecognized IDs and unselected IDs keep DSH session behavior. Subagents are decided individually. The master switch, layered settings and session exclusions still apply.
+2. Saving pre-checks the current host first. It only restores shared files that have a verifiable original backup and whose current content can be explained by known changes. Existing desktop-shell fixes, backups, personal presets, rules, skills and other plugins are kept. If a file conflict or a backup anomaly is detected, it stops and reports the path. If a write or configuration edit fails, it tries to withdraw this round's modifications; when an external concurrent edit is met, it keeps the scene and reports the files that were not restored.
+3. A restart prompt appears only when files changed. Save your work first, then fully quit and reopen DSH. Refreshing the panel alone cannot unload the old modules from the process. Changing only the selection with no host changes needs no restart. Until the restart happens, the status page keeps the reminder. Switching back to all or exclude mode does not automatically reinstall the patches.
+4. Comparing in new sessions is recommended. Switching does not rewrite existing records; personal presets, other plugins and workspace files still load with their original settings. Other profiles on a shared installation may also be affected in the current session if they rewrite the host again. After a restore, logs of unselected sessions follow DSH settings; if you do not want them uploaded, check DSH's own logging options. Excluding one request does not delete history.
 
-## 保留已有的 5 项桌面外壳行为
+## Keeping the 5 existing desktop-shell behaviors
 
-| 编号 | 执行位置与范围 |
+| Number | Execution point and scope |
 | --- | --- |
-| 45 | 桌面更新交接，在新版本启动前运行。 |
-| 46 | Windows 更新脚本编码，安装过程没有会话。 |
-| 82 | 桌面 profile 选择，发生在插件加载前。 |
-| 83 | 桌面宿主启动和退出等待，属于整个进程。 |
-| 92 | HTTP 服务启动时设置请求头上限，所有连接共用。 |
+| 45 | Desktop update handoff, runs before the new version starts. |
+| 46 | Windows update script encoding; the install process has no session. |
+| 82 | Desktop profile selection, happens before plugins load. |
+| 83 | Desktop host startup and quit waiting, applies to the whole process. |
+| 92 | Sets the request-header limit when the HTTP server starts; shared by all connections. |
 
-保存白名单不会安装缺少的桌面补丁，也不会改变尚未解包的桌面程序。Web 和其他布局只展示实际检测到的项目。
+Saving the allowlist does not install missing desktop patches and does not change a desktop program that has not been unpacked yet. Web and other layouts only show the items actually detected.
 
-## 其余 56 项逐条判定
+## The other 56, judged one by one
 
-「会话」表示使用当前 Agent 或请求的预设 ID 实现相应行为。「部分」表示只覆盖可识别会话的环节，仍有差异。「原生」表示不保留该全局改写，勾选后该项也由 DSH 处理。以下列的是功能边界，各行不代表独立的开关或模型效果评分。
+"Session" means the behavior is implemented using the current Agent's or request's preset ID. "Partial" means only the recognizable session parts are covered, and differences remain. "Native" means this global rewrite is not kept, and once ticked that item is also handled by DSH. What follows lists functional boundaries; the rows do not represent independent switches or model-effect scores.
 
-| 编号 | 处理 | 执行位置与结果 |
+| Number | Handling | Execution point and result |
 | --- | --- | --- |
-| 1 | 部分 | 工作区说明只在已有的提示词组装阶段按配置处理，加载工作区文件仍由 DSH 负责。 |
-| 2 | 原生 | 工作区替换稿的引导语属于共享模板，原生文件也能命中此项。 |
-| 3 | 原生 | 作用域说明来自共享模板，原生文件也能命中。 |
-| 4 | 部分 | 可在会话组装时处理 persona 段，不修改 Web、ACP、SDK、无界面入口的启动配置。 |
-| 5 | 原生 | 审批提示由宿主根据实际权限生成。 |
-| 11 | 原生 | 审批策略由 DSH 判定，插件不代替用户批准操作。 |
-| 12 | 原生 | 交互审批继续由 DSH 处理。 |
-| 17 | 原生 | 文件访问意图判定由宿主负责。 |
-| 21 | 原生 | 该项原用于恢复 Bash 原生等待时长，直接使用宿主设置。 |
-| 22 | 原生 | 读取上限在文件工具内部实现，修改返回结果无法补回未读取的内容。 |
-| 23 | 原生 | 派生层数在创建子 Agent 前判定，子 Agent 此时可能尚无预设。 |
-| 24 | 原生 | 工具注册来自预设定义，保留个人预设及其工具选择。部分预设原生已启用。 |
-| 25 | 部分 | 已挂载的会话组装回调能处理身份段，其他直接渲染路径沿用宿主实现。 |
-| 26 | 原生 | minimal 的完整提示词声明在加载预设时生效，尊重其独占语义。 |
-| 29 | 原生 | 网页抓取内容沿用宿主的外部来源与信任标记。 |
-| 32 | 部分 | 已进入会话的普通身份段可按预设处理，Web 启动上下文不变。 |
-| 33 | 原生 | Shell 工具的拒绝原因及后续操作说明由 DSH 提供。 |
-| 34 | 原生 | 沙箱升级提示保留宿主说明。 |
-| 36 | 原生 | 文件工具的升级参数及审批描述保留原生定义。 |
-| 37 | 原生 | 子 Agent 的权限范围由宿主继承和检查。 |
-| 38 | 原生 | 旧 persona 字段在配置解析时读取，此时没有会话。 |
-| 39 | 原生 | v0 历史格式在打开会话时解析，不改变旧日志的解析器。 |
-| 40 | 部分 | 普通组装可按预设注册内容。DSH 只提交 complete 段时保留其原文。在该会话使用后刷新预设列表可看到独占提示词提示。 |
-| 42 | 原生 | 设置服务的 API 在插件加载时确定，无法随当前会话切换。 |
-| 43 | 部分 | Web 预设已有会话组装路径继续工作，内置预设文件保持原样。 |
-| 47 | 原生 | Anthropic OAuth 的请求格式由适配器构造。 |
-| 48 | 原生 | 删除与移动的操作说明继续使用宿主工具定义。 |
-| 49 | 原生 | OAuth 客户端标识由服务提供方的适配器生成。 |
-| 50 | 原生 | 跨会话引用保留来源标记。样本中的文件与备份相同。 |
-| 52 | 会话 | 通过 DSH 的日志排除接口跳过所选会话的日志贡献，不改全局偏好。服务缺失时状态页提示核对。 |
-| 53 | 原生 | Web 运行环境和服务器使用说明来自共享模块。 |
-| 54 | 原生 | 交付物工具使用说明保留宿主定义。 |
-| 55 | 部分 | 普通预设按会话生成本轮内容，历史系统消息的替换与缓存仍由 DSH 管理。 |
-| 56 | 原生 | 历史气泡的隐藏由共用对话客户端计算，无法从当前 Agent 推断每一条历史消息的预设。 |
-| 57 | 原生 | 消息角色和协议由原生提供方适配器选择，第三方网关行为可能不同。 |
-| 58 | 会话 | 构造所选请求时仅滤掉回退产生的空用户标记，不改历史或有效内容。 |
-| 61 | 原生 | 沙箱读写策略继续使用 DSH 的权限配置。 |
-| 63 | 原生 | 计划模式由当前 DSH 及其预设控制。 |
-| 66 | 部分 | 现有组装路径处理空段落，宿主内部提前渲染或第三方回调的失败仍会报告。 |
-| 67 | 部分 | 所选会话校验每步消息数组，保留拒绝结果，缺失数组会报告错误，避免误判任务完成。 |
-| 68 | 部分 | 所选会话在提交前报告缺少正文的消息位置，历史记录的解析和修复仍由 DSH 负责。 |
-| 69 | 原生 | 该项原用于恢复 DeepSeek 原生流式请求，使用宿主连接和历史管理。 |
-| 70 | 原生 | minimal 终端网络说明来自预设文件，按宿主配置展示。 |
-| 73 | 原生 | minimal 的镜像说明随模板读取，保留模板。 |
-| 74 | 部分 | 普通首轮通过会话组装回调处理，未修改宿主循环的实际执行顺序。 |
-| 75 | 原生 | 待办状态由历史事件投影重建，不按当前选择更改过去的任务。 |
-| 77 | 原生 | 客户端对话列表刷新由共享渲染器处理。 |
-| 78 | 原生 | 启动时加载配置早于会话。白名单保存不自动重建丢失的配置文件。 |
-| 87 | 部分 | 普通组装以本轮注册段为准，缺少会话上下文时不再使用宿主级换行比较兜底。 |
-| 88 | 部分 | 每轮按当前选择组装，宿主提交阶段不再做全局首尾比对或补写。 |
-| 89 | 会话 | 支持 timed 模式的提问工具只把显式无限等待改为 300 秒。有限时长、取消和待答状态不变。 |
-| 90 | 原生 | 使用 DSH 原生插话、排队和错误反馈，保留原生队列顺序。 |
-| 93 | 原生 | 沙箱策略说明由宿主生成。 |
-| 94 | 原生 | 技能徽章文案从共享技能服务取得，个人技能不变。 |
-| 95 | 原生 | Inspector 服务端按连接计算整棵树的帧上限，帧可包含多个 Agent。 |
-| 96 | 原生 | Inspector 客户端对同一连接使用统一预算，不能只给一个预设换算。 |
+| 1 | Partial | Workspace instructions are handled only per configuration at the existing prompt-assembly stage; loading workspace files is still DSH's job. |
+| 2 | Native | The lead-in of the workspace replacement draft belongs to a shared template; the native file can hit this item too. |
+| 3 | Native | The scope description comes from a shared template; the native file can hit it too. |
+| 4 | Partial | The persona section can be handled at session assembly; the startup configuration of Web, ACP, SDK and headless entry points is not modified. |
+| 5 | Native | Approval prompts are generated by the host from the actual permissions. |
+| 11 | Native | The approval policy is decided by DSH; the plugin does not approve operations on the user's behalf. |
+| 12 | Native | Interactive approval is still handled by DSH. |
+| 17 | Native | File-access intent decisions are the host's responsibility. |
+| 21 | Native | This item originally restored the Bash native wait duration; the host setting is used directly. |
+| 22 | Native | The read limit is implemented inside the file tool; modifying the returned result cannot bring back content that was not read. |
+| 23 | Native | The derivation depth is decided before a subagent is created; the subagent may not have a preset yet at that point. |
+| 24 | Native | Tool registration comes from the preset definition; personal presets and their tool selections are kept. Some presets are already enabled natively. |
+| 25 | Partial | Mounted session-assembly callbacks can handle the identity section; other direct rendering paths use the host implementation. |
+| 26 | Native | minimal's complete-prompt declaration takes effect when the preset is loaded; its exclusive semantics are respected. |
+| 29 | Native | Web-fetch content keeps the host's external-source and trust markers. |
+| 32 | Partial | An ordinary identity section that has already entered a session can be handled per preset; the Web startup context is unchanged. |
+| 33 | Native | The Shell tool's refusal reason and follow-up instructions are provided by DSH. |
+| 34 | Native | The sandbox escalation hint keeps the host wording. |
+| 36 | Native | The file tool's escalation parameters and approval description keep their native definitions. |
+| 37 | Native | The subagent's permission scope is inherited and checked by the host. |
+| 38 | Native | The legacy persona field is read while parsing configuration, when there is no session yet. |
+| 39 | Native | The v0 legacy format is parsed when the session is opened; the parser for old logs is not changed. |
+| 40 | Partial | Ordinary assembly can register content per preset. When DSH submits only the complete section, its original text is kept. After using it in that session, refresh the preset list to see the exclusive-prompt hint. |
+| 42 | Native | The settings service's API is fixed when plugins load and cannot switch with the current session. |
+| 43 | Partial | The Web preset's existing session-assembly path keeps working; the built-in preset files stay as they are. |
+| 47 | Native | The request format for Anthropic OAuth is built by the adapter. |
+| 48 | Native | The operation instructions for delete and move keep using the host tool definitions. |
+| 49 | Native | The OAuth client identifier is generated by the service provider's adapter. |
+| 50 | Native | Cross-session references keep their source markers. In the sample the file and the backup are identical. |
+| 52 | Session | Skips the selected sessions' log contributions through DSH's log-exclusion interface, without changing global preferences. When the service is missing, the status page asks you to check. |
+| 53 | Native | The Web runtime environment and server usage instructions come from shared modules. |
+| 54 | Native | The deliverable tool's usage instructions keep the host definition. |
+| 55 | Partial | Ordinary presets generate this round's content per session; replacement and caching of historical system messages is still managed by DSH. |
+| 56 | Native | Hiding historical bubbles is computed by the shared conversation client; the preset of each history message cannot be inferred from the current Agent. |
+| 57 | Native | The message role and protocol are chosen by the native provider adapter; third-party gateways may behave differently. |
+| 58 | Session | When building the selected request, only the empty user markers produced by fallback are filtered out; history and valid content are untouched. |
+| 61 | Native | The sandbox read/write policy keeps using DSH's permission configuration. |
+| 63 | Native | Plan mode is controlled by the current DSH and its presets. |
+| 66 | Partial | Existing assembly paths handle empty paragraphs; failures from the host's internal early rendering or third-party callbacks are still reported. |
+| 67 | Partial | The selected session validates the message array at each step and keeps the refusal result; a missing array reports an error, avoiding a false "task complete". |
+| 68 | Partial | Before submitting, the selected session reports where a message body is missing; parsing and repairing history records is still DSH's responsibility. |
+| 69 | Native | This item originally restored DeepSeek's native streaming request; the host connection and history management are used. |
+| 70 | Native | minimal's terminal network description comes from the preset file and is shown per host configuration. |
+| 73 | Native | minimal's image description is read with the template; the template is kept. |
+| 74 | Partial | An ordinary first round is handled through the session-assembly callback; the actual execution order of the host loop is not modified. |
+| 75 | Native | Todo status is rebuilt by projecting historical events; past tasks are not changed according to the current selection. |
+| 77 | Native | Refreshing the client's conversation list is handled by the shared renderer. |
+| 78 | Native | Configuration is loaded at startup, before sessions exist. Saving the allowlist does not rebuild lost configuration files automatically. |
+| 87 | Partial | Ordinary assembly follows this round's registered sections; when session context is missing, the host-level newline comparison is no longer used as a fallback. |
+| 88 | Partial | Each round assembles per the current selection; the host's submit stage no longer does a global head/tail comparison or padding. |
+| 89 | Session | The ask tool supporting timed mode only turns an explicit infinite wait into 300 seconds. Finite durations, cancellation and the pending-answer state are unchanged. |
+| 90 | Native | Uses DSH's native steer, queue and error feedback, keeping the native queue order. |
+| 93 | Native | The sandbox policy description is generated by the host. |
+| 94 | Native | The skill badge text comes from the shared skill service; personal skills are unchanged. |
+| 95 | Native | The Inspector server computes the frame budget for the whole tree per connection; a frame may contain several Agents. |
+| 96 | Native | The Inspector client uses one shared budget per connection; it cannot be converted for a single preset. |
 
-## 如何复核
+## How to re-verify
 
-- `test/fixtures/preset-native.mjs` 对比官方 DSH 的提示词渲染、分段和会话更新，验证交错请求、空名单、切换、日志排除、回退标记和提问等待参数。问题接收端、日志出口和会话数据使用隔离夹具，不发送模型请求。
-- `test/fixtures/injection-panel.mjs` 使用临时 Web profile 读取真实预设列表并检查保存重载。面板双入口测试用模拟文件变更验证弹窗和重复保存。
-- `test/http-handlers-target.test.mjs` 使用模拟桌面安装与真实路由。另有文件写入失败、回滚并发变更和无效消息回归。未验证真实模型的回复效果。
+- `test/fixtures/preset-native.mjs` compares the official DSH's prompt rendering, sections and session updates, covering interleaved requests, empty lists, switching, log exclusion, fallback markers and the ask wait parameter. The problem receiver, log sink and session data use isolated fixtures and send no model requests.
+- `test/fixtures/injection-panel.mjs` uses a temporary Web profile to read the real preset list and check save-and-reload. The panel dual-entry tests use simulated file changes to verify the prompt and repeated saving.
+- `test/http-handlers-target.test.mjs` uses a simulated desktop installation with real routes. There are also regressions for file-write failure, rollback with concurrent changes, and invalid messages. Real model reply quality was not verified.

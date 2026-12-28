@@ -1,4 +1,4 @@
-/* 整页（左侧栏入口）样式：沿用 DSH 自己的字体、间距与主题变量，不引入自定义字体。 */
+/* Full-page (left sidebar entry) styles: reuse DSH's own fonts, spacing and theme variables; no custom fonts. */
 .dshpp-page {
   --dshpp-line: var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.22));
   --dshpp-line-strong: var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.4));
@@ -76,7 +76,7 @@
   font-size: 0.92em;
 }
 
-/* 顶部一行状态摘要：不用卡片，跟 DSH 的 subtitle 行一致 */
+/* Top status summary row: no card, matching DSH's subtitle row */
 .dshpp-strip {
   display: flex;
   flex-wrap: wrap;
@@ -114,7 +114,7 @@
   background: var(--dshpp-bad);
 }
 
-/* 页签：下划线式，跟 DSH 设置页的 tab 一致 */
+/* Tabs: underline style, matching the DSH settings page tabs */
 .dshpp-page-tabs {
   display: flex;
   gap: 2px;
@@ -165,7 +165,7 @@
   display: none;
 }
 
-/* 卡片：DSH 的 layer-1 面板 */
+/* Cards: DSH layer-1 panels */
 .dshpp-page .dshpp-card,
 .dshpp-page section.dshpp-panel {
   border: 1px solid var(--dshpp-line);
@@ -187,7 +187,7 @@
   gap: 12px;
 }
 
-/* 字段行：左标题右控件；窄屏自动换行 */
+/* Field row: label left, control right; wraps on narrow screens */
 .dshpp-page .dshpp-field {
   display: grid;
   grid-template-columns: minmax(120px, 190px) 1fr;
@@ -269,8 +269,9 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
-/* 主按钮：不要用 brand-primary 当底色——深色模式下它是高亮文字色，
-   直接铺成背景就成了"白底白字"的方块。这里用固定的实心绿 + 白字。 */
+/* Primary buttons: do not use brand-primary as the fill; in dark mode it is a
+   highlight text color and turns into a white-on-white block. Use a fixed solid
+   green with white text. */
 .dshpp-page {
   --dshpp-solid: #2f6b4f;
   --dshpp-solid-hover: #3a8260;
@@ -363,7 +364,7 @@
   font-size: 0.85em;
 }
 
-/* 演练台占满剩余高度 */
+/* Drill fills the remaining height */
 .dshpp-page-drill {
   min-height: 60vh;
 }
@@ -380,7 +381,7 @@
   color: var(--dshpp-mute);
 }
 
-/* 名词解释：标题后面的小问号 */
+/* Plain-language help: the small question mark after a title */
 .dshpp-help {
   position: relative;
   display: inline-flex;
@@ -444,7 +445,7 @@
   font-size: 0.86em;
 }
 
-/* 操作条：最常用的「应用」固定在内容区顶部 */
+/* Action bar: Apply stays fixed at the top of the content area */
 .dshpp-page .dshpp-actions {
   position: sticky;
   top: 0;
@@ -466,7 +467,7 @@
   margin-left: auto;
 }
 
-/* 指标：三列紧凑 */
+/* Metrics: three compact columns */
 .dshpp-page .dshpp-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -492,7 +493,7 @@
   font-size: 0.82em;
 }
 
-/* 折叠块：补丁明细 / 维护 / 自检 */
+/* Fold blocks: patch detail / maintenance / self-check */
 .dshpp-page .dshpp-fold,
 .dshpp-page .dshpp-fold-inline {
   border: 1px solid var(--dshpp-line);
@@ -533,7 +534,7 @@
   margin-left: auto;
 }
 
-/* 状态行（自检 / 强化段） */
+/* Status rows (self-check / reinforcement) */
 .dshpp-page .dshpp-line {
   display: flex;
   align-items: center;
@@ -568,7 +569,7 @@
   flex-basis: 100%;
 }
 
-/* 逐层自检：两列/多列网格，不再一条一行 */
+/* Per-layer self-check: two/multi-column grid, not one per row */
 .dshpp-page .dshpp-checks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -598,7 +599,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 状态页 hero：一眼看到"现在什么状态、下一步点哪" */
+/* Status hero: the current state and next action at a glance */
 .dshpp-page .dshpp-hero {
   border: 1px solid var(--dshpp-line);
   border-radius: var(--dsw-radius-md, 10px);
@@ -700,7 +701,7 @@
   padding-inline: 0;
 }
 
-/* ── 状态页重排（1.7.18）：健康度 / 补丁组开关 / 过滤 / 写入流程 ───────── */
+/* ── Status page layout (1.7.18): health / patch group switches / filters / write flow ───────── */
 
 .dshpp-scan {
   border: 0;
@@ -1205,7 +1206,7 @@
   color: var(--dshpp-mute);
 }
 
-/* 窄屏：两列 → 单列，四格 → 2×2，开关加大触摸目标 */
+/* Narrow screens: two columns to one, four cells to 2×2, switches get larger touch targets */
 @container purge-page (max-width: 640px) {
   .dshpp-page .dshpp-status-ops :is(button, .dshpp-scan),
   .dshpp-page .dshpp-copy button {
@@ -1240,7 +1241,7 @@
   .dshpp-group-notes {
     padding-left: 12px;
   }
-  /* 窄屏：组头允许换行，状态胶囊独占一行，否则只会露出第一个 */
+  /* Narrow screens: let the group header wrap; status pills take their own line, otherwise only the first would show */
   .dshpp-group-h {
     flex-wrap: wrap;
     row-gap: 4px;
@@ -1257,7 +1258,7 @@
   .dshpp-group-h .dshpp-count {
     margin-left: auto;
   }
-  /* 三列表格在 360px 会顶破容器：固定列宽 + 允许状态词换行 */
+  /* Fixed column widths keep the 3-column table from overflowing at 360px; status words may wrap */
   .dshpp-page .dshpp-table {
     width: 100%;
     table-layout: fixed;
@@ -1292,7 +1293,7 @@
   }
 }
 
-/* 补丁明细 */
+/* Patch detail */
 .dshpp-patch-details {
   display: block;
 }
@@ -1311,16 +1312,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ── 视觉对齐样稿（1.7.18）：数字、间距、圆角、颜色统一到同一套刻度 ──────
-   DSH 自身的 brand 色是单色黑白，样稿用的是品牌蓝/绿；这里只在本页范围内
-   覆盖，避免影响面板其它区块。 */
+/* ── Visual alignment with the reference (1.7.18): numbers, spacing, radius and colors use one scale ──────
+   DSH's own brand color is monochrome; the reference uses brand blue/green. Scope this
+   to this page so other panel blocks are unaffected. */
 .dshpp-page {
   --pg-accent: #2563eb;
   --pg-ok: #15803d;
   --pg-warn: #b45309;
 }
 
-/* 标题行：页面名 + 操作组 + 扫描时间 */
+/* Title row: page name + action group + scan time */
 .dshpp-status-head {
   display: flex;
   align-items: center;
@@ -1347,7 +1348,7 @@
   color: var(--dshpp-mute);
 }
 
-/* 主按钮沿用上面的实心配色，宿主页面背景可能透明。 */
+/* Primary buttons keep the solid colors above; the host page background may be transparent. */
 .dshpp-page .dshpp-btn {
   font-size: 13px;
   padding: 7px 13px;
@@ -1363,7 +1364,7 @@
   font-weight: 640;
 }
 
-/* 开关：品牌蓝而不是单色黑 */
+/* Switch: brand blue rather than monochrome */
 .dshpp-sw {
   padding: 15px 17px;
   border-radius: 12px;
@@ -1383,7 +1384,7 @@
   border-color: var(--pg-accent);
 }
 
-/* 过滤条：选中态用样稿的蓝色描边 + 浅底 */
+/* Filter bar: selected state uses the reference blue outline and light fill */
 .dshpp-fbtn {
   font-size: 12.5px;
 }
@@ -1393,7 +1394,7 @@
   background: color-mix(in srgb, var(--pg-accent) 10%, transparent);
 }
 
-/* 明细表：13px 正文、11.5px 状态胶囊 */
+/* Detail table: 13px body, 11.5px status pills */
 .dshpp-page .dshpp-table {
   font-size: 13px;
 }
@@ -1416,7 +1417,7 @@
   font-size: 11.5px;
 }
 
-/* 写入流程 */
+/* Write flow */
 .dshpp-flow {
   padding: 16px 18px;
   border-radius: 12px;
@@ -1431,7 +1432,7 @@
   font-size: 12.5px;
 }
 
-/* 明细表第二行：英文标识符（对齐样稿的两行结构） */
+/* Detail table second line: the English identifier (two-line structure as in the reference) */
 .dshpp-row-en {
   display: block;
   margin-top: 1px;

@@ -21,7 +21,7 @@ export function incompleteApplyDetail(result, t) {
   if (liangshen?.ok === false && Array.isArray(liangshen.files)) {
     for (const row of liangshen.files) {
       if (row.error)
-        parts.push(["梁神提示词过滤", row.file, row.error].join(" · "));
+        parts.push(["Liangshen prompt filter", row.file, row.error].join(" · "));
     }
   } else if (result.cmd_flash?.ok === false)
     parts.push(
@@ -40,7 +40,7 @@ export function incompleteApplyDetail(result, t) {
       t("restart.incomplete.runtime"),
       ...runtimeRepairDetails(result.cli_repair),
     );
-  return parts.length ? parts.join("；") : t("restart.incomplete.unknown");
+  return parts.length ? parts.join("; ") : t("restart.incomplete.unknown");
 }
 
 // Older backends returned HTTP 200 and ok:true even with rollback errors.

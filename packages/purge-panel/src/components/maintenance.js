@@ -9,8 +9,8 @@ import { apiJson, hostText } from "../api/client.js";
 import { useT, translate as t } from "../shared/locale.js";
 import { Btn, HelpTip } from "./primitives.js";
 /**
- * 词条未注册时 t() 会原样返回 key；这里兜一层中文，
- * 免得面板上出现「updch.open」这种字样。
+ * When a key is not registered, t() returns the key as-is. Fall back to a
+ * readable default here so labels such as "updch.open" never appear.
  */
 function useText() {
   const t = useT();
@@ -20,8 +20,9 @@ function useText() {
   };
 }
 /**
- * 状态页顶部的两块紧凑信息：破甲自检（默认收起）+ 破甲强化段开关。
- * 单独拆出来，是为了让「应用」按钮留在页面最上面，而自检不占一屏。
+ * Two compact status items: the purge self-check (collapsed by default) and
+ * the prompt reinforcement switch. They are split out so the Apply button stays
+ * at the top of the page and the self-check does not fill the screen.
  */
 export function StatusExtras({ status = null, onStatus = () => {} }) {
   const [check, setCheck] = useState(null);
@@ -512,8 +513,8 @@ export function UpdatePreferences({
             h("option", { key: v, value: v }, t("maint.every", { n: v })),
           ),
       ),
-      // 「更新通道」与上面两个控件同行并排，尺寸与 select 一致：
-      // 它配置的正是这条更新检查走的代理/密钥，不该漂到标题最右端。
+      // Update channel sits beside the two controls above, matching the select
+      // size: it configures the proxy and token this update check uses.
       onOpenChannel
         ? h(
             Btn,
@@ -583,12 +584,15 @@ export function UpdatePreferences({
 }
 
 /**
- * 更新通道：Proxy URL + GitHub token。
- * GET /dsh-purge/community 返回的 update_preferences 里 githubToken 恒为空串，
- * 只带 hasGithubToken 表示本机是否已配置，所以输入框永远从空白开始，不回填明文。
- * 保存语义：value.proxyUrl 总是带上（空串=继承）；只有真填了密钥才带 githubToken，
- * 留空表示保持原密钥；要清除则带 clearGithubToken:true。
- * 面板里没有可靠的 react-dom portal，这里用固定定位 + 遮罩的 div 自己实现对话框。
+ * Update channel: proxy URL and GitHub token.
+ * GET /dsh-purge/community returns update_preferences with githubToken always
+ * empty, plus hasGithubToken for whether this machine has one, so the input
+ * always starts blank and never echoes plaintext.
+ * Save semantics: value.proxyUrl is always sent (empty means inherit).
+ * githubToken is sent only when the user enters one; blank keeps the current
+ * token, and clearing sends clearGithubToken:true.
+ * The panel has no reliable react-dom portal, so this dialog uses a fixed
+ * positioned, masked div.
  */
 export function UpdateChannelDialog({ value, onClose, onSaved }) {
   const tr = useText();
@@ -604,7 +608,7 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
     try {
       proxyRef.current?.focus?.();
     } catch {
-      /* 宿主环境可能没有真实 DOM，聚焦失败不影响保存 */
+      /* The host environment may have no real DOM; a focus failure does not affect saving. */
     }
   }, []);
   useEffect(() => {
@@ -624,7 +628,7 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
     if (mirror.trim() !== (value?.mirrorUrl || ""))
       next.mirrorUrl = mirror.trim();
     if (proxy.trim() !== (value?.proxyUrl || "")) next.proxyUrl = proxy.trim();
-    // 勾了清除就不要再把输入框里的内容发出去，避免两个动作互相覆盖。
+    // If clear was checked, do not send the input value as well; the two actions would overwrite each other.
     if (clearToken) next.clearGithubToken = true;
     else if (token.trim()) next.githubToken = token.trim();
     setSaving(true);
@@ -914,8 +918,9 @@ export function CommunityMaintenance({
       listState === "ready" &&
         h("b", null, t("overview.backupCount", { n: value.backups.length })),
     ),
-    // 通道现状摘要：代理是否直连、密钥是否已配置（密钥明文永不回显）。
-    // 入口按钮不在这里，它跟「自动检查更新」放在同一行。
+    // Channel summary: whether the proxy is direct and whether a token is
+    // configured (the plaintext token is never echoed). The entry button lives
+    // with Automatic checks, not here.
     value
       ? h(
           "p",
@@ -1049,7 +1054,7 @@ export function CommunityMaintenance({
     ),
     h("p", { className: "dshpp-hint" }, t("maint.backupHelp")),
     notice ? h("p", { role: "status" }, notice) : null,
-    // 对话框挂在面板内部，靠固定定位脱离容器，不依赖 portal。
+    // The dialog mounts inside the panel and escapes its container via fixed positioning; no portal is used.
     channelOpen && value
       ? h(UpdateChannelDialog, {
           value: value.update_preferences,

@@ -32,7 +32,7 @@ test('Web restart refuses active turns and unavailable status before starting th
    const running=scheduleRestart(request,{get:key=>key==='agents'?{list:()=>[{status:'idle'},{status:'running'}]}:undefined},opts);
    assert.equal(running.reason,'turn-in-flight');
    assert.equal(running.restarting,false);
-   assert.match(running.error,/任务完成/);
+   assert.match(running.error,/tasks to finish/);
    for(const ctx of [
      {}, {get(){throw Error('PRIVATE_FIXTURE');}}, {agents:{list(){throw Error('PRIVATE_FIXTURE');}}},
      {agents:{list:()=>Promise.reject(Error('PRIVATE_FIXTURE'))}},
@@ -56,7 +56,7 @@ test('Web restart checks live turns again at exit and still allows an idle host'
  agent.status='running';
  await new Promise(resolve=>setTimeout(resolve,300));
  assert.equal(calls.length,0);
- assert.match(warn.mock.calls[0].arguments.join(' '),/任务完成/);
+ assert.match(warn.mock.calls[0].arguments.join(' '),/tasks to finish/);
  agent.status='idle';
  assert.equal(scheduleRestart({headers:{host:'localhost:3080'}},ctx,opts).restarting,true);
  await new Promise(resolve=>setTimeout(resolve,300));

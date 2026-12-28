@@ -65,7 +65,7 @@ if (stage === "install") {
   }}));
   assert(interrupted, JSON.stringify(failed.errors));
   assert.equal(failed.ok,false);
-  assert.match(failed.targets[0].rollback,/已恢复/);
+  assert.match(failed.targets[0].rollback,/restored/);
   assert.deepEqual(original(),before);
   const result = await upgrade(manager);
   assert.equal(result.ok,true,JSON.stringify(result.errors));

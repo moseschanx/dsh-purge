@@ -25,7 +25,8 @@ export function categoryCounts(files) {
   const catShown = (category) => {
     const local = localCount(category);
     const stored = validCount(category.n);
-    if (local == null || stored == null) return stored ? "库 " + stored : "—";
+    if (local == null || stored == null)
+      return stored ? "Library " + stored : "—";
     return String(stored + local);
   };
   return { fileCount, localCount, catShown, conflict };

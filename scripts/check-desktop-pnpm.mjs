@@ -87,9 +87,9 @@ const service={
 };
 const failed=await installForkRelease({},service);
 assert.equal(failed.ok,false);
-assert.match(failed.errors.join(' '),/完整性/);
+assert.match(failed.errors.join(' '),/integrity/i);
 assert.equal(failed.targets[0].rollback,'');
-await assert.rejects(manager.rollback(backup.id),/完整性/);
+await assert.rejects(manager.rollback(backup.id),/integrity/i);
 assert.deepEqual(before(),original);
 fs.writeFileSync(dist,initial);
 // A failure after pnpm has actually replaced the package must still
@@ -105,7 +105,7 @@ assert(verifiedNew);
 assert.deepEqual(before(),original);
 const result=await installForkRelease({},service);
 assert.equal(result.ok,true,result.errors.join(' '));
-assert.match(result.targets[0].note,/临时 pnpm/);
+assert.match(result.targets[0].note,/temporary pnpm/i);
 assert.equal(version(),next);
 assert.deepEqual(before().slice(-2),original.slice(-2));
 await manager.rollback(backup.id);

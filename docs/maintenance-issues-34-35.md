@@ -1,34 +1,34 @@
-# 面板回滚与更新网络维护（1.6.29）
+# Panel rollback and update network maintenance (1.6.29)
 
-## #34：面板回滚缺依赖
+## #34: panel rollback missing dependencies
 
-`Maintenance.rollback()` 过去把快照展开后直接交给 DSH 安装目录，包管理器写入 `link:`，但快照不含 `node_modules`。因此安装命令成功不代表插件可加载。1.6.28 修的是另一条旧更新器目录恢复路径，未覆盖面板回滚；其发布说明不能视为此入口已通过验证。
+`Maintenance.rollback()` used to extract a snapshot and hand it straight to the DSH install directory, so the package manager wrote a `link:` while the snapshot contained no `node_modules`. An installation command succeeding therefore did not mean the plugin could load. What 1.6.28 fixed was another legacy updater directory-restore path and did not cover the panel rollback; its release notes cannot be read as this entry point having passed verification.
 
-现在把经过快照校验的完整文件树打成 `.tgz`，通过当前实例的 DSH CLI 安装。安装后在新进程验证包名、版本、声明依赖解析和入口导入，避免宿主模块缓存掩盖缺依赖。只导入模块，不调用插件 apply、不修改宿主、不启动或重启 DSH。
+Now the complete, snapshot-verified file tree is packed into a `.tgz` and installed through the current instance's DSH CLI. After installation, the package name, version, declared dependency resolution and entry import are verified in a new process, so that host module caching does not hide missing dependencies. It only imports the module; it does not call the plugin's apply, does not modify the host, and does not start or restart DSH.
 
-安装前保留本轮 profile 的依赖图、package.json 和锁文件；失败时恢复本轮开始前的安装，并保留故障目录与备份。若检测到其他依赖或 profile 元数据并发变更，停止自动覆盖并明确报告恢复未完成。成功后清理临时依赖副本；回滚期间需要容纳一份当前依赖图的额外空间。不会用旧快照覆盖当前提示词、规则或其他插件设置。
+Before installing, this round's profile dependency graph, package.json and lockfile are kept; on failure the installation from before this round started is restored, while the failed directory and the backup are kept. If concurrent changes to other dependencies or profile metadata are detected, automatic overwrite stops and incomplete recovery is reported explicitly. After success the temporary dependency copy is cleaned up; a rollback needs extra space for a copy of the current dependency graph. Old snapshots are never used to overwrite current prompts, rules or other plugin settings.
 
-支持旧 schema 1/2 快照。不能用“把 yaml 从别处链接过来”替代依赖解析，否则不同旧版本的依赖仍可能不匹配。Windows Node 22 的递归 `fs.cpSync` 在实机链接树上发生原生退出，临时图复制改为显式遍历、不递归跟随链接。
+Legacy schema 1/2 snapshots are supported. "Linking the yaml in from elsewhere" cannot replace dependency resolution, otherwise dependencies of different legacy versions can still mismatch. On Windows Node 22, recursive `fs.cpSync` exits natively on a real link tree, so the temporary graph copy was changed to an explicit traversal that does not follow links recursively.
 
-## #35：两套更新请求统一
+## #35: unify the two update request paths
 
-社区发行包和旧更新通道共用 `lib/update-http.js`。统一 TLS、重定向白名单、体积限制、整体超时、认证及代理选择。正式包 SHA256 和旧 ZIP Git tree 校验仍必需。
+The community release package and the legacy update channel share `lib/update-http.js`. TLS, the redirect allowlist, size limits, the overall timeout, authentication and proxy selection are unified. The official package SHA256 and the legacy ZIP Git tree verification are still required.
 
-- Token：读取**宿主进程已有环境** `GITHUB_TOKEN`，其次 `GH_TOKEN`。只发给 HTTPS `api.github.com`，每次跳转重新计算；不发给下载 CDN、Atom 页面或代理 CONNECT。没有 token 仍支持匿名请求。
-- 代理：`PURGE_HTTPS_PROXY` → `https_proxy` / `HTTPS_PROXY` → `http_proxy` / `HTTP_PROXY` → Windows 当前用户静态系统代理。尊重 `no_proxy` / `NO_PROXY`。显式空 `PURGE_HTTPS_PROXY` 表示此更新请求直连。支持 HTTP/HTTPS CONNECT（含代理认证），保持证书校验。
-- 仅**读取** Windows `Internet Settings`；不修改注册表、Clash、系统代理、全局 Node Agent、SSH、用户提示词或权限。macOS/Linux 使用显式环境代理；本版未新增 Linux 安装入口。
-- PAC/WPAD 不执行；只设置 PAC 且没有静态代理时明确提示使用环境代理。SOCKS 尚未支持，配置时明确报错，不悄悄直连。
-- 环境变量必须存在于启动 DSH 的进程环境；在另一个终端设置不会改变已运行的桌面进程。由用户决定何时手动重开，不自动重启。不要把 token 写入 issue、截图、日志或公开配置。
-- 403 不一律等于限流：结合 rate-limit 响应头区分额度耗尽、认证/权限、404、连接错误、超时。额度耗尽时显示重置时间。Atom 降级失败及使用旧列表都有可见说明，不把旧列表称为“已确认最新”。
-- 独立 bootstrap 安装脚本在插件加载前运行，仍是自包含下载器；本节的环境代理兼容层适用于插件内更新请求，不能把旧宿主或所有下载工具都声称已改造。
+- Token: reads `GITHUB_TOKEN` from **the host process's existing environment**, then `GH_TOKEN`. Sent only to HTTPS `api.github.com`, recomputed on every hop; not sent to the download CDN, atom pages or proxy CONNECT. Anonymous requests are still supported without a token.
+- Proxy: `PURGE_HTTPS_PROXY` → `https_proxy` / `HTTPS_PROXY` → `http_proxy` / `HTTP_PROXY` → the Windows current-user static system proxy. Respects `no_proxy` / `NO_PROXY`. An explicitly empty `PURGE_HTTPS_PROXY` means this update request goes direct. Supports HTTP/HTTPS CONNECT (including proxy authentication) and keeps certificate verification.
+- Only **reads** the Windows `Internet Settings`; it does not modify the registry, Clash, the system proxy, the global Node Agent, SSH, user prompts or permissions. macOS/Linux use an explicit environment proxy; this release added no Linux install entry point.
+- PAC/WPAD is not executed; when only PAC is set and there is no static proxy, an explicit hint is given to use an environment proxy. SOCKS is not supported yet; configuring it errors out explicitly instead of silently going direct.
+- Environment variables must exist in the process environment that started DSH; setting them in another terminal does not change an already running desktop process. The user decides when to reopen manually; there is no automatic restart. Do not write tokens into issues, screenshots, logs or public configuration.
+- A 403 does not always mean rate limiting: combine the rate-limit response headers to distinguish quota exhaustion, authentication/permission, 404, connection errors and timeouts. When the quota is exhausted the reset time is shown. A failed atom fallback and the use of an old list both come with a visible explanation; the old list is not called "confirmed latest".
+- The standalone bootstrap install script runs before the plugin loads and is still a self-contained downloader; the environment-proxy compatibility layer in this section applies to update requests inside the plugin, and legacy hosts or all download tools cannot be claimed as converted.
 
-## 验收要求
+## Acceptance requirements
 
-1. 在临时 DSH_HOME/profile，使用真实 DSH CLI 安装公开 1.6.28；旧面板回滚生成 link 并复现缺依赖。
-2. 新版安装器恢复损坏链接；新版面板回滚旧快照、重新升级；每步在新进程导入入口。
-3. 在真实安装完成后注入一次验证失败，确认 package.json、锁文件、原版本依赖及入口恢复。
-4. Windows 4090 实机运行以上流程和自动测试；比较原有设置文件及代理注册表摘要，不操作正在运行的 DSH。
-5. 本地临时 HTTPS 服务和 CONNECT 代理验证真实 TLS、代理认证、跨域 token 隔离、响应限额和整体超时。测试 CA 仅通过测试子进程环境加载，不进入系统证书库。
-6. 发布前保存真实产物、测试结果和校验记录。Node/Electron 导入与服务注册验证不等于用户桌面 GUI 全量验收。
+1. In a temporary DSH_HOME/profile, install public 1.6.28 with the real DSH CLI; the old panel rollback produces a link and reproduces the missing dependency.
+2. The new installer repairs the broken link; the new panel rolls back to the old snapshot and upgrades again; import the entry in a new process at each step.
+3. After a real installation completes, inject one verification failure and confirm that package.json, the lockfile, the original version's dependencies and the entry are restored.
+4. Run the flow above and the automatic tests on the real Windows 4090 machine; compare the original settings files and the proxy registry digests, without operating the running DSH.
+5. A local temporary HTTPS service and CONNECT proxy verify real TLS, proxy authentication, cross-origin token isolation, the response limit and the overall timeout. The test CA is loaded only through the test child process environment and does not enter the system certificate store.
+6. Before release, save the real artifacts, test results and verification records. Node/Electron import and service-registration verification is not the same as full user desktop GUI acceptance.
 
-可复用实测入口：`scripts/verify-rollback-runtime.mjs`。仅使用新建隔离 profile，显式设置 `PURGE_TEST_HOME`、`PURGE_TEST_PROFILE`、`PURGE_DSH_CLI`，传入旧版和候选版 tgz；禁止把日常用户 profile 当测试夹具。
+Reusable measurement entry point: `scripts/verify-rollback-runtime.mjs`. It uses only a newly created isolated profile, explicitly sets `PURGE_TEST_HOME`, `PURGE_TEST_PROFILE` and `PURGE_DSH_CLI`, and passes in the legacy and candidate tgz; using a daily user profile as a test fixture is forbidden.

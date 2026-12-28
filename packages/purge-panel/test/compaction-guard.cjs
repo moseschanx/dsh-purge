@@ -172,7 +172,7 @@ vm.runInNewContext(fs.readFileSync(process.env.PANEL_CLIENT, "utf8"), sandbox);
 const ctx = {
   locale: {
     register: (_, v) => {
-      dict = v.zh;
+      dict = v.en;
       return () => {};
     },
     bind:
@@ -248,11 +248,14 @@ const visible = (tree) => textOf(tree.toJSON());
   const tree = await mount(React.createElement(overlay.body));
   const page = await mount(React.createElement(pageSeat.body));
   const fallback = () =>
-    page.root.findByProps({ "aria-label": "自动兜底（本地）", role: "switch" });
+    page.root.findByProps({
+      "aria-label": "Automatic local fallback",
+      role: "switch",
+    });
   const observe = () =>
     page.root
       .findAllByType("label")
-      .find((x) => textOf(x).includes("仅记录压缩失败"))
+      .find((x) => textOf(x).includes("Log compaction failures only"))
       .findByType("input");
   const toggle = async (control) => {
     await act(async () => {
@@ -263,29 +266,29 @@ const visible = (tree) => textOf(tree.toJSON());
   assert.equal(writes.length, 0);
   assert.equal(fallback().props["aria-checked"], "false");
   assert.equal(observe().props.checked, false);
-  assert(!visible(tree).includes("拦截"));
+  assert(!visible(tree).includes("content_filter"));
   assert(!visible(page).includes("HANDOFF"));
   const advanced = page.root
     .findAllByType("details")
-    .find((el) => textOf(el).includes("仅记录压缩失败"));
+    .find((el) => textOf(el).includes("Log compaction failures only"));
   assert(
-    advanced && !advanced.props.open && textOf(advanced).includes("高级选项"),
+    advanced && !advanced.props.open && textOf(advanced).includes("Advanced"),
   );
   await toggle(observe());
   assert.equal(guardState.mode, "observe");
   assert(visible(page).includes("content_filter"));
   assert(visible(page).includes("1.5 s"));
-  assert(visible(page).includes("步骤 3"));
-  await toggle(button(page.root, "清除此条记录"));
+  assert(visible(page).includes("Steps 3"));
+  await toggle(button(page.root, "Clear this entry"));
   assert.equal(guardState.sessions.length, 0);
   guardState.pressure = { used: 9200, limit: 10000 };
   await toggle(fallback());
   assert.equal(guardState.mode, "fallback");
   assert.equal(observe().props.checked, false);
-  assert(visible(tree).includes("上下文估算已用 92%"));
+  assert(visible(tree).includes("Latest estimate · 92% used"));
   await toggle(fallback());
   assert.equal(guardState.mode, "off");
-  assert(!visible(tree).includes("上下文估算已用 92%"));
+  assert(!visible(tree).includes("Latest estimate · 92% used"));
   assert.deepEqual(
     writes.map((x) => x.body.op),
     ["mode", "reset", "mode", "mode"],

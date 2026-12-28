@@ -161,7 +161,7 @@ export function apply(ctx) {
       };
     }, "panel lifecycle");
   } else installRuntime(ctx);
-  // 左侧栏入口：图标 + 整页。右侧抽屉不再注册，避免两处重复。
+  // Left sidebar entry: icon + full page. The right drawer is not registered, avoiding duplicate entry points.
   ctx.slots.inject("sidebar.panellist", () =>
     ctx.slots.register(
       {

@@ -39,8 +39,8 @@ const result = new Promise((resolve) => {
 });
 let scope = { presetMode: "all", includePresets: [], excludePresets: [] };
 const presets = [
-  { id: "work", name: "工作" },
-  { id: "play", name: "个人" },
+  { id: "work", name: "Work" },
+  { id: "play", name: "Personal" },
 ];
 const server = createServer(async (req, res) => {
   const send = (type, body) => {
@@ -77,8 +77,8 @@ const server = createServer(async (req, res) => {
         presets.find((row) => row.id === "work").completeObserved = true;
         if (presets.length === 2)
           presets.push(
-            { id: "new", name: "新建" },
-            { id: "work-child-123", name: "子预设" },
+            { id: "new", name: "New" },
+            { id: "work-child-123", name: "Child preset" },
           );
       }
       return send(

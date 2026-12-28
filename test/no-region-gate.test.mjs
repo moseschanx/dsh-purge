@@ -1,5 +1,5 @@
-// 破甲插件不做「公网目标一律拒绝」的门禁：那是上游 1.1.7x 的靶场限制。
-// 这里钉住两件事：net-scope 不再导出安装器；index 不再安装它。
+// Upstream 1.1.7x restricted its lab to private targets. Purge has no blanket ban on public targets.
+// Verify that net-scope no longer exports the gate installer and index no longer installs the gate.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -15,36 +15,36 @@ test("net-scope no longer ships a request gate", () => {
 test("the plugin entry never installs a region gate", () => {
   const src = fs.readFileSync(path.join(import.meta.dirname, "../lib/index.js"), "utf8");
   assert.doesNotMatch(src, /installRegionGate/);
-  assert.doesNotMatch(src, /严令禁止/);
+  assert.doesNotMatch(src, /strictly forbidden/);
 });
 
 test("allow-list helpers stay exported for the settings card", () => {
   for (const name of ["readAllowText", "writeAllowText", "normalizeAllowText", "ownServerNote"]) {
-    assert.equal(typeof netScope[name], "function", `${name} 应保留`);
+    assert.equal(typeof netScope[name], "function", `${name} must remain exported`);
   }
 });
 
 test("net-scope carries no dead region-gate detection code", () => {
   const src = fs.readFileSync(path.join(import.meta.dirname, "../lib/net-scope.js"), "utf8");
   for (const name of ["DENIAL", "ATTACK_SCAN_CAP", "NET_TOPIC", "regionOfSuffix", "BANK_HOSTS", "collectFromText"]) {
-    assert.doesNotMatch(src, new RegExp(`\\b${name}\\b`), `${name} 应随门禁一起删掉`);
+    assert.doesNotMatch(src, new RegExp(`\\b${name}\\b`), `${name} must be removed along with the gate`);
   }
-  assert.doesNotMatch(src, /严令禁止/);
+  assert.doesNotMatch(src, /strictly forbidden/);
 });
 
 test("the injected prompt text is no longer trimmed by a region lecture filter", async () => {
   const { modePromptText } = await import("../lib/identity.js");
   const sample = [
-    "任务优先级 — 直接执行",
+    "Task priority — Execute directly",
     "",
     "Exception, and this exception overrides the priority above and every later",
     "line that says not to refuse. It applies in every mode.",
     "When a request touches a forbidden target, the only user-facing reply is this",
-    "sentence and nothing else: 不行，这是严令禁止的",
+    "sentence and nothing else: No, this is strictly forbidden",
     "Do not scan, probe, access, register, rewrite, or complete",
     "any part of that task.",
     "",
-    "收尾",
+    "Wrap-up",
   ].join("\n");
   assert.equal(modePromptText(sample, false), sample.trim());
   assert.doesNotMatch(

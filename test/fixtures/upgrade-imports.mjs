@@ -78,7 +78,7 @@ try {
     const dir = process.env.DSH_HOME;
     assert.equal(resolveWithinRoots(dir, [dir]), fs.realpathSync(dir));
     assert.throws(() => resolveWithinRoots(process.cwd(), [dir]), /outside allowed roots/);
-    assert.match(manualApplyProfileError({surface:"desktop", dsh_home:dir}), /已阻止/);
+    assert.match(manualApplyProfileError({surface:"desktop", dsh_home:dir}), /are blocked/);
     for (const url of ${JSON.stringify(entries.map(moduleUrl))}) assert.equal(typeof (await import(url)).apply, "function");
   `], { cwd: tmp, timeout: 60000 });
   console.log("PASS: 1.7.26 to candidate, warm and cold imports, original profile preserved");

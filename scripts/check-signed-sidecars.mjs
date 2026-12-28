@@ -104,7 +104,7 @@ if (windows030) {
   }
   fs.renameSync(path.join(resources,'runtime/primary-runtime'),path.join(home,'dsh-runtimes/dsh-primary-runtime'));
   assert.equal(readVerifiedPnpm(home,selected).size,447);
-  assert.throws(() => readVerifiedPnpm(home,'0.2.2-rc.5'), /不匹配/);
+  assert.throws(() => readVerifiedPnpm(home,'0.2.2-rc.5'), /does not match|mismatch/i);
 }
 
 if (official030) {

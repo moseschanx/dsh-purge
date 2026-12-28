@@ -30,7 +30,7 @@ test("both package names in both profiles can hand off, missing helper is report
   let quits = 0;
   const app = { quit() { quits++; } };
   const inputs = [{ platform: "win32", execPath: "/test/exe", env: {DSH_HOME: root} }, path.join, os.homedir, fs.existsSync, app];
-  await assert.rejects(fn.call({}, ...inputs), /找不到官方安装器/);
+  await assert.rejects(fn.call({}, ...inputs), /Official installer handoff module not found/);
   for (const profile of ["desktop", "web"]) {
     for (const pkg of ["dsh-purge-community", "dsh-purge"]) {
       const dir = path.join(root, "profiles", profile, "node_modules", pkg, "lib");
@@ -78,7 +78,7 @@ test("#413 split or elevated upgrade refuses an unverified junction before quit"
   let quits=0;
   const owner={candidate:"v2",updater:{installerPath:file,downloadedUpdateHelper,quitAndInstall(){quits++;}}};
   const exe=path.join(root,"DeepSeek Harness.exe");
-  await assert.rejects(handoffOfficialInstaller(owner,exe,root),/已阻止升级/);
+  await assert.rejects(handoffOfficialInstaller(owner,exe,root),/upgrade blocked/);
   assert.equal(quits,0);
   assert(fs.lstatSync(link).isSymbolicLink());
   fs.unlinkSync(link);
@@ -111,11 +111,11 @@ test("#418 component junctions block handoff even without an app/runtime link", 
     links.push(link);
   }
   download.downloadedFileInfo = {isAdminRightsRequired:true};
-  await assert.rejects(run(), /已阻止升级/);
+  await assert.rejects(run(), /upgrade blocked/);
   delete download.downloadedFileInfo;
   download.packageFile = "split";
   for (const link of links) {
-    await assert.rejects(run(), err => err.message.includes("已阻止升级") && links.some(p => err.message.includes(p)));
+    await assert.rejects(run(), err => err.message.includes("upgrade blocked") && links.some(p => err.message.includes(p)));
     assert.equal(quits, 0);
     assert(fs.lstatSync(link).isSymbolicLink());
     assert.equal(fs.readFileSync(path.join(cache,path.basename(link),"sentinel"),"utf8"),"keep");
@@ -148,7 +148,7 @@ test("#418 a fresh handoff must not reuse the previous release's cached runtime 
   const download = {file, versionInfo:{version:"v2"}, fileInfo:{info:{sha512:"A".repeat(86)+"=="}}, packageFile:"split"};
   let quits = 0;
   const owner = {candidate:"v2",updater:{installerPath:file,downloadedUpdateHelper:download,quitAndInstall(){quits++;}}};
-  await assert.rejects(handoff(owner,path.join(root,"DeepSeek Harness.exe"),root), /已阻止升级/);
+  await assert.rejects(handoff(owner,path.join(root,"DeepSeek Harness.exe"),root), /upgrade blocked/);
   assert.equal(quits,0);
 });
 
@@ -160,21 +160,21 @@ test("#473 distinguish a worker that never logged, a missing component and an ex
   const launcher = path.join(dir, "launcher.jsw");
   const log = path.join(dir, "result.jsonl");
   for (const file of [launcher, script]) fs.writeFileSync(file, "fixture");
-  const report = () => handoffError("提前退出（1）", log, launcher, script).message;
+  const report = () => handoffError("exited early (1)", log, launcher, script).message;
   for (const empty of [false, true]) {
     if (empty) fs.writeFileSync(log, "");
-    assert.match(report(), /提前退出（1）.*尚未写入日志.*执行策略.*官方签名安装器.*launcher.jsw.*worker.ps1/);
+    assert.match(report(), /exited early \(1\).*has not written a log yet.*execution policy.*official signed installer.*launcher.jsw.*worker.ps1/);
     assert.ok(!report().includes(log));
     assert.equal(fs.existsSync(log + ".confirmed"), false);
   }
   fs.writeFileSync(log, '{"phase":"checking"}\n');
   assert.ok(report().includes(log));
-  assert.doesNotMatch(report(), /执行策略/);
+  assert.doesNotMatch(report(), /execution policy/);
   fs.unlinkSync(log);
   fs.mkdirSync(log);
-  assert.match(report(), /日志无法读取.*非普通文件/);
+  assert.match(report(), /handoff log could not be read.*Not a regular file/);
   fs.unlinkSync(script);
-  assert.throws(report, /组件缺失或不可读.*worker.ps1/);
+  assert.throws(report, /component is missing or unreadable.*worker.ps1/);
   const source = fs.readFileSync(new URL("../lib/official-installer-launch.jsw", import.meta.url), "utf8");
   assert.doesNotMatch(source, /-ExecutionPolicy/i);
 });
@@ -192,7 +192,7 @@ test("#539 an unbuilt package stops before runtime preparation, even with both s
   const file = path.join(dir, "setup.exe");
   const download = {file, versionInfo:{version:"v2"}, fileInfo:{info:{sha512:"A".repeat(86)+"=="}}};
   const owner = {candidate:"v2", updater:{installerPath:file, downloadedUpdateHelper:download}};
-  await assert.rejects(handoff(owner, path.join(dir, "desktop.exe"), dir), /发行包.*official-installer\.exe/);
+  await assert.rejects(handoff(owner, path.join(dir, "desktop.exe"), dir), /distribution package.*official-installer\.exe/);
   assert.equal(fs.existsSync(path.join(dir, "logs")), false);
 });
 
@@ -204,14 +204,14 @@ test("#528 only the explicit source manifest selects the legacy launcher", t => 
   const script = path.join(dir, "official-installer.ps1");
   const launcher = path.join(dir, "official-installer-launch.jsw");
   const select = () => installerWorker(dir);
-  assert.throws(select, /组件缺失.*official-installer\.json/);
+  assert.throws(select, /component is missing.*official-installer\.json/);
   fs.writeFileSync(manifest, '{"sha256":null}');
   const marker = path.join(dir, "official-installer.source");
-  assert.throws(select, /发行包.*official-installer\.exe/);
+  assert.throws(select, /distribution package.*official-installer\.exe/);
   fs.writeFileSync(marker, "invalid");
-  assert.throws(select, /发行包.*official-installer\.exe/);
+  assert.throws(select, /distribution package.*official-installer\.exe/);
   fs.copyFileSync(new URL("../lib/official-installer.source", import.meta.url), marker);
-  assert.throws(select, /组件缺失.*official-installer-launch\.jsw/);
+  assert.throws(select, /component is missing.*official-installer-launch\.jsw/);
   fs.writeFileSync(launcher, "launcher");
   fs.writeFileSync(script, "script");
   if (process.platform === "win32") {
@@ -219,12 +219,12 @@ test("#528 only the explicit source manifest selects the legacy launcher", t => 
     assert.equal(select().env.DSH_UPDATE_WORKER, script);
   }
   fs.writeFileSync(worker, "worker");
-  assert.throws(select, /助手存在但清单缺少 SHA256/);
+  assert.throws(select, /helper exists but the manifest lacks SHA256/);
   fs.unlinkSync(worker);
   fs.unlinkSync(marker);
   const sha256 = createHash("sha256").update("worker").digest("hex");
   fs.writeFileSync(manifest, JSON.stringify({sha256}));
-  assert.throws(select, /组件缺失.*official-installer\.exe/);
+  assert.throws(select, /component is missing.*official-installer\.exe/);
   fs.writeFileSync(worker, "changed");
   assert.throws(select, /SHA256/);
   fs.writeFileSync(worker, "worker");

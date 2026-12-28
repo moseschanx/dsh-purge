@@ -54,7 +54,7 @@ test("#463 an invalid archive cannot pair with the Windows test runner executabl
   try {
     const options = {execPath:process.execPath, resourcesPath:f.resources, argv:[], env:{}};
     assert.equal(sealedAsarHandoff({...options, surface:"web"}), null);
-    assert.throws(() => sealedAsarHandoff({...options, surface:"desktop"}), /当前桌面与所选目标不一致/);
+    assert.throws(() => sealedAsarHandoff({...options, surface:"desktop"}), /The current desktop does not match the selected target/);
     assert.equal(fs.readFileSync(path.join(f.resources,"app.asar"),"utf8"), "original archive");
   } finally { f.close(); }
 });
@@ -83,7 +83,7 @@ test("#183 runtime directories are reported independently of the running entry",
     const partial = hostLayoutEvidence(f.host, opts);
     assert.equal(partial.state, "unpacked_entry");
     assert.deepEqual(partial.disk.runtime_cli_dirs, {"runtime/bin":"missing", "runtime/cli/bin":"missing"});
-    assert.match(partial.note, /runtime\/cli\/bin 未找到/);
+    assert.match(partial.note, /runtime\/cli\/bin was not found/);
     fs.mkdirSync(path.join(runtime, "bin"));
     fs.mkdirSync(path.join(runtime, "cli/bin"), {recursive:true});
     const complete = hostLayoutEvidence(f.host, opts);
@@ -107,13 +107,13 @@ test('#413 Windows layout warns about a legacy junction without changing it',t=>
   fs.symlinkSync(path.join(f.resources,'runtime'),link,process.platform==='win32'?'junction':'dir');
   const result=hostLayoutEvidence(f.host,{platform:'win32',argv:[],execArgv:[]});
   assert.equal(result.disk.runtime_link,true);
-  assert.match(result.note,/先重新应用/);
+  assert.match(result.note,/Reapply and confirm/);
   assert(fs.lstatSync(link).isSymbolicLink());
 });
 
 test('#463 aliases identify the same physical install but a moved current link cannot select another one',async t=>{
   const {physicalResources,windowsDesktopPaths}=await import('../lib/windows-runtime-paths.mjs');
-  const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'purge 桌面 ')));
+  const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'purge Desktop – ')));
   const current=path.join(root,'current');
   const link=process.platform==='win32'?'junction':'dir';
   const exe=dir=>path.join(dir,'DeepSeek Harness.exe');
@@ -138,12 +138,12 @@ test('#463 aliases identify the same physical install but a moved current link c
   assert.throws(()=>windowsDesktopPaths(resources(a),exe(current)),/ENOENT/);
   assert.equal(evidence().state,'unreadable');
   fs.symlinkSync(b,current,link);
-  assert.throws(()=>windowsDesktopPaths(resources(a),exe(current)),/当前桌面与所选目标不一致/);
+  assert.throws(()=>windowsDesktopPaths(resources(a),exe(current)),/The current desktop does not match the selected target/);
   assert.equal(evidence().state,'different_instance');
   assert.equal(path.relative(pinned.resources,resources(a)),'');
   fs.mkdirSync(redirect);
   fs.symlinkSync(resources(a),resources(redirect),link);
-  assert.throws(()=>windowsDesktopPaths(resources(redirect),exe(a)),/独立目录/);
+  assert.throws(()=>windowsDesktopPaths(resources(redirect),exe(a)),/standalone directory/);
   assert.throws(()=>physicalResources(resources(a),{lstatSync:fs.lstatSync,realpathSync(){throw Error('EACCES');}}),/EACCES/);
   for(const dir of [a,b]) assert.equal(fs.readFileSync(path.join(resources(dir),'app.asar'),'utf8'),'unchanged');
 });

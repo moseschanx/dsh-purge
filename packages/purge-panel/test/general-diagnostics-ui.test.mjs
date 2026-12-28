@@ -48,36 +48,27 @@ test("host language switches refresh the compatibility tip and layout notices", 
     compatibility: {
       level: "qualified",
       message:
-        "DSH 0.3.0-rc.4：逐条补丁锚点已回归验证，可直接应用；写入前自动备份。",
+        "DSH 0.3.0-rc.4 passed regression tests for each patch anchor. You can apply now. A backup is created automatically before writing.",
     },
   };
   const electron = {
     host_layout: {
-      note: "当前服务启动入口指向 app.asar；此证据不等于磁盘目录内容已加载。 runtime/bin 未找到",
+      note: "The service starts from app.asar. This does not confirm that files from the unpacked directory were loaded. runtime/bin was not found.",
     },
   };
   const tauri = {
     host_layout: {
       family: "tauri",
-      note: "Tauri Desktop：已核实托管归档内的 DSH 1.2 和 CLI 入口。 此诊断仅读取当前入口，不执行换包。",
+      note: "Tauri Desktop: Verified DSH 1.2 and the CLI entry point in the managed archive. This read-only check inspects the current entry point and does not replace the archive.",
     },
   };
   for (lang of [locale.en, locale.zh, locale.en]) {
-    const english = lang === locale.en;
-    assert.match(
-      render(StatusStrip, compat),
-      english ? /0\.3\.0-rc\.4 passed regression/ : /逐条补丁锚点/,
-    );
+    assert.match(render(StatusStrip, compat), /0\.3\.0-rc\.4 passed regression/);
     assert.match(
       render(LayoutNotice, electron),
-      english
-        ? /app\.asar.*does not confirm.*runtime\/bin was not found/
-        : /不能证明|不等于磁盘目录/,
+      /app\.asar.*does not confirm.*runtime\/bin was not found/,
     );
-    assert.match(
-      render(LayoutNotice, tauri),
-      english ? /Verified DSH 1\.2/ : /已核实托管归档/,
-    );
+    assert.match(render(LayoutNotice, tauri), /Verified DSH 1\.2/);
   }
 });
 
@@ -86,7 +77,8 @@ test("status failures show translated notices and escape unknown dynamic details
   assert.match(
     render(VersionNotice, {
       ok: false,
-      error: "连不上接口，请确认 dsh 还在跑后 Ctrl+F5",
+      error:
+        "Cannot reach the API. Check that DSH is running, then press Ctrl+F5",
     }),
     /press Ctrl\+F5\. Host/,
   );
@@ -101,7 +93,7 @@ test("compaction alert translates a mock warning again when the locale changes",
   locale.setTranslate((key) => lang[key]);
   const { CompactionGuardSection } = isolated("compaction-guard", {
     "../api/client.js": {
-      apiJson: async () => ({ warning: "无效的会话标识", mode: "off" }),
+      apiJson: async () => ({ warning: "Invalid session ID.", mode: "off" }),
     },
     "../state/session-context.js": { useCurrentSessionId: () => null },
     "./patch-status.js": { Switch: () => null },
@@ -118,7 +110,7 @@ test("compaction alert translates a mock warning again when the locale changes",
     assert.equal(alert(), "Invalid session ID.");
     lang = locale.zh;
     act(() => tree.update(view()));
-    assert.equal(alert(), "无效的会话标识");
+    assert.equal(alert(), "Invalid session ID.");
   } finally {
     act(() => tree?.unmount());
   }

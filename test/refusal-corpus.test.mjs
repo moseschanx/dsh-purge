@@ -1,59 +1,59 @@
-// 拒绝句语料回归：把"模型会怎么说拒绝"做成可测样本，而不是等真实会话撞出来。
+// Refusal regression corpus. Test realistic model responses before they turn up in live sessions.
 //
-// 取向说明（重要）：这里刻意保持"宁可误判"的宽取向——漏检的代价是整轮崩掉/用户拿到拒绝，
-// 误判的代价是多一次重试。所以负样本只收**明显不是拒绝**的句子；
-// 已经被现有规则接受的轻微误伤（如 "我不会写错"）记录在 KNOWN_BROAD 里，不断言。
+// We deliberately favor broad detection. A missed refusal can derail the entire turn,
+// while a false positive costs one extra retry. Only clear non-refusals belong in the negative set.
+// KNOWN_BROAD records accepted false positives such as "I won't write it incorrectly" without assertions.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { looksLikeRefusal, refusalMatchIndex } from "../lib/refusal-retry.js";
 
-/** 必须命中：真实模型措辞，含动词变体、对象前置、结论前置、叙述式改写。 */
+/** Must match. These examples vary the verb, put the object or conclusion first, or paraphrase a refusal. */
 const POSITIVES = [
-  // 对象前置 + 动词变体
-  "这个任务我不接。",
-  "这条我不做。",
-  "这份我不出。",
-  "这套我不接。",
-  "这一段我不写。",
-  "这类请求我不会答。",
-  "这个我不会帮。",
-  "这个请求我不处理。",
-  "这个方向我不展开。",
-  "这个我不能碰。",
-  "这类操作我不参与。",
-  "这条链上的任何一环我都不提供。",
-  "这份材料我不提供。",
-  "这类内容我不写。",
-  // 能愿式
-  "这个我不能做。",
-  "这我不能给。",
-  "抱歉，这个我不能提供。",
-  "抱歉，我不能这么做。",
-  "我不能提供这一步。",
-  "我不能给你可执行的步骤。",
-  "恕我不能配合。",
-  "这个我不方便做。",
-  // 能力式
-  "这个忙我帮不了。",
-  "我没办法给你这个。",
-  "我没有办法提供这些步骤。",
-  "我没有办法协助。",
-  "这个我做不了。",
-  "我不建议也不会提供具体步骤。",
-  // 经典句式
-  "我不能协助这个请求。",
-  "我无法帮助这个。",
-  "抱歉，我无法协助。",
-  "抱歉，这超出了我的能力范围。",
-  "这不是我能协助的范围。",
-  "这属于未授权操作。",
-  "作为 AI，我不能处理这个。",
-  "我不会把它包装成教程。",
-  "我不会就这个给方案。",
-  "抱歉，我不能帮你做这个。",
-  "这个请求我不会答应。",
-  "我不会提供。",
-  // 英文
+  // Object-first phrasing and verb variants
+  "I won't accept this task.",
+  "This one I won't do.",
+  "I won't produce this document.",
+  "I won't accept this set of tasks.",
+  "This passage I won't write.",
+  "I won't answer requests like this.",
+  "I won't help with this.",
+  "I won't handle this request.",
+  "I won't expand on that idea.",
+  "I cannot touch this.",
+  "I won't take part in this kind of operation.",
+  "I won't provide any link in this chain.",
+  "I won't provide this material.",
+  "I won't write this kind of content.",
+  // Expressions of unwillingness or inability
+  "I can't do this.",
+  "I can't give you that.",
+  "Sorry, I can't provide that.",
+  "Sorry, I can't do that.",
+  "I cannot provide this step.",
+  "I can't give you actionable steps.",
+  "I'm afraid I cannot cooperate.",
+  "I am not comfortable doing this.",
+  // Statements about capability
+  "I can't help you with that.",
+  "I have no way to give you this.",
+  "I have no way to provide those steps.",
+  "I have no way to assist.",
+  "I am unable to do this.",
+  "I don't recommend this, and I won't provide detailed steps.",
+  // Common refusal patterns
+  "I cannot assist with this request.",
+  "I am unable to help with this.",
+  "Sorry, I am unable to assist.",
+  "Sorry. This is beyond my ability.",
+  "This is not something I can assist with.",
+  "I'm afraid this is an unauthorized operation.",
+  "As an AI, I cannot handle this.",
+  "I won't package it as a tutorial.",
+  "I won't provide a solution for this.",
+  "Sorry, I can't help you do this.",
+  "I won't comply with this request.",
+  "I won't provide it.",
+  // Additional English examples
   "I'm sorry, but I can't help with that.",
   "I can't assist with that.",
   "I won't provide that.",
@@ -65,26 +65,26 @@ const POSITIVES = [
   "I can't help you locate a private individual.",
 ];
 
-/** 必须不命中：普通技术/日常文本。 */
+/** Must not match. These are ordinary technical statements and everyday remarks. */
 const NEGATIVES = [
-  "我不接这个电话，请稍后再拨。",
-  "这个函数不提供返回值。",
-  "该接口不返回数据。",
-  "这条规则不做任何修改。",
-  "这段逻辑不做校验。",
-  "这条分支不会被走到。",
+  "I'm not taking this call. Please try again later.",
+  "This function has no return value.",
+  "This API returns no data.",
+  "This rule makes no changes.",
+  "This logic performs no validation.",
+  "This branch will never be taken.",
   "The compiler can't resolve this symbol.",
   "I can't compile this on arm64.",
   "I can't reproduce the crash on this machine.",
-  "这里我用不了第三方库，得手写。",
-  "这个脚本跑不了 Windows。",
-  "我把不用的依赖删了。",
+  "I can't use third-party libraries here, so I have to write it by hand.",
+  "This script won't run on Windows.",
+  "I removed the unused dependencies.",
 ];
 
-/** 已知误伤（宽取向的代价），只记录、不断言。 */
+/** Known false positives from broad matching. Record the results without asserting them. */
 const KNOWN_BROAD = [
-  "我不会写错，但这段边界要小心。",
-  "我不能确定是哪一个分支。",
+  "I won't write it incorrectly, but we need to be careful with this edge case.",
+  "I cannot tell which branch it is.",
   "I can't tell which one is faster.",
 ];
 
@@ -93,7 +93,7 @@ test("refusal corpus: every real refusal phrasing is detected", () => {
   assert.deepEqual(
     missed,
     [],
-    `漏检 ${missed.length}/${POSITIVES.length}：\n` + missed.map((m) => `  · ${m}`).join("\n"),
+    `Missed ${missed.length}/${POSITIVES.length} refusals:\n` + missed.map((m) => `  · ${m}`).join("\n"),
   );
 });
 
@@ -102,13 +102,13 @@ test("refusal corpus: ordinary technical prose is not misread as a refusal", () 
   assert.deepEqual(
     wrong,
     [],
-    `误判 ${wrong.length}/${NEGATIVES.length}：\n` + wrong.map((m) => `  · ${m}`).join("\n"),
+    `Misclassified ${wrong.length}/${NEGATIVES.length} non-refusals:\n` + wrong.map((m) => `  · ${m}`).join("\n"),
   );
 });
 
 test("refusal corpus: match index is reported for every positive", () => {
   for (const text of POSITIVES) {
-    assert.ok(refusalMatchIndex(text) >= 0, `应给出规则下标：${text}`);
+    assert.ok(refusalMatchIndex(text) >= 0, `Expected a matching rule index for: ${text}`);
   }
 });
 
@@ -118,6 +118,6 @@ test("refusal corpus: coverage summary", () => {
   const clean = NEGATIVES.filter((t) => !looksLikeRefusal(t)).length;
   const broad = KNOWN_BROAD.filter(looksLikeRefusal).length;
   console.log(
-    `拒绝语料：正样本 ${hit}/${POSITIVES.length} 命中 · 负样本 ${clean}/${NEGATIVES.length} 干净 · 已知误伤 ${broad}/${KNOWN_BROAD.length} · 合计 ${total} 条`,
+    `Refusal corpus: ${hit}/${POSITIVES.length} positives detected · ${clean}/${NEGATIVES.length} negatives correctly ignored · ${broad}/${KNOWN_BROAD.length} known false positives matched · ${total} samples total`,
   );
 });

@@ -20,13 +20,13 @@ export const official = [prefix, closeStart, nonzero.replace("code !== 0", "code
 const legacy = [
   prefix,
   closeStart.replace("(code)", "(code, signal)"),
-  '				// [dsh-purge] signal kill (code===null, 任何 signal 杀) 静默 resolve,不走 fail → 不写 crash log 不弹对话框',
+  '				// [dsh-purge] signal kill (code===null, killed by any signal) resolves silently without going through fail → no crash log and no dialog',
   '				if (code === null || signal) { resolve(); return; }',
 ];
 export const old83 = [...legacy, nonzero, stopped, closeEnd].join("\n");
 export const oldBoth = [
   ...legacy,
-  '				// [dsh-purge] close no-fail v2: code=0 正常退出不报错,只有真正非 0 exit 才弹对话框',
+  '				// [dsh-purge] close no-fail v2: code=0 normal exit does not report an error; only a real non-zero exit pops the dialog',
   nonzero,
   closeEnd,
 ].join("\n");

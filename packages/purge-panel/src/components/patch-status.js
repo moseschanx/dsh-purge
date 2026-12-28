@@ -51,11 +51,12 @@ export function shimKind(v) {
 }
 
 export const LAYER_GROUP = {
-  提示词: "prompt",
-  代码: "code",
-  工具: "tools",
-  "0.1.5 兼容": "compat",
-  "0.2.0 兼容": "dsh20",
+  Prompt: "prompt",
+  Code: "code",
+  Tools: "tools",
+  Tool: "tools",
+  "0.1.5": "compat",
+  "0.2.0": "dsh20",
 };
 
 export const GROUP_ORDER = ["prompt", "code", "tools", "compat", "dsh20"];
@@ -526,7 +527,7 @@ export function PatchGroupSwitches({ state, onSaved }) {
   );
 }
 
-/** 补丁明细：过滤条 + 分组表。组内保留状态说明文字，便于直接看出"要修什么"。 */
+/** Patch detail: filter bar and grouped table. Group notes explain what needs fixing. */
 export function PatchGroups({ state, focusIssues = false }) {
   const t = useT();
   const [open, setOpen] = useState({});
@@ -553,14 +554,14 @@ export function PatchGroups({ state, focusIssues = false }) {
             g.layer,
             g.name,
             Array.isArray(g.ids)
-              ? g.ids.map((id) => "#" + id).join("、")
+              ? g.ids.map((id) => "#" + id).join(", ")
               : g.id != null
                 ? "#" + g.id
                 : "",
           ]
             .filter(Boolean)
             .join(" · "),
-          "：",
+          ": ",
           statusLabel(typeof g.status === "string" ? g.status : "unknown", t),
           Array.isArray(g.members) &&
             h(
@@ -572,7 +573,7 @@ export function PatchGroups({ state, focusIssues = false }) {
                   h(
                     "li",
                     { key: j },
-                    "#" + m.id + "：" + statusLabel(m.status, t),
+                    "#" + m.id + ": " + statusLabel(m.status, t),
                   ),
                 ),
             ),
@@ -660,7 +661,8 @@ export function PatchGroups({ state, focusIssues = false }) {
         notes.push(t("metric.driftedShort", { n: tally.drifted }));
       if (tally.disabled)
         notes.push(t("metric.disabledShort", { n: tally.disabled }));
-      // 「本端不适用」已经由顶部数字和组头灰色胶囊表达，这里不再重复一个「跳过 n」。
+      // "Not for this host" is already shown by the top numbers and the muted
+      // group chip, so do not repeat a "skipped n" note here.
       const expanded =
         open[key] ??
         (key === "code" || groupCounts.issues > 0 || selected !== "all");
@@ -755,11 +757,13 @@ export function PatchGroups({ state, focusIssues = false }) {
                       (t("patch." + r.id) !== "patch." + r.id
                         ? t("patch." + r.id)
                         : r.name) || "patch." + r.id,
-                      // 样稿是两行：中文名 + 英文标识符。英文只在有独立名字时补一行。
+                      // Two lines per row: localized name plus identifier. Add the
+                      // identifier only when a distinct name exists.
                       r.name && t("patch." + r.id) !== "patch." + r.id
                         ? h("span", { className: "dshpp-row-en" }, r.name)
                         : null,
-                      // 已应用的行不再重复解释原因：60 行同样的字只会把表撑长。
+                      // Applied rows need no repeated explanation; the same text
+                      // on 60 rows would only make the table longer.
                       r.st === "applied" || r.st === "already"
                         ? null
                         : h(
@@ -851,7 +855,7 @@ export function PatchGroups({ state, focusIssues = false }) {
   );
 }
 
-/** 写入流程：说清"点应用 → 你自己重开 → 回来核对"，插件不会替你重启。 */
+/** Write flow: Apply, restart yourself, then come back and verify. The plugin never restarts for you. */
 export function PatchApplySteps({ surface } = {}) {
   const t = useT();
   const step = (n, title, desc) =>

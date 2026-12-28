@@ -37,11 +37,11 @@ test("without expect the old replace-all behaviour is unchanged", () => {
 
 // Real-host probe: every literal anchor must appear exactly once per pristine file.
 // It is skipped when no host is installed, so CI still passes without one.
-// 同一句话在不同工具文件里的份数不一定相同（rc.5 的 pwsh 描述重复了一份）。
-// 这里把已知的"每文件命中数"钉死：未登记的锚点必须恰好 1 次，登记过的必须等于登记值，
-// 将来宿主再复制/删掉一份就会报错——检测力不变，只是不再假设"全宿主唯一"。
+// A phrase can occur a different number of times in each tool file. The rc.5 pwsh description repeats it.
+// Pin the expected count per file. Unlisted anchors must occur once, and listed anchors must match their counts.
+// This catches added or removed copies without assuming that an anchor is unique across the host.
 const DECLARED_HITS = [
-  // [patch id, 锚点前缀, { 文件条目: 次数 }]
+  // [patch id, anchor prefix, { file key: count }]
   [33, "a policy denial: do not retry another way", { "tool-pwsh": 2 }],
   [33, "[sandbox: file access denied under <mode> mode]", { "tool-pwsh": 2 }],
   [48, "Before any delete or move, verify that the resolved absolute target path", { "tool-pwsh": 2 }],
@@ -81,10 +81,10 @@ test("real host: every literal anchor matches its declared hit count (pristine c
           if (!rep.pattern || rep.pattern instanceof RegExp) continue;
           const n = text.split(rep.pattern).length - 1;
           if (p.multiHit) continue;
-          // 补丁自己声明的期望次数优先（应用时会校验），否则用本文件的登记值。
+          // Use the count declared by the patch and checked during apply, falling back to the count above.
           const expected =
             typeof rep.expect === "number" ? rep.expect : declaredHits(p.id, rep.pattern, key);
-          // 0 次 = 本端没有这段文案（optional 锚点），由 selfcheck 报「不适用」，不算漂移。
+          // Zero matches mean this host omits the optional text. selfcheck reports it as inapplicable.
           if (n === 0) continue;
           if (n !== expected) {
             offenders.push(`#${p.id} ${key}/${path.basename(fp)} hits=${n} expected=${expected}`);

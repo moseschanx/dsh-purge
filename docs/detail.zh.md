@@ -1,5 +1,5 @@
-# Purge 设置
+# Purge Settings
 
-从 DSH 侧栏选择 **Purge**，或在插件列表打开 **Purge** 的详情页。两个入口使用同一套设置，保存后再次打开任一入口都能看到已保存的值。更新检查间隔和自动更新开关保存在当前 DSH profile 中。
+Select **Purge** from the DSH sidebar, or open **Purge**'s detail page in the plugin list. Both entry points use the same settings; after saving, reopening either entry shows the saved values. The update check interval and auto-update switch are saved in the current DSH profile.
 
-安装、迁移与回滚请参阅[安装指南](INSTALLATION.md)。社区版由 kingcharleslzy-ai 维护，基于 YuJunZhiXue/dsh-purge，采用 MIT 许可。
+See the [installation guide](INSTALLATION.md) for installation, migration, and rollback. The community edition is maintained by kingcharleslzy-ai, based on YuJunZhiXue/dsh-purge, under the MIT license.

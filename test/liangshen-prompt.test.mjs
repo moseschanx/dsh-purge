@@ -59,10 +59,10 @@ test('#415 partial drift and unreadable copies cannot report successful Apply',t
   assert.equal(fs.readFileSync(other,'utf8'),'changed upstream');
   const detail=incompleteApplyDetail({cmd_flash:flash},s=>s);
   assert(detail.includes(other));
-  assert.match(detail,/过滤条件/);
+  assert.match(detail,/filter condition/);
   fs.unlinkSync(other);
   write(path.resolve(other,'../../../package.json'),JSON.stringify({name:'@linxin666/dsh-liangshen',version:'0.4.25'}));
-  assert.match(liangshenPromptStatus(home,'desktop').files.at(-1).error,/缺少/);
+  assert.match(liangshenPromptStatus(home,'desktop').files.at(-1).error,/missing/);
   fs.mkdirSync(other);
   assert.equal(keepLiangshenOperatorPrompt(home,'desktop'),'error');
 });

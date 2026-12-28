@@ -82,16 +82,16 @@ try {
   // The launch URL contains a temporary session bootstrap. Keep it out of logs.
   try { await page.goto(launch,{waitUntil:'domcontentloaded'}); }
   catch { throw Error('Temporary DSH Web navigation failed'); }
-  const toggle=page.getByRole('switch',{name:'启用注入',exact:true});
+  const toggle=page.getByRole('switch',{name:'Enable injection',exact:true});
   const tab=name=>page.getByRole('tab',{name,exact:true});
   async function openPanel() {
     const button=page.getByRole('button',{name:'Purge',exact:true});
     await button.waitFor();
-    for (const name of [/^(继续|continue)$/i,/^(关闭|close)$/i]) {
+    for (const name of [/^Continue$/i,/^Close$/i]) {
       await page.getByRole('dialog').getByRole('button',{name}).first().click({timeout:3000}).catch(()=>{});
     }
-    if (!await tab('提示词').isVisible()) await button.click();
-    await tab('提示词').click();
+    if (!await tab('Prompts').isVisible()) await button.click();
+    await tab('Prompts').click();
     await toggle.waitFor();
     assert.equal(await toggle.isEnabled(),true);
     assert.equal(await toggle.isChecked(),false);
@@ -112,9 +112,9 @@ try {
       const input=document.querySelector('.dshpp-setting-row input[role=switch]');
       return input && !input.disabled && input.checked===value;
     },enabled);
-    await tab('状态').click();
+    await tab('Status').click();
     assert.equal(await page.evaluate(async()=> (await (await fetch('/dsh-purge/status')).json()).ok),true);
-    await tab('提示词').click();
+    await tab('Prompts').click();
   }
   await page.reload();
   await openPanel();
@@ -127,17 +127,17 @@ try {
   const rows=yaml.parse(await readFile(savedConfig,'utf8'));
   assert.deepEqual(rows.find(row=>row.id==='dsh-purge')?.config,config);
   assert.equal(await readFile(prompt,'utf8'),'Original fixture prompt.\n');
-  await tab('状态').click();
-  assert.equal(await page.getByText('权限补丁（已移除）',{exact:true}).count(),0);
+  await tab('Status').click();
+  assert.equal(await page.getByText('Permission patches (removed)',{exact:true}).count(),0);
   const fold=page.locator('.dshpp-patch-details:visible');
   await fold.waitFor();
   assert.equal(await fold.evaluate(el=>el.open),false);
   await fold.locator('summary').click();
   assert.equal(await fold.evaluate(el=>el.open),true);
-  await tab('预设').click();
+  await tab('Presets').click();
   const panel=page.locator('.dshpp-presets');
   const mode=name=>panel.getByRole('button',{name,exact:true});
-  await mode('白名单').click();
+  await mode('Allowlist').click();
   const boxes=panel.locator('input[type=checkbox]:enabled');
   await boxes.first().waitFor();
   assert.equal(await panel.locator('input:checked').count(),0);
@@ -145,23 +145,23 @@ try {
   await boxes.first().check();
 
   const saved=page.waitForResponse(r=>r.url().endsWith('/dsh-purge/presets') && r.request().method()==='POST');
-  await mode('保存并生效').click();
+  await mode('Save and apply').click();
   const result=await saved;
   assert.equal(result.status(),200,result.ok()?'':(await result.text()).slice(0,300));
   assert.deepEqual((await result.json()).config.includePresets,[id]);
   await page.reload();
   await openPanel();
-  await tab('预设').click();
+  await tab('Presets').click();
   await panel.locator('input:checked').waitFor();
   assert.equal(await panel.locator('input:checked').inputValue(),id);
-  assert.equal(await mode('白名单').getAttribute('aria-pressed'),'true');
-  await tab('状态').click();
-  await page.getByText(/白名单模式 · 已选 1 个预设/).first().waitFor();
+  assert.equal(await mode('Allowlist').getAttribute('aria-pressed'),'true');
+  await tab('Status').click();
+  await page.getByText(/Allowlist · 1 selected/).first().waitFor();
   assert.equal(await page.locator(".dshpp-btn-apply:visible").count(),0);
-  await tab('规则').click();
-  await page.getByText(/暂未创建个人规则/).first().waitFor();
-  await tab('技能').click();
-  await page.getByText(/暂无个人技能/).first().waitFor();
+  await tab('Rules').click();
+  await page.getByText(/No rules/).first().waitFor();
+  await tab('Skills').click();
+  await page.getByText(/No user skills/).first().waitFor();
   for(const route of ['rules','skills','skill']) {
     const url='/dsh-purge/'+route;
     assert.equal(await page.evaluate(async p=>(await fetch(p)).status,url),200,route);

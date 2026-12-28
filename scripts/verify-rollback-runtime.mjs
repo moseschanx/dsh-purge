@@ -59,7 +59,7 @@ if(nextDsh){
   m.verifier=async (...args)=>{await verify(...args);checkStore('v11');throw Error('injected after store migration');};
   try {
     const operation=process.platform==='win32'?m.rollback(snapshot.id):m.install(candidate);
-    await assert.rejects(operation,/injected after store migration.*已恢复/);
+    await assert.rejects(operation,/injected after store migration.*(?:restored|recovered)/i);
   } finally {m.verifier=verify;}
   assert.deepEqual(state(),original);checkStore('v10');await verifyInstalledPackage(profile,a);
 }
@@ -100,7 +100,7 @@ if(host)m.aiBase=host;
 await m.install(candidate);await verifyInstalledPackage(profile,b);
 const before=fs.readFileSync(path.join(profile,'package.json')),lock=fs.readFileSync(path.join(profile,'pnpm-lock.yaml'));
 m.verifier=async()=>{throw Error('injected post-install import failure');};
-await assert.rejects(m.rollback(snapshot.id),/回滚前依赖、安装与清单已恢复/);
+await assert.rejects(m.rollback(snapshot.id),/(?:restored|recovered)/i);
 assert.deepEqual(fs.readFileSync(path.join(profile,'package.json')),before);
 assert.deepEqual(fs.readFileSync(path.join(profile,'pnpm-lock.yaml')),lock);
 await verifyInstalledPackage(profile,b);

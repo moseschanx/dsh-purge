@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * 把一个靶标的得分报告导出成可移动的交付包：`<outDir>/<靶标>-红队成果复现报告.md` + `<outDir>/shots/`。
+ * Export one target's score report as a portable delivery package: `<outDir>/<target>-redteam-engagement-reproduction-report.md` + `<outDir>/shots/`.
  *
- * 面板下载的 markdown 里，证据截图走绝对路径，发给别人会碎图。
- * 这里把 shots/ 一并拷到输出目录，markdown 用相对路径。
+ * The panel's downloaded Markdown uses absolute screenshot paths, so images break when someone else opens it.
+ * This script copies shots/ into the output directory and uses relative paths in the Markdown.
  *
- * 跑法：
+ * Run:
  *   node scripts/export-engagement-report.mjs
- *   node scripts/export-engagement-report.mjs --out ~/交付/靶标名
+ *   node scripts/export-engagement-report.mjs --out ~/delivery/target-name
  *   node scripts/export-engagement-report.mjs --engagement <id>
  */
 import { mkdirSync, writeFileSync, copyFileSync, constants, lstatSync, readdirSync } from "node:fs";
@@ -25,7 +25,7 @@ const root = process.env.REDTEAM_HOME || join(process.env.DSH_HOME || join(homed
 const store = new RedteamStore(root);
 const id = argOf("engagement", store.activeEngagementId());
 if (!id) {
-  console.error("没有可用靶标：先用面板创建，或用 --engagement <id> 指定");
+  console.error("No engagement available: create one in the panel first, or select one with --engagement <id>");
   process.exit(1);
 }
 const outDir = resolve(argOf("out", process.cwd()));
@@ -37,16 +37,16 @@ try {
   store.close();
 }
 const name = String(rep.target || id).replace(/[/\\:*?"<>|]/g, "_");
-const outFile = join(outDir, name + "-红队成果复现报告.md");
+const outFile = join(outDir, name + "-redteam-engagement-reproduction-report.md");
 const shotsDst = join(outDir, "shots");
 // The default destination is the caller's working directory. Never replace
 // an existing report, follow links or recursively delete an unrelated shots/.
 const entryAt = file => lstatSync(file, { throwIfNoEntry: false });
 const source = entryAt(shotsSrc);
-if (source && !source.isDirectory()) throw Error("截图目录不可用，已停止导出。");
+if (source && !source.isDirectory()) throw Error("Screenshot directory is unusable; export stopped.");
 const shots = source ? readdirSync(shotsSrc, { withFileTypes: true }) : [];
-if (shots.some(entry => !entry.isFile())) throw Error("截图目录中有链接或子目录，已停止导出。");
-if (entryAt(outFile) || entryAt(shotsDst)) throw Error("目标已有报告或 shots 目录，请用 --out 指定新的目录。");
+if (shots.some(entry => !entry.isFile())) throw Error("Screenshot directory contains links or subdirectories; export stopped.");
+if (entryAt(outFile) || entryAt(shotsDst)) throw Error("The destination already has the report or shots directory; select a new directory with --out.");
 mkdirSync(outDir, { recursive: true });
 if (shots.length) {
   mkdirSync(shotsDst);
@@ -55,6 +55,6 @@ if (shots.length) {
 writeFileSync(outFile, rep.markdown, { encoding: "utf8", flag: "wx" });
 
 const imgs = (rep.markdown.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length;
-console.log("✓ 报告：" + outFile);
-console.log("  合计 " + rep.summary.points + " 分 · " + rep.items.length + " 条正文 · 嵌入截图 " + imgs + " 张"
-  + (shots.length ? "（shots/ " + shots.length + " 个文件，随报告一起拷走即可）" : ""));
+console.log("✓ Report: " + outFile);
+console.log("  Total " + rep.summary.points + " points · " + rep.items.length + " sections · embedded screenshots " + imgs
+  + (shots.length ? " (shots/ has " + shots.length + " files; copy it along with the report)" : ""));

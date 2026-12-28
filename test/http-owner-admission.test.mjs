@@ -292,7 +292,7 @@ test('owner restart on Web reports a running task before restart preparation',as
   assert.equal(body.ok,false);
   assert.equal(body.restarting,false);
   assert.equal(body.reason,'turn-in-flight');
-  assert.match(body.error,/任务完成/);
+  assert.match(body.error,/tasks to finish/);
 });
 
 test('the separate UI primes delayed owner injection before serving its first request',async()=>{

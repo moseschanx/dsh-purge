@@ -23,30 +23,34 @@ test("layout notice never equates a disk archive or absent archive with loaded c
   const render = (info) =>
     renderToStaticMarkup(React.createElement(LayoutNotice, { info }));
   const legacy = render({ asar_still_sealed: true });
-  assert.match(legacy, /加载来源尚未确认/);
-  assert.doesNotMatch(legacy, /当前进程仍加载/);
+  assert.match(legacy, /The current process source is unknown/);
+  assert.doesNotMatch(
+    legacy,
+    /current process still loads|DSH started from app\.asar/i,
+  );
   const unpacked = render({
     asar_still_sealed: false,
     host_layout: {
       state: "unpacked_entry",
       process: { matches_target: true },
-      note: "入口位置不能证明之后写入的内容已重新加载。",
+      note: "The service starts from the unpacked directory. This does not confirm that later changes were reloaded.",
       disk: { archive_exists: false },
     },
   });
-  // 换包正常时说明折进 details，但内容仍在，绝不能出现"已加载"这种断言
-  assert.match(unpacked, /不能证明/);
-  assert.match(unpacked, /已从解包目录启动/);
-  assert.doesNotMatch(unpacked, /已加载 app\.asar/);
+  // After a successful switch, keep the warning in <details>. The entry point
+  // alone cannot confirm that the process loaded later changes.
+  assert.match(unpacked, /does not confirm that later changes were reloaded/);
+  assert.match(unpacked, /Started from the unpacked directory/);
+  assert.doesNotMatch(unpacked, /loaded app\.asar|started from app\.asar/i);
   const different = render({
     asar_still_sealed: true,
     host_layout: {
-      note: "当前服务入口与所选目标安装不同。",
+      note: "The running service uses a different installation. This process cannot confirm that the selected installation was loaded.",
       disk: { archive_exists: true },
     },
   });
-  assert.match(different, /安装不同/);
-  assert.match(different, /目标磁盘仍有 app.asar/);
+  assert.match(different, /uses a different installation/);
+  assert.match(different, /The target still contains app\.asar/);
 });
 
 test("unknown, different and unreadable layouts never claim handoff completion", () => {
@@ -69,7 +73,10 @@ test("unknown, different and unreadable layouts never claim handoff completion",
         },
       }),
     );
-    assert.doesNotMatch(html, /换包完成/);
+    assert.doesNotMatch(
+      html,
+      /Archive switch complete|Started from the unpacked directory/,
+    );
     assert.match(html, /183/);
     assert.match(html, /&lt;failure&gt;/);
   }
@@ -91,9 +98,12 @@ test("only a confirmed Web target without desktop evidence or failures gets a ne
   const render = (info) =>
     renderToStaticMarkup(React.createElement(LayoutNotice, { info }));
   const html = render(web);
-  assert.match(html, /不适用（Web 宿主）/);
+  assert.match(html, /Archive switch does not apply to Web hosts/);
   assert.match(html, /unknown_runtime/);
-  assert.doesNotMatch(html, /dshpp-warn|换包完成/);
+  assert.doesNotMatch(
+    html,
+    /dshpp-warn|Archive switch complete|Started from the unpacked directory/,
+  );
   for (const info of [
     { ...web, surface: "desktop" },
     { ...web, desktop_exe: "host.exe" },
@@ -114,7 +124,10 @@ test("only a confirmed Web target without desktop evidence or failures gets a ne
     { ...web, surface: undefined },
   ]) {
     assert.match(render(info), /dshpp-warn/);
-    assert.doesNotMatch(render(info), /不适用（Web 宿主）/);
+    assert.doesNotMatch(
+      render(info),
+      /Archive switch does not apply to Web hosts/,
+    );
   }
 });
 
@@ -133,13 +146,18 @@ test("failed archive handoff distinguishes measured startup from unknown entry",
         },
       }),
     );
-    assert.match(result, /换包未完成/);
+    assert.match(result, /Switch incomplete/);
     assert.match(result, /ETIMEDOUT/);
     assert.match(
       result,
-      state === "archive_entry" ? /从 app.asar 启动/ : /无法确认已加载/,
+      state === "archive_entry"
+        ? /DSH started from app\.asar/
+        : /Disk writes cannot confirm that changes in app\/ are loaded/,
     );
-    assert.doesNotMatch(result, /换包完成/);
+    assert.doesNotMatch(
+      result,
+      /Archive switch complete|Started from the unpacked directory/,
+    );
   }
 });
 
@@ -163,8 +181,8 @@ test("Liangshen drift remains visible alongside a successfully patched copy", ()
       },
     ],
   });
-  assert.match(html, /过滤条件不匹配/);
+  assert.match(html, /Filter mismatch/);
   assert.match(html, /b\/minimal-prompt.mjs/);
   assert.match(html, /&lt;changed&gt;/);
-  assert.match(html, /已写入/);
+  assert.match(html, /Written/);
 });

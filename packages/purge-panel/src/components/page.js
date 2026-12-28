@@ -125,7 +125,7 @@ export function StatusStrip({ info }) {
   );
 }
 
-/** 磁盘归档与进程入口分别呈现；不能从磁盘写入推断运行时已加载。 */
+/** Show the disk archive and process entry separately; disk writes do not prove the runtime loaded them. */
 export function LiangshenNotice({ info }) {
   const t = useT();
   const result = info?.liangshen_prompt;
@@ -262,8 +262,9 @@ export function LayoutNotice({ info }) {
       detail,
     );
   }
-  // 换包正常时只留一行确认，说明折进 details：它讲的是"入口不代表已重载"，
-  // 属于常驻解释，不该每次都占一行注意力。
+  // When the archive swap is normal, keep one confirmation line and fold the
+  // explanation into details: the entry point alone does not prove a reload,
+  // and that standing context should not take a line every time.
   return h(
     "details",
     { className: "dshpp-layout-details" },
@@ -272,7 +273,7 @@ export function LayoutNotice({ info }) {
   );
 }
 
-/** 界面与后端不是同一份包时，必须显眼提示——否则用户会以为设置没生效。 */
+/** Warn prominently when the panel and backend come from different packages, or users may think settings did not take effect. */
 export function VersionNotice({ info }) {
   const t = useT();
   if (info && info.ok === false) {

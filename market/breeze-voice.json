@@ -2,11 +2,11 @@
   "name": "dsh-breeze-voice",
   "title": {
     "en": "Breeze Voice",
-    "zh": "Breeze 语音对话"
+    "zh": "Breeze voice chat"
   },
   "description": {
     "en": "Talk in your current DSH conversation with speech recognition, streamed replies, and interruption.",
-    "zh": "在当前 DSH 会话内说话，识别语音、分句播放回答，随时打断。"
+    "zh": "Talk in the current DSH conversation, with speech recognition, sentence-by-sentence reply playback, and interruption at any time."
   },
   "author": "kingcharleslzy-ai",
   "homepage": "https://github.com/kingcharleslzy-ai/dsh-breeze-voice#readme",

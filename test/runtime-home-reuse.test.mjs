@@ -199,9 +199,9 @@ test("pause markers are read fresh every time, including anomalies and profile s
     write(path.join(fx.web, ".dsh-purge-pause.json"), "{");
     const broken = pauseState(web);
     assert.equal(broken.paused, true);
-    assert.match(broken.error, /停用标记/);
+    assert.match(broken.error, /pause marker/);
     write(path.join(fx.web, ".dsh-purge-pause.json"), "x".repeat(4097));
-    assert.match(pauseState(web).error, /停用标记/);
+    assert.match(pauseState(web).error, /pause marker/);
     fs.rmSync(path.join(fx.web, ".dsh-purge-pause.json"));
     assert.equal(pauseState(web).paused, false);
     // Relative and invalid profile values keep the old fallback semantics.

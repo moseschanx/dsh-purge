@@ -55,8 +55,9 @@ export function Pill({ value, label }) {
 }
 
 /**
- * 名词解释：DSH 自己的设置页也是"标题 + 小问号 + 悬浮说明"，
- * 这里用同构的轻量实现（不依赖 react-dom portal，右侧栏/整页都能用）。
+ * Plain-language help: DSH's own settings pages also use a title, a small
+ * question mark and a hover explanation. This is a lightweight isomorphic
+ * version with no react-dom portal dependency, usable in the sidebar or page.
  */
 export function HelpTip({ title, children, label }) {
   const t = useT();

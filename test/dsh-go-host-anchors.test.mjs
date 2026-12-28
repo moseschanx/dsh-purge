@@ -1,5 +1,5 @@
-// dsh-go 手机本机引擎（DSH App）的宿主锚点回归。
-// 只验证补丁文本匹配与产物可编译，不执行宿主、不读用户配置、不改权限。
+// Regression tests for host anchors in the dsh-go local mobile engine (DSH App).
+// Check only that patches match and the result compiles. Never run the host, read user settings or change permissions.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -28,7 +28,7 @@ const loopFixture = JSON.parse(
   ),
 );
 
-// DSH App 在 updateQueue 的 case "steer" 前插入的生命周期闸门。
+// DSH App inserts this lifecycle guard before case "steer" in updateQueue.
 const GATE =
   '\t\t\t\tthis.ctx.get("sessionPersistence")?.dshGoDeletion?.assertAdmit(agent.id);\n';
 
@@ -129,7 +129,7 @@ test("#74: dsh-go recall seam is claimed and yields compilable preStep", () => {
   assert.equal(result.changed, true);
   assert.ok(patchApplied(result.text, prestep));
   assert.doesNotThrow(() => new vm.Script(`({${result.text}})`));
-  // 钩子必须落在 recall 之后、model.current() 之前，且只出现一次。
+  // The hook must appear exactly once, after recall and before model.current().
   const hook = result.text.indexOf("__dshPurgePrepareAssemble");
   assert.ok(hook > result.text.indexOf("dshGoRecall.prepare"));
   assert.ok(hook < result.text.indexOf("const selection = this.model.current();"));

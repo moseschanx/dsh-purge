@@ -1,52 +1,52 @@
-# Purge 界面
+# Purge UI
 
-独立的 DSH 桌面端界面插件。官方 `dsh-purge` 提供功能和数据接口；`dsh-purge-panel` 提供右侧入口、设置布局及由插件生命周期管理的旧入口隐藏样式。它不写入官方包、不复制后端补丁、不安装会话钩子，也不自动应用或恢复补丁。
+Independent DSH desktop interface plugin. Official `dsh-purge` provides features and the data API; `dsh-purge-panel` provides the right-side entry, settings layout, and legacy-entry hiding styles managed by the plugin lifecycle. It does not write to the official package, copy backend patches, install session hooks, or apply/restore patches automatically.
 
-## 使用
+## Usage
 
-先安装、启用官方 dsh-purge，再安装本包。右侧栏的「＋ → Purge」打开设置。也可以从本插件的配置入口打开。
+Install and enable official dsh-purge first, then install this package. Open settings via "+ → Purge" in the right sidebar, or from this plugin's configuration entry.
 
-两个插件独立更新：更新官方 Purge 不会替换本包中的界面文件。禁用本插件后，官方原有入口会重新显示，官方配置和数据不会删除。迁移前的 `dsh-purge@1.1.71-local.*` 是旧的内嵌界面版本，请先换回官方原版，以免重复注册右侧标签。
+The two plugins update independently: updating official Purge does not replace the UI files in this package. Disabling this plugin makes the official entries visible again; official configuration and data are not deleted. The pre-migration `dsh-purge@1.1.71-local.*` is the old embedded-UI version; switch back to the official build first to avoid registering the right-side tab twice.
 
-## 兼容范围
+## Compatibility
 
-实测 DSH 桌面版当前安装环境与官方 Purge 1.1.71。界面通过 `/dsh-purge/*`、原演练台 `/redteam/api` 使用现有接口；服务不可用或版本未经验证时，会显示提示。官方未来改变接口或入口 class 名时，本插件可能需要适配，不能承诺永久兼容。
+Tested against the currently installed DSH desktop environment and official Purge 1.1.71. The UI uses the existing APIs through `/dsh-purge/*` and the drill console's `/redteam/api`; it shows a notice when the service is unavailable or the version is unverified. If the official implementation later changes its API or entry class names, this plugin may need adaptation and permanent compatibility cannot be promised.
 
-隐藏旧入口只使用 `.dshp-launch`、`.dshp-hero-chip`、`.dshp-tab-chip`、`.dshp-dock` 四个 CSS 选择器。样式由插件加载生命周期直接挂到文档 head，不依赖设置页或 shell.overlay 是否渲染；禁用插件时只清理自身创建的样式节点。没有全局 DOM 扫描、猴子补丁、加载器劫持或对官方安装文件的重写。官方自身的隐藏组件及扫描逻辑仍由官方运行；独立界面不能在不侵入官方实现的情况下去掉它们。
+Legacy entry hiding uses only four CSS selectors: `.dshp-launch`, `.dshp-hero-chip`, `.dshp-tab-chip`, `.dshp-dock`. Styles are attached directly to the document head by the plugin load lifecycle, independent of whether the settings page or shell.overlay renders; disabling the plugin removes only the style node it created. There is no global DOM scanning, monkey patching, loader hijacking or rewriting of official install files. The official implementation's own hiding components and scanning logic still run; an independent UI cannot remove them without intruding into the official implementation.
 
-界面使用独立的 `dshpp-` 类名和 locale 命名空间，防止官方 CSS 更新串样式。切换分类保持未保存草稿；刷新状态不重写草稿。已访问分类保持挂载。
+The UI uses a separate `dshpp-` class prefix and locale namespace to avoid inheriting styles across official CSS updates. Switching tabs preserves unsaved drafts; refreshing status does not rewrite the draft. Visited tabs stay mounted.
 
-## 来源与维护
+## Origin and maintenance
 
-界面部分派生自 YuJunZhiXue/dsh-purge 1.1.71，版权归原作者，MIT 许可证见 LICENSE。独立界面并非官方发布。本地适配仅调整展示与入口，不修改提示词、安全策略、模型行为或后端能力。
+The UI is derived from YuJunZhiXue/dsh-purge 1.1.71; copyright remains with the original author, MIT license in LICENSE. The independent UI is not an official release. Local adaptation changes only presentation and entry points, not prompts, security policy, model behavior or backend capabilities.
 
-当前独立版本：1.1.2。源码位于 src/，client.js 是自动生成的安装产物，禁止手工编辑；index.js 是无副作用的宿主入口，cordis.patch.yml 只注册本插件自身。
+Current independent version: 1.1.2. Source is in src/; client.js is a generated install artifact and must not be edited by hand; index.js is a side-effect-free host entry, and cordis.patch.yml registers only this plugin itself.
 
-## 1.0.1 修复
+## 1.0.1 fixes
 
-- 初次读取完成前禁止编辑，避免慢响应覆盖刚输入的内容。
-- 保存中的新输入保留为未保存草稿，旧保存响应不会覆盖它；重复保存合并为一次请求。
-- 文本保存统一采用超时和 HTTP 状态检查，失败后保留内容并恢复保存按钮。
-- 兼容提示复用状态页数据，刷新时一起更新，避免重复状态请求。
-- 授权状态同步纳入插件生命周期，禁用时清理重试。
-- 增加异步竞态、HTTP 500、超时恢复与模块加载无副作用测试。
+- Disable editing until the initial read completes, preventing a slow response from overwriting newly typed input.
+- Keep new input during saving as an unsaved draft; old save responses cannot overwrite it, and repeated saves are coalesced into one request.
+- Text saves consistently use timeouts and HTTP status checks; on failure the content is kept and the Save button is restored.
+- Compatibility notices reuse status-page data and update with refresh, avoiding duplicate status requests.
+- Authorization sync is part of the plugin lifecycle; retries are cleaned up on disable.
+- Added tests for async races, HTTP 500, timeout recovery and side-effect-free module loading.
 
-本轮不是对上游补丁、演练台或所有第三方依赖的全面安全审计。未来上游 API / 入口选择器变化仍需适配。
+This round is not a comprehensive security audit of upstream patches, the drill console or all third-party dependencies. Future upstream API / entry-selector changes still need adaptation.
 
-## 1.1.0 模块化
+## 1.1.0 modularization
 
-- `src/entry.js`：DSH 注册与生命周期。
-- `src/api/`：请求、超时、HTTP 错误和旧路由兼容。
-- `src/state/`：侧栏状态、授权读取和当前工作区的只读订阅。
-- `src/components/`：设置页、规则、技能、状态和对话框。
-- `src/shared/`：语言、版本判断和公共 React 导出。
-- `src/styles/`：可直接编辑的 CSS。
-- `src/vendor/drill.js`：保留的上游演练台，仅隔离模块；不代表已完成其功能审计。
+- `src/entry.js`: DSH registration and lifecycle.
+- `src/api/`: requests, timeouts, HTTP errors and legacy route compatibility.
+- `src/state/`: sidebar state, authorization reads and read-only subscription to the current workspace.
+- `src/components/`: settings pages, rules, skills, status and dialogs.
+- `src/shared/`: language, version checks and shared React exports.
+- `src/styles/`: directly editable CSS.
+- `src/vendor/drill.js`: retained upstream drill console, only module-isolated; this does not mean its functionality has been audited.
 
-清理独立界面中未启用的旧回退/续写、悬浮窗定位、发送挂件副本及其样式；官方插件原有行为未改变。规则页直接读取当前会话目录，切换会话会刷新，迟到的旧请求不会覆盖新状态。技能接口只在 404/405 时回退到旧路由；500 或格式错误不会重发可能已经执行的写入。
+Removed disabled legacy fallback/continuation, floating-window positioning, send-widget copies and their styles from the independent UI; official plugin behavior is unchanged. The Rules page reads the current session directory directly and refreshes when the session changes; late responses from old requests cannot overwrite newer state. The skills API falls back to the legacy route only on 404/405; a 500 or malformed response does not retry a write that may already have executed.
 
-开发时运行 `npm ci --ignore-scripts --legacy-peer-deps`、`npm run build`、`npm test`。CI 检查源码与提交的构建产物一致，测试不会修改真实配置。源码模块化不等于整个上游已无缺陷，后续按模块逐项验证。
+During development run `npm ci --ignore-scripts --legacy-peer-deps`, `npm run build`, `npm test`. CI checks that source and the committed build output match; tests do not modify real configuration. Modular source code does not mean the upstream is defect-free; verify modules individually afterward.
 
-## 1.1.2 修复
+## 1.1.2 fixes
 
-旧入口的隐藏样式不再依赖 shell.overlay 内的 React style 节点。即使关闭或切换页面导致 overlay 不渲染，旧悬浮按钮和旧面板仍保持隐藏；停止本界面插件后按生命周期恢复。回归覆盖 overlay 完全不渲染、挂载后卸载及插件清理，不改动官方插件文件、提示词或个人设置。
+Legacy-entry hiding styles no longer depend on the React style node inside shell.overlay. Even if the overlay does not render because pages are closed or switched, legacy floating buttons and the legacy panel stay hidden; disabling this UI plugin restores them through the lifecycle. Regression coverage includes a completely unrendered overlay, unmount after mount and plugin cleanup, without changing official plugin files, prompts or personal settings.

@@ -1,12 +1,12 @@
-// NEXT 宿主家族（第三方桌面壳 dsh-desktop-next）的独立回归测试。
+// Standalone regression tests for the NEXT host family (the third-party dsh-desktop-next shell).
 //
-// 覆盖四项验收要求里可自动化的部分：
-//   - 身份：只认包证据；裸 exe / 别的 Electron 应用一律拒绝
-//   - 实例选择：显式选择器优先；指错就报错，绝不回落到别的安装
-//   - 换包：解包旁路 / 残留清理 / 提交与回滚 / 提交失败留 recover.json
-//   - 恢复：补丁写入失败不伪装成功，原文与备份都保持可回滚
+// Automated coverage for four acceptance criteria
+//   - Verify identity from package evidence and reject bare executables and other Electron apps.
+//   - Honor explicit instance selectors and report invalid choices without falling back to another install.
+//   - Stage the archive, clean up leftovers, commit or roll back, and keep recover.json if the commit fails.
+//   - Report patch write failures and preserve the original and backup for rollback.
 //
-// 运行：node --test test/desktop-next-host.test.mjs
+// Run node --test test/desktop-next-host.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -33,9 +33,9 @@ import {
   newestPreservedDir,
 } from "../lib/extract-asar.js";
 
-// realpath 归一化：macOS 的 os.tmpdir() 给的是 /var/folders/...，而实现层
-// （statSync / readdir 回来的路径）是 /private/var/folders/...。不归一化的话
-// 「预期路径 vs 实际路径」的断言会在 mac 上假失败，与实现无关。
+// Normalize paths with realpath. On macOS, os.tmpdir() returns /var/folders/... while
+// the implementation sees /private/var/folders/... via statSync and readdir.
+// Comparing those paths directly would cause false failures on macOS.
 const TMP = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "dsh-purge-next-")));
 const norm = (p) => String(p).split(path.sep).join("/");
 const rm = (p) => fs.rmSync(p, { recursive: true, force: true });
@@ -46,7 +46,7 @@ function write(file, text = "") {
   return file;
 }
 
-/** 造一个 NEXT 安装：resources/app/{package.json,lib/main.js} */
+/** Create a NEXT installation at resources/app/{package.json,lib/main.js} */
 function makeNextInstall(root, { name = NEXT_FAMILY.id, main = "lib/main.js", withMain = true, withAiBase = false } = {}) {
   const resources = path.join(root, "resources");
   const app = path.join(resources, "app");
@@ -62,7 +62,7 @@ function makeNextInstall(root, { name = NEXT_FAMILY.id, main = "lib/main.js", wi
   return { root, resources, app, exe: path.join(root, "DSH NEXT.exe") };
 }
 
-/** 造一个官方 bundled-host 布局：resources/app/dsh/node_modules/@deepseek-ai/dsh-desktop-host */
+/** Create the official bundled-host layout at resources/app/dsh/node_modules/@deepseek-ai/dsh-desktop-host */
 function makeOfficialInstall(root) {
   const resources = path.join(root, "resources");
   const host = path.join(resources, "app", "dsh", "node_modules", "@deepseek-ai", "dsh-desktop-host");
@@ -72,7 +72,7 @@ function makeOfficialInstall(root) {
   return { root, resources, exe: path.join(root, "DSH Desktop.exe") };
 }
 
-test("NEXT 家族：包证据齐全才认，名字不同/入口缺失都拒绝", () => {
+test("NEXT identification requires the correct package name and an existing entry point", () => {
   const good = makeNextInstall(path.join(TMP, "good"));
   const wrongName = makeNextInstall(path.join(TMP, "wrong-name"), { name: "some-other-electron-app" });
   const noMain = makeNextInstall(path.join(TMP, "no-main"), { withMain: false });
@@ -85,14 +85,14 @@ test("NEXT 家族：包证据齐全才认，名字不同/入口缺失都拒绝",
   assert.equal(nextIdentity({ name: "@deepseek-ai/dsh-desktop-host" }), null);
 });
 
-test("官方 bundled-host 身份不受 NEXT 支持影响", () => {
+test("NEXT support preserves official bundled-host identification", () => {
   const official = makeOfficialInstall(path.join(TMP, "official"));
   const found = desktopIdentity(official.resources);
   assert.equal(found.kind, "bundled-host");
   assert.equal(found.package, "@deepseek-ai/dsh-desktop-host");
 });
 
-test("isDesktopExecutable：只认包证据，裸 exe / 别的应用都拒绝", () => {
+test("isDesktopExecutable requires package evidence and rejects bare executables and other apps", () => {
   const next = makeNextInstall(path.join(TMP, "exe-next"));
   const bare = path.join(TMP, "exe-bare");
   write(path.join(bare, "DSH NEXT.exe"));
@@ -104,7 +104,7 @@ test("isDesktopExecutable：只认包证据，裸 exe / 别的应用都拒绝", 
   assert.equal(isDesktopExecutable(other.exe), false);
 });
 
-test("resolveInstance：显式选择器优先，指错就报错不回落", () => {
+test("resolveInstance honors explicit selectors and rejects invalid targets without falling back", () => {
   const next = makeNextInstall(path.join(TMP, "resolve"), { withAiBase: true });
   const aiBase = path.join(next.app, "node_modules", "@deepseek-ai");
 
@@ -119,7 +119,7 @@ test("resolveInstance：显式选择器优先，指错就报错不回落", () =>
   assert.equal(norm(bad.host), norm(decoy.root));
   assert.equal(bad.source, "DSH_BASE");
   assert.notEqual(norm(bad.host), norm(aiBase));
-  assert.match(bad.reason, /不是有效插件根/);
+  assert.match(bad.reason, /not a valid plugin root/);
 
   assert.throws(
     () => resolveInstance({ env: { PURGE_DSH_CLI: path.join(TMP, "nope", "dsh") }, argv: [] }),
@@ -132,14 +132,14 @@ test("resolveInstance：显式选择器优先，指错就报错不回落", () =>
   assert.equal(byEntry.family, "next");
 });
 
-test("diagnosticHost：只有部分 app.asar.unpacked 时返回预期路径，不把半成品当宿主", () => {
+test("diagnosticHost returns the expected host path when only a partial app.asar.unpacked exists", () => {
   const next = makeNextInstall(path.join(TMP, "partial"));
   fs.mkdirSync(path.join(next.resources, "app.asar.unpacked", "node_modules", "@deepseek-ai", "dsh-agent-preset"), { recursive: true });
   const host = diagnosticHost({ resourcesPath: next.resources, electron: "44.7.0", env: {}, argv: [] });
   assert.equal(norm(host), norm(path.join(next.app, "node_modules", "@deepseek-ai")));
 });
 
-test("CLI 修复：NEXT 是 notApplicable，官方失败仍然是失败", () => {
+test("CLI repair returns notApplicable for NEXT and reports failures on official hosts", () => {
   const next = makeNextInstall(path.join(TMP, "cli"));
   const verdict = repairOfficialCliAfterUnpack(next.exe);
   assert.equal(verdict.ok, false);
@@ -156,7 +156,7 @@ test("CLI 修复：NEXT 是 notApplicable，官方失败仍然是失败", () => 
   assert.deepEqual(nextAiBaseCandidates(next.resources).length, 2);
 });
 
-test("换包闸门：只有 notApplicable / 真修好 / 未封包才放行", () => {
+test("archive replacement requires notApplicable, a successful repair or an unpacked host", () => {
   const nextVerdict = { ok: false, notApplicable: true };
   assert.equal(cliRepairBlocksApply({ handoff: {}, sealed: true, cliRepair: nextVerdict }), false);
   assert.equal(cliRepairBlocksApply({ handoff: {}, sealed: true, cliRepair: { ok: true } }), false);
@@ -165,7 +165,7 @@ test("换包闸门：只有 notApplicable / 真修好 / 未封包才放行", () 
   assert.equal(cliRepairBlocksApply({ handoff: {}, sealed: false, cliRepair: null }), false);
 });
 
-/* ---------------- 换包 / 恢复 ---------------- */
+/* ---------------- Archive replacement / recovery ---------------- */
 function buildAsar(target, entries, unpacked = {}) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   const files = {};
@@ -198,7 +198,7 @@ function buildAsar(target, entries, unpacked = {}) {
   for (const [rel, buf] of Object.entries(unpacked)) write(path.join(target + ".unpacked", rel), buf);
 }
 
-test("换包：解包旁路 / 残留清理 / overlay / 提交保留旧目录", () => {
+test("archive replacement stages extraction, cleans up leftovers, applies the overlay and keeps the old directory on commit", () => {
   const root = path.join(TMP, "swap");
   const asar = path.join(root, "app.asar");
   buildAsar(
@@ -224,9 +224,9 @@ test("换包：解包旁路 / 残留清理 / overlay / 提交保留旧目录", (
   assert.match(fs.readFileSync(path.join(committed.prev, "package.json"), "utf8"), /OLD/);
 });
 
-test("换包：提交失败留 recover.json，旧目录不丢，新目录可重试", (t) => {
+test("a failed archive commit keeps recover.json and both directories for retry", (t) => {
   const otherVolume = ["D:/", "E:/"].find((d) => fs.existsSync(d));
-  if (!otherVolume) return t.skip("需要第二个卷来制造 EXDEV");
+  if (!otherVolume) return t.skip("simulating EXDEV requires a second volume");
   const root = path.join(TMP, "commit-fail");
   const dest = path.join(root, "resources", "app");
   write(path.join(dest, "keep.txt"), "original");
@@ -243,7 +243,7 @@ test("换包：提交失败留 recover.json，旧目录不丢，新目录可重�
   rm(nextDir);
 });
 
-test("换包：中断后能从 .dshpurge-prev 还原", () => {
+test("interrupted archive replacement can recover from .dshpurge-prev", () => {
   const app = path.join(TMP, "restore", "app");
   const prev = app + ".dshpurge-prev";
   write(path.join(prev, "package.json"), JSON.stringify({ version: "PREV" }));
@@ -252,7 +252,7 @@ test("换包：中断后能从 .dshpurge-prev 还原", () => {
   assert.match(fs.readFileSync(path.join(app, "package.json"), "utf8"), /PREV/);
 });
 
-test("换包：归档改名保留 app.asar.bak", () => {
+test("renaming the archive preserves app.asar.bak", () => {
   const asar = path.join(TMP, "rename", "app.asar");
   write(asar, "ARCHIVE");
   const moved = renameAsarAside(asar);
@@ -261,8 +261,8 @@ test("换包：归档改名保留 app.asar.bak", () => {
   assert.equal(fs.readFileSync(moved.bak, "utf8"), "ARCHIVE");
 });
 
-/* ---------------- 补丁失败恢复 ---------------- */
-test("补丁：写失败显式报错，原文与备份都可回滚，恢复后能重试", async () => {
+/* ---------------- Recovery from patch failures ---------------- */
+test("failed patch writes report an error, preserve rollback data and allow retry after recovery", async () => {
   const home = path.join(TMP, "home");
   write(path.join(home, "profiles", "desktop", "package.json"), JSON.stringify({ name: "dsh-profile-desktop" }));
   const savedHome = process.env.DSH_HOME;
@@ -289,12 +289,12 @@ test("补丁：写失败显式报错，原文与备份都可回滚，恢复后�
     assert.equal((reverted.errors || []).length, 0);
     assert.equal(fs.readFileSync(target, "utf8"), original);
 
-    // 注入写入失败：把目标文件换成同名目录。
-    // 不用 chmod(0o444) —— POSIX 下 rename 只看目录权限，文件位拦不住替换，
-    // 那样注入实际会返回 applied，属于夹具失效而不是断言太松。
-    // revertAll 回滚后会清掉备份，先重新应用一次把可回滚的原文造出来。
+    // Force a write failure by replacing the target file with a directory of the same name.
+    // On POSIX, rename checks directory permissions, so chmod(0o444) on the file would still allow replacement.
+    // An applied result in that case would indicate a faulty fixture even with a strict assertion.
+    // revertAll removes the backup after rollback. Reapply first to recreate the original for rollback.
     await core.applyPatchesAllHosts([patch1], {});
-    assert.ok(fs.existsSync(target + ".dshpurge.bak"), "失败注入前必须已有可回滚的备份");
+    assert.ok(fs.existsSync(target + ".dshpurge.bak"), "a usable backup must exist before forcing a failure");
     fs.rmSync(target);
     fs.mkdirSync(target);
     let failed = null;
@@ -305,10 +305,10 @@ test("补丁：写失败显式报错，原文与备份都可回滚，恢复后�
       failed = { status: "throw:" + (error.code || error.message) };
     }
     assert.notEqual(failed.status, "applied");
-    assert.equal(fs.statSync(target).isDirectory(), true, "写失败不得改动目标现状");
-    assert.equal(fs.readFileSync(target + ".dshpurge.bak", "utf8"), original, "备份必须是可回滚的原文");
+    assert.equal(fs.statSync(target).isDirectory(), true, "a failed write must leave the target unchanged");
+    assert.equal(fs.readFileSync(target + ".dshpurge.bak", "utf8"), original, "the backup must contain the original text for rollback");
 
-    // 恢复成未应用状态，重试必须真的写进去（而不是 already）
+    // Restore the unpatched state. The retry must write the patch and cannot return already.
     fs.rmdirSync(target);
     fs.writeFileSync(target, original);
     const retried = await core.applyPatchesAllHosts([patch1], {});
@@ -319,7 +319,7 @@ test("补丁：写失败显式报错，原文与备份都可回滚，恢复后�
   }
 });
 
-test("有效 DSH_BASE 不会收到重复设置目录的建议", () => {
+test("a valid DSH_BASE does not prompt the user to set the directory again", () => {
   const base = path.join(TMP, "validated-base", "@deepseek-ai");
   fs.mkdirSync(path.join(base, "dsh-agent-instructions", "lib"), { recursive: true });
   const before = { DSH_BASE: process.env.DSH_BASE, DSH_SURFACE: process.env.DSH_SURFACE };
@@ -327,7 +327,7 @@ test("有效 DSH_BASE 不会收到重复设置目录的建议", () => {
     process.env.DSH_BASE = base;
     process.env.DSH_SURFACE = "web";
     const message = core.missingAiBaseMessage();
-    assert.match(message, /已通过校验/);
+    assert.match(message, /passed validation/);
     assert.match(message, /web/);
     assert.doesNotMatch(message, /set DSH_BASE/);
   } finally {
@@ -339,12 +339,12 @@ test("有效 DSH_BASE 不会收到重复设置目录的建议", () => {
 });
 
 // ---------------------------------------------------------------------------
-// 回归：真实 NEXT 归档里同时带 @deepseek-ai/dsh（内核）。
-// 上面的 makeNextInstall 默认不写这个包，所以 identity() 撞不到 bundled-cli 分支，
-// 套件一直是绿的——这就是缺陷能长期存在的原因。
+// Real NEXT archives also include the core package, @deepseek-ai/dsh.
+// By default makeNextInstall omits that package, so identity() never reached the bundled-cli branch.
+// That gap in coverage let the bug go undetected for a long time.
 // ---------------------------------------------------------------------------
 
-/** 往已有安装里补内核包：node_modules/@deepseek-ai/dsh（bin 指向真实文件） */
+/** Add the core package at node_modules/@deepseek-ai/dsh and point bin at a real file. */
 function withKernelPackage(install) {
   const dshRoot = path.join(install.app, "node_modules", "@deepseek-ai", "dsh");
   write(path.join(dshRoot, "package.json"), JSON.stringify({
@@ -356,14 +356,14 @@ function withKernelPackage(install) {
   return install;
 }
 
-test("NEXT：归档同时带内核包时仍判 next，不被 bundled-cli 抢占", () => {
+test("NEXT archives containing the core package still resolve to next even when bundled-cli also matches", () => {
   const inst = withKernelPackage(makeNextInstall(path.join(TMP, "next-kernel")));
-  // 修复前必然失败：bundled-cli 分支先命中，kind 变成 "bundled-cli"。
+  // Before the fix, the bundled-cli branch matched first and set kind to "bundled-cli".
   assert.equal(desktopIdentity(inst.resources).kind, "next");
 });
 
-test("官方 bundled-host：归档同时带内核包时仍判 bundled-host", () => {
-  // Review 要求覆盖「同样内含 CLI 的官方壳」：NEXT 判定提前后，不能把官方壳抢走。
+test("official bundled-host archives containing the core package still resolve to bundled-host", () => {
+  // The review requested a check that testing for NEXT earlier still recognizes an official shell with a bundled CLI.
   const inst = makeOfficialInstall(path.join(TMP, "official-kernel"));
   withKernelPackage({ app: path.join(inst.resources, "app") });
   const found = desktopIdentity(inst.resources);
@@ -371,24 +371,24 @@ test("官方 bundled-host：归档同时带内核包时仍判 bundled-host", () 
   assert.equal(found.package, "@deepseek-ai/dsh-desktop-host");
 });
 
-test("未知壳：带内核包但身份不在已知家族里，仍判 bundled-cli", () => {
-  // Review 要求覆盖「未知壳」：ordering 改动只让 NEXT 提前，其他壳的结论必须不变。
+test("an unknown shell containing the core package still resolves to bundled-cli", () => {
+  // The review requested an unknown shell case. Only NEXT moves earlier in the checks, leaving other results unchanged.
   const inst = makeNextInstall(path.join(TMP, "unknown-shell"), { name: "some-other-electron-app" });
   withKernelPackage(inst);
   assert.equal(desktopIdentity(inst.resources).kind, "bundled-cli");
 });
 
-test("未知壳：既无已知身份也无内核包时仍返回 null", () => {
+test("an unknown shell without the core package still returns null", () => {
   const inst = makeNextInstall(path.join(TMP, "unknown-bare"), { name: "some-other-electron-app" });
   assert.equal(desktopIdentity(inst.resources), null);
 });
 
-test("NEXT：内核包在场时 CLI 闸门不得阻断换包", () => {
+test("the CLI check allows archive replacement on NEXT even with the core package present", () => {
   const inst = withKernelPackage(makeNextInstall(path.join(TMP, "next-gate")));
   const verdict = repairOfficialCliAfterUnpack(inst.exe);
-  assert.equal(verdict.notApplicable, true, "NEXT 没有官方 runtime/cli shim，应报 notApplicable");
+  assert.equal(verdict.notApplicable, true, "NEXT lacks the official runtime/cli shim and must report notApplicable");
   assert.equal(verdict.reason, "next_family_has_no_runtime_cli");
-  // 密封包 + handoff 时 notApplicable 必须放行；修复前拿到 not_official 会返回 true。
+  // A sealed archive with a handoff must pass on notApplicable. Before the fix, not_official made the check return true.
   assert.equal(
     cliRepairBlocksApply({
       handoff: { exe: inst.exe, asar: path.join(inst.resources, "app.asar"), swapAsar: true },
@@ -399,23 +399,23 @@ test("NEXT：内核包在场时 CLI 闸门不得阻断换包", () => {
   );
 });
 
-test("家族探针目录与补丁写入目录必须是同一处", () => {
-  // Review 要求：目标实例需与当前 resources 目录一致。
-  // probe 可以回退到 process.resourcesPath，但官方路径写补丁时不能沿用它。
+test("the host family probe and patch writes must target the same directory", () => {
+  // The review requires the selected instance to match the current resources directory.
+  // The probe may fall back to process.resourcesPath, but writes to official paths must stay on the selected instance.
   const inst = withKernelPackage(makeNextInstall(path.join(TMP, "probe-same")));
   const before = process.resourcesPath;
   try {
-    // 把 process.resourcesPath 指向一个完全不相干的目录：
-    // 若实现把 probe 目录泄漏进写入路径，这里就会改错地方。
+    // Point process.resourcesPath at an unrelated directory.
+    // Reusing the probe directory for writes would change the wrong installation.
     Object.defineProperty(process, "resourcesPath", {
       value: path.join(TMP, "decoy-resources"),
       configurable: true,
     });
     const verdict = repairOfficialCliAfterUnpack(inst.exe);
-    // NEXT 家族走 notApplicable，不会写任何 shim；结论必须来自 inst 自己。
+    // NEXT returns notApplicable and writes no shim. That decision must come from inst itself.
     assert.equal(verdict.notApplicable, true);
     assert.equal(verdict.reason, "next_family_has_no_runtime_cli");
-    // 且诱饵目录不能被创建或写入。
+    // The decoy directory must never be created or written to.
     assert.equal(fs.existsSync(path.join(TMP, "decoy-resources")), false);
   } finally {
     Object.defineProperty(process, "resourcesPath", { value: before, configurable: true });

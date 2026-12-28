@@ -71,23 +71,23 @@ export const name='purge-acceptance'; export function apply(ctx){
     assert.equal(await page.evaluate(async()=> (await fetch('/dsh-purge/status')).status),200);
     console.log('PASS: real host anonymous 401, authenticated owner 200');
   } else {
-  const next=page.getByRole('button',{name:/^(继续|continue)$/i});
+  const next=page.getByRole('button',{name:/^continue$/i});
   await next.click({timeout:3000}).catch(()=>{});
-  await page.getByRole('dialog').getByRole('button',{name:/^(关闭|close)$/i}).click({timeout:3000}).catch(()=>{});
+  await page.getByRole('dialog').getByRole('button',{name:/^close$/i}).click({timeout:3000}).catch(()=>{});
   // A cold host deliberately disables the composer until a workspace/session is selected.
   const workspace = page.getByRole('treeitem', {name:'menu-acceptance-workspace', exact:true});
   await workspace.waitFor({timeout:30000});
   await workspace.hover();
-  await page.getByRole('button',{name:/在“menu-acceptance-workspace”中新建会话|new session in menu-acceptance-workspace/i}).click();
-  await page.getByRole('button',{name:/选择工作区|choose workspace/i}).filter({hasText:'menu-acceptance-workspace'}).waitFor();
-  const add=page.getByRole('button',{name:/添加文件或调用指令|add files or (run|invoke) commands/i});
+  await page.getByRole('button',{name:/new session in menu-acceptance-workspace/i}).click();
+  await page.getByRole('button',{name:/choose workspace/i}).filter({hasText:'menu-acceptance-workspace'}).waitFor();
+  const add=page.getByRole('button',{name:/add files or (run|invoke) commands/i});
   await page.locator('[data-conversation-session]:not([data-conversation-session=""])').waitFor();
   await add.click();
   const menu=page.getByRole('listbox');
   await menu.getByText('rewind',{exact:true}).waitFor();
   assert.equal(await menu.getByText('purge-rewind',{exact:true}).count(),0);
   const chooser=page.waitForEvent('filechooser');
-  await menu.getByText(/^(文件|file)$/i).first().click();
+  await menu.getByText(/^file$/i).first().click();
   await chooser;
   await page.keyboard.press('Escape');
   await page.locator('[contenteditable=true],textarea').first().click();await page.keyboard.type('/');

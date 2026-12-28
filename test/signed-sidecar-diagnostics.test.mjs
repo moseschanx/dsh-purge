@@ -44,7 +44,7 @@ function fixture(t, count = 1) {
   return { root, asar, source, staged, headerSha: sha(json), verify: () => verifyStagedAsar(asar, stage) };
 }
 
-test("未收录指纹：按暂存目录汇总异常，保留原错误且不暴露本地路径", (t) => {
+test("unlisted fingerprint: summarize anomalies by staging directory, keep the original error and never expose local paths", (t) => {
   const { root, asar, staged, source, headerSha, verify } = fixture(t, 5);
   fs.writeFileSync(source(0), original);
   fs.unlinkSync(staged(1));
@@ -56,9 +56,9 @@ test("未收录指纹：按暂存目录汇总异常，保留原错误且不暴�
   fs.renameSync(linked, outside);
   fs.symlinkSync(outside, linked, process.platform === "win32" ? "junction" : "dir");
   assert.throws(verify, ({ message }) => {
-    assert.match(message, /解包不完整，取消换包：app\.asar\.unpacked\/native0\/mod\.node.*unexpected entry size/);
+    assert.match(message, /unpack incomplete, cancelling swap: app\.asar\.unpacked\/native0\/mod\.node.*unexpected entry size/);
     assert.ok(message.includes(`header SHA256=${headerSha}`));
-    assert.ok(message.includes(`${rel(0)} (header ${original.length} B / 暂存 ${signed.length} B)`));
+    assert.ok(message.includes(`${rel(0)} (header ${original.length} B / staged ${signed.length} B)`));
     for (const [i, reason] of ["missing", "not-a-file", "hash", "unreadable-or-linked"].entries()) {
       assert.ok(message.includes(`${rel(i + 1)} (${reason})`), message);
     }
@@ -69,17 +69,17 @@ test("未收录指纹：按暂存目录汇总异常，保留原错误且不暴�
   assert.deepEqual(scanStaleUnpacked(asar).stale.map((s) => s.rel), [1, 2, 3, 4].map(rel));
 });
 
-test("诊断只显示前八项，工具仍能读取完整清单", (t) => {
+test("diagnostics show only the first eight items; the tool can still read the full inventory", (t) => {
   const { asar, verify } = fixture(t, 10);
   assert.throws(verify, ({ message }) => {
-    assert.match(message, /另有 2 项/);
+    assert.match(message, /2 more entries/);
     for (let i = 0; i < 10; i++) assert.equal(message.includes(rel(i)), i < 8);
     return true;
   });
   assert.equal(scanStaleUnpacked(asar).stale.length, 10);
 });
 
-test("已收录指纹仍只接受固定摘要，未登记路径仍校验长度", (t) => {
+test("recorded fingerprints still only accept the fixed digest; unregistered paths are still length-checked", (t) => {
   const { headerSha, staged, verify } = fixture(t, 2);
   signedSidecars.set(headerSha, new Map([[rel(0), sha(signed)]]));
   t.after(() => signedSidecars.delete(headerSha));
@@ -90,7 +90,7 @@ test("已收录指纹仍只接受固定摘要，未登记路径仍校验长度",
   assert.throws(verify, /SHA256 mismatch/);
 });
 
-test("未收录指纹仍接受一致内容，等长替换仍报摘要错误", (t) => {
+test("unrecorded fingerprints still accept matching content; same-length replacements still report a digest error", (t) => {
   const { staged, verify } = fixture(t);
   fs.writeFileSync(staged(0), original);
   verify();
@@ -110,20 +110,20 @@ function rejected(result, reason) {
   assert.match(result.stderr, reason);
 }
 
-test("生成工具要求完整 ASAR 摘要，仅凭该摘要不能生成登记代码", (t) => {
+test("the generator requires the full ASAR digest; that digest alone cannot generate registration code", (t) => {
   const { asar, headerSha } = fixture(t);
   rejected(run(asar, "--json"), /--source-sha256/);
   rejected(run(asar, "--source-sha256", headerSha, "--json"), /sha256/i);
   rejected(run(asar, "--source-sha256", sha(fs.readFileSync(asar))), /--accept-signer/);
 });
 
-test("指定发布者也不能为未签名的夹具输出登记代码", (t) => {
+test("even an explicit publisher cannot emit registration code for an unsigned fixture", (t) => {
   const { asar } = fixture(t);
   const result = run(asar, "--source-sha256", sha(fs.readFileSync(asar)), "--accept-signer", "Fixture");
-  rejected(result, process.platform === "win32" ? /mod\.node.*验签失败/ : /\.app|不支持/);
+  rejected(result, process.platform === "win32" ? /mod\.node.*signature verification failed/ : /\.app|not supported/);
 });
 
-test("未验签的 JSON 只提供候选值，没有差异时也返回 JSON", (t) => {
+test("an unverified JSON only offers candidate values, and still returns JSON when there is no diff", (t) => {
   const { asar, headerSha, source } = fixture(t);
   const args = ["--source-sha256", sha(fs.readFileSync(asar)), "--json"];
   for (const [bytes, expected] of [[signed, { [rel(0)]: sha(signed) }], [original, {}]]) {
@@ -137,7 +137,7 @@ test("未验签的 JSON 只提供候选值，没有差异时也返回 JSON", (t)
   }
 });
 
-test("生成工具遇到等长替换、缺失、类型错误或链接祖先时不输出部分结果", (t) => {
+test("the generator emits no partial result on same-length replacement, missing entries, type errors, or symlink ancestors", (t) => {
   const { asar, source, staged } = fixture(t, 2);
   const args = ["--source-sha256", sha(fs.readFileSync(asar)), "--json"];
   fs.writeFileSync(source(1), "ABD");

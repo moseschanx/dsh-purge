@@ -223,7 +223,9 @@ async function requestJson(p, init, timeout = apiTimeoutMs(p, init)) {
     const msg = String(e && e.message || e || "");
     if (!e?.status && /failed to fetch|networkerror|load failed/i.test(msg)) {
       throw Object.assign(
-        new Error("\u8FDE\u4E0D\u4E0A\u63A5\u53E3\uFF0C\u8BF7\u786E\u8BA4 dsh \u8FD8\u5728\u8DD1\u540E Ctrl+F5"),
+        new Error(
+          "Cannot reach the API. Check that DSH is running, then press Ctrl+F5"
+        ),
         { disconnected: true }
       );
     }
@@ -331,16 +333,1643 @@ var h = import_react.default.createElement;
 var { useState, useEffect, useCallback, useRef, Component } = import_react.default;
 
 // src/styles/base.css
-var base_default = '.dshpp-root {\n  --dshpp-display:\n    "Songti SC", "Noto Serif SC", "Iowan Old Style", Palatino,\n    "Palatino Linotype", Georgia, serif;\n  --dshpp-sans:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC", system-ui,\n    sans-serif;\n  --dshpp-mono: "Cascadia Mono", "Sarasa Mono SC", ui-monospace, monospace;\n  --dshpp-ease: cubic-bezier(0.16, 1, 0.3, 1);\n  max-width: 920px;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 16px;\n  border-radius: 12px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  font-family: var(--dshpp-sans);\n}\n.dshpp-root {\n  --dshpp-bg: transparent;\n  --dshpp-paper: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #f6f4ef) 74%,\n    transparent\n  );\n  --dshpp-ink: var(--dsw-alias-label-primary, #1a1916);\n  --dshpp-mute: color-mix(\n    in srgb,\n    var(--dsw-alias-label-primary, #1a1916) 74%,\n    var(--dsw-alias-label-secondary, #5c564c)\n  );\n  --dshpp-line: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c8c2b6) 78%,\n    transparent\n  );\n  --dshpp-fill: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 14%,\n    transparent\n  );\n  --dshpp-accent: var(--dsw-alias-brand-primary, #3f6b52);\n  --dshpp-accent-soft: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 18%,\n    transparent\n  );\n  --dshpp-ok: #1f7a45;\n  --dshpp-warn: #8a5a12;\n  --dshpp-bad: #9a3434;\n}\n.dshpp-root[data-theme="white"] {\n  color-scheme: light;\n}\n.dshpp-root[data-theme="dusk"] {\n  color-scheme: dark;\n  --dshpp-ok: #8fd0a8;\n  --dshpp-warn: #e4c48a;\n  --dshpp-bad: #f0b4b4;\n}\n.dshpp-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-switch {\n  display: inline-flex;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 999px;\n  overflow: hidden;\n  background: var(--dshpp-paper);\n}\n.dshpp-switch button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: 12px/1 var(--dshpp-sans);\n  padding: 6px 14px;\n  cursor: pointer;\n}\n.dshpp-switch button.is-on {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n}\n.dshpp-switch button:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-panel {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n  border-radius: 10px;\n  padding: 18px 18px 16px;\n}\n.dshpp-kicker {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n  margin: 0 0 4px;\n}\n.dshpp-title {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.02em;\n  line-height: 1.3;\n  margin: 0;\n  color: var(--dshpp-ink);\n}\n.dshpp-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 14px;\n  flex-wrap: wrap;\n}\n.dshpp-sub {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin: 20px 0 10px;\n}\n.dshpp-sub h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n}\n.dshpp-metrics {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n  margin-bottom: 14px;\n}\n.dshpp-metric {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 68px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  border-radius: 8px;\n}\n.dshpp-metric b {\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n  line-height: 1.2;\n}\n.dshpp-metric span {\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-bar {\n  height: 3px;\n  border-radius: 99px;\n  background: var(--dshpp-line);\n  overflow: hidden;\n  margin: 8px 0 14px;\n}\n.dshpp-bar > i {\n  display: block;\n  height: 100%;\n  background: var(--dshpp-accent);\n  width: 0;\n  transition: width 0.4s var(--dshpp-ease);\n}\n.dshpp-group {\n  border: 1px solid var(--dshpp-line);\n  margin: 0 0 8px;\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n  overflow: hidden;\n}\n.dshpp-group-h {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 9px 12px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  text-align: left;\n}\n.dshpp-group-h:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-group-h:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-group-h strong {\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n}\n.dshpp-group-h em {\n  font-style: normal;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 1;\n}\n.dshpp-count {\n  font-family: var(--dshpp-mono);\n  font-size: 12px;\n  color: var(--dshpp-mute);\n}\n.dshpp-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 12.5px;\n}\n.dshpp-table th {\n  text-align: left;\n  font-weight: 500;\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  color: var(--dshpp-mute);\n  padding: 7px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-table td {\n  padding: 8px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  vertical-align: middle;\n}\n.dshpp-table tr:last-child td {\n  border-bottom: 0;\n}\n.dshpp-table tr.is-on td {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-id {\n  font-family: var(--dshpp-mono);\n  opacity: 0.75;\n  width: 42px;\n}\n.dshpp-actions {\n  text-align: right;\n  white-space: nowrap;\n}\n.dshpp-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-row + .dshpp-row {\n  margin-top: 10px;\n}\n.dshpp-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  padding: 2px 8px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  line-height: 1.6;\n  background: var(--dshpp-bg);\n}\n.dshpp-pill::before {\n  content: "";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.dshpp-pill.is-ok {\n  color: var(--dshpp-ok);\n  border-color: color-mix(in srgb, var(--dshpp-ok) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-wait {\n  color: var(--dshpp-warn);\n  border-color: color-mix(in srgb, var(--dshpp-warn) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-miss {\n  color: var(--dshpp-mute);\n}\n.dshpp-pill.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-btn {\n  appearance: none;\n  font-family: var(--dshpp-sans);\n  font-size: 13px;\n  font-weight: 500;\n  min-height: 34px;\n  padding: 0 14px;\n  border-radius: 8px;\n  border: 1px solid transparent;\n  cursor: pointer;\n  transition:\n    background 0.15s var(--dshpp-ease),\n    opacity 0.15s var(--dshpp-ease);\n}\n.dshpp-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n.dshpp-btn:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 2px;\n}\n.dshpp-btn-primary {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n  border-color: color-mix(in srgb, var(--dshpp-accent) 35%, var(--dshpp-line));\n}\n.dshpp-btn-primary:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dshpp-accent) 22%, var(--dshpp-bg));\n}\n.dshpp-btn-ghost {\n  background: transparent;\n  color: var(--dshpp-ink);\n  border-color: var(--dshpp-line);\n}\n.dshpp-btn-danger {\n  background: transparent;\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, var(--dshpp-line));\n}\n.dshpp-btn-solid-danger {\n  background: color-mix(in srgb, var(--dshpp-bad) 16%, var(--dshpp-bg));\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 30%, var(--dshpp-line));\n}\n.dshpp-btn-tiny {\n  min-height: 28px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-field,\n.dshpp-area {\n  width: 100%;\n  box-sizing: border-box;\n  font: 13px/1.55 var(--dshpp-mono);\n  padding: 8px 10px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n}\n.dshpp-field {\n  width: auto;\n  min-width: 140px;\n}\n.dshpp-cr-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  margin: 8px 0 0;\n  font-size: 13px;\n}\n.dshpp-cr-row label {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dshpp-ink);\n}\n.dshpp-cr-num {\n  width: 64px;\n  min-width: 64px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-cr-text {\n  width: 120px;\n  min-width: 88px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-ver {\n  width: 100%;\n  min-width: 0;\n  max-width: none;\n  height: 32px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-rel {\n  margin: 0 0 14px;\n}\n.dshpp-now {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin: 0 0 4px;\n}\n.dshpp-now-label {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n}\n.dshpp-now-ver {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.01em;\n}\n.dshpp-now-mark {\n  display: inline-flex;\n  align-items: center;\n  margin-left: 6px;\n  padding: 1px 7px;\n  border-radius: 99px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  font-style: normal;\n  font-weight: 500;\n  line-height: 1.5;\n  color: var(--dshpp-ok);\n  border: 1px solid color-mix(in srgb, var(--dshpp-ok) 38%, var(--dshpp-line));\n  background: color-mix(in srgb, var(--dshpp-ok) 14%, var(--dshpp-bg));\n}\n.dshpp-editions {\n  display: flex;\n  flex-direction: column;\n  margin: 10px 0 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-edition {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-edition-name {\n  display: inline-flex;\n  align-items: center;\n  gap: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n.dshpp-edition.is-on .dshpp-edition-name {\n  color: var(--dshpp-ink);\n}\n.dshpp-edition:not(.is-on) .dshpp-edition-name {\n  color: var(--dshpp-mute);\n}\n.dshpp-edition .dshpp-btn {\n  min-width: 118px;\n}\n.dshpp-rel .dshpp-notice {\n  display: block;\n  margin-top: 8px;\n  min-height: 16px;\n}\n@media (max-width: 560px) {\n  .dshpp-edition {\n    grid-template-columns: 1fr auto;\n    grid-template-areas: "name btn" "sel sel";\n  }\n  .dshpp-edition-name {\n    grid-area: name;\n  }\n  .dshpp-edition .dshpp-ver {\n    grid-area: sel;\n  }\n  .dshpp-edition .dshpp-btn {\n    grid-area: btn;\n  }\n}\n.dshpp-area {\n  min-height: 220px;\n  resize: vertical;\n}\n.dshpp-field:focus,\n.dshpp-area:focus {\n  outline: none;\n  border-color: var(--dshpp-accent);\n  box-shadow: 0 0 0 3px var(--dshpp-accent-soft);\n}\n.dshpp-field:disabled,\n.dshpp-area:disabled {\n  opacity: 0.5;\n}\n.dshpp-ask {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin-top: 10px;\n  padding: 10px 12px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  font-size: 13px;\n}\n.dshpp-modal-bg {\n  position: fixed;\n  inset: 0;\n  z-index: 80;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  background: color-mix(in srgb, var(--dshpp-ink) 28%, transparent);\n}\n.dshpp-modal {\n  width: min(420px, 100%);\n  background: var(--dshpp-paper);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 20px 20px 16px;\n  box-shadow: 0 16px 40px color-mix(in srgb, var(--dshpp-ink) 18%, transparent);\n}\n.dshpp-modal h4 {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n}\n.dshpp-modal p {\n  margin: 0 0 16px;\n  font-size: 13.5px;\n  line-height: 1.55;\n}\n.dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-restart-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 12000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: rgba(0, 0, 0, 0.62);\n  font-family:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC",\n    "Microsoft YaHei UI", system-ui, sans-serif;\n}\n.dshpp-restart-card {\n  width: min(420px, 100%);\n  box-sizing: border-box;\n  padding: 22px 22px 18px;\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1, #fffcf7);\n  color: var(--dsw-alias-label-primary, #16140f);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);\n}\n.dshpp-restart-card h4 {\n  margin: 0 0 10px;\n  font-family: inherit;\n  font-size: 20px;\n  font-weight: 650;\n  line-height: 1.35;\n  color: inherit;\n}\n.dshpp-restart-card p {\n  margin: 0 0 18px;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 1.65;\n  color: inherit;\n}\n.dshpp-restart-card .dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 10px;\n}\n.dshpp-restart-card .dshpp-btn {\n  min-height: 38px;\n  padding: 0 16px;\n  font-size: 15px;\n  font-weight: 650;\n  color: var(--dsw-alias-label-primary, #16140f);\n  background: var(--dsw-alias-bg-layer-2, #fff);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n}\n.dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-card .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #2f6b4f;\n  border-color: #2f6b4f;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card {\n  background: #1c1e24;\n  color: #f4f1ea;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn {\n  color: #f4f1ea;\n  background: #2a2d34;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn-primary,\nbody[data-ds-dark-theme]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled),\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-mask[data-theme="dusk"]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #3d8f68;\n  border-color: #3d8f68;\n}\n.dshpp-notice {\n  font-size: 12.5px;\n  line-height: 1.4;\n}\n.dshpp-notice.is-ok {\n  color: var(--dshpp-ok);\n}\n.dshpp-notice.is-bad {\n  color: var(--dshpp-bad);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.dshpp-skel {\n  height: 12px;\n  border-radius: 6px;\n  background: linear-gradient(\n    90deg,\n    var(--dshpp-fill),\n    var(--dshpp-line),\n    var(--dshpp-fill)\n  );\n  background-size: 200% 100%;\n  animation: dshpp-pulse 1.2s ease-in-out infinite;\n}\n.dshpp-active {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 10px 12px;\n  margin-bottom: 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n}\n.dshpp-active b {\n  font-family: var(--dshpp-display);\n  font-weight: 500;\n}\n.dshpp-empty {\n  padding: 28px 12px;\n  font-size: 13px;\n  color: var(--dshpp-mute);\n  text-align: center;\n}\n.dshpp-split {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.dshpp-rulelist {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-rulebody {\n  max-height: 240px;\n  overflow: auto;\n}\n.dshpp-ruleitem {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  padding: 10px 12px;\n  border: 0;\n  border-bottom: 1px solid var(--dshpp-line);\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dshpp-ruleitem:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-ruleitem.is-edit {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-rule-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-rule-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  line-height: 1.35;\n}\n.dshpp-rule-meta {\n  display: block;\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-rule-ops {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  gap: 6px;\n  flex-shrink: 0;\n}\n.dshpp-create {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 12px;\n  border-top: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n}\n.dshpp-create-row {\n  display: flex;\n  gap: 6px;\n  align-items: center;\n}\n.dshpp-create .dshpp-field {\n  flex: 1;\n  min-width: 0;\n  width: auto;\n}\n.dshpp-editor {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-width: 0;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 320px;\n}\n.dshpp-editor .dshpp-area {\n  flex: 1;\n  min-height: 240px;\n}\n.dshpp-editor-empty {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: var(--dshpp-mute);\n  font-size: 13px;\n  min-height: 160px;\n}\n.dshpp-block {\n  padding: 14px 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-block-head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0 0 8px;\n}\n.dshpp-block-head h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n  flex: 1;\n  color: var(--dshpp-ink);\n}\n.dshpp-block-hint {\n  margin: 8px 0 0;\n  font-size: 12px;\n  line-height: 1.55;\n  color: var(--dshpp-mute);\n}\n.dshpp-policy-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.dshpp-policy-row > label {\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 0 0 auto;\n}\n.dshpp-cwd-path {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n  line-height: 1.5;\n}\n.dshpp-cwd-list {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-cwd-item {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  cursor: pointer;\n  margin: 0;\n}\n.dshpp-cwd-item:last-child {\n  border-bottom: 0;\n}\n.dshpp-cwd-item:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-cwd-item.is-on {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-cwd-item input {\n  margin: 3px 0 0;\n  flex: 0 0 auto;\n}\n.dshpp-cwd-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-cwd-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  font-family: var(--dshpp-display);\n  font-size: 13.5px;\n  line-height: 1.35;\n  color: var(--dshpp-ink);\n}\n.dshpp-cwd-badge {\n  font-family: var(--dshpp-mono);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  padding: 1px 7px;\n  border-radius: 99px;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n  line-height: 1.6;\n}\n.dshpp-cwd-size {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-cwd-sub {\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n}\n.dshpp-cwd-prev {\n  margin-top: 4px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n  max-height: 34px;\n  overflow: hidden;\n}\n@keyframes dshpp-pulse {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 640px) {\n  .dshpp-metrics {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-ruleitem {\n    flex-wrap: wrap;\n  }\n  .dshpp-rule-ops {\n    width: 100%;\n    justify-content: flex-end;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dshpp-btn,\n  .dshpp-bar > i {\n    transition: none;\n  }\n  .dshpp-skel {\n    animation: none;\n  }\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-modal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fffcf7) 92%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-legal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-2, #f3f0e8) 90%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-warn {\n  background: color-mix(in srgb, #f5e6c8 88%, transparent);\n  color: #6b4a10;\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button {\n  border-color: var(--dsw-alias-border-l1, #c9c3b6);\n  color: var(--dsw-alias-label-primary, #1a1916);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fff) 88%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {\n  background: var(--dsw-alias-brand-primary, #3f6b52);\n  border-color: var(--dsw-alias-brand-primary, #3f6b52);\n  color: #fff;\n}\n.dshpp-env-dialog {\n  position: fixed;\n  inset: 0;\n  width: min(480px, calc(100% - 32px));\n  max-height: calc(100% - 32px);\n  margin: auto;\n  border: 0;\n  padding: 0;\n  border-radius: 12px;\n  background: transparent;\n}\n.dshpp-env-dialog::backdrop {\n  background: rgba(0, 0, 0, 0.55);\n}\n.dshpp-env-dialog .dshpp-auth-modal {\n  box-sizing: border-box;\n  width: 100%;\n  overflow: auto;\n}\n.dshpp-auth-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 10100;\n  background: rgba(0, 0, 0, 0.62);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  pointer-events: auto;\n}\n.dshpp-auth-modal {\n  width: min(680px, 100%);\n  max-height: min(88vh, 820px);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 16px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1, #1a1a1a);\n  color: var(--dsw-alias-label-primary, #eee);\n}\n.dshpp-auth-modal h2 {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n}\n.dshpp-auth-warn {\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: #3a2e18;\n  color: #f0d48a;\n  font-size: 13px;\n}\n.dshpp-auth-legal {\n  overflow: auto;\n  height: 300px;\n  margin: 0;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 8px;\n  background: #121212;\n  font-size: 13px;\n  line-height: 1.55;\n}\n.dshpp-auth-legal h3 {\n  margin: 14px 0 4px;\n  font-size: 13px;\n}\n.dshpp-auth-legal h3:first-child {\n  margin-top: 0;\n}\n.dshpp-auth-legal p {\n  margin: 0 0 8px;\n}\n.dshpp-auth-checks {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 13px;\n}\n.dshpp-auth-checks label {\n  display: flex;\n  gap: 8px;\n  align-items: flex-start;\n}\n.dshpp-auth-checks label.locked {\n  opacity: 0.45;\n}\n.dshpp-auth-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-auth-ops button {\n  appearance: none;\n  border: 1px solid var(--dsw-alias-border-l1, #444);\n  background: transparent;\n  color: inherit;\n  border-radius: 8px;\n  padding: 6px 12px;\n  cursor: pointer;\n  font: inherit;\n}\n.dshpp-auth-ops button.primary {\n  background: #2a4033;\n  border-color: #8fbf9a;\n}\n.dshpp-auth-ops button:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n.dshpp-icon-btn {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 10px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 45%, transparent);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 13px/1 inherit;\n  white-space: nowrap;\n  flex: 0 0 auto;\n}\n.dshpp-icon-btn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-icon-btn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 16%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n.dshpp-hbtn {\n  appearance: none;\n  display: inline-flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 6px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 55%, transparent);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 12px/1 inherit;\n  padding: 5px 10px;\n  border-radius: 8px;\n  white-space: nowrap;\n}\n.dshpp-hbtn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-hbtn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 18%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 32%, transparent);\n}\n.dshpp-live-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  flex: none;\n  background: var(--dsw-alias-brand-primary, #6dbf8c);\n  box-shadow: 0 0 0 3px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n/* \u73BB\u7483\u8DDF\u968F\u5BBF\u4E3B\u989C\u8272\u3002\u5B57\u91CD\u548C\u5E95\u7684\u4E0D\u900F\u660E\u5EA6\u5206\u5F00\uFF1A\u58F3\u900F\uFF0C\u5B57\u5750\u5728\u66F4\u5B9E\u7684\u4E00\u5C42\u4E0A\u3002 */\n\n/* Keep the historical IDs addressable by sessions. Collapse a healthy alias\n   in Settings only while a usable canonical child is in the same roster. */\nul:has(\n    > li[data-agent-preset-id^="unrestricted-child-"]\n      > button[aria-disabled="false"]\n      [title$=" \xB7 \u5B50\u4EFB\u52A1"]\n  )\n  > li[data-agent-preset-id^="unrestricted-child-"]:has(\n    > button[aria-disabled="false"][aria-pressed="false"]\n      [title*=" \xB7 \u5B50\u4EFB\u52A1\uFF08\u5386\u53F2\u517C\u5BB9 \xB7 "][title$="\uFF09"]\n  ) {\n  display: none;\n}\n\nbutton[data-purge-collapsed-alias] {\n  display: none !important;\n}\n';
+var base_default = '.dshpp-root {\n  --dshpp-display:\n    "Songti SC", "Noto Serif SC", "Iowan Old Style", Palatino,\n    "Palatino Linotype", Georgia, serif;\n  --dshpp-sans:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC", system-ui,\n    sans-serif;\n  --dshpp-mono: "Cascadia Mono", "Sarasa Mono SC", ui-monospace, monospace;\n  --dshpp-ease: cubic-bezier(0.16, 1, 0.3, 1);\n  max-width: 920px;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 16px;\n  border-radius: 12px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  font-family: var(--dshpp-sans);\n}\n.dshpp-root {\n  --dshpp-bg: transparent;\n  --dshpp-paper: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #f6f4ef) 74%,\n    transparent\n  );\n  --dshpp-ink: var(--dsw-alias-label-primary, #1a1916);\n  --dshpp-mute: color-mix(\n    in srgb,\n    var(--dsw-alias-label-primary, #1a1916) 74%,\n    var(--dsw-alias-label-secondary, #5c564c)\n  );\n  --dshpp-line: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c8c2b6) 78%,\n    transparent\n  );\n  --dshpp-fill: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 14%,\n    transparent\n  );\n  --dshpp-accent: var(--dsw-alias-brand-primary, #3f6b52);\n  --dshpp-accent-soft: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6d8f78) 18%,\n    transparent\n  );\n  --dshpp-ok: #1f7a45;\n  --dshpp-warn: #8a5a12;\n  --dshpp-bad: #9a3434;\n}\n.dshpp-root[data-theme="white"] {\n  color-scheme: light;\n}\n.dshpp-root[data-theme="dusk"] {\n  color-scheme: dark;\n  --dshpp-ok: #8fd0a8;\n  --dshpp-warn: #e4c48a;\n  --dshpp-bad: #f0b4b4;\n}\n.dshpp-toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-switch {\n  display: inline-flex;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 999px;\n  overflow: hidden;\n  background: var(--dshpp-paper);\n}\n.dshpp-switch button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: 12px/1 var(--dshpp-sans);\n  padding: 6px 14px;\n  cursor: pointer;\n}\n.dshpp-switch button.is-on {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n}\n.dshpp-switch button:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-panel {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n  border-radius: 10px;\n  padding: 18px 18px 16px;\n}\n.dshpp-kicker {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n  margin: 0 0 4px;\n}\n.dshpp-title {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.02em;\n  line-height: 1.3;\n  margin: 0;\n  color: var(--dshpp-ink);\n}\n.dshpp-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 14px;\n  flex-wrap: wrap;\n}\n.dshpp-sub {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin: 20px 0 10px;\n}\n.dshpp-sub h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n}\n.dshpp-metrics {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n  margin-bottom: 14px;\n}\n.dshpp-metric {\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 68px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  border-radius: 8px;\n}\n.dshpp-metric b {\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n  line-height: 1.2;\n}\n.dshpp-metric span {\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-bar {\n  height: 3px;\n  border-radius: 99px;\n  background: var(--dshpp-line);\n  overflow: hidden;\n  margin: 8px 0 14px;\n}\n.dshpp-bar > i {\n  display: block;\n  height: 100%;\n  background: var(--dshpp-accent);\n  width: 0;\n  transition: width 0.4s var(--dshpp-ease);\n}\n.dshpp-group {\n  border: 1px solid var(--dshpp-line);\n  margin: 0 0 8px;\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n  overflow: hidden;\n}\n.dshpp-group-h {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 9px 12px;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  text-align: left;\n}\n.dshpp-group-h:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-group-h:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: -2px;\n}\n.dshpp-group-h strong {\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n}\n.dshpp-group-h em {\n  font-style: normal;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 1;\n}\n.dshpp-count {\n  font-family: var(--dshpp-mono);\n  font-size: 12px;\n  color: var(--dshpp-mute);\n}\n.dshpp-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 12.5px;\n}\n.dshpp-table th {\n  text-align: left;\n  font-weight: 500;\n  font-size: 11px;\n  letter-spacing: 0.06em;\n  color: var(--dshpp-mute);\n  padding: 7px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-table td {\n  padding: 8px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  vertical-align: middle;\n}\n.dshpp-table tr:last-child td {\n  border-bottom: 0;\n}\n.dshpp-table tr.is-on td {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-id {\n  font-family: var(--dshpp-mono);\n  opacity: 0.75;\n  width: 42px;\n}\n.dshpp-actions {\n  text-align: right;\n  white-space: nowrap;\n}\n.dshpp-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-row + .dshpp-row {\n  margin-top: 10px;\n}\n.dshpp-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  padding: 2px 8px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  line-height: 1.6;\n  background: var(--dshpp-bg);\n}\n.dshpp-pill::before {\n  content: "";\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.dshpp-pill.is-ok {\n  color: var(--dshpp-ok);\n  border-color: color-mix(in srgb, var(--dshpp-ok) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-wait {\n  color: var(--dshpp-warn);\n  border-color: color-mix(in srgb, var(--dshpp-warn) 30%, var(--dshpp-line));\n}\n.dshpp-pill.is-miss {\n  color: var(--dshpp-mute);\n}\n.dshpp-pill.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-btn {\n  appearance: none;\n  font-family: var(--dshpp-sans);\n  font-size: 13px;\n  font-weight: 500;\n  min-height: 34px;\n  padding: 0 14px;\n  border-radius: 8px;\n  border: 1px solid transparent;\n  cursor: pointer;\n  transition:\n    background 0.15s var(--dshpp-ease),\n    opacity 0.15s var(--dshpp-ease);\n}\n.dshpp-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n.dshpp-btn:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 2px;\n}\n.dshpp-btn-primary {\n  background: var(--dshpp-accent-soft);\n  color: var(--dshpp-ink);\n  border-color: color-mix(in srgb, var(--dshpp-accent) 35%, var(--dshpp-line));\n}\n.dshpp-btn-primary:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dshpp-accent) 22%, var(--dshpp-bg));\n}\n.dshpp-btn-ghost {\n  background: transparent;\n  color: var(--dshpp-ink);\n  border-color: var(--dshpp-line);\n}\n.dshpp-btn-danger {\n  background: transparent;\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, var(--dshpp-line));\n}\n.dshpp-btn-solid-danger {\n  background: color-mix(in srgb, var(--dshpp-bad) 16%, var(--dshpp-bg));\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 30%, var(--dshpp-line));\n}\n.dshpp-btn-tiny {\n  min-height: 28px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-field,\n.dshpp-area {\n  width: 100%;\n  box-sizing: border-box;\n  font: 13px/1.55 var(--dshpp-mono);\n  padding: 8px 10px;\n  background: var(--dshpp-bg);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n}\n.dshpp-field {\n  width: auto;\n  min-width: 140px;\n}\n.dshpp-cr-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  margin: 8px 0 0;\n  font-size: 13px;\n}\n.dshpp-cr-row label {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dshpp-ink);\n}\n.dshpp-cr-num {\n  width: 64px;\n  min-width: 64px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-cr-text {\n  width: 120px;\n  min-width: 88px;\n  height: 28px;\n  padding: 0 8px;\n}\n.dshpp-ver {\n  width: 100%;\n  min-width: 0;\n  max-width: none;\n  height: 32px;\n  padding: 0 10px;\n  font-size: 12px;\n}\n.dshpp-rel {\n  margin: 0 0 14px;\n}\n.dshpp-now {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin: 0 0 4px;\n}\n.dshpp-now-label {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--dshpp-mute);\n}\n.dshpp-now-ver {\n  font-family: var(--dshpp-display);\n  font-size: 20px;\n  font-weight: 500;\n  letter-spacing: 0.01em;\n}\n.dshpp-now-mark {\n  display: inline-flex;\n  align-items: center;\n  margin-left: 6px;\n  padding: 1px 7px;\n  border-radius: 99px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  font-style: normal;\n  font-weight: 500;\n  line-height: 1.5;\n  color: var(--dshpp-ok);\n  border: 1px solid color-mix(in srgb, var(--dshpp-ok) 38%, var(--dshpp-line));\n  background: color-mix(in srgb, var(--dshpp-ok) 14%, var(--dshpp-bg));\n}\n.dshpp-editions {\n  display: flex;\n  flex-direction: column;\n  margin: 10px 0 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-edition {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-edition-name {\n  display: inline-flex;\n  align-items: center;\n  gap: 0;\n  font-family: var(--dshpp-display);\n  font-size: 15px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n.dshpp-edition.is-on .dshpp-edition-name {\n  color: var(--dshpp-ink);\n}\n.dshpp-edition:not(.is-on) .dshpp-edition-name {\n  color: var(--dshpp-mute);\n}\n.dshpp-edition .dshpp-btn {\n  min-width: 118px;\n}\n.dshpp-rel .dshpp-notice {\n  display: block;\n  margin-top: 8px;\n  min-height: 16px;\n}\n@media (max-width: 560px) {\n  .dshpp-edition {\n    grid-template-columns: 1fr auto;\n    grid-template-areas: "name btn" "sel sel";\n  }\n  .dshpp-edition-name {\n    grid-area: name;\n  }\n  .dshpp-edition .dshpp-ver {\n    grid-area: sel;\n  }\n  .dshpp-edition .dshpp-btn {\n    grid-area: btn;\n  }\n}\n.dshpp-area {\n  min-height: 220px;\n  resize: vertical;\n}\n.dshpp-field:focus,\n.dshpp-area:focus {\n  outline: none;\n  border-color: var(--dshpp-accent);\n  box-shadow: 0 0 0 3px var(--dshpp-accent-soft);\n}\n.dshpp-field:disabled,\n.dshpp-area:disabled {\n  opacity: 0.5;\n}\n.dshpp-ask {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  margin-top: 10px;\n  padding: 10px 12px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  font-size: 13px;\n}\n.dshpp-modal-bg {\n  position: fixed;\n  inset: 0;\n  z-index: 80;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  background: color-mix(in srgb, var(--dshpp-ink) 28%, transparent);\n}\n.dshpp-modal {\n  width: min(420px, 100%);\n  background: var(--dshpp-paper);\n  color: var(--dshpp-ink);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 20px 20px 16px;\n  box-shadow: 0 16px 40px color-mix(in srgb, var(--dshpp-ink) 18%, transparent);\n}\n.dshpp-modal h4 {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-display);\n  font-size: 18px;\n  font-weight: 500;\n}\n.dshpp-modal p {\n  margin: 0 0 16px;\n  font-size: 13.5px;\n  line-height: 1.55;\n}\n.dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-restart-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 12000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: rgba(0, 0, 0, 0.62);\n  font-family:\n    "Yu Gothic UI", "Hiragino Sans GB", "Source Han Sans SC",\n    "Microsoft YaHei UI", system-ui, sans-serif;\n}\n.dshpp-restart-card {\n  width: min(420px, 100%);\n  box-sizing: border-box;\n  padding: 22px 22px 18px;\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1, #fffcf7);\n  color: var(--dsw-alias-label-primary, #16140f);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);\n}\n.dshpp-restart-card h4 {\n  margin: 0 0 10px;\n  font-family: inherit;\n  font-size: 20px;\n  font-weight: 650;\n  line-height: 1.35;\n  color: inherit;\n}\n.dshpp-restart-card p {\n  margin: 0 0 18px;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 1.65;\n  color: inherit;\n}\n.dshpp-restart-card .dshpp-modal-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 10px;\n}\n.dshpp-restart-card .dshpp-btn {\n  min-height: 38px;\n  padding: 0 16px;\n  font-size: 15px;\n  font-weight: 650;\n  color: var(--dsw-alias-label-primary, #16140f);\n  background: var(--dsw-alias-bg-layer-2, #fff);\n  border: 1px solid var(--dsw-alias-border-l1, #c9c3b6);\n}\n.dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-card .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #2f6b4f;\n  border-color: #2f6b4f;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card {\n  background: #1c1e24;\n  color: #f4f1ea;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn,\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn {\n  color: #f4f1ea;\n  background: #2a2d34;\n  border-color: #5a5e68;\n}\nbody[data-ds-dark-theme] .dshpp-restart-card .dshpp-btn-primary,\nbody[data-ds-dark-theme]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled),\n.dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card .dshpp-btn-primary,\n.dshpp-restart-mask[data-theme="dusk"]\n  .dshpp-restart-card\n  .dshpp-btn-primary:hover:not(:disabled) {\n  color: #fff;\n  background: #3d8f68;\n  border-color: #3d8f68;\n}\n.dshpp-notice {\n  font-size: 12.5px;\n  line-height: 1.4;\n}\n.dshpp-notice.is-ok {\n  color: var(--dshpp-ok);\n}\n.dshpp-notice.is-bad {\n  color: var(--dshpp-bad);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.dshpp-skel {\n  height: 12px;\n  border-radius: 6px;\n  background: linear-gradient(\n    90deg,\n    var(--dshpp-fill),\n    var(--dshpp-line),\n    var(--dshpp-fill)\n  );\n  background-size: 200% 100%;\n  animation: dshpp-pulse 1.2s ease-in-out infinite;\n}\n.dshpp-active {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 10px 12px;\n  margin-bottom: 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg);\n  border-radius: 8px;\n}\n.dshpp-active b {\n  font-family: var(--dshpp-display);\n  font-weight: 500;\n}\n.dshpp-empty {\n  padding: 28px 12px;\n  font-size: 13px;\n  color: var(--dshpp-mute);\n  text-align: center;\n}\n.dshpp-split {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n.dshpp-rulelist {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-rulebody {\n  max-height: 240px;\n  overflow: auto;\n}\n.dshpp-ruleitem {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  padding: 10px 12px;\n  border: 0;\n  border-bottom: 1px solid var(--dshpp-line);\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n.dshpp-ruleitem:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-ruleitem.is-edit {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-rule-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-rule-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  line-height: 1.35;\n}\n.dshpp-rule-meta {\n  display: block;\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-rule-ops {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  gap: 6px;\n  flex-shrink: 0;\n}\n.dshpp-create {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 12px;\n  border-top: 1px solid var(--dshpp-line);\n  background: var(--dshpp-paper);\n}\n.dshpp-create-row {\n  display: flex;\n  gap: 6px;\n  align-items: center;\n}\n.dshpp-create .dshpp-field {\n  flex: 1;\n  min-width: 0;\n  width: auto;\n}\n.dshpp-editor {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-width: 0;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  padding: 12px;\n  min-height: 320px;\n}\n.dshpp-editor .dshpp-area {\n  flex: 1;\n  min-height: 240px;\n}\n.dshpp-editor-empty {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: var(--dshpp-mute);\n  font-size: 13px;\n  min-height: 160px;\n}\n.dshpp-block {\n  padding: 14px 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-block-head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin: 0 0 8px;\n}\n.dshpp-block-head h4 {\n  margin: 0;\n  font-family: var(--dshpp-display);\n  font-size: 14px;\n  font-weight: 500;\n  flex: 1;\n  color: var(--dshpp-ink);\n}\n.dshpp-block-hint {\n  margin: 8px 0 0;\n  font-size: 12px;\n  line-height: 1.55;\n  color: var(--dshpp-mute);\n}\n.dshpp-policy-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.dshpp-policy-row > label {\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  flex: 0 0 auto;\n}\n.dshpp-cwd-path {\n  margin: 0 0 8px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n  line-height: 1.5;\n}\n.dshpp-cwd-list {\n  display: flex;\n  flex-direction: column;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  background: var(--dshpp-bg);\n  overflow: hidden;\n}\n.dshpp-cwd-item {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  cursor: pointer;\n  margin: 0;\n}\n.dshpp-cwd-item:last-child {\n  border-bottom: 0;\n}\n.dshpp-cwd-item:hover {\n  background: var(--dshpp-fill);\n}\n.dshpp-cwd-item.is-on {\n  background: var(--dshpp-accent-soft);\n}\n.dshpp-cwd-item input {\n  margin: 3px 0 0;\n  flex: 0 0 auto;\n}\n.dshpp-cwd-main {\n  flex: 1;\n  min-width: 0;\n}\n.dshpp-cwd-name {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  font-family: var(--dshpp-display);\n  font-size: 13.5px;\n  line-height: 1.35;\n  color: var(--dshpp-ink);\n}\n.dshpp-cwd-badge {\n  font-family: var(--dshpp-mono);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  padding: 1px 7px;\n  border-radius: 99px;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n  line-height: 1.6;\n}\n.dshpp-cwd-size {\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-cwd-sub {\n  margin-top: 3px;\n  font-family: var(--dshpp-mono);\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  word-break: break-all;\n}\n.dshpp-cwd-prev {\n  margin-top: 4px;\n  font-size: 11px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n  max-height: 34px;\n  overflow: hidden;\n}\n@keyframes dshpp-pulse {\n  0% {\n    background-position: 200% 0;\n  }\n  100% {\n    background-position: -200% 0;\n  }\n}\n@media (max-width: 640px) {\n  .dshpp-metrics {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-ruleitem {\n    flex-wrap: wrap;\n  }\n  .dshpp-rule-ops {\n    width: 100%;\n    justify-content: flex-end;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .dshpp-btn,\n  .dshpp-bar > i {\n    transition: none;\n  }\n  .dshpp-skel {\n    animation: none;\n  }\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-modal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fffcf7) 92%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-legal {\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-2, #f3f0e8) 90%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, #1a1916);\n  border-color: color-mix(\n    in srgb,\n    var(--dsw-alias-border-l1, #c9c3b6) 80%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-warn {\n  background: color-mix(in srgb, #f5e6c8 88%, transparent);\n  color: #6b4a10;\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button {\n  border-color: var(--dsw-alias-border-l1, #c9c3b6);\n  color: var(--dsw-alias-label-primary, #1a1916);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-bg-layer-1, #fff) 88%,\n    transparent\n  );\n}\nbody:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {\n  background: var(--dsw-alias-brand-primary, #3f6b52);\n  border-color: var(--dsw-alias-brand-primary, #3f6b52);\n  color: #fff;\n}\n.dshpp-env-dialog {\n  position: fixed;\n  inset: 0;\n  width: min(480px, calc(100% - 32px));\n  max-height: calc(100% - 32px);\n  margin: auto;\n  border: 0;\n  padding: 0;\n  border-radius: 12px;\n  background: transparent;\n}\n.dshpp-env-dialog::backdrop {\n  background: rgba(0, 0, 0, 0.55);\n}\n.dshpp-env-dialog .dshpp-auth-modal {\n  box-sizing: border-box;\n  width: 100%;\n  overflow: auto;\n}\n.dshpp-auth-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 10100;\n  background: rgba(0, 0, 0, 0.62);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  pointer-events: auto;\n}\n.dshpp-auth-modal {\n  width: min(680px, 100%);\n  max-height: min(88vh, 820px);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 16px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1, #1a1a1a);\n  color: var(--dsw-alias-label-primary, #eee);\n}\n.dshpp-auth-modal h2 {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n}\n.dshpp-auth-warn {\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: #3a2e18;\n  color: #f0d48a;\n  font-size: 13px;\n}\n.dshpp-auth-legal {\n  overflow: auto;\n  height: 300px;\n  margin: 0;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l1, #333);\n  border-radius: 8px;\n  background: #121212;\n  font-size: 13px;\n  line-height: 1.55;\n}\n.dshpp-auth-legal h3 {\n  margin: 14px 0 4px;\n  font-size: 13px;\n}\n.dshpp-auth-legal h3:first-child {\n  margin-top: 0;\n}\n.dshpp-auth-legal p {\n  margin: 0 0 8px;\n}\n.dshpp-auth-checks {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  font-size: 13px;\n}\n.dshpp-auth-checks label {\n  display: flex;\n  gap: 8px;\n  align-items: flex-start;\n}\n.dshpp-auth-checks label.locked {\n  opacity: 0.45;\n}\n.dshpp-auth-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.dshpp-auth-ops button {\n  appearance: none;\n  border: 1px solid var(--dsw-alias-border-l1, #444);\n  background: transparent;\n  color: inherit;\n  border-radius: 8px;\n  padding: 6px 12px;\n  cursor: pointer;\n  font: inherit;\n}\n.dshpp-auth-ops button.primary {\n  background: #2a4033;\n  border-color: #8fbf9a;\n}\n.dshpp-auth-ops button:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n.dshpp-icon-btn {\n  appearance: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 10px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 45%, transparent);\n  border-radius: 8px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 13px/1 inherit;\n  white-space: nowrap;\n  flex: 0 0 auto;\n}\n.dshpp-icon-btn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-icon-btn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 16%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n.dshpp-hbtn {\n  appearance: none;\n  display: inline-flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 6px;\n  border: 1px solid\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 55%, transparent);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary, currentColor);\n  cursor: pointer;\n  font: 12px/1 inherit;\n  padding: 5px 10px;\n  border-radius: 8px;\n  white-space: nowrap;\n}\n.dshpp-hbtn:hover {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 12%,\n    transparent\n  );\n  color: var(--dsw-alias-label-primary, currentColor);\n}\n.dshpp-hbtn.on {\n  border-color: var(--dsw-alias-brand-primary, #6dbf8c);\n  color: var(--dsw-alias-brand-primary, #6dbf8c);\n  background: color-mix(\n    in srgb,\n    var(--dsw-alias-brand-primary, #6dbf8c) 18%,\n    transparent\n  );\n  box-shadow: 0 0 0 1px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 32%, transparent);\n}\n.dshpp-live-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  flex: none;\n  background: var(--dsw-alias-brand-primary, #6dbf8c);\n  box-shadow: 0 0 0 3px\n    color-mix(in srgb, var(--dsw-alias-brand-primary, #6dbf8c) 28%, transparent);\n}\n/* Glass follows the host color. Font weight and background opacity are separate: the shell stays translucent, text sits on a more solid layer. */\n\n/* Keep the historical IDs addressable by sessions. Collapse a healthy alias\n   in Settings only while a usable canonical child is in the same roster. */\nul:has(\n    > li[data-agent-preset-id^="unrestricted-child-"]\n      > button[aria-disabled="false"]\n      [title$=" \xB7 subtask"]\n  )\n  > li[data-agent-preset-id^="unrestricted-child-"]:has(\n    > button[aria-disabled="false"][aria-pressed="false"]\n      [title*=" \xB7 subtask (legacy \xB7 "][title$=")"]\n  ) {\n  display: none;\n}\n\nbutton[data-purge-collapsed-alias] {\n  display: none !important;\n}\n';
 
 // src/styles/compaction-guard.css
 var compaction_guard_default = "/* Compaction guard notice (global shell overlay) and status-page section. */\n.dshpp-cg-notice {\n  position: fixed;\n  top: 12px;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 2147482900;\n  width: min(680px, calc(100vw - 24px));\n  box-sizing: border-box;\n  color: var(--dsw-alias-label-primary, #171717);\n  font-family: inherit;\n  font-size: 13px;\n  line-height: 1.55;\n  text-align: left;\n}\n.dshpp-cg-notice .dshpp-cg-card {\n  max-height: 82vh;\n  overflow: auto;\n  padding: 14px 16px;\n  border: 1px solid\n    color-mix(in srgb, var(--dshpp-warn, #8a5a12) 45%, var(--dshpp-line, #ddd));\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1, #fff);\n  box-shadow: 0 12px 40px rgb(0 0 0 / 22%);\n}\n.dshpp-cg-section {\n  margin-top: 12px;\n}\n.dshpp-cg-section > details {\n  margin-top: 10px;\n}\n.dshpp-cg-diagnostics,\n.dshpp-cg-row {\n  padding: 10px 0;\n}\n.dshpp-cg-row {\n  border-top: 1px solid var(--dshpp-line);\n  margin-top: 8px;\n}\n.dshpp-cg-error {\n  color: var(--dshpp-warn);\n}\n.dshpp-cg-note {\n  color: var(--dshpp-mute);\n  margin: 6px 0;\n  font-size: 13px;\n  overflow-wrap: anywhere;\n}\n";
 
 // src/styles/native.css
-var native_default = '.dshpp-native.dshpp-root {\n  --dshpp-display: inherit;\n  --dshpp-sans: inherit;\n  --dshpp-paper: var(--dsw-alias-bg-base, transparent);\n  --dshpp-bg: transparent;\n  --dshpp-line: var(--dsw-alias-border-l1, #ddd);\n  --dshpp-ink: var(--dsw-alias-label-primary, #171717);\n  --dshpp-mute: var(--dsw-alias-label-secondary, #777);\n  --dshpp-accent: var(--dsw-alias-brand-primary, #4775ed);\n  --dshpp-fill: var(--dsw-alias-interactive-bg-hover, #f3f3f3);\n  container: purge-settings / inline-size;\n  font: inherit;\n  font-size: var(--dsh-content-font-size, 14px);\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  max-width: none;\n  padding: 0;\n  gap: 0;\n  border-radius: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n}\n.dshpp-native * {\n  box-sizing: border-box;\n}\n.dshpp-native [hidden] {\n  display: none !important;\n}\n.dshpp-native-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 20px 20px 12px;\n  gap: 12px;\n  flex: none;\n}\n.dshpp-native-head h2 {\n  font: inherit;\n  font-size: 1.3em;\n  font-weight: 600;\n  margin: 0;\n}\n.dshpp-native-head p {\n  margin: 4px 0 0;\n  font-size: 0.85em;\n  color: var(--dshpp-mute);\n}\n.dshpp-native-badge {\n  font-size: 0.8em;\n  color: var(--dshpp-mute);\n}\n.dshpp-native-nav {\n  display: flex;\n  gap: 4px;\n  padding: 0 16px;\n  border-bottom: 1px solid var(--dshpp-line);\n  flex: none;\n  overflow-x: auto;\n}\n.dshpp-native-nav button {\n  font: inherit;\n  font-size: 0.92em;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: none;\n  color: var(--dshpp-mute);\n  padding: 10px 8px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.dshpp-native-nav button[aria-pressed="true"] {\n  color: var(--dshpp-ink);\n  border-bottom-color: var(--dshpp-accent);\n}\n.dshpp-native-content {\n  min-height: 0;\n  flex: 1;\n  overflow: auto;\n  padding: 16px 20px;\n  scrollbar-gutter: stable;\n  overscroll-behavior: contain;\n}\n.dshpp-native .dshpp-panel {\n  border: 0;\n  border-radius: 0;\n  padding: 0;\n  background: transparent;\n  min-width: 0;\n}\n.dshpp-native\n  :is(\n    h3,\n    h4,\n    .dshpp-title,\n    .dshpp-group-h strong,\n    .dshpp-metric b,\n    .dshpp-now-ver,\n    .dshpp-edition-name\n  ) {\n  font-family: inherit;\n  font-size: 1em;\n  letter-spacing: normal;\n  font-weight: 550;\n}\n.dshpp-native .dshpp-metric b {\n  font-size: 1.12em;\n}\n.dshpp-native .dshpp-head {\n  margin-bottom: 12px;\n}\n.dshpp-native .dshpp-sub {\n  margin-top: 0;\n  flex-wrap: wrap;\n}\n.dshpp-native :is(button, input, select, textarea) {\n  font-family: inherit;\n  box-shadow: none;\n  background-image: none;\n  max-width: 100%;\n}\n.dshpp-native .dshpp-btn {\n  font-size: 0.9em;\n  min-height: 32px;\n  border-radius: 7px;\n  padding: 6px 10px;\n  transform: none;\n  box-shadow: none;\n}\n.dshpp-native .dshpp-btn:hover:not(:disabled) {\n  background: var(--dshpp-fill);\n  box-shadow: none;\n  transform: none;\n}\n.dshpp-native .dshpp-btn-primary {\n  background: var(--dsw-alias-label-primary, #171717);\n  color: var(\n    --dsw-alias-label-primary-inverted,\n    var(--dsw-alias-bg-layer-1, #fff)\n  );\n  border-color: transparent;\n}\n.dshpp-native .dshpp-btn-primary:hover:not(:disabled) {\n  opacity: 0.85;\n  background: var(--dsw-alias-label-primary, #171717);\n}\n.dshpp-native :is(button, input, select, textarea):focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 2px;\n  box-shadow: none;\n}\n.dshpp-native .dshpp-area {\n  font-family: inherit;\n  font-size: 0.92em;\n  line-height: 1.6;\n  min-height: 260px;\n  width: 100%;\n  border-radius: 8px;\n  background: transparent;\n  color: inherit;\n}\n.dshpp-native .dshpp-field {\n  font-size: 0.92em;\n  background: transparent;\n  color: inherit;\n}\n.dshpp-native .dshpp-metrics {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n}\n.dshpp-native .dshpp-metric:nth-child(2) {\n  display: none;\n}\n.dshpp-native .dshpp-metric {\n  min-height: 60px;\n  padding: 12px;\n  background: var(--dshpp-fill);\n  border: 0;\n}\n.dshpp-native .dshpp-metric span {\n  font-size: 0.85em;\n}\n.dshpp-native .dshpp-editions {\n  margin: 10px 0;\n  border: 0;\n}\n.dshpp-native summary {\n  cursor: pointer;\n  color: var(--dshpp-mute);\n  padding: 8px 0;\n  font-size: 0.9em;\n}\n.dshpp-native .dshpp-edition {\n  grid-template-columns: 1fr auto;\n  gap: 8px;\n}\n.dshpp-native .dshpp-edition-name {\n  grid-column: 1/-1;\n}\n.dshpp-native .dshpp-edition .dshpp-btn {\n  min-width: 0;\n}\n.dshpp-native .dshpp-table {\n  table-layout: fixed;\n  font-size: 0.83em;\n}\n.dshpp-native .dshpp-table td {\n  word-break: break-word;\n  padding: 8px;\n}\n.dshpp-native .dshpp-table th {\n  padding: 8px;\n}\n.dshpp-native .dshpp-group-h {\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.dshpp-native .dshpp-group-h em {\n  font-size: 0.85em;\n}\n.dshpp-native .dshpp-row {\n  gap: 8px;\n}\n.dshpp-native .dshpp-hint {\n  font-size: 0.85em !important;\n  line-height: 1.6;\n  color: var(--dshpp-mute);\n}\n.dshpp-native .dshpp-more {\n  border-top: 1px solid var(--dshpp-line);\n  padding-top: 20px;\n  margin-top: 24px;\n}\n.dshpp-native .dshpp-more p {\n  font-size: 0.9em;\n  line-height: 1.6;\n  color: var(--dshpp-mute);\n}\n.dshpp-native .dshpp-attribution {\n  margin-top: 32px;\n  font-size: 0.78em !important;\n}\n\n/* \u6F14\u7EC3\u53F0\uFF1A\u65E7\u7248\u8DD1\u5728\u53EF\u62D6\u62FD\u60AC\u6D6E\u7A97\u91CC\uFF0C\u73B0\u5728\u5D4C\u5728\u53F3\u4FA7\u680F\uFF0C\u5FC5\u987B\u81EA\u5DF1\u6491\u5F00\u5E76\u5141\u8BB8\u6EDA\u52A8 */\n.dshpp-native-drill {\n  width: 100%;\n  min-width: 0;\n  min-height: 72vh;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n}\n.dshpp-native-drill > .rt-dock.rt-embedded {\n  flex: 1 1 auto;\n  min-height: 0;\n  min-width: 0;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n/* \u53F3\u4FA7\u680F\u5F88\u7A84\uFF1A\u5185\u90E8\u6240\u6709 flex \u884C\u90FD\u5F97\u80FD\u6362\u884C\uFF0C\u8F93\u5165\u6846\u4E0D\u80FD\u628A\u5144\u5F1F\u5143\u7D20\u6324\u6210 1ch \u5BBD */\n.dshpp-native-drill .rt-dock,\n.dshpp-native-drill .rt-dock * {\n  box-sizing: border-box;\n  min-width: 0;\n  word-break: normal;\n  overflow-wrap: anywhere;\n}\n.dshpp-native-drill .rt-dock input,\n.dshpp-native-drill .rt-dock textarea,\n.dshpp-native-drill .rt-dock select {\n  width: 100%;\n  max-width: 100%;\n}\n\n/* \u300C\u66F4\u65B0\u901A\u9053\u300D\u4E0E\u300C\u81EA\u52A8\u68C0\u67E5\u66F4\u65B0 / \u6BCF N \u5C0F\u65F6\u300D\u540C\u884C\u5E76\u6392\uFF1A\u9AD8\u5EA6\u3001\u5706\u89D2\u3001\u5B57\u53F7\u5BF9\u9F50 select\u3002\n   \u540C\u4E00\u7EC4\u4EF6\u540C\u65F6\u6302\u5728\u63D2\u4EF6\u8BBE\u7F6E\u9875(.dshpp-native)\u548C\u5DE6\u4FA7 Purge \u6574\u9875(.dshpp-page)\uFF0C\n   \u4E24\u5904\u6839 class \u4E0D\u540C\uFF0C\u9009\u62E9\u5668\u5FC5\u987B\u90FD\u8986\u76D6\u3002 */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-open {\n  min-height: 32px;\n  padding: 4px 12px;\n  border-radius: 7px;\n  font-size: 0.9em;\n  white-space: nowrap;\n}\n/* \u65E7\u7248\u6807\u9898\u884C\u53F3\u5BF9\u9F50\u5E03\u5C40\u4FDD\u7559\u7ED9\u53EF\u80FD\u7684\u5916\u90E8\u8C03\u7528\uFF0C\u4F46\u4E3B\u5165\u53E3\u5DF2\u79FB\u5230\u8BBE\u7F6E\u884C\u3002 */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-head h3 {\n  margin: 0;\n}\n/* \u66F4\u65B0\u901A\u9053\u5BF9\u8BDD\u6846\uFF1A\u9762\u677F\u91CC\u6CA1\u6709\u53EF\u9760\u7684 react-dom portal\uFF0C\u7528\u56FA\u5B9A\u5B9A\u4F4D + \u906E\u7F69\u81EA\u5DF1\u5B9E\u73B0 */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 12050;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  background: rgba(0, 0, 0, 0.55);\n  pointer-events: auto;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-card {\n  width: min(440px, 100%);\n  max-height: min(88vh, 720px);\n  overflow: auto;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 18px;\n  border-radius: 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dsw-alias-bg-layer-1, #fffcf7);\n  color: var(--dshpp-ink);\n  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-title {\n  margin: 0 0 2px;\n  font-family: inherit;\n  font-size: 1em;\n  font-weight: 600;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-label {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 0.88em;\n  color: var(--dshpp-mute);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-field {\n  width: 100%;\n  min-width: 0;\n  font-size: 0.92em;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-check {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.88em;\n  color: var(--dshpp-mute);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 4px;\n}\n\n:is(.dshpp-native, .dshpp-page) .dshpp-composer-settings {\n  padding-block: 2px 8px;\n  margin-bottom: 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-composer-settings h3 {\n  margin: 0;\n  font: inherit;\n  font-weight: 600;\n}\n.dshpp-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 44px;\n  cursor: pointer;\n}\n.dshpp-setting-row input[role="switch"] {\n  appearance: none;\n  flex: none;\n  box-sizing: border-box;\n  width: 32px;\n  height: 20px;\n  margin: 0 2px;\n  padding: 2px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.23));\n  cursor: pointer;\n}\n.dshpp-setting-row input::before {\n  content: "";\n  display: block;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--dsw-alias-label-secondary, #777);\n}\n.dshpp-setting-row input:checked {\n  background: var(--dshpp-accent);\n  border-color: var(--dshpp-accent);\n}\n.dshpp-setting-row input:checked::before {\n  transform: translateX(12px);\n  background: white;\n}\n.dshpp-setting-row input:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 3px;\n}\n.dshpp-setting-row input:disabled {\n  opacity: 0.6;\n}\n@media (forced-colors: active) {\n  .dshpp-setting-row input[role="switch"] {\n    appearance: auto;\n  }\n  .dshpp-setting-row input::before {\n    content: none;\n  }\n}\n@container purge-settings (max-width: 520px) {\n  .dshpp-native-head {\n    padding: 14px 12px 8px;\n  }\n  .dshpp-native-nav {\n    padding-inline: 8px;\n    gap: 0;\n  }\n  .dshpp-native-nav button {\n    flex: 1 0 auto;\n    min-height: 44px;\n  }\n  .dshpp-native-content {\n    padding: 12px;\n    scrollbar-gutter: auto;\n  }\n}\n';
+var native_default = '.dshpp-native.dshpp-root {\n  --dshpp-display: inherit;\n  --dshpp-sans: inherit;\n  --dshpp-paper: var(--dsw-alias-bg-base, transparent);\n  --dshpp-bg: transparent;\n  --dshpp-line: var(--dsw-alias-border-l1, #ddd);\n  --dshpp-ink: var(--dsw-alias-label-primary, #171717);\n  --dshpp-mute: var(--dsw-alias-label-secondary, #777);\n  --dshpp-accent: var(--dsw-alias-brand-primary, #4775ed);\n  --dshpp-fill: var(--dsw-alias-interactive-bg-hover, #f3f3f3);\n  container: purge-settings / inline-size;\n  font: inherit;\n  font-size: var(--dsh-content-font-size, 14px);\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  max-width: none;\n  padding: 0;\n  gap: 0;\n  border-radius: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n}\n.dshpp-native * {\n  box-sizing: border-box;\n}\n.dshpp-native [hidden] {\n  display: none !important;\n}\n.dshpp-native-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 20px 20px 12px;\n  gap: 12px;\n  flex: none;\n}\n.dshpp-native-head h2 {\n  font: inherit;\n  font-size: 1.3em;\n  font-weight: 600;\n  margin: 0;\n}\n.dshpp-native-head p {\n  margin: 4px 0 0;\n  font-size: 0.85em;\n  color: var(--dshpp-mute);\n}\n.dshpp-native-badge {\n  font-size: 0.8em;\n  color: var(--dshpp-mute);\n}\n.dshpp-native-nav {\n  display: flex;\n  gap: 4px;\n  padding: 0 16px;\n  border-bottom: 1px solid var(--dshpp-line);\n  flex: none;\n  overflow-x: auto;\n}\n.dshpp-native-nav button {\n  font: inherit;\n  font-size: 0.92em;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: none;\n  color: var(--dshpp-mute);\n  padding: 10px 8px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.dshpp-native-nav button[aria-pressed="true"] {\n  color: var(--dshpp-ink);\n  border-bottom-color: var(--dshpp-accent);\n}\n.dshpp-native-content {\n  min-height: 0;\n  flex: 1;\n  overflow: auto;\n  padding: 16px 20px;\n  scrollbar-gutter: stable;\n  overscroll-behavior: contain;\n}\n.dshpp-native .dshpp-panel {\n  border: 0;\n  border-radius: 0;\n  padding: 0;\n  background: transparent;\n  min-width: 0;\n}\n.dshpp-native\n  :is(\n    h3,\n    h4,\n    .dshpp-title,\n    .dshpp-group-h strong,\n    .dshpp-metric b,\n    .dshpp-now-ver,\n    .dshpp-edition-name\n  ) {\n  font-family: inherit;\n  font-size: 1em;\n  letter-spacing: normal;\n  font-weight: 550;\n}\n.dshpp-native .dshpp-metric b {\n  font-size: 1.12em;\n}\n.dshpp-native .dshpp-head {\n  margin-bottom: 12px;\n}\n.dshpp-native .dshpp-sub {\n  margin-top: 0;\n  flex-wrap: wrap;\n}\n.dshpp-native :is(button, input, select, textarea) {\n  font-family: inherit;\n  box-shadow: none;\n  background-image: none;\n  max-width: 100%;\n}\n.dshpp-native .dshpp-btn {\n  font-size: 0.9em;\n  min-height: 32px;\n  border-radius: 7px;\n  padding: 6px 10px;\n  transform: none;\n  box-shadow: none;\n}\n.dshpp-native .dshpp-btn:hover:not(:disabled) {\n  background: var(--dshpp-fill);\n  box-shadow: none;\n  transform: none;\n}\n.dshpp-native .dshpp-btn-primary {\n  background: var(--dsw-alias-label-primary, #171717);\n  color: var(\n    --dsw-alias-label-primary-inverted,\n    var(--dsw-alias-bg-layer-1, #fff)\n  );\n  border-color: transparent;\n}\n.dshpp-native .dshpp-btn-primary:hover:not(:disabled) {\n  opacity: 0.85;\n  background: var(--dsw-alias-label-primary, #171717);\n}\n.dshpp-native :is(button, input, select, textarea):focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 2px;\n  box-shadow: none;\n}\n.dshpp-native .dshpp-area {\n  font-family: inherit;\n  font-size: 0.92em;\n  line-height: 1.6;\n  min-height: 260px;\n  width: 100%;\n  border-radius: 8px;\n  background: transparent;\n  color: inherit;\n}\n.dshpp-native .dshpp-field {\n  font-size: 0.92em;\n  background: transparent;\n  color: inherit;\n}\n.dshpp-native .dshpp-metrics {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n}\n.dshpp-native .dshpp-metric:nth-child(2) {\n  display: none;\n}\n.dshpp-native .dshpp-metric {\n  min-height: 60px;\n  padding: 12px;\n  background: var(--dshpp-fill);\n  border: 0;\n}\n.dshpp-native .dshpp-metric span {\n  font-size: 0.85em;\n}\n.dshpp-native .dshpp-editions {\n  margin: 10px 0;\n  border: 0;\n}\n.dshpp-native summary {\n  cursor: pointer;\n  color: var(--dshpp-mute);\n  padding: 8px 0;\n  font-size: 0.9em;\n}\n.dshpp-native .dshpp-edition {\n  grid-template-columns: 1fr auto;\n  gap: 8px;\n}\n.dshpp-native .dshpp-edition-name {\n  grid-column: 1/-1;\n}\n.dshpp-native .dshpp-edition .dshpp-btn {\n  min-width: 0;\n}\n.dshpp-native .dshpp-table {\n  table-layout: fixed;\n  font-size: 0.83em;\n}\n.dshpp-native .dshpp-table td {\n  word-break: break-word;\n  padding: 8px;\n}\n.dshpp-native .dshpp-table th {\n  padding: 8px;\n}\n.dshpp-native .dshpp-group-h {\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.dshpp-native .dshpp-group-h em {\n  font-size: 0.85em;\n}\n.dshpp-native .dshpp-row {\n  gap: 8px;\n}\n.dshpp-native .dshpp-hint {\n  font-size: 0.85em !important;\n  line-height: 1.6;\n  color: var(--dshpp-mute);\n}\n.dshpp-native .dshpp-more {\n  border-top: 1px solid var(--dshpp-line);\n  padding-top: 20px;\n  margin-top: 24px;\n}\n.dshpp-native .dshpp-more p {\n  font-size: 0.9em;\n  line-height: 1.6;\n  color: var(--dshpp-mute);\n}\n.dshpp-native .dshpp-attribution {\n  margin-top: 32px;\n  font-size: 0.78em !important;\n}\n\n/* Drill: used to live in a draggable floating window; it is now embedded in the right sidebar and must expand and scroll on its own */\n.dshpp-native-drill {\n  width: 100%;\n  min-width: 0;\n  min-height: 72vh;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n}\n.dshpp-native-drill > .rt-dock.rt-embedded {\n  flex: 1 1 auto;\n  min-height: 0;\n  min-width: 0;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n/* The right sidebar is narrow: every flex row inside must wrap, and inputs must not squeeze siblings to 1ch */\n.dshpp-native-drill .rt-dock,\n.dshpp-native-drill .rt-dock * {\n  box-sizing: border-box;\n  min-width: 0;\n  word-break: normal;\n  overflow-wrap: anywhere;\n}\n.dshpp-native-drill .rt-dock input,\n.dshpp-native-drill .rt-dock textarea,\n.dshpp-native-drill .rt-dock select {\n  width: 100%;\n  max-width: 100%;\n}\n\n/* Update channel sits on the same row as Automatic checks / every N hours:\n   height, radius and font size match the select. The component mounts both in\n   the plugin settings page (.dshpp-native) and in the left Purge page\n   (.dshpp-page), so the two root classes differ and both selectors must cover it. */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-open {\n  min-height: 32px;\n  padding: 4px 12px;\n  border-radius: 7px;\n  font-size: 0.9em;\n  white-space: nowrap;\n}\n/* The old right-aligned title row layout is kept for possible external callers, but the main entry moved to the settings row. */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-head h3 {\n  margin: 0;\n}\n/* Update channel dialog: no reliable react-dom portal in the panel, so use fixed positioning and a mask */\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 12050;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  background: rgba(0, 0, 0, 0.55);\n  pointer-events: auto;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-card {\n  width: min(440px, 100%);\n  max-height: min(88vh, 720px);\n  overflow: auto;\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 18px;\n  border-radius: 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dsw-alias-bg-layer-1, #fffcf7);\n  color: var(--dshpp-ink);\n  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-title {\n  margin: 0 0 2px;\n  font-family: inherit;\n  font-size: 1em;\n  font-weight: 600;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-label {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: 0.88em;\n  color: var(--dshpp-mute);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-field {\n  width: 100%;\n  min-width: 0;\n  font-size: 0.92em;\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-check {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.88em;\n  color: var(--dshpp-mute);\n}\n:is(.dshpp-native, .dshpp-page) .dshpp-updch-ops {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 4px;\n}\n\n:is(.dshpp-native, .dshpp-page) .dshpp-composer-settings {\n  padding-block: 2px 8px;\n  margin-bottom: 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-composer-settings h3 {\n  margin: 0;\n  font: inherit;\n  font-weight: 600;\n}\n.dshpp-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 44px;\n  cursor: pointer;\n}\n.dshpp-setting-row input[role="switch"] {\n  appearance: none;\n  flex: none;\n  box-sizing: border-box;\n  width: 32px;\n  height: 20px;\n  margin: 0 2px;\n  padding: 2px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.23));\n  cursor: pointer;\n}\n.dshpp-setting-row input::before {\n  content: "";\n  display: block;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--dsw-alias-label-secondary, #777);\n}\n.dshpp-setting-row input:checked {\n  background: var(--dshpp-accent);\n  border-color: var(--dshpp-accent);\n}\n.dshpp-setting-row input:checked::before {\n  transform: translateX(12px);\n  background: white;\n}\n.dshpp-setting-row input:focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 3px;\n}\n.dshpp-setting-row input:disabled {\n  opacity: 0.6;\n}\n@media (forced-colors: active) {\n  .dshpp-setting-row input[role="switch"] {\n    appearance: auto;\n  }\n  .dshpp-setting-row input::before {\n    content: none;\n  }\n}\n@container purge-settings (max-width: 520px) {\n  .dshpp-native-head {\n    padding: 14px 12px 8px;\n  }\n  .dshpp-native-nav {\n    padding-inline: 8px;\n    gap: 0;\n  }\n  .dshpp-native-nav button {\n    flex: 1 0 auto;\n    min-height: 44px;\n  }\n  .dshpp-native-content {\n    padding: 12px;\n    scrollbar-gutter: auto;\n  }\n}\n';
 
 // src/styles/page.css
-var page_default = '/* \u6574\u9875\uFF08\u5DE6\u4FA7\u680F\u5165\u53E3\uFF09\u6837\u5F0F\uFF1A\u6CBF\u7528 DSH \u81EA\u5DF1\u7684\u5B57\u4F53\u3001\u95F4\u8DDD\u4E0E\u4E3B\u9898\u53D8\u91CF\uFF0C\u4E0D\u5F15\u5165\u81EA\u5B9A\u4E49\u5B57\u4F53\u3002 */\n.dshpp-page {\n  --dshpp-line: var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.22));\n  --dshpp-line-strong: var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.4));\n  --dshpp-fg: var(--dsw-alias-label-primary, currentColor);\n  --dshpp-mute: var(\n    --dsw-alias-label-secondary,\n    color-mix(in srgb, currentColor 62%, transparent)\n  );\n  --dshpp-bg: var(--dsw-alias-bg-layer-1, transparent);\n  --dshpp-bg-2: var(--dsw-alias-bg-layer-2, rgba(127, 127, 127, 0.06));\n  --dshpp-accent: var(--dsw-alias-brand-primary, #4d6bfe);\n  --dshpp-ok: var(--dsw-alias-state-success-primary, #1f9d55);\n  --dshpp-warn: var(--dsw-alias-state-warn-primary, #b7791f);\n  --dshpp-bad: var(--dsw-alias-state-error-primary, #d14343);\n  box-sizing: border-box;\n  container: purge-page / inline-size;\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  min-height: 0;\n  overflow: auto;\n  padding: 20px clamp(12px, 3%, 32px) 32px;\n  color: var(--dshpp-fg);\n  font: inherit;\n  font-size: var(--dsh-content-font-size, 14px);\n  line-height: 1.55;\n  -webkit-font-smoothing: antialiased;\n}\n.dshpp-page *,\n.dshpp-page *::before,\n.dshpp-page *::after {\n  box-sizing: border-box;\n}\n\n.dshpp-page-head {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  min-width: 0;\n}\n.dshpp-page-glyph {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 10px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  color: var(--dshpp-accent);\n  flex: none;\n}\n.dshpp-page-title {\n  min-width: 0;\n}\n.dshpp-page-title h1 {\n  margin: 0;\n  font-size: 1.3em;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n.dshpp-page-title p {\n  margin: 2px 0 0;\n  font-size: 0.86em;\n  color: var(--dshpp-mute);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-page-ver {\n  padding: 1px 6px;\n  border-radius: 999px;\n  border: 1px solid var(--dshpp-line);\n  font-size: 0.92em;\n}\n\n/* \u9876\u90E8\u4E00\u884C\u72B6\u6001\u6458\u8981\uFF1A\u4E0D\u7528\u5361\u7247\uFF0C\u8DDF DSH \u7684 subtitle \u884C\u4E00\u81F4 */\n.dshpp-strip {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px 18px;\n  margin: 0;\n  padding: 0 0 12px;\n  border-bottom: 1px solid var(--dshpp-line);\n  font-size: 0.86em;\n  color: var(--dshpp-mute);\n}\n.dshpp-strip-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-width: 0;\n}\n.dshpp-strip-item b {\n  color: var(--dshpp-fg);\n  font-weight: 600;\n}\n.dshpp-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--dshpp-mute);\n  flex: none;\n}\n.dshpp-dot.is-ok {\n  background: var(--dshpp-ok);\n}\n.dshpp-dot.is-warn {\n  background: var(--dshpp-warn);\n}\n.dshpp-dot.is-bad {\n  background: var(--dshpp-bad);\n}\n\n/* \u9875\u7B7E\uFF1A\u4E0B\u5212\u7EBF\u5F0F\uFF0C\u8DDF DSH \u8BBE\u7F6E\u9875\u7684 tab \u4E00\u81F4 */\n.dshpp-page-tabs {\n  display: flex;\n  gap: 2px;\n  margin: 10px 0 0;\n  border-bottom: 1px solid var(--dshpp-line);\n  overflow-x: auto;\n  scrollbar-width: none;\n}\n.dshpp-page-tabs::-webkit-scrollbar {\n  display: none;\n}\n.dshpp-page-tabs button {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 1em;\n  padding: 10px 12px;\n  border-bottom: 2px solid transparent;\n  margin-bottom: -1px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.dshpp-page-tabs button:hover {\n  color: var(--dshpp-fg);\n}\n.dshpp-page-tabs button[aria-selected="true"] {\n  color: var(--dshpp-fg);\n  border-bottom-color: var(--dshpp-accent);\n  font-weight: 600;\n}\n\n.dshpp-page-body {\n  padding-top: 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.dshpp-sec {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.dshpp-sec[hidden] {\n  display: none;\n}\n\n/* \u5361\u7247\uFF1ADSH \u7684 layer-1 \u9762\u677F */\n.dshpp-page .dshpp-card,\n.dshpp-page section.dshpp-panel {\n  border: 1px solid var(--dshpp-line);\n  border-radius: var(--dsw-radius-md, 10px);\n  background: var(--dshpp-bg);\n  padding: 16px 18px;\n  margin: 0;\n  min-width: 0;\n}\n.dshpp-page .dshpp-card > h3:first-child,\n.dshpp-page section.dshpp-panel > h3:first-child {\n  margin: 0 0 12px;\n  font-size: 1em;\n  font-weight: 600;\n}\n.dshpp-page .dshpp-panel {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n/* \u5B57\u6BB5\u884C\uFF1A\u5DE6\u6807\u9898\u53F3\u63A7\u4EF6\uFF1B\u7A84\u5C4F\u81EA\u52A8\u6362\u884C */\n.dshpp-page .dshpp-field {\n  display: grid;\n  grid-template-columns: minmax(120px, 190px) 1fr;\n  gap: 8px 14px;\n  align-items: center;\n}\n.dshpp-page .dshpp-field > .dshpp-field-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.92em;\n  color: var(--dshpp-fg);\n}\n.dshpp-page .dshpp-field > .dshpp-field-body {\n  min-width: 0;\n}\n@container purge-page (max-width: 640px) {\n  .dshpp-page .dshpp-field {\n    grid-template-columns: 1fr;\n  }\n}\n\n.dshpp-page .dshpp-muted,\n.dshpp-page .dshpp-hint {\n  color: var(--dshpp-mute) !important;\n  font-size: 0.86em !important;\n  line-height: 1.6;\n  margin: 0;\n}\n\n.dshpp-page .dshpp-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: center;\n  min-width: 0;\n}\n.dshpp-page input,\n.dshpp-page select,\n.dshpp-page textarea {\n  font: inherit;\n  color: var(--dshpp-fg);\n  background: var(--dshpp-bg-2);\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n  padding: 7px 10px;\n  max-width: 100%;\n}\n.dshpp-page input:focus-visible,\n.dshpp-page select:focus-visible,\n.dshpp-page textarea:focus-visible {\n  outline: 2px solid color-mix(in srgb, var(--dshpp-accent) 55%, transparent);\n  outline-offset: 1px;\n}\n.dshpp-page textarea {\n  width: 100%;\n  min-height: 320px;\n  resize: vertical;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 0.86em;\n  line-height: 1.6;\n}\n\n.dshpp-page .dshpp-btn {\n  font: inherit;\n  font-size: 0.9em;\n  border-radius: 8px;\n  padding: 6px 12px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  color: var(--dshpp-fg);\n  cursor: pointer;\n  white-space: nowrap;\n}\n.dshpp-page .dshpp-btn:hover:not(:disabled) {\n  border-color: var(--dshpp-line-strong);\n}\n.dshpp-page .dshpp-btn:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n/* \u4E3B\u6309\u94AE\uFF1A\u4E0D\u8981\u7528 brand-primary \u5F53\u5E95\u8272\u2014\u2014\u6DF1\u8272\u6A21\u5F0F\u4E0B\u5B83\u662F\u9AD8\u4EAE\u6587\u5B57\u8272\uFF0C\n   \u76F4\u63A5\u94FA\u6210\u80CC\u666F\u5C31\u6210\u4E86"\u767D\u5E95\u767D\u5B57"\u7684\u65B9\u5757\u3002\u8FD9\u91CC\u7528\u56FA\u5B9A\u7684\u5B9E\u5FC3\u7EFF + \u767D\u5B57\u3002 */\n.dshpp-page {\n  --dshpp-solid: #2f6b4f;\n  --dshpp-solid-hover: #3a8260;\n  --dshpp-solid-danger: #a63b3b;\n  --dshpp-solid-danger-hover: #bd4747;\n}\n.dshpp-page .dshpp-btn-primary {\n  background: var(--dshpp-solid);\n  border-color: var(--dshpp-solid);\n  color: #fff;\n  font-weight: 600;\n}\n.dshpp-page .dshpp-btn-primary:hover:not(:disabled) {\n  background: var(--dshpp-solid-hover);\n  border-color: var(--dshpp-solid-hover);\n}\n.dshpp-page .dshpp-btn-solid-danger {\n  background: var(--dshpp-solid-danger);\n  border-color: var(--dshpp-solid-danger);\n  color: #fff;\n}\n.dshpp-page .dshpp-btn-solid-danger:hover:not(:disabled) {\n  background: var(--dshpp-solid-danger-hover);\n  border-color: var(--dshpp-solid-danger-hover);\n}\n.dshpp-page .dshpp-btn-danger {\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);\n}\n.dshpp-page .dshpp-btn-tiny {\n  padding: 3px 8px;\n  font-size: 0.82em;\n}\n\n.dshpp-page .dshpp-pill {\n  display: inline-flex;\n  align-items: center;\n  padding: 1px 8px;\n  border-radius: 999px;\n  font-size: 0.8em;\n  border: 1px solid var(--dshpp-line);\n  color: var(--dshpp-mute);\n}\n.dshpp-page .dshpp-pill.is-ok {\n  color: var(--dshpp-ok);\n  border-color: color-mix(in srgb, var(--dshpp-ok) 35%, transparent);\n}\n.dshpp-page .dshpp-pill.is-wait {\n  color: var(--dshpp-warn);\n  border-color: color-mix(in srgb, var(--dshpp-warn) 35%, transparent);\n}\n.dshpp-page .dshpp-pill.is-bad {\n  color: var(--dshpp-bad);\n  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);\n}\n\n.dshpp-page .dshpp-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.86em;\n}\n.dshpp-page .dshpp-table th,\n.dshpp-page .dshpp-table td {\n  text-align: left;\n  padding: 7px 10px;\n  border-bottom: 1px solid var(--dshpp-line);\n  vertical-align: top;\n  overflow-wrap: anywhere;\n}\n.dshpp-page .dshpp-table th {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  font-size: 0.95em;\n}\n.dshpp-page .dshpp-group-h {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  width: 100%;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  padding: 8px 0;\n  cursor: pointer;\n}\n.dshpp-page .dshpp-count {\n  color: var(--dshpp-mute);\n  font-size: 0.85em;\n}\n\n/* \u6F14\u7EC3\u53F0\u5360\u6EE1\u5269\u4F59\u9AD8\u5EA6 */\n.dshpp-page-drill {\n  min-height: 60vh;\n}\n.dshpp-page-drill .rt-dock.rt-embedded {\n  width: 100%;\n  min-width: 0;\n}\n\n.dshpp-page-foot {\n  margin-top: 28px;\n  padding-top: 14px;\n  border-top: 1px solid var(--dshpp-line);\n  font-size: 0.8em;\n  color: var(--dshpp-mute);\n}\n\n/* \u540D\u8BCD\u89E3\u91CA\uFF1A\u6807\u9898\u540E\u9762\u7684\u5C0F\u95EE\u53F7 */\n.dshpp-help {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n.dshpp-help-btn {\n  appearance: none;\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 0.85em;\n  line-height: 1;\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  border: 1px solid var(--dshpp-line);\n  cursor: help;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n}\n.dshpp-help-btn:hover,\n.dshpp-help-btn[aria-expanded="true"] {\n  color: var(--dshpp-fg);\n  border-color: var(--dshpp-line-strong);\n  background: var(--dshpp-bg-2);\n}\n.dshpp-tip {\n  position: absolute;\n  left: 0;\n  top: calc(100% + 6px);\n  z-index: 2147483000;\n  width: max-content;\n  max-width: min(340px, 70vw);\n  padding: 9px 11px;\n  border-radius: 8px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dsw-alias-bg-overlay, canvas);\n  color: var(--dshpp-fg);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);\n  font-size: 0.82em;\n  line-height: 1.6;\n  white-space: normal;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.dshpp-tip b {\n  font-weight: 600;\n}\n\n.dshpp-page .dshpp-warn {\n  margin: 10px 0 0;\n  padding: 8px 12px;\n  border-radius: 8px;\n  border: 1px solid color-mix(in srgb, var(--dshpp-warn) 45%, transparent);\n  color: var(--dshpp-warn);\n  background: color-mix(in srgb, var(--dshpp-warn) 10%, transparent);\n  font-size: 0.86em;\n}\n\n/* \u64CD\u4F5C\u6761\uFF1A\u6700\u5E38\u7528\u7684\u300C\u5E94\u7528\u300D\u56FA\u5B9A\u5728\u5185\u5BB9\u533A\u9876\u90E8 */\n.dshpp-page .dshpp-actions {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 0 12px;\n  margin: -4px 0 6px;\n  background: linear-gradient(\n    var(--dsw-alias-bg-base, canvas) 78%,\n    transparent\n  );\n  backdrop-filter: blur(2px);\n  border-bottom: 1px solid var(--dshpp-line);\n}\n.dshpp-page .dshpp-actions .dshpp-pill {\n  margin-left: auto;\n}\n\n/* \u6307\u6807\uFF1A\u4E09\u5217\u7D27\u51D1 */\n.dshpp-page .dshpp-metrics {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));\n  gap: 10px;\n  margin: 4px 0 2px;\n}\n.dshpp-page .dshpp-metric {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  padding: 10px 12px;\n  background: var(--dshpp-bg-2);\n  min-width: 0;\n}\n.dshpp-page .dshpp-metric b {\n  display: block;\n  font-size: 1.05em;\n  font-weight: 600;\n  margin-bottom: 2px;\n  overflow-wrap: anywhere;\n}\n.dshpp-page .dshpp-metric span {\n  color: var(--dshpp-mute);\n  font-size: 0.82em;\n}\n\n/* \u6298\u53E0\u5757\uFF1A\u8865\u4E01\u660E\u7EC6 / \u7EF4\u62A4 / \u81EA\u68C0 */\n.dshpp-page .dshpp-fold,\n.dshpp-page .dshpp-fold-inline {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 10px;\n  background: var(--dshpp-bg);\n  padding: 0 12px;\n}\n.dshpp-page .dshpp-fold > summary,\n.dshpp-page .dshpp-fold-inline > summary {\n  cursor: pointer;\n  padding: 10px 0;\n  font-size: 0.92em;\n  color: var(--dshpp-fg);\n  list-style: none;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.dshpp-page .dshpp-fold > summary::-webkit-details-marker,\n.dshpp-page .dshpp-fold-inline > summary::-webkit-details-marker {\n  display: none;\n}\n.dshpp-page .dshpp-fold > summary::before,\n.dshpp-page .dshpp-fold-inline > summary::before {\n  content: "\u25B8";\n  color: var(--dshpp-mute);\n  font-size: 0.9em;\n  transition: transform 0.12s ease;\n}\n.dshpp-page .dshpp-fold[open] > summary::before,\n.dshpp-page .dshpp-fold-inline[open] > summary::before {\n  transform: rotate(90deg);\n}\n.dshpp-page .dshpp-fold > summary b,\n.dshpp-page .dshpp-fold-inline > summary b {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  margin-left: auto;\n}\n\n/* \u72B6\u6001\u884C\uFF08\u81EA\u68C0 / \u5F3A\u5316\u6BB5\uFF09 */\n.dshpp-page .dshpp-line {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-wrap: wrap;\n  padding: 6px 0;\n}\n.dshpp-page .dshpp-line + .dshpp-line {\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-page .dshpp-line-main {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 0.92em;\n  min-width: 0;\n}\n.dshpp-page .dshpp-line-main b {\n  font-weight: 600;\n}\n.dshpp-page .dshpp-fold-inline {\n  border: 0;\n  padding: 0;\n  background: transparent;\n}\n.dshpp-page .dshpp-fold-inline > summary {\n  padding: 2px 0;\n  color: var(--dshpp-mute);\n  font-size: 0.86em;\n}\n.dshpp-page .dshpp-fold-inline[open] {\n  flex-basis: 100%;\n}\n\n/* \u9010\u5C42\u81EA\u68C0\uFF1A\u4E24\u5217/\u591A\u5217\u7F51\u683C\uFF0C\u4E0D\u518D\u4E00\u6761\u4E00\u884C */\n.dshpp-page .dshpp-checks {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 2px 14px;\n  padding: 6px 0 10px;\n}\n.dshpp-page .dshpp-check {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.84em;\n  min-width: 0;\n  padding: 2px 0;\n}\n.dshpp-page .dshpp-check.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-page .dshpp-check-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 0;\n}\n.dshpp-page .dshpp-check-val {\n  margin-left: auto;\n  color: var(--dshpp-mute);\n  font-variant-numeric: tabular-nums;\n}\n\n/* \u72B6\u6001\u9875 hero\uFF1A\u4E00\u773C\u770B\u5230"\u73B0\u5728\u4EC0\u4E48\u72B6\u6001\u3001\u4E0B\u4E00\u6B65\u70B9\u54EA" */\n.dshpp-page .dshpp-hero {\n  border: 1px solid var(--dshpp-line);\n  border-radius: var(--dsw-radius-md, 10px);\n  background: var(--dshpp-bg);\n  padding: 16px 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.dshpp-page .dshpp-hero-state {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 1.02em;\n  min-width: 0;\n}\n.dshpp-page .dshpp-hero-state b {\n  font-weight: 600;\n}\n.dshpp-page .dshpp-hero-sub {\n  margin-left: auto;\n  color: var(--dshpp-mute);\n  font-size: 0.82em;\n}\n.dshpp-page .dshpp-hero-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.dshpp-page .dshpp-btn-lead {\n  padding: 9px 20px;\n  font-size: 0.98em;\n  font-weight: 600;\n  border-radius: 10px;\n}\n.dshpp-page .dshpp-hero-hint {\n  margin: 0;\n  color: var(--dshpp-mute);\n  font-size: 0.84em;\n  line-height: 1.6;\n}\n.dshpp-check.is-warn {\n  color: var(--dshpp-warn);\n}\n\n.dshpp-page .dshpp-probe-msg {\n  margin: 6px 0 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px dashed var(--dshpp-line);\n  background: var(--dshpp-bg-2);\n  font-size: 0.82em;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n@container purge-page (max-width: 520px) {\n  .dshpp-page-head {\n    gap: 8px;\n  }\n  .dshpp-page-tabs {\n    gap: 0;\n  }\n  .dshpp-page-tabs button {\n    flex: 1 0 auto;\n    padding-inline: 6px;\n    min-height: 44px;\n  }\n  .dshpp-page-body {\n    padding-top: 12px;\n  }\n  .dshpp-sec {\n    gap: 12px;\n  }\n  .dshpp-page :is(.dshpp-card, section.dshpp-panel, .dshpp-hero) {\n    padding: 12px;\n  }\n  .dshpp-strip {\n    column-gap: 12px;\n  }\n  .dshpp-page :is(.dshpp-row, .dshpp-sub, .dshpp-hero-state) {\n    flex-wrap: wrap;\n  }\n  .dshpp-page :is(input, select, textarea) {\n    max-width: 100%;\n    min-width: 0;\n  }\n  .dshpp-page .dshpp-table {\n    table-layout: fixed;\n    overflow-wrap: anywhere;\n  }\n}\n\n/* The detail route owns scrolling; the sidebar owns its own viewport. */\n.dshpp-detail-settings .dshpp-page {\n  height: auto;\n  overflow: visible;\n  padding-inline: 0;\n}\n\n/* \u2500\u2500 \u72B6\u6001\u9875\u91CD\u6392\uFF081.7.18\uFF09\uFF1A\u5065\u5EB7\u5EA6 / \u8865\u4E01\u7EC4\u5F00\u5173 / \u8FC7\u6EE4 / \u5199\u5165\u6D41\u7A0B \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n.dshpp-scan {\n  border: 0;\n  background: transparent;\n  color: var(--dshpp-mute);\n  font: inherit;\n  font-size: 12px;\n  padding: 6px 2px;\n  cursor: pointer;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n  white-space: nowrap;\n}\n.dshpp-scan:hover {\n  color: var(--dshpp-fg);\n}\n.dshpp-scan:disabled {\n  cursor: default;\n  opacity: 0.55;\n}\n\n.dshpp-health {\n  min-width: 0;\n  margin: 16px 0 12px;\n}\n.dshpp-verdict p,\n.dshpp-scope-values,\n.dshpp-versions,\n.dshpp-copy {\n  color: var(--dshpp-mute);\n  font-size: 12.5px;\n}\n.dshpp-verdict p {\n  margin: 3px 0 0;\n}\n.dshpp-status-title,\n.dshpp-versions,\n.dshpp-admin-actions,\n.dshpp-copy,\n.dshpp-scope-title,\n.dshpp-scope-values {\n  display: flex;\n  align-items: center;\n  gap: 6px 12px;\n  flex-wrap: wrap;\n}\n.dshpp-status-title .dshpp-dot {\n  width: 10px;\n  height: 10px;\n}\n.dshpp-status-title .dshpp-dot.is-ok {\n  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dshpp-ok) 12%, transparent);\n}\n.dshpp-versions {\n  font-size: inherit;\n  gap: 6px 18px;\n}\n.dshpp-strip-item,\n.dshpp-versions,\n.dshpp-copy,\n.dshpp-scope,\n.dshpp-status-body,\n.dshpp-tools {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.dshpp-strip-item {\n  flex-wrap: wrap;\n}\n.dshpp-snapshot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px 18px;\n  padding: 12px 0;\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-scope {\n  flex: 1 1 320px;\n}\n.dshpp-shared {\n  margin-bottom: 10px;\n}\n.dshpp-shared p {\n  font-size: 13px;\n  margin: 6px 0 12px;\n  line-height: 1.6;\n}\n.dshpp-scope-title {\n  gap: 6px;\n  font-size: 13px;\n}\n.dshpp-scope-title b {\n  margin-left: 4px;\n  font-weight: 500;\n  color: var(--dshpp-mute);\n}\n.dshpp-scope-values {\n  margin-top: 4px;\n  column-gap: 20px;\n}\n.dshpp-scope-values b {\n  color: var(--dshpp-fg);\n  font-weight: 500;\n}\n.dshpp-status-body .dshpp-notice {\n  display: block;\n  white-space: pre-wrap;\n  margin: 10px 0;\n}\n.dshpp-notice.is-wait {\n  color: var(--dshpp-warn);\n}\n.dshpp-copy:has(textarea) {\n  flex-basis: 100%;\n}\n.dshpp-copy label,\n.dshpp-copy textarea {\n  display: block;\n  width: 100%;\n}\n.dshpp-copy textarea {\n  margin-top: 6px;\n  font:\n    12px/1.6 ui-monospace,\n    monospace;\n  color: var(--dshpp-fg);\n  background: var(--dshpp-bg-2);\n  padding: 10px;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 8px;\n}\n.dshpp-admin {\n  margin-top: 12px;\n}\n.dshpp-page .dshpp-tools[open],\n.dshpp-page .dshpp-admin[open] {\n  padding-bottom: 14px;\n}\n.dshpp-tools > :not(summary) {\n  margin-top: 10px;\n}\n.dshpp-scope-values > span,\n.dshpp-status-ops {\n  min-width: 0;\n}\n.dshpp-page :is(.dshpp-tools, .dshpp-admin, .dshpp-patch-details) > summary {\n  min-height: 42px;\n  font-weight: 550;\n}\n.dshpp-admin-actions {\n  margin: 5px 0;\n}\n.dshpp-page .dshpp-table .dshpp-id {\n  padding-inline: 7px;\n  white-space: nowrap;\n  width: 52px;\n}\n.dshpp-tolerance {\n  margin-top: 16px;\n}\n.dshpp-tolerance-head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin-bottom: 10px;\n}\n.dshpp-tolerance-head strong {\n  font-size: 14px;\n  font-weight: 600;\n}\n.dshpp-tolerance-head span {\n  color: var(--dshpp-mute);\n  font-size: 12.5px;\n}\n.dshpp-tolerance-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  align-items: start;\n  gap: 12px;\n}\n.dshpp-tolerance-grid > *,\n.dshpp-tolerance-pair,\n.dshpp-tolerance-pair > div {\n  min-width: 0;\n}\n.dshpp-tolerance-pair .dshpp-switches {\n  margin-top: 0;\n}\n.dshpp-tolerance-grid > .dshpp-cg-section {\n  margin-top: 0;\n}\n.dshpp-tolerance .dshpp-sw {\n  min-height: 136px;\n}\n@container purge-page (min-width: 740px) {\n  .dshpp-tolerance-grid.is-triple {\n    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);\n  }\n  .dshpp-tolerance-grid.is-triple .dshpp-tolerance-pair .dshpp-switches {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .dshpp-tolerance-grid.is-triple:has(.dshpp-cg-section details[open]) {\n    display: block;\n  }\n  .dshpp-tolerance-grid.is-triple:has(.dshpp-cg-section details[open])\n    .dshpp-cg-section {\n    margin-top: 12px;\n  }\n}\n.dshpp-options > * {\n  min-width: 0;\n}\n@container purge-page (min-width: 740px) {\n  .dshpp-options.is-pair {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 12px;\n  }\n  .dshpp-options.is-pair:has(.dshpp-cg-section details[open]) {\n    display: block;\n  }\n  .dshpp-options.is-pair .dshpp-sw {\n    min-height: 128px;\n  }\n}\n.dshpp-page .dshpp-status-body :is(button, summary):focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 3px;\n}\n.dshpp-bar {\n  display: flex;\n  height: 5px;\n  border-radius: 99px;\n  overflow: hidden;\n  background: var(--dshpp-bg-2);\n  margin: 10px 0 12px;\n}\n.dshpp-bar i {\n  display: block;\n  height: 100%;\n}\n.dshpp-bar .is-ok {\n  background: var(--dshpp-ok);\n}\n.dshpp-bar .is-wait {\n  background: var(--dshpp-warn);\n}\n.dshpp-bar .is-bad {\n  background: var(--dshpp-bad);\n}\n.dshpp-tile.is-bad .dshpp-tile-v {\n  color: var(--dshpp-bad);\n}\n.dshpp-tiles {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 10px;\n}\n.dshpp-tile {\n  padding: 6px 10px;\n  background: var(--dshpp-bg-2);\n  border-radius: 8px;\n  min-width: 0;\n}\n.dshpp-tile-k {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n  white-space: nowrap;\n}\n.dshpp-tile-v {\n  margin-top: 2px;\n  font-size: 18px;\n  font-weight: 640;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-tile.is-ok .dshpp-tile-v {\n  color: var(--dshpp-ok);\n}\n.dshpp-tile.is-wait .dshpp-tile-v {\n  color: var(--dshpp-warn);\n}\n.dshpp-tile.is-off .dshpp-tile-v {\n  color: var(--dshpp-mute);\n}\n\n.dshpp-switches {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 12px;\n  margin-top: 12px;\n}\n.dshpp-sw {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 12px 14px;\n  background: var(--dshpp-bg);\n  min-width: 0;\n}\n.dshpp-sw.is-on {\n  box-shadow: inset 3px 0 0 var(--dshpp-accent);\n}\n.dshpp-sw-h {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.dshpp-sw-t {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-weight: 600;\n  min-width: 0;\n}\n.dshpp-sw-d {\n  margin: 6px 0 8px;\n  font-size: 12.5px;\n  line-height: 1.5;\n  color: var(--dshpp-mute);\n}\n.dshpp-sw-f {\n  display: flex;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.dshpp-chip {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  padding: 2px 8px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-chip.is-on {\n  color: var(--dshpp-accent);\n  border-color: currentColor;\n}\n.dshpp-chip-effect {\n  border-color: transparent;\n  background: var(--dshpp-bg-2);\n}\n.dshpp-track {\n  position: relative;\n  width: 42px;\n  height: 24px;\n  flex: none;\n  padding: 0;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  background: var(--dshpp-bg-2);\n  cursor: pointer;\n}\n.dshpp-track.is-on {\n  background: var(--dshpp-accent);\n  border-color: var(--dshpp-accent);\n}\n.dshpp-track:disabled {\n  cursor: default;\n  opacity: 0.55;\n}\n.dshpp-knob {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 18px;\n  height: 18px;\n  border-radius: 99px;\n  background: #fff;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);\n  transition: transform 0.15s ease;\n}\n.dshpp-track.is-on .dshpp-knob {\n  transform: translateX(18px);\n}\n.dshpp-sw-note {\n  margin: 6px 0 0;\n  font-size: 12.5px;\n  color: var(--dshpp-ok);\n}\n.dshpp-sw-note.is-bad {\n  color: var(--dshpp-bad);\n}\n.dshpp-sw-hint {\n  margin: 6px 2px 0;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-filter {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  margin: 10px 0 8px;\n}\n.dshpp-fbtn {\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--dshpp-mute);\n  border-radius: 99px;\n  padding: 4px 10px;\n  min-height: 32px;\n  font: inherit;\n  font-size: 12.5px;\n  cursor: pointer;\n}\n.dshpp-fbtn:hover {\n  background: var(--dshpp-bg-2);\n}\n.dshpp-fbtn.is-cur {\n  color: var(--dshpp-accent);\n  border-color: currentColor;\n  background: color-mix(in srgb, var(--dshpp-accent) 10%, transparent);\n}\n.dshpp-fbtn-n {\n  margin-left: 5px;\n  opacity: 0.7;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-filter-hint {\n  margin-left: auto;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-caret {\n  width: 12px;\n  flex: none;\n  color: var(--dshpp-mute);\n  font-size: 10px;\n}\n.dshpp-group-chips {\n  margin-left: auto;\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n}\n.dshpp-group-notes {\n  margin: 0;\n  padding: 0 12px 8px 30px;\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-row-note {\n  display: block;\n  margin-top: 1px;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n\n.dshpp-flow {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  padding: 13px 15px;\n  margin-top: 12px;\n  background: var(--dshpp-bg);\n}\n.dshpp-flow h4 {\n  margin: 0 0 10px;\n  font-size: 13px;\n  font-weight: 600;\n}\n.dshpp-steps {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}\n.dshpp-step {\n  display: flex;\n  gap: 9px;\n  min-width: 0;\n}\n.dshpp-step-no {\n  width: 20px;\n  height: 20px;\n  flex: none;\n  border: 1px solid var(--dshpp-line);\n  border-radius: 99px;\n  display: grid;\n  place-items: center;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n.dshpp-step b {\n  display: block;\n  font-size: 12.5px;\n  font-weight: 600;\n}\n.dshpp-step span {\n  font-size: 11.5px;\n  color: var(--dshpp-mute);\n}\n.dshpp-flow-foot {\n  margin: 10px 0 0;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n}\n\n/* \u7A84\u5C4F\uFF1A\u4E24\u5217 \u2192 \u5355\u5217\uFF0C\u56DB\u683C \u2192 2\xD72\uFF0C\u5F00\u5173\u52A0\u5927\u89E6\u6478\u76EE\u6807 */\n@container purge-page (max-width: 640px) {\n  .dshpp-page .dshpp-status-ops :is(button, .dshpp-scan),\n  .dshpp-page .dshpp-copy button {\n    min-height: 40px;\n  }\n  .dshpp-status-ops {\n    width: 100%;\n  }\n  .dshpp-tiles {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .dshpp-switches {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-steps {\n    grid-template-columns: 1fr;\n  }\n  .dshpp-filter-hint {\n    display: none;\n  }\n  .dshpp-track {\n    width: 46px;\n    height: 26px;\n  }\n  .dshpp-knob {\n    width: 20px;\n    height: 20px;\n  }\n  .dshpp-track.is-on .dshpp-knob {\n    transform: translateX(20px);\n  }\n  .dshpp-group-notes {\n    padding-left: 12px;\n  }\n  /* \u7A84\u5C4F\uFF1A\u7EC4\u5934\u5141\u8BB8\u6362\u884C\uFF0C\u72B6\u6001\u80F6\u56CA\u72EC\u5360\u4E00\u884C\uFF0C\u5426\u5219\u53EA\u4F1A\u9732\u51FA\u7B2C\u4E00\u4E2A */\n  .dshpp-group-h {\n    flex-wrap: wrap;\n    row-gap: 4px;\n  }\n  .dshpp-group-chips {\n    flex: 1 0 100%;\n    margin-left: 0;\n    justify-content: flex-start;\n  }\n  .dshpp-group-h {\n    justify-content: flex-start;\n    column-gap: 8px;\n  }\n  .dshpp-group-h .dshpp-count {\n    margin-left: auto;\n  }\n  /* \u4E09\u5217\u8868\u683C\u5728 360px \u4F1A\u9876\u7834\u5BB9\u5668\uFF1A\u56FA\u5B9A\u5217\u5BBD + \u5141\u8BB8\u72B6\u6001\u8BCD\u6362\u884C */\n  .dshpp-page .dshpp-table {\n    width: 100%;\n    table-layout: fixed;\n  }\n  .dshpp-page .dshpp-table :is(th, td):first-child {\n    width: 44px;\n  }\n  .dshpp-page .dshpp-table :is(th, td):last-child {\n    width: 88px;\n  }\n  .dshpp-page .dshpp-table .dshpp-pill {\n    white-space: normal;\n    text-align: center;\n  }\n  .dshpp-sw-d,\n  .dshpp-sw-hint,\n  .dshpp-group-notes {\n    overflow-wrap: anywhere;\n  }\n}\n\n@container purge-page (max-width: 400px) {\n  .dshpp-tile-k {\n    white-space: normal;\n  }\n  .dshpp-fbtn {\n    padding: 4px 8px;\n    font-size: 12px;\n  }\n  .dshpp-sw {\n    padding: 11px 12px;\n  }\n}\n\n/* \u8865\u4E01\u660E\u7EC6 */\n.dshpp-patch-details {\n  display: block;\n}\n.dshpp-fold-t {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  margin: 0;\n  font-size: 13px;\n  font-weight: 600;\n}\n.dshpp-fold-n {\n  color: var(--dshpp-mute);\n  font-weight: 500;\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n}\n\n/* \u2500\u2500 \u89C6\u89C9\u5BF9\u9F50\u6837\u7A3F\uFF081.7.18\uFF09\uFF1A\u6570\u5B57\u3001\u95F4\u8DDD\u3001\u5706\u89D2\u3001\u989C\u8272\u7EDF\u4E00\u5230\u540C\u4E00\u5957\u523B\u5EA6 \u2500\u2500\u2500\u2500\u2500\u2500\n   DSH \u81EA\u8EAB\u7684 brand \u8272\u662F\u5355\u8272\u9ED1\u767D\uFF0C\u6837\u7A3F\u7528\u7684\u662F\u54C1\u724C\u84DD/\u7EFF\uFF1B\u8FD9\u91CC\u53EA\u5728\u672C\u9875\u8303\u56F4\u5185\n   \u8986\u76D6\uFF0C\u907F\u514D\u5F71\u54CD\u9762\u677F\u5176\u5B83\u533A\u5757\u3002 */\n.dshpp-page {\n  --pg-accent: #2563eb;\n  --pg-ok: #15803d;\n  --pg-warn: #b45309;\n}\n\n/* \u6807\u9898\u884C\uFF1A\u9875\u9762\u540D + \u64CD\u4F5C\u7EC4 + \u626B\u63CF\u65F6\u95F4 */\n.dshpp-status-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 14px;\n  flex-wrap: wrap;\n  margin: 2px 0 16px;\n}\n.dshpp-status-title {\n  margin: 0;\n  font-size: 19px;\n  font-weight: 650;\n  letter-spacing: -0.2px;\n}\n.dshpp-status-ops {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.dshpp-status-note {\n  margin: -8px 0 12px;\n  font-size: 12.5px;\n  color: var(--dshpp-mute);\n}\n\n/* \u4E3B\u6309\u94AE\u6CBF\u7528\u4E0A\u9762\u7684\u5B9E\u5FC3\u914D\u8272\uFF0C\u5BBF\u4E3B\u9875\u9762\u80CC\u666F\u53EF\u80FD\u900F\u660E\u3002 */\n.dshpp-page .dshpp-btn {\n  font-size: 13px;\n  padding: 7px 13px;\n  border-radius: 9px;\n  line-height: 1.2;\n}\n\n.dshpp-tile-k {\n  font-size: 11.5px;\n}\n.dshpp-tile-v {\n  font-size: 19px;\n  font-weight: 640;\n}\n\n/* \u5F00\u5173\uFF1A\u54C1\u724C\u84DD\u800C\u4E0D\u662F\u5355\u8272\u9ED1 */\n.dshpp-sw {\n  padding: 15px 17px;\n  border-radius: 12px;\n}\n.dshpp-sw-t {\n  font-size: 14px;\n}\n.dshpp-sw-d {\n  font-size: 12.5px;\n}\n.dshpp-chip {\n  font-size: 11.5px;\n  padding: 2px 8px;\n}\n.dshpp-track.is-on {\n  background: var(--pg-accent);\n  border-color: var(--pg-accent);\n}\n\n/* \u8FC7\u6EE4\u6761\uFF1A\u9009\u4E2D\u6001\u7528\u6837\u7A3F\u7684\u84DD\u8272\u63CF\u8FB9 + \u6D45\u5E95 */\n.dshpp-fbtn {\n  font-size: 12.5px;\n}\n.dshpp-fbtn.is-cur {\n  color: var(--pg-accent);\n  border-color: var(--pg-accent);\n  background: color-mix(in srgb, var(--pg-accent) 10%, transparent);\n}\n\n/* \u660E\u7EC6\u8868\uFF1A13px \u6B63\u6587\u300111.5px \u72B6\u6001\u80F6\u56CA */\n.dshpp-page .dshpp-table {\n  font-size: 13px;\n}\n.dshpp-page .dshpp-table th {\n  font-size: 11.5px;\n  letter-spacing: 0.03em;\n  padding: 7px 15px;\n}\n.dshpp-page .dshpp-table td {\n  padding: 7px 15px;\n}\n.dshpp-page .dshpp-pill {\n  font-size: 11.5px;\n  padding: 2px 8px;\n}\n.dshpp-caret {\n  font-size: 10px;\n}\n.dshpp-group-notes {\n  font-size: 11.5px;\n}\n\n/* \u5199\u5165\u6D41\u7A0B */\n.dshpp-flow {\n  padding: 16px 18px;\n  border-radius: 12px;\n}\n.dshpp-flow h4 {\n  font-size: 13.5px;\n}\n.dshpp-step b {\n  font-size: 13px;\n}\n.dshpp-step span {\n  font-size: 12.5px;\n}\n\n/* \u660E\u7EC6\u8868\u7B2C\u4E8C\u884C\uFF1A\u82F1\u6587\u6807\u8BC6\u7B26\uFF08\u5BF9\u9F50\u6837\u7A3F\u7684\u4E24\u884C\u7ED3\u6784\uFF09 */\n.dshpp-row-en {\n  display: block;\n  margin-top: 1px;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 11px;\n  color: var(--dshpp-mute);\n  letter-spacing: 0.01em;\n}\n\n.dshpp-scope-head,\n.dshpp-scope-toolbar,\n.dshpp-scope-actions {\n  display: flex;\n  gap: 10px;\n  flex-wrap: wrap;\n  align-items: center;\n}\n.dshpp-scope-head {\n  justify-content: space-between;\n}\n.dshpp-scope-body {\n  min-width: 0;\n}\n.dshpp-scope-muted {\n  color: var(--dshpp-mute);\n  font-size: 13px;\n}\n/* Keep the next checkbox under the same finger, including when counts wrap. */\n.dshpp-scope-feedback,\n.dshpp-scope-counts {\n  display: grid;\n  font-variant-numeric: tabular-nums;\n}\n.dshpp-scope-feedback {\n  margin: 4px 0;\n}\n.dshpp-scope-ok {\n  color: var(--dshpp-ok);\n}\n.dshpp-scope-feedback::before,\n.dshpp-scope-counts::before {\n  content: attr(data-size);\n  visibility: hidden;\n}\n.dshpp-scope-feedback::before,\n.dshpp-scope-feedback > span,\n.dshpp-scope-counts::before,\n.dshpp-scope-counts > span {\n  grid-area: 1 / 1;\n}\n.dshpp-scope-info {\n  border-radius: 12px;\n  padding: 14px 16px;\n  border: 1px solid color-mix(in srgb, var(--dshpp-accent) 22%, transparent);\n  background: color-mix(in srgb, var(--dshpp-accent) 5%, transparent);\n  margin: 12px 0;\n}\n.dshpp-scope-info p {\n  margin: 4px 0;\n  font-size: 13px;\n  line-height: 1.65;\n}\n.dshpp-scope-info button {\n  margin-top: 6px;\n}\n.dshpp-scope-modes {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 3px;\n  background: var(--dshpp-bg-2);\n  padding: 4px;\n  border-radius: 12px;\n  border: 1px solid var(--dshpp-line);\n}\n.dshpp-scope-modes button {\n  border: 0;\n  border-radius: 8px;\n  background: none;\n  color: var(--dshpp-mute);\n  font: inherit;\n  padding: 8px 2px;\n  cursor: pointer;\n}\n.dshpp-scope-modes button:hover,\n.dshpp-scope-row:hover {\n  background: var(--dshpp-bg-2);\n}\n.dshpp-scope-modes button[aria-pressed="true"] {\n  font-weight: 600;\n  color: var(--dshpp-accent);\n  background: color-mix(in srgb, var(--dshpp-accent) 10%, transparent);\n}\n.dshpp-scope-toolbar {\n  margin: 22px 0 10px;\n}\n.dshpp-scope-toolbar input {\n  margin-left: auto;\n  color: inherit;\n  font: inherit;\n  padding: 7px 12px;\n  border-radius: 9px;\n  border: 1px solid var(--dshpp-line);\n  background: transparent;\n  min-width: 0;\n}\n.dshpp-scope-list {\n  border: 1px solid var(--dshpp-line);\n  border-radius: 12px;\n  overflow: hidden;\n}\n.dshpp-scope-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 13px 16px;\n  overflow-wrap: anywhere;\n}\nlabel.dshpp-scope-row {\n  cursor: pointer;\n}\n.dshpp-scope-row + .dshpp-scope-row {\n  border-top: 1px solid var(--dshpp-line);\n}\n.dshpp-scope-row input {\n  flex: none;\n  width: 17px;\n  height: 17px;\n  margin: 0;\n  accent-color: var(--dshpp-accent);\n}\n.dshpp-scope-row code {\n  display: block;\n  font-size: 12px;\n  color: var(--dshpp-mute);\n  margin-top: 2px;\n}\n.dshpp-scope-row .dshpp-chip {\n  margin-left: auto;\n  flex-shrink: 0;\n}\n.dshpp-scope-row.is-checked {\n  background: color-mix(in srgb, var(--dshpp-accent) 5%, transparent);\n}\n.dshpp-presets :focus-visible {\n  outline: 2px solid var(--dshpp-accent);\n  outline-offset: 1px;\n}\n@container purge-page (max-width: 520px) {\n  .dshpp-scope-toolbar input {\n    width: 100%;\n  }\n  .dshpp-scope-row {\n    padding: 12px;\n  }\n  .dshpp-scope-head {\n    gap: 14px;\n  }\n  .dshpp-scope-modes button {\n    font-size: 13px;\n  }\n}\n\n.dshpp-scope-dialog {\n  width: min(420px, calc(100vw - 32px));\n  max-height: calc(100dvh - 48px);\n  overflow: auto;\n  border-radius: 18px;\n  border: 1px solid var(--dshpp-line);\n  background: var(--dsw-alias-bg-layer-1, Canvas);\n  color: var(--dsw-alias-label-primary, CanvasText);\n  box-shadow: 0 16px 68px #0003;\n  padding: 24px;\n  margin: auto;\n  text-align: left;\n  font: inherit;\n}\n.dshpp-scope-dialog::backdrop {\n  background: rgb(0 0 0 / 36%);\n}\n.dshpp-scope-dialog h3 {\n  font-size: 18px;\n  margin: 0 0 12px;\n}\n.dshpp-scope-dialog p {\n  font-size: 14px;\n  line-height: 1.65;\n  margin: 8px 0;\n}\n.dshpp-scope-dialog .dshpp-scope-actions {\n  justify-content: flex-end;\n  margin-top: 20px;\n}\n';
+var page_default = `/* Full-page (left sidebar entry) styles: reuse DSH's own fonts, spacing and theme variables; no custom fonts. */
+.dshpp-page {
+  --dshpp-line: var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.22));
+  --dshpp-line-strong: var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.4));
+  --dshpp-fg: var(--dsw-alias-label-primary, currentColor);
+  --dshpp-mute: var(
+    --dsw-alias-label-secondary,
+    color-mix(in srgb, currentColor 62%, transparent)
+  );
+  --dshpp-bg: var(--dsw-alias-bg-layer-1, transparent);
+  --dshpp-bg-2: var(--dsw-alias-bg-layer-2, rgba(127, 127, 127, 0.06));
+  --dshpp-accent: var(--dsw-alias-brand-primary, #4d6bfe);
+  --dshpp-ok: var(--dsw-alias-state-success-primary, #1f9d55);
+  --dshpp-warn: var(--dsw-alias-state-warn-primary, #b7791f);
+  --dshpp-bad: var(--dsw-alias-state-error-primary, #d14343);
+  box-sizing: border-box;
+  container: purge-page / inline-size;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px clamp(12px, 3%, 32px) 32px;
+  color: var(--dshpp-fg);
+  font: inherit;
+  font-size: var(--dsh-content-font-size, 14px);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.dshpp-page *,
+.dshpp-page *::before,
+.dshpp-page *::after {
+  box-sizing: border-box;
+}
+
+.dshpp-page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dshpp-page-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--dshpp-line);
+  background: var(--dshpp-bg-2);
+  color: var(--dshpp-accent);
+  flex: none;
+}
+.dshpp-page-title {
+  min-width: 0;
+}
+.dshpp-page-title h1 {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.dshpp-page-title p {
+  margin: 2px 0 0;
+  font-size: 0.86em;
+  color: var(--dshpp-mute);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dshpp-page-ver {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--dshpp-line);
+  font-size: 0.92em;
+}
+
+/* Top status summary row: no card, matching DSH's subtitle row */
+.dshpp-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--dshpp-line);
+  font-size: 0.86em;
+  color: var(--dshpp-mute);
+}
+.dshpp-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.dshpp-strip-item b {
+  color: var(--dshpp-fg);
+  font-weight: 600;
+}
+.dshpp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dshpp-mute);
+  flex: none;
+}
+.dshpp-dot.is-ok {
+  background: var(--dshpp-ok);
+}
+.dshpp-dot.is-warn {
+  background: var(--dshpp-warn);
+}
+.dshpp-dot.is-bad {
+  background: var(--dshpp-bad);
+}
+
+/* Tabs: underline style, matching the DSH settings page tabs */
+.dshpp-page-tabs {
+  display: flex;
+  gap: 2px;
+  margin: 10px 0 0;
+  border-bottom: 1px solid var(--dshpp-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dshpp-page-tabs::-webkit-scrollbar {
+  display: none;
+}
+.dshpp-page-tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dshpp-mute);
+  font: inherit;
+  font-size: 1em;
+  padding: 10px 12px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dshpp-page-tabs button:hover {
+  color: var(--dshpp-fg);
+}
+.dshpp-page-tabs button[aria-selected="true"] {
+  color: var(--dshpp-fg);
+  border-bottom-color: var(--dshpp-accent);
+  font-weight: 600;
+}
+
+.dshpp-page-body {
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.dshpp-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.dshpp-sec[hidden] {
+  display: none;
+}
+
+/* Cards: DSH layer-1 panels */
+.dshpp-page .dshpp-card,
+.dshpp-page section.dshpp-panel {
+  border: 1px solid var(--dshpp-line);
+  border-radius: var(--dsw-radius-md, 10px);
+  background: var(--dshpp-bg);
+  padding: 16px 18px;
+  margin: 0;
+  min-width: 0;
+}
+.dshpp-page .dshpp-card > h3:first-child,
+.dshpp-page section.dshpp-panel > h3:first-child {
+  margin: 0 0 12px;
+  font-size: 1em;
+  font-weight: 600;
+}
+.dshpp-page .dshpp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Field row: label left, control right; wraps on narrow screens */
+.dshpp-page .dshpp-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) 1fr;
+  gap: 8px 14px;
+  align-items: center;
+}
+.dshpp-page .dshpp-field > .dshpp-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92em;
+  color: var(--dshpp-fg);
+}
+.dshpp-page .dshpp-field > .dshpp-field-body {
+  min-width: 0;
+}
+@container purge-page (max-width: 640px) {
+  .dshpp-page .dshpp-field {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dshpp-page .dshpp-muted,
+.dshpp-page .dshpp-hint {
+  color: var(--dshpp-mute) !important;
+  font-size: 0.86em !important;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dshpp-page .dshpp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+.dshpp-page input,
+.dshpp-page select,
+.dshpp-page textarea {
+  font: inherit;
+  color: var(--dshpp-fg);
+  background: var(--dshpp-bg-2);
+  border: 1px solid var(--dshpp-line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  max-width: 100%;
+}
+.dshpp-page input:focus-visible,
+.dshpp-page select:focus-visible,
+.dshpp-page textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dshpp-accent) 55%, transparent);
+  outline-offset: 1px;
+}
+.dshpp-page textarea {
+  width: 100%;
+  min-height: 320px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  line-height: 1.6;
+}
+
+.dshpp-page .dshpp-btn {
+  font: inherit;
+  font-size: 0.9em;
+  border-radius: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--dshpp-line);
+  background: var(--dshpp-bg-2);
+  color: var(--dshpp-fg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dshpp-page .dshpp-btn:hover:not(:disabled) {
+  border-color: var(--dshpp-line-strong);
+}
+.dshpp-page .dshpp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Primary buttons: do not use brand-primary as the fill; in dark mode it is a
+   highlight text color and turns into a white-on-white block. Use a fixed solid
+   green with white text. */
+.dshpp-page {
+  --dshpp-solid: #2f6b4f;
+  --dshpp-solid-hover: #3a8260;
+  --dshpp-solid-danger: #a63b3b;
+  --dshpp-solid-danger-hover: #bd4747;
+}
+.dshpp-page .dshpp-btn-primary {
+  background: var(--dshpp-solid);
+  border-color: var(--dshpp-solid);
+  color: #fff;
+  font-weight: 600;
+}
+.dshpp-page .dshpp-btn-primary:hover:not(:disabled) {
+  background: var(--dshpp-solid-hover);
+  border-color: var(--dshpp-solid-hover);
+}
+.dshpp-page .dshpp-btn-solid-danger {
+  background: var(--dshpp-solid-danger);
+  border-color: var(--dshpp-solid-danger);
+  color: #fff;
+}
+.dshpp-page .dshpp-btn-solid-danger:hover:not(:disabled) {
+  background: var(--dshpp-solid-danger-hover);
+  border-color: var(--dshpp-solid-danger-hover);
+}
+.dshpp-page .dshpp-btn-danger {
+  color: var(--dshpp-bad);
+  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);
+}
+.dshpp-page .dshpp-btn-tiny {
+  padding: 3px 8px;
+  font-size: 0.82em;
+}
+
+.dshpp-page .dshpp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8em;
+  border: 1px solid var(--dshpp-line);
+  color: var(--dshpp-mute);
+}
+.dshpp-page .dshpp-pill.is-ok {
+  color: var(--dshpp-ok);
+  border-color: color-mix(in srgb, var(--dshpp-ok) 35%, transparent);
+}
+.dshpp-page .dshpp-pill.is-wait {
+  color: var(--dshpp-warn);
+  border-color: color-mix(in srgb, var(--dshpp-warn) 35%, transparent);
+}
+.dshpp-page .dshpp-pill.is-bad {
+  color: var(--dshpp-bad);
+  border-color: color-mix(in srgb, var(--dshpp-bad) 40%, transparent);
+}
+
+.dshpp-page .dshpp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+}
+.dshpp-page .dshpp-table th,
+.dshpp-page .dshpp-table td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--dshpp-line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.dshpp-page .dshpp-table th {
+  color: var(--dshpp-mute);
+  font-weight: 500;
+  font-size: 0.95em;
+}
+.dshpp-page .dshpp-group-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.dshpp-page .dshpp-count {
+  color: var(--dshpp-mute);
+  font-size: 0.85em;
+}
+
+/* Drill fills the remaining height */
+.dshpp-page-drill {
+  min-height: 60vh;
+}
+.dshpp-page-drill .rt-dock.rt-embedded {
+  width: 100%;
+  min-width: 0;
+}
+
+.dshpp-page-foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--dshpp-line);
+  font-size: 0.8em;
+  color: var(--dshpp-mute);
+}
+
+/* Plain-language help: the small question mark after a title */
+.dshpp-help {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.dshpp-help-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dshpp-mute);
+  font: inherit;
+  font-size: 0.85em;
+  line-height: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--dshpp-line);
+  cursor: help;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.dshpp-help-btn:hover,
+.dshpp-help-btn[aria-expanded="true"] {
+  color: var(--dshpp-fg);
+  border-color: var(--dshpp-line-strong);
+  background: var(--dshpp-bg-2);
+}
+.dshpp-tip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 2147483000;
+  width: max-content;
+  max-width: min(340px, 70vw);
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--dshpp-line);
+  background: var(--dsw-alias-bg-overlay, canvas);
+  color: var(--dshpp-fg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-size: 0.82em;
+  line-height: 1.6;
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dshpp-tip b {
+  font-weight: 600;
+}
+
+.dshpp-page .dshpp-warn {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--dshpp-warn) 45%, transparent);
+  color: var(--dshpp-warn);
+  background: color-mix(in srgb, var(--dshpp-warn) 10%, transparent);
+  font-size: 0.86em;
+}
+
+/* Action bar: Apply stays fixed at the top of the content area */
+.dshpp-page .dshpp-actions {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 12px;
+  margin: -4px 0 6px;
+  background: linear-gradient(
+    var(--dsw-alias-bg-base, canvas) 78%,
+    transparent
+  );
+  backdrop-filter: blur(2px);
+  border-bottom: 1px solid var(--dshpp-line);
+}
+.dshpp-page .dshpp-actions .dshpp-pill {
+  margin-left: auto;
+}
+
+/* Metrics: three compact columns */
+.dshpp-page .dshpp-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 4px 0 2px;
+}
+.dshpp-page .dshpp-metric {
+  border: 1px solid var(--dshpp-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--dshpp-bg-2);
+  min-width: 0;
+}
+.dshpp-page .dshpp-metric b {
+  display: block;
+  font-size: 1.05em;
+  font-weight: 600;
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
+}
+.dshpp-page .dshpp-metric span {
+  color: var(--dshpp-mute);
+  font-size: 0.82em;
+}
+
+/* Fold blocks: patch detail / maintenance / self-check */
+.dshpp-page .dshpp-fold,
+.dshpp-page .dshpp-fold-inline {
+  border: 1px solid var(--dshpp-line);
+  border-radius: 10px;
+  background: var(--dshpp-bg);
+  padding: 0 12px;
+}
+.dshpp-page .dshpp-fold > summary,
+.dshpp-page .dshpp-fold-inline > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 0.92em;
+  color: var(--dshpp-fg);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dshpp-page .dshpp-fold > summary::-webkit-details-marker,
+.dshpp-page .dshpp-fold-inline > summary::-webkit-details-marker {
+  display: none;
+}
+.dshpp-page .dshpp-fold > summary::before,
+.dshpp-page .dshpp-fold-inline > summary::before {
+  content: "\u25B8";
+  color: var(--dshpp-mute);
+  font-size: 0.9em;
+  transition: transform 0.12s ease;
+}
+.dshpp-page .dshpp-fold[open] > summary::before,
+.dshpp-page .dshpp-fold-inline[open] > summary::before {
+  transform: rotate(90deg);
+}
+.dshpp-page .dshpp-fold > summary b,
+.dshpp-page .dshpp-fold-inline > summary b {
+  color: var(--dshpp-mute);
+  font-weight: 500;
+  margin-left: auto;
+}
+
+/* Status rows (self-check / reinforcement) */
+.dshpp-page .dshpp-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+.dshpp-page .dshpp-line + .dshpp-line {
+  border-top: 1px solid var(--dshpp-line);
+}
+.dshpp-page .dshpp-line-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92em;
+  min-width: 0;
+}
+.dshpp-page .dshpp-line-main b {
+  font-weight: 600;
+}
+.dshpp-page .dshpp-fold-inline {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.dshpp-page .dshpp-fold-inline > summary {
+  padding: 2px 0;
+  color: var(--dshpp-mute);
+  font-size: 0.86em;
+}
+.dshpp-page .dshpp-fold-inline[open] {
+  flex-basis: 100%;
+}
+
+/* Per-layer self-check: two/multi-column grid, not one per row */
+.dshpp-page .dshpp-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2px 14px;
+  padding: 6px 0 10px;
+}
+.dshpp-page .dshpp-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84em;
+  min-width: 0;
+  padding: 2px 0;
+}
+.dshpp-page .dshpp-check.is-bad {
+  color: var(--dshpp-bad);
+}
+.dshpp-page .dshpp-check-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.dshpp-page .dshpp-check-val {
+  margin-left: auto;
+  color: var(--dshpp-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status hero: the current state and next action at a glance */
+.dshpp-page .dshpp-hero {
+  border: 1px solid var(--dshpp-line);
+  border-radius: var(--dsw-radius-md, 10px);
+  background: var(--dshpp-bg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dshpp-page .dshpp-hero-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.02em;
+  min-width: 0;
+}
+.dshpp-page .dshpp-hero-state b {
+  font-weight: 600;
+}
+.dshpp-page .dshpp-hero-sub {
+  margin-left: auto;
+  color: var(--dshpp-mute);
+  font-size: 0.82em;
+}
+.dshpp-page .dshpp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dshpp-page .dshpp-btn-lead {
+  padding: 9px 20px;
+  font-size: 0.98em;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.dshpp-page .dshpp-hero-hint {
+  margin: 0;
+  color: var(--dshpp-mute);
+  font-size: 0.84em;
+  line-height: 1.6;
+}
+.dshpp-check.is-warn {
+  color: var(--dshpp-warn);
+}
+
+.dshpp-page .dshpp-probe-msg {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--dshpp-line);
+  background: var(--dshpp-bg-2);
+  font-size: 0.82em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@container purge-page (max-width: 520px) {
+  .dshpp-page-head {
+    gap: 8px;
+  }
+  .dshpp-page-tabs {
+    gap: 0;
+  }
+  .dshpp-page-tabs button {
+    flex: 1 0 auto;
+    padding-inline: 6px;
+    min-height: 44px;
+  }
+  .dshpp-page-body {
+    padding-top: 12px;
+  }
+  .dshpp-sec {
+    gap: 12px;
+  }
+  .dshpp-page :is(.dshpp-card, section.dshpp-panel, .dshpp-hero) {
+    padding: 12px;
+  }
+  .dshpp-strip {
+    column-gap: 12px;
+  }
+  .dshpp-page :is(.dshpp-row, .dshpp-sub, .dshpp-hero-state) {
+    flex-wrap: wrap;
+  }
+  .dshpp-page :is(input, select, textarea) {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .dshpp-page .dshpp-table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The detail route owns scrolling; the sidebar owns its own viewport. */
+.dshpp-detail-settings .dshpp-page {
+  height: auto;
+  overflow: visible;
+  padding-inline: 0;
+}
+
+/* \u2500\u2500 Status page layout (1.7.18): health / patch group switches / filters / write flow \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+
+.dshpp-scan {
+  border: 0;
+  background: transparent;
+  color: var(--dshpp-mute);
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.dshpp-scan:hover {
+  color: var(--dshpp-fg);
+}
+.dshpp-scan:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.dshpp-health {
+  min-width: 0;
+  margin: 16px 0 12px;
+}
+.dshpp-verdict p,
+.dshpp-scope-values,
+.dshpp-versions,
+.dshpp-copy {
+  color: var(--dshpp-mute);
+  font-size: 12.5px;
+}
+.dshpp-verdict p {
+  margin: 3px 0 0;
+}
+.dshpp-status-title,
+.dshpp-versions,
+.dshpp-admin-actions,
+.dshpp-copy,
+.dshpp-scope-title,
+.dshpp-scope-values {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.dshpp-status-title .dshpp-dot {
+  width: 10px;
+  height: 10px;
+}
+.dshpp-status-title .dshpp-dot.is-ok {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dshpp-ok) 12%, transparent);
+}
+.dshpp-versions {
+  font-size: inherit;
+  gap: 6px 18px;
+}
+.dshpp-strip-item,
+.dshpp-versions,
+.dshpp-copy,
+.dshpp-scope,
+.dshpp-status-body,
+.dshpp-tools {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dshpp-strip-item {
+  flex-wrap: wrap;
+}
+.dshpp-snapshot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--dshpp-line);
+}
+.dshpp-scope {
+  flex: 1 1 320px;
+}
+.dshpp-shared {
+  margin-bottom: 10px;
+}
+.dshpp-shared p {
+  font-size: 13px;
+  margin: 6px 0 12px;
+  line-height: 1.6;
+}
+.dshpp-scope-title {
+  gap: 6px;
+  font-size: 13px;
+}
+.dshpp-scope-title b {
+  margin-left: 4px;
+  font-weight: 500;
+  color: var(--dshpp-mute);
+}
+.dshpp-scope-values {
+  margin-top: 4px;
+  column-gap: 20px;
+}
+.dshpp-scope-values b {
+  color: var(--dshpp-fg);
+  font-weight: 500;
+}
+.dshpp-status-body .dshpp-notice {
+  display: block;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+.dshpp-notice.is-wait {
+  color: var(--dshpp-warn);
+}
+.dshpp-copy:has(textarea) {
+  flex-basis: 100%;
+}
+.dshpp-copy label,
+.dshpp-copy textarea {
+  display: block;
+  width: 100%;
+}
+.dshpp-copy textarea {
+  margin-top: 6px;
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  color: var(--dshpp-fg);
+  background: var(--dshpp-bg-2);
+  padding: 10px;
+  border: 1px solid var(--dshpp-line);
+  border-radius: 8px;
+}
+.dshpp-admin {
+  margin-top: 12px;
+}
+.dshpp-page .dshpp-tools[open],
+.dshpp-page .dshpp-admin[open] {
+  padding-bottom: 14px;
+}
+.dshpp-tools > :not(summary) {
+  margin-top: 10px;
+}
+.dshpp-scope-values > span,
+.dshpp-status-ops {
+  min-width: 0;
+}
+.dshpp-page :is(.dshpp-tools, .dshpp-admin, .dshpp-patch-details) > summary {
+  min-height: 42px;
+  font-weight: 550;
+}
+.dshpp-admin-actions {
+  margin: 5px 0;
+}
+.dshpp-page .dshpp-table .dshpp-id {
+  padding-inline: 7px;
+  white-space: nowrap;
+  width: 52px;
+}
+.dshpp-tolerance {
+  margin-top: 16px;
+}
+.dshpp-tolerance-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.dshpp-tolerance-head strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.dshpp-tolerance-head span {
+  color: var(--dshpp-mute);
+  font-size: 12.5px;
+}
+.dshpp-tolerance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.dshpp-tolerance-grid > *,
+.dshpp-tolerance-pair,
+.dshpp-tolerance-pair > div {
+  min-width: 0;
+}
+.dshpp-tolerance-pair .dshpp-switches {
+  margin-top: 0;
+}
+.dshpp-tolerance-grid > .dshpp-cg-section {
+  margin-top: 0;
+}
+.dshpp-tolerance .dshpp-sw {
+  min-height: 136px;
+}
+@container purge-page (min-width: 740px) {
+  .dshpp-tolerance-grid.is-triple {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .dshpp-tolerance-grid.is-triple .dshpp-tolerance-pair .dshpp-switches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dshpp-tolerance-grid.is-triple:has(.dshpp-cg-section details[open]) {
+    display: block;
+  }
+  .dshpp-tolerance-grid.is-triple:has(.dshpp-cg-section details[open])
+    .dshpp-cg-section {
+    margin-top: 12px;
+  }
+}
+.dshpp-options > * {
+  min-width: 0;
+}
+@container purge-page (min-width: 740px) {
+  .dshpp-options.is-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dshpp-options.is-pair:has(.dshpp-cg-section details[open]) {
+    display: block;
+  }
+  .dshpp-options.is-pair .dshpp-sw {
+    min-height: 128px;
+  }
+}
+.dshpp-page .dshpp-status-body :is(button, summary):focus-visible {
+  outline: 2px solid var(--dshpp-accent);
+  outline-offset: 3px;
+}
+.dshpp-bar {
+  display: flex;
+  height: 5px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--dshpp-bg-2);
+  margin: 10px 0 12px;
+}
+.dshpp-bar i {
+  display: block;
+  height: 100%;
+}
+.dshpp-bar .is-ok {
+  background: var(--dshpp-ok);
+}
+.dshpp-bar .is-wait {
+  background: var(--dshpp-warn);
+}
+.dshpp-bar .is-bad {
+  background: var(--dshpp-bad);
+}
+.dshpp-tile.is-bad .dshpp-tile-v {
+  color: var(--dshpp-bad);
+}
+.dshpp-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.dshpp-tile {
+  padding: 6px 10px;
+  background: var(--dshpp-bg-2);
+  border-radius: 8px;
+  min-width: 0;
+}
+.dshpp-tile-k {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--dshpp-mute);
+  white-space: nowrap;
+}
+.dshpp-tile-v {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.dshpp-tile.is-ok .dshpp-tile-v {
+  color: var(--dshpp-ok);
+}
+.dshpp-tile.is-wait .dshpp-tile-v {
+  color: var(--dshpp-warn);
+}
+.dshpp-tile.is-off .dshpp-tile-v {
+  color: var(--dshpp-mute);
+}
+
+.dshpp-switches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.dshpp-sw {
+  border: 1px solid var(--dshpp-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--dshpp-bg);
+  min-width: 0;
+}
+.dshpp-sw.is-on {
+  box-shadow: inset 3px 0 0 var(--dshpp-accent);
+}
+.dshpp-sw-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dshpp-sw-t {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+.dshpp-sw-d {
+  margin: 6px 0 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--dshpp-mute);
+}
+.dshpp-sw-f {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dshpp-chip {
+  border: 1px solid var(--dshpp-line);
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  color: var(--dshpp-mute);
+}
+.dshpp-chip.is-on {
+  color: var(--dshpp-accent);
+  border-color: currentColor;
+}
+.dshpp-chip-effect {
+  border-color: transparent;
+  background: var(--dshpp-bg-2);
+}
+.dshpp-track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--dshpp-line);
+  border-radius: 99px;
+  background: var(--dshpp-bg-2);
+  cursor: pointer;
+}
+.dshpp-track.is-on {
+  background: var(--dshpp-accent);
+  border-color: var(--dshpp-accent);
+}
+.dshpp-track:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.dshpp-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+.dshpp-track.is-on .dshpp-knob {
+  transform: translateX(18px);
+}
+.dshpp-sw-note {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--dshpp-ok);
+}
+.dshpp-sw-note.is-bad {
+  color: var(--dshpp-bad);
+}
+.dshpp-sw-hint {
+  margin: 6px 2px 0;
+  font-size: 11.5px;
+  color: var(--dshpp-mute);
+}
+
+.dshpp-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 8px;
+}
+.dshpp-fbtn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dshpp-mute);
+  border-radius: 99px;
+  padding: 4px 10px;
+  min-height: 32px;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.dshpp-fbtn:hover {
+  background: var(--dshpp-bg-2);
+}
+.dshpp-fbtn.is-cur {
+  color: var(--dshpp-accent);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--dshpp-accent) 10%, transparent);
+}
+.dshpp-fbtn-n {
+  margin-left: 5px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+.dshpp-filter-hint {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--dshpp-mute);
+}
+
+.dshpp-caret {
+  width: 12px;
+  flex: none;
+  color: var(--dshpp-mute);
+  font-size: 10px;
+}
+.dshpp-group-chips {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.dshpp-group-notes {
+  margin: 0;
+  padding: 0 12px 8px 30px;
+  font-size: 11.5px;
+  color: var(--dshpp-mute);
+}
+.dshpp-row-note {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--dshpp-mute);
+}
+
+.dshpp-flow {
+  border: 1px solid var(--dshpp-line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-top: 12px;
+  background: var(--dshpp-bg);
+}
+.dshpp-flow h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dshpp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.dshpp-step {
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+}
+.dshpp-step-no {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 1px solid var(--dshpp-line);
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--dshpp-mute);
+}
+.dshpp-step b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.dshpp-step span {
+  font-size: 11.5px;
+  color: var(--dshpp-mute);
+}
+.dshpp-flow-foot {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: var(--dshpp-mute);
+}
+
+/* Narrow screens: two columns to one, four cells to 2\xD72, switches get larger touch targets */
+@container purge-page (max-width: 640px) {
+  .dshpp-page .dshpp-status-ops :is(button, .dshpp-scan),
+  .dshpp-page .dshpp-copy button {
+    min-height: 40px;
+  }
+  .dshpp-status-ops {
+    width: 100%;
+  }
+  .dshpp-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dshpp-switches {
+    grid-template-columns: 1fr;
+  }
+  .dshpp-steps {
+    grid-template-columns: 1fr;
+  }
+  .dshpp-filter-hint {
+    display: none;
+  }
+  .dshpp-track {
+    width: 46px;
+    height: 26px;
+  }
+  .dshpp-knob {
+    width: 20px;
+    height: 20px;
+  }
+  .dshpp-track.is-on .dshpp-knob {
+    transform: translateX(20px);
+  }
+  .dshpp-group-notes {
+    padding-left: 12px;
+  }
+  /* Narrow screens: let the group header wrap; status pills take their own line, otherwise only the first would show */
+  .dshpp-group-h {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .dshpp-group-chips {
+    flex: 1 0 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+  .dshpp-group-h {
+    justify-content: flex-start;
+    column-gap: 8px;
+  }
+  .dshpp-group-h .dshpp-count {
+    margin-left: auto;
+  }
+  /* Fixed column widths keep the 3-column table from overflowing at 360px; status words may wrap */
+  .dshpp-page .dshpp-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .dshpp-page .dshpp-table :is(th, td):first-child {
+    width: 44px;
+  }
+  .dshpp-page .dshpp-table :is(th, td):last-child {
+    width: 88px;
+  }
+  .dshpp-page .dshpp-table .dshpp-pill {
+    white-space: normal;
+    text-align: center;
+  }
+  .dshpp-sw-d,
+  .dshpp-sw-hint,
+  .dshpp-group-notes {
+    overflow-wrap: anywhere;
+  }
+}
+
+@container purge-page (max-width: 400px) {
+  .dshpp-tile-k {
+    white-space: normal;
+  }
+  .dshpp-fbtn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .dshpp-sw {
+    padding: 11px 12px;
+  }
+}
+
+/* Patch detail */
+.dshpp-patch-details {
+  display: block;
+}
+.dshpp-fold-t {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dshpp-fold-n {
+  color: var(--dshpp-mute);
+  font-weight: 500;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* \u2500\u2500 Visual alignment with the reference (1.7.18): numbers, spacing, radius and colors use one scale \u2500\u2500\u2500\u2500\u2500\u2500
+   DSH's own brand color is monochrome; the reference uses brand blue/green. Scope this
+   to this page so other panel blocks are unaffected. */
+.dshpp-page {
+  --pg-accent: #2563eb;
+  --pg-ok: #15803d;
+  --pg-warn: #b45309;
+}
+
+/* Title row: page name + action group + scan time */
+.dshpp-status-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 2px 0 16px;
+}
+.dshpp-status-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+.dshpp-status-ops {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dshpp-status-note {
+  margin: -8px 0 12px;
+  font-size: 12.5px;
+  color: var(--dshpp-mute);
+}
+
+/* Primary buttons keep the solid colors above; the host page background may be transparent. */
+.dshpp-page .dshpp-btn {
+  font-size: 13px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  line-height: 1.2;
+}
+
+.dshpp-tile-k {
+  font-size: 11.5px;
+}
+.dshpp-tile-v {
+  font-size: 19px;
+  font-weight: 640;
+}
+
+/* Switch: brand blue rather than monochrome */
+.dshpp-sw {
+  padding: 15px 17px;
+  border-radius: 12px;
+}
+.dshpp-sw-t {
+  font-size: 14px;
+}
+.dshpp-sw-d {
+  font-size: 12.5px;
+}
+.dshpp-chip {
+  font-size: 11.5px;
+  padding: 2px 8px;
+}
+.dshpp-track.is-on {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+}
+
+/* Filter bar: selected state uses the reference blue outline and light fill */
+.dshpp-fbtn {
+  font-size: 12.5px;
+}
+.dshpp-fbtn.is-cur {
+  color: var(--pg-accent);
+  border-color: var(--pg-accent);
+  background: color-mix(in srgb, var(--pg-accent) 10%, transparent);
+}
+
+/* Detail table: 13px body, 11.5px status pills */
+.dshpp-page .dshpp-table {
+  font-size: 13px;
+}
+.dshpp-page .dshpp-table th {
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  padding: 7px 15px;
+}
+.dshpp-page .dshpp-table td {
+  padding: 7px 15px;
+}
+.dshpp-page .dshpp-pill {
+  font-size: 11.5px;
+  padding: 2px 8px;
+}
+.dshpp-caret {
+  font-size: 10px;
+}
+.dshpp-group-notes {
+  font-size: 11.5px;
+}
+
+/* Write flow */
+.dshpp-flow {
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+.dshpp-flow h4 {
+  font-size: 13.5px;
+}
+.dshpp-step b {
+  font-size: 13px;
+}
+.dshpp-step span {
+  font-size: 12.5px;
+}
+
+/* Detail table second line: the English identifier (two-line structure as in the reference) */
+.dshpp-row-en {
+  display: block;
+  margin-top: 1px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--dshpp-mute);
+  letter-spacing: 0.01em;
+}
+
+.dshpp-scope-head,
+.dshpp-scope-toolbar,
+.dshpp-scope-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.dshpp-scope-head {
+  justify-content: space-between;
+}
+.dshpp-scope-body {
+  min-width: 0;
+}
+.dshpp-scope-muted {
+  color: var(--dshpp-mute);
+  font-size: 13px;
+}
+/* Keep the next checkbox under the same finger, including when counts wrap. */
+.dshpp-scope-feedback,
+.dshpp-scope-counts {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+.dshpp-scope-feedback {
+  margin: 4px 0;
+}
+.dshpp-scope-ok {
+  color: var(--dshpp-ok);
+}
+.dshpp-scope-feedback::before,
+.dshpp-scope-counts::before {
+  content: attr(data-size);
+  visibility: hidden;
+}
+.dshpp-scope-feedback::before,
+.dshpp-scope-feedback > span,
+.dshpp-scope-counts::before,
+.dshpp-scope-counts > span {
+  grid-area: 1 / 1;
+}
+.dshpp-scope-info {
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--dshpp-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--dshpp-accent) 5%, transparent);
+  margin: 12px 0;
+}
+.dshpp-scope-info p {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.dshpp-scope-info button {
+  margin-top: 6px;
+}
+.dshpp-scope-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  background: var(--dshpp-bg-2);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--dshpp-line);
+}
+.dshpp-scope-modes button {
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--dshpp-mute);
+  font: inherit;
+  padding: 8px 2px;
+  cursor: pointer;
+}
+.dshpp-scope-modes button:hover,
+.dshpp-scope-row:hover {
+  background: var(--dshpp-bg-2);
+}
+.dshpp-scope-modes button[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--dshpp-accent);
+  background: color-mix(in srgb, var(--dshpp-accent) 10%, transparent);
+}
+.dshpp-scope-toolbar {
+  margin: 22px 0 10px;
+}
+.dshpp-scope-toolbar input {
+  margin-left: auto;
+  color: inherit;
+  font: inherit;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--dshpp-line);
+  background: transparent;
+  min-width: 0;
+}
+.dshpp-scope-list {
+  border: 1px solid var(--dshpp-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.dshpp-scope-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  overflow-wrap: anywhere;
+}
+label.dshpp-scope-row {
+  cursor: pointer;
+}
+.dshpp-scope-row + .dshpp-scope-row {
+  border-top: 1px solid var(--dshpp-line);
+}
+.dshpp-scope-row input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--dshpp-accent);
+}
+.dshpp-scope-row code {
+  display: block;
+  font-size: 12px;
+  color: var(--dshpp-mute);
+  margin-top: 2px;
+}
+.dshpp-scope-row .dshpp-chip {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.dshpp-scope-row.is-checked {
+  background: color-mix(in srgb, var(--dshpp-accent) 5%, transparent);
+}
+.dshpp-presets :focus-visible {
+  outline: 2px solid var(--dshpp-accent);
+  outline-offset: 1px;
+}
+@container purge-page (max-width: 520px) {
+  .dshpp-scope-toolbar input {
+    width: 100%;
+  }
+  .dshpp-scope-row {
+    padding: 12px;
+  }
+  .dshpp-scope-head {
+    gap: 14px;
+  }
+  .dshpp-scope-modes button {
+    font-size: 13px;
+  }
+}
+
+.dshpp-scope-dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  border-radius: 18px;
+  border: 1px solid var(--dshpp-line);
+  background: var(--dsw-alias-bg-layer-1, Canvas);
+  color: var(--dsw-alias-label-primary, CanvasText);
+  box-shadow: 0 16px 68px #0003;
+  padding: 24px;
+  margin: auto;
+  text-align: left;
+  font: inherit;
+}
+.dshpp-scope-dialog::backdrop {
+  background: rgb(0 0 0 / 36%);
+}
+.dshpp-scope-dialog h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.dshpp-scope-dialog p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 8px 0;
+}
+.dshpp-scope-dialog .dshpp-scope-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+`;
 
 // src/styles/index.js
 var PURGE_CSS = base_default + "\n" + compaction_guard_default;
@@ -366,7 +1995,8 @@ function categoryCounts(files) {
   const catShown = (category) => {
     const local = localCount(category);
     const stored = validCount(category.n);
-    if (local == null || stored == null) return stored ? "\u5E93 " + stored : "\u2014";
+    if (local == null || stored == null)
+      return stored ? "Library " + stored : "\u2014";
     return String(stored + local);
   };
   return { fileCount, localCount, catShown, conflict };
@@ -391,7 +2021,7 @@ function platformLabel(platform) {
     case "linux":
       return "Linux";
     case "unknown":
-      return "\u672A\u77E5\u5E73\u53F0";
+      return "Unknown platform";
     default:
       return platform;
   }
@@ -426,8 +2056,8 @@ var __dshPurgeDrill = (() => {
 .rt-btn{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);color:inherit;
   border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .rt-btn:hover{border-color:var(--dsw-alias-border-l2)}
-/* brand-primary \u5728\u6DF1\u8272\u4E3B\u9898\u4E0B\u662F\u8FD1\u767D\u8272\uFF08#f9fafb\uFF09\uFF0C\u5F53\u5E95\u8272\u914D #fff \u4F1A\u767D\u5E95\u767D\u5B57\u3002
-   \u4F7F\u7528\u5BBF\u4E3B\u7684\u53CD\u8272\u6807\u7B7E\u3002\u58C1\u7EB8\u53EF\u5C06 bg-base \u8BBE\u4E3A\u900F\u660E\uFF0C\u4E0D\u80FD\u4F5C\u6587\u5B57\u8272\u3002 */
+/* In dark themes brand-primary is near-white (#f9fafb); used as a background with #fff text it gives white on white.
+   Use the host inverted label colour. A wallpaper may make bg-base transparent, but it must never be used as a text colour. */
 .rt-btn-primary{background:var(--dsw-alias-label-primary,#111);border-color:var(--dsw-alias-label-primary,#111);color:var(--dsw-alias-label-primary-inverted,var(--dsw-alias-bg-layer-1,#fff))}
 .rt-btn-primary:hover{opacity:.9}
 .rt-btn:disabled{opacity:.5;cursor:default}
@@ -436,7 +2066,7 @@ var __dshPurgeDrill = (() => {
   display:inline-flex;align-items:center;gap:5px;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent}
 .rt-tab:hover{color:var(--dsw-alias-label-primary)}
 .rt-tab.on{color:var(--dsw-alias-label-primary);background:transparent;font-weight:600;border-bottom-color:var(--dsw-alias-brand-primary,#6dbf8c)}
-/* \u672A\u8BFB\u7EA2\u70B9\uFF1A\u8BE5\u9875\u7B7E\u6709\u65B0\u5185\u5BB9\uFF08\u65B0\u8D44\u4EA7/\u65B0\u6F0F\u6D1E/\u65B0\u5F97\u5206/\u65B0\u6B65\u9AA4\u2026\uFF09\uFF0C\u70B9\u5F00\u770B\u8FC7\u5C31\u6D88\u5931 */
+/* Unread dot: this tab has new content (new assets/hits/scores/steps\u2026); it clears once the tab has been opened */
 .rt-tab-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;flex:none;
   box-shadow:0 0 0 2px color-mix(in srgb, #ef4444 22%, transparent)}
 .rt-body{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -468,7 +2098,7 @@ var __dshPurgeDrill = (() => {
 .rt-tag-active{color:#f59e0b;border-color:#f59e0b55;background:#f59e0b1a}
 .rt-tag-live{color:#10b981;border-color:#10b98155;background:#10b9811a}
 .rt-tag-warn{color:#ef4444;border-color:#ef444455;background:#ef44441a}
-/* \u7EAA\u5F8B\u63D0\u793A\u6761\uFF1A\u4E0D\u6EE1\u8DB3\u4EA4\u4ED8\u8981\u6C42\uFF08\u975E\u51B0\u874E/\u54E5\u65AF\u62C9\u9A6C\u3001\u6CA1\u6709 suo5 \u96A7\u9053\uFF09\u65F6\u9876\u5728\u533A\u5757\u6700\u4E0A\u65B9 */
+/* Discipline banner: pinned to the top of the block when delivery requirements are unmet (not a Behinder/Godzilla shell, no suo5 tunnel) */
 .rt-hint{border-radius:6px;padding:7px 9px;margin-bottom:8px;font-size:11.5px;line-height:1.6;
   border:1px dashed #ef444488;background:#ef44440f;color:var(--dsw-alias-label-primary)}
 .rt-hint b{color:#ef4444}
@@ -476,7 +2106,7 @@ var __dshPurgeDrill = (() => {
 .rt-expand{grid-column:1/-1;padding:8px 4px 10px;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .rt-kv{display:flex;gap:8px;margin-bottom:3px;align-items:baseline}
 .rt-kv b{color:var(--dsw-alias-label-primary);font-weight:600;min-width:64px;flex:none}
-/* \u56FE\u8C31\u89C6\u56FE\u5DF2\u79FB\u9664\uFF08\u89C1 AssetsTab\uFF1A\u8D44\u4EA7\u5173\u7CFB\u7531\u300C\u57DF\u540D\u7EF4\u5EA6\u300D\u4E0E redteam_attack_path \u5DE5\u5177\u627F\u62C5\uFF09 */
+/* The graph view was removed (see AssetsTab: asset relations live in the Domains view and the redteam_attack_path tool) */
 .rt-pane{flex:1;min-height:0;overflow:auto;padding:12px}
 .rt-card{border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#444) 75%,transparent);border-radius:8px;padding:10px;margin-bottom:10px;
   background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#2a2a2a) 48%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -529,12 +2159,12 @@ var __dshPurgeDrill = (() => {
 .rt-score-row.head{cursor:default;color:var(--dsw-alias-label-secondary);font-size:11.5px;font-weight:600;
   position:sticky;top:0;background:var(--dsw-alias-bg-layer-1);z-index:1}
 .rt-score-detail{grid-column:1/-1;padding:8px 4px 10px;font-size:12px;color:var(--dsw-alias-label-secondary)}
-/* \u5F97\u5206\u76EE\u6807\u6309\u5408\u5E76\u7248\u7684 8 \u4E2A\u7C7B\u522B\u5206\u7EC4\uFF1A\u7C7B\u522B\u5934 + \u7EC4\u5185\u6309\u5206\u503C\u5347\u5E8F */
+/* Score targets are grouped by the merged 8 categories: category header + rows sorted by score */
 .rt-score-group{display:flex;align-items:center;gap:8px;padding:7px 10px 5px;margin-top:2px;
   font-size:12px;font-weight:600;border-top:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2)}
 .rt-score-group:first-child{border-top:none}
 .rt-score-group .rt-sg-sub{font-weight:400;font-size:11px;color:var(--dsw-alias-label-secondary)}
-/* \u2500\u2500 \u4F1A\u8BDD\u4E0E\u5165\u53E3\uFF1A\u6BCF\u5F20\u5361\u7247\u5206\u300C\u6807\u9898\u884C / \u5173\u952E\u4E8B\u5B9E / \u53EF\u7528\u547D\u4EE4 / \u5907\u6CE8\u300D\u56DB\u6BB5\uFF0C\u907F\u514D\u4E00\u884C\u7CCA\u5728\u4E00\u8D77 \u2500\u2500 */
+/* \u2500\u2500 Sessions & entry points: each card has four parts (title row / key facts / available commands / notes) so nothing is crammed into one line \u2500\u2500 */
 .rt-sess-facts{display:flex;flex-direction:column;gap:2px;margin-top:5px}
 .rt-sess-fact{display:flex;gap:6px;font-size:11.5px;line-height:1.5}
 .rt-sess-fact>b{flex:none;min-width:62px;font-weight:600;color:var(--dsw-alias-label-secondary)}
@@ -684,11 +2314,11 @@ var __dshPurgeDrill = (() => {
 .rt-subtab{padding:4px 10px;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .rt-subtab.on{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);font-weight:600}
 .rt-sevbar{width:3px;border-radius:2px;align-self:stretch;flex:none;margin-right:2px}
-/* \u2500\u2500 \u6298\u53E0\u5C42\u6B21\u4F53\u7CFB \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-   L1 \u6298\u53E0\u5934 .rt-sec   \uFF1A\u901A\u680F\u3001\u65E0\u5706\u89D2\u65E0\u8FB9\u6846\u3001\u5DE6\u8272\u6761\u3001\u6DF1\u5E95 \u2014\u2014 \u6C38\u8FDC\u662F"\u6241"\u7684
-   L2 \u5185\u5BB9\u5361 .rt-atest/.rt-hit/.rt-cred/.rt-evi\uFF1A\u5185\u7F29\u3001\u6709\u8FB9\u6846\u3001\u5706\u89D2 \u2014\u2014 \u7ACB\u8D77\u6765
-   L3 \u8BE6\u60C5/\u957F\u6587\u672C .rt-clip-body / .rt-evi-body \uFF1A\u65E0\u8FB9\u6846\u3001\u6700\u6D45\u3001\u7B49\u5BBD
-   L4 \u5B50\u9879\u5BB9\u5668 .rt-sec-body\uFF1A\u5DE6\u7F29\u8FDB + \u7AD6\u5F15\u5BFC\u7EBF\uFF0C\u8868\u660E"\u5C5E\u4E8E\u4E0A\u9762\u90A3\u4E2A\u5934"
+/* \u2500\u2500 Collapse hierarchy \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+   L1 section head .rt-sec: full width, no radius or border, left colour bar, dark fill \u2014 always flat
+   L2 content card .rt-atest/.rt-hit/.rt-cred/.rt-evi: inset, bordered, rounded \u2014 raised
+   L3 detail / long text .rt-clip-body / .rt-evi-body: no border, lightest fill, monospace
+   L4 child container .rt-sec-body: left indent + vertical guide line, showing it belongs to the head above
    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .rt-sec-wrap{margin:0}
 .rt-sec{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;cursor:pointer;
@@ -711,7 +2341,7 @@ var __dshPurgeDrill = (() => {
 .rt-sec.t-past{border-left-color:#94a3b8}
 .rt-sec-body{margin-left:12px;border-left:1px solid var(--dsw-alias-border-l1);padding:7px 0 3px 10px}
 .rt-sec-body>.rt-atest:last-child,.rt-sec-body>.rt-hit:last-child{margin-bottom:2px}
-/* \u957F\u6587\u672C\u6298\u53E0\uFF08L3\uFF09\uFF1A\u9ED8\u8BA4\u9884\u89C8 2 \u884C\u5E76\u6E10\u9690\uFF0C\u5C55\u5F00\u540E\u9650\u9AD8\u6EDA\u52A8 */
+/* Long-text collapse (L3): previews two lines with a fade; expanded it scrolls within a height cap */
 .rt-clip{margin-top:6px}
 .rt-clip-head{display:flex;align-items:center;gap:6px}
 .rt-clip-label{font-size:11px;color:var(--dsw-alias-label-secondary);font-weight:600}
@@ -778,7 +2408,7 @@ var __dshPurgeDrill = (() => {
 .rt-rep-req-head{display:flex;align-items:center;gap:7px;padding:4px 8px;font-size:11.5px;font-weight:600;
   background:var(--dsw-alias-bg-layer-1);border-bottom:1px solid var(--dsw-alias-border-l1)}
 .rt-rep-http{margin:0;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;background:var(--dsw-alias-bg-base)}
-/* \u2500\u2500 \u62A5\u544A\u91CC\u7684\u300C\u8FD9\u4E00\u6B65\u600E\u4E48\u6765\u7684\u300D\uFF1A\u52A8\u4F5C\u6B65\u9AA4 / \u547D\u4EE4 / \u51ED\u636E / \u96A7\u9053 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* \u2500\u2500 In the report, "how this step was done": actions / commands / credentials / tunnels \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .rt-rep-trace{margin-top:8px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;padding:8px 10px;
   background:var(--dsw-alias-bg-base)}
 .rt-rep-trace-head{display:flex;align-items:center;gap:7px;margin-bottom:5px}
@@ -796,7 +2426,7 @@ var __dshPurgeDrill = (() => {
 .rt-rep-step-result{font-size:11.5px;margin-top:3px;word-break:break-word}
 .rt-rep-src{margin-top:6px;padding-top:6px;border-top:1px dashed var(--dsw-alias-border-l1)}
 .rt-rep-src-title{font-weight:600;font-size:12px;margin-bottom:3px}
-/* \u2500\u2500 \u5168\u94FE\u8DEF\u653B\u51FB\u8DEF\u5F84\u56FE \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* \u2500\u2500 Full attack-path diagram \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .rt-ap{padding:10px 12px 18px;overflow:auto}
 .rt-ap-stage{margin-bottom:2px}
 .rt-ap-head{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--dsw-alias-bg-layer-2);
@@ -814,7 +2444,7 @@ var __dshPurgeDrill = (() => {
 .rt-ap-pts{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700;color:#065f46;background:#a7f3d0;
   border:1px solid #10b98155;border-radius:10px;padding:0 7px;white-space:nowrap}
 .rt-ap-pts.off{color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1)}
-/* \u6309\u670D\u52A1\u5C01\u9876/\u81EA\u5EFA\u800C\u4E0D\u8BA1\u5206\u7684\u547D\u4E2D\uFF1A\u5206\u503C\u6807\u7070\uFF08+0\uFF09\uFF0C\u907F\u514D\u770B\u7740\u50CF\u53C8\u52A0\u4E86\u5206 */
+/* Hits capped by service or self-hosted and not scored: grey the value (+0) so they do not look like extra points */
 .rt-ap-pts.uncounted{color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1)}
 .rt-ap-nth{font-size:10.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
 .rt-ap-hit{border:1px solid var(--dsw-alias-border-l1);border-left:3px solid #10b981;border-radius:6px;
@@ -831,7 +2461,7 @@ var __dshPurgeDrill = (() => {
 .rt-ap-none{font-size:11.5px;color:var(--dsw-alias-label-secondary);padding:2px 0 4px}
 .rt-ap-trans{display:flex;align-items:center;gap:7px;padding:2px 0 2px 14px}
 .rt-ap-trans-t{font-size:11px;color:var(--dsw-alias-label-secondary)}
-/* \u6A2A\u5411\u8DEF\u5F84\u56FE */
+/* Horizontal path diagram */
 .rt-ap-h{display:flex;align-items:stretch;padding:10px 12px 14px;overflow-x:auto;flex:1;min-height:0}
 .rt-ap-col{display:flex;align-items:stretch;flex:none}
 .rt-ap-col-arrow{align-self:center;color:var(--dsw-alias-border-l2);padding:0 6px;font-size:12px;flex:none}
@@ -864,16 +2494,16 @@ var __dshPurgeDrill = (() => {
 .rt-hcol-sub.off{opacity:.6}
 .rt-hit-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;font-size:11.5px;padding:4px 7px;border-radius:5px;
   background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);margin-bottom:3px}
-/* \u8D44\u4EA7\u4E0E\u5185\u5BB9\u90FD\u81EA\u9002\u5E94\u6362\u884C\uFF1A\u957F\u57DF\u540D/\u957F\u53E3\u4EE4/\u957F\u7ED3\u679C\u4E00\u5F8B\u6362\u884C\u663E\u793A\uFF0C\u4E0D\u622A\u65AD\u6210\u7701\u7565\u53F7 */
+/* Assets and content both wrap: long domains, secrets and results wrap instead of being cut with an ellipsis */
 .rt-hit-asset{font-family:ui-monospace,Menlo,monospace;font-weight:600;flex:0 1 auto;max-width:100%;
   overflow-wrap:anywhere;word-break:break-word}
 .rt-hit-txt{flex:1 1 100%;color:var(--dsw-alias-label-primary);line-height:1.55;
   white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .rt-hit-txt.none{color:var(--dsw-alias-state-error-primary)}
 .rt-hit-row .rt-hit-time{flex:none;margin-left:auto}
-/* \u81EA\u5DF1\u6CE8\u518C/\u81EA\u5EFA\u7684\u8D26\u53F7\uFF1A\u7559\u75D5\u4F46\u4E0D\u8BA1\u5206\uFF0C\u6574\u884C\u538B\u6697 */
+/* Self-registered or self-created accounts: kept for the record but unscored; the whole row is dimmed */
 .rt-hit-row.self-created{opacity:.72;border-left:3px solid #ef444488}
-/* \u540C\u4E00\u8D44\u4EA7\u540C\u4E00\u7AEF\u53E3\u7684\u91CD\u590D\u8D26\u53F7/\u5E93\u6743\u9650\uFF1A\u670D\u52A1\u5DF2\u62FF\u6EE1\uFF0C\u4E0D\u8BA1\u5206\uFF08\u53EA\u4F5C\u7559\u75D5\uFF09 */
+/* Duplicate accounts or database privileges on the same asset and port: the service is already maxed out, so they score nothing and are kept for the record only */
 .rt-hit-row.service-capped{opacity:.72;border-left:3px solid #f59e0b88}
 .rt-hit-row.service-capped .rt-hit-idx{background:#f59e0b}
 .rt-rep-group{margin-bottom:14px}
@@ -886,24 +2516,24 @@ var __dshPurgeDrill = (() => {
   display:inline-flex;align-items:center;justify-content:center}
 .rt-rep-stage-name{font-weight:700;font-size:13px}
 .rt-rep-stage-n{font-size:11px;color:var(--dsw-alias-label-secondary)}
-/* \u6298\u53E0\u540E\u4ECD\u8981\u80FD\u4E00\u773C\u770B\u5230"\u8FD9\u4E00\u9636\u6BB5\u62FF\u4E86\u591A\u5C11\u5206"\uFF0C\u6240\u4EE5\u5206\u6570\u7559\u5728\u5934\u4E0A */
+/* Even collapsed, the score for this stage must be visible, so the score stays in the head */
 .rt-rep-pts{font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;border:1px solid transparent;flex:none}
 .rt-rep-body{padding-left:6px}
-/* \u2500\u2500 \u77E5\u8BC6\u5E93\uFF08POC/EXP\uFF09 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* \u2500\u2500 Knowledge base (POC/EXP) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .rt-kb-filter{display:flex;align-items:center;gap:7px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l1)}
-/* \u77E5\u8BC6\u5E93\u5F52\u7C7B\u603B\u89C8\uFF1A\u4E00\u884C\u6807\u7B7E\uFF0C\u70B9\u4E00\u4E0B\u6309\u8BE5\u7C7B\u7B5B\u9009 */
+/* Knowledge base category overview: one row of tags; click one to filter by that category */
 .rt-kb-cats{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l1)}
-/* \u77E5\u8BC6\u5E93\u5206\u7EC4\u6807\u9898\uFF08\u6309\u5F52\u7C7B\u5206\u7EC4\u65F6\u6BCF\u7EC4\u4E00\u6761\uFF09 */
+/* Knowledge base group header (one per category when grouped) */
 .rt-kb-cat{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--dsw-alias-bg-layer-2);
   border-bottom:1px solid var(--dsw-alias-border-l1);position:sticky;top:0;z-index:1}
 .rt-kb-cat-name{font-weight:600;font-size:12.5px}
-/* \u6280\u80FD\u53EF\u7528\u6027\u5FBD\u7AE0\uFF08\u6280\u80FD\u5E93\u9875\u7B7E\uFF09 */
+/* Skill availability badge (Skills tab) */
 .rt-avail{display:inline-block;padding:0 5px;border-radius:4px;font-size:10.5px;white-space:nowrap;
   border:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary)}
 .rt-avail-available{color:#10b981;border-color:#10b98155;background:#10b9811a}
 .rt-avail-broken{color:#ef4444;border-color:#ef444455;background:#ef44441a}
 .rt-avail-unknown{color:#94a3b8;border-color:#94a3b855;background:#94a3b81a}
-/* \u7248\u672C / \u66F4\u65B0\u5F39\u7A97 */
+/* Version / update dialog */
 .rt-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .rt-modal-box{width:min(560px,92vw);max-height:80vh;overflow:auto;background:var(--dsw-alias-bg-layer-1);
   border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.7;
@@ -928,7 +2558,7 @@ var __dshPurgeDrill = (() => {
 .rt-kb-body{padding:0 9px 9px}
 .rt-kb-actions{display:flex;gap:6px;margin:7px 0}
 .rt-kb-body .rt-kv span{overflow-wrap:anywhere;word-break:break-word}
-/* \u672C\u673A nuclei \u6A21\u677F\u547D\u4E2D\uFF1A\u8DEF\u5F84\u8981\u80FD\u5B8C\u6574\u770B\u5230\uFF08\u590D\u5236\u6210\u547D\u4EE4\u76F4\u63A5\u8DD1\uFF09 */
+/* Local nuclei template hits: show the full path so it can be copied into a command and run */
 .rt-kb-tpl{margin-top:12px;border-top:1px dashed var(--dsw-alias-border-l1);padding-top:8px}
 .rt-kb-tpl-row{display:flex;align-items:center;gap:7px;font-size:11.5px;padding:3px 7px;border-radius:5px;
   background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);margin-bottom:3px}
@@ -1014,29 +2644,29 @@ var __dshPurgeDrill = (() => {
     return st;
   };
   const POC_CAT_NAME = {
-    rce: "\u8FDC\u7A0B\u547D\u4EE4\u6267\u884C",
-    deserialization: "\u53CD\u5E8F\u5217\u5316",
-    "file-upload": "\u6587\u4EF6\u4E0A\u4F20 getshell",
-    sqli: "SQL \u6CE8\u5165",
-    unauthorized: "\u672A\u6388\u6743\u8BBF\u95EE",
-    "auth-bypass": "\u8BA4\u8BC1\u7ED5\u8FC7 / \u8D8A\u6743",
-    "weak-password": "\u5F31\u53E3\u4EE4 / \u7206\u7834",
+    rce: "Remote command execution",
+    deserialization: "Deserialization",
+    "file-upload": "File upload getshell",
+    sqli: "SQL injection",
+    unauthorized: "Unauthorized access",
+    "auth-bypass": "Auth bypass / privilege escalation",
+    "weak-password": "Weak password / password brute force",
     ssrf: "SSRF",
     xxe: "XXE",
-    "path-traversal": "\u76EE\u5F55\u7A7F\u8D8A / \u4EFB\u610F\u6587\u4EF6\u8BFB",
-    "info-leak": "\u4FE1\u606F\u6CC4\u9732",
-    privesc: "\u63D0\u6743 / \u6A2A\u5411",
-    tunnel: "\u96A7\u9053 / \u4EE3\u7406",
-    other: "\u5176\u5B83"
+    "path-traversal": "Path traversal / arbitrary file read",
+    "info-leak": "Information disclosure",
+    privesc: "Privilege escalation / lateral movement",
+    tunnel: "Tunnel / proxy",
+    other: "Other"
   };
   const POC_CAT_ORDER = Object.keys(POC_CAT_NAME);
   const ROLE_LABEL = {
-    plan: "\u4E3B\u4F1A\u8BDD\uFF08\u6307\u6325\uFF09",
-    recon: "\u4FE1\u606F\u6536\u96C6",
-    assess: "\u8D44\u4EA7\u68B3\u7406",
-    "vuln-scan": "\u6F0F\u6D1E\u53D1\u73B0",
-    exploit: "\u6F0F\u6D1E\u5229\u7528",
-    internal: "\u5185\u7F51\u6E17\u900F"
+    plan: "Main session (command)",
+    recon: "Reconnaissance",
+    assess: "Asset inventory",
+    "vuln-scan": "Vulnerability discovery",
+    exploit: "Exploitation",
+    internal: "Internal penetration"
   };
   const fmt = (s) => s ? String(s).replace("T", " ").slice(0, 16) : "\u2014";
   const shotCache = /* @__PURE__ */ new Map();
@@ -1063,7 +2693,7 @@ var __dshPurgeDrill = (() => {
     });
     shotLoading.set(key, p);
   };
-  const SHOT_KIND = { screenshot: "\u73B0\u573A\u622A\u56FE", card: "\u8BB0\u5F55\u751F\u6210\u7684\u8BC1\u636E\u6458\u5F55" };
+  const SHOT_KIND = { screenshot: "Live screenshot", card: "Evidence extract generated from records" };
   const ShotImage = ({ eng, shot, height }) => {
     const [zoom, setZoom] = import_react2.default.useState(false);
     const src = shotSrc(eng, shot.id);
@@ -1080,11 +2710,11 @@ var __dshPurgeDrill = (() => {
           className: "rt-shot-thumb rt-shot-loading",
           style: { height: (height || 96) + "px" }
         },
-        "\u8F7D\u5165\u4E2D\u2026"
+        "Loading\u2026"
       ) : h2("img", {
         className: "rt-shot-thumb",
         src,
-        alt: shot.label || "\u8BC1\u636E " + shot.id,
+        alt: shot.label || "Evidence " + shot.id,
         style: { height: (height || 96) + "px", cursor: "zoom-in" },
         onClick: () => setZoom(true)
       }),
@@ -1095,9 +2725,9 @@ var __dshPurgeDrill = (() => {
           "span",
           {
             className: "rt-tag " + (card ? "rt-tag-warn" : "rt-tag-live"),
-            title: card ? "\u7531\u5F53\u65E5\u8BB0\u5F55\u751F\u6210\u7684\u8BC1\u636E\u6458\u5F55\uFF0C\u4E0D\u662F\u73B0\u573A\u622A\u56FE \u2014\u2014 \u62A5\u544A\u91CC\u540C\u6837\u4F1A\u6807\u6CE8" : "\u73B0\u573A\u622A\u56FE"
+            title: card ? "Evidence extract generated from this day records, not a live screenshot \u2014 reports label it the same way" : "Live screenshot"
           },
-          SHOT_KIND[shot.kind] || shot.kind || "\u8BC1\u636E"
+          SHOT_KIND[shot.kind] || shot.kind || "Evidence"
         ),
         h2(
           "span",
@@ -1112,7 +2742,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-shot-zoom-cap" },
-          (shot.label || shot.target || "") + (card ? "\u3000\xB7\u3000\u7531\u5F53\u65E5\u8BB0\u5F55\u751F\u6210\uFF08\u975E\u73B0\u573A\u622A\u56FE\uFF09" : "") + (shot.captured_at ? "\u3000\xB7\u3000" + fmt(shot.captured_at) : "") + "\u3000\xB7\u3000\u70B9\u51FB\u4EFB\u610F\u5904\u5173\u95ED"
+          (shot.label || shot.target || "") + (card ? " \xB7 Generated from this day records (not a live screenshot)" : "") + (shot.captured_at ? " \xB7 " + fmt(shot.captured_at) : "") + " \xB7 Click anywhere to close"
         )
       ) : null
     );
@@ -1126,11 +2756,11 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-shots-head" },
-        h2("b", null, title || "\u8BC1\u636E\u622A\u56FE"),
+        h2("b", null, title || "Evidence screenshots"),
         h2(
           "span",
           { className: "rt-shots-n" },
-          "\u663E\u793A " + list.length + " \u5F20" + (total && total > list.length ? "\uFF08\u8BE5\u5F97\u5206\u70B9\u5171 " + total + " \u5F20\uFF0C\u53D6\u4EE3\u8868\u56FE\uFF09" : "")
+          "Showing " + list.length + " image(s)" + (total && total > list.length ? " (this score point has " + total + " in total; showing a representative image)" : "")
         )
       ),
       h2(
@@ -1146,7 +2776,7 @@ var __dshPurgeDrill = (() => {
     const t = String(s || "").replace("T", " ");
     return t.length >= 16 ? t.slice(5, 16) : t || "\u2014";
   };
-  const provLabel = (p) => p === "passive" ? "\u88AB\u52A8" : p === "active" ? "\u4E3B\u52A8" : "\u672A\u77E5";
+  const provLabel = (p) => p === "passive" ? "Passive" : p === "active" ? "Active" : "Unknown";
   const clickable = (onActivate, options = {}) => {
     const props = {
       role: "button",
@@ -1192,12 +2822,12 @@ var __dshPurgeDrill = (() => {
   };
   const copyWithFeedback = async (text, label, onResult) => {
     const okFlag = await copyText(text);
-    const message = okFlag ? "\u5DF2\u590D\u5236\uFF1A" + label : "\u590D\u5236\u5931\u8D25\uFF08\u6D4F\u89C8\u5668\u672A\u6388\u6743\u526A\u8D34\u677F\uFF09\u2014\u2014 \u8BF7\u624B\u52A8\u9009\u4E2D\u6587\u672C\u590D\u5236";
+    const message = okFlag ? "Copied: " + label : "Copy failed (the browser denied clipboard access) \u2014 select the text and copy it manually";
     if (typeof onResult === "function") onResult(okFlag, message);
     return okFlag;
   };
   function ProvTag(props) {
-    if (!props.p) return h2("span", { className: "rt-tag" }, "\u672A\u77E5");
+    if (!props.p) return h2("span", { className: "rt-tag" }, "Unknown");
     return h2(
       "span",
       { className: "rt-tag rt-tag-" + props.p },
@@ -1205,16 +2835,16 @@ var __dshPurgeDrill = (() => {
     );
   }
   const TEST_LABEL = {
-    untested: "\u672A\u6D4B\u8BD5",
-    testing: "\u6D4B\u8BD5\u4E2D",
-    tested: "\u5DF2\u6D4B\u8BD5",
-    blocked: "\u88AB\u5C01\u7981",
-    abandoned: "\u5DF2\u653E\u5F03",
-    no_surface: "\u65E0\u653B\u51FB\u9762"
+    untested: "Not tested",
+    testing: "Testing",
+    tested: "Tested",
+    blocked: "Blocked",
+    abandoned: "Abandoned",
+    no_surface: "No attack surface"
   };
-  const PRI_LABEL = { high: "\u9AD8", medium: "\u4E2D", low: "\u4F4E" };
+  const PRI_LABEL = { high: "High", medium: "Medium", low: "Low" };
   function PriTag(props) {
-    if (!props.p) return h2("span", { className: "rt-tag" }, "\u672A\u8BC4");
+    if (!props.p) return h2("span", { className: "rt-tag" }, "Unrated");
     return h2(
       "span",
       { className: "rt-pri rt-pri-" + props.p, title: props.title || "" },
@@ -1284,7 +2914,7 @@ var __dshPurgeDrill = (() => {
           if (!r || r.ok === false) {
             setState({
               loading: false,
-              error: r && r.error || "\u67E5\u8BE2\u5931\u8D25",
+              error: r && r.error || "Query failed",
               total: 0,
               items: []
             });
@@ -1370,13 +3000,13 @@ var __dshPurgeDrill = (() => {
               setCidr(null);
             },
             {
-              label: "\u5168\u90E8 C \u6BB5",
+              label: "All C ranges",
               expanded: cidr === null && view !== "testing"
             }
           )
         ),
-        h2("div", { className: "rt-seg-cidr" }, "\u5168\u90E8 C \u6BB5"),
-        h2("div", { className: "rt-seg-meta" }, segs.length + " \u4E2A\u7F51\u6BB5")
+        h2("div", { className: "rt-seg-cidr" }, "All C ranges"),
+        h2("div", { className: "rt-seg-meta" }, segs.length + " subnets")
       )
     );
     sideChildren.push(
@@ -1386,14 +3016,14 @@ var __dshPurgeDrill = (() => {
           {
             key: "testing",
             className: "rt-seg" + (view === "testing" ? " on" : ""),
-            title: "\u6B63\u5728\u8DD1\u7684\u626B\u63CF / \u63A2\u6D4B\u4E0E\u8FDB\u5EA6\uFF085 \u79D2\u81EA\u52A8\u5237\u65B0\uFF09"
+            title: "Running scans / probes and their progress (auto-refreshes every 5 seconds)"
           },
           clickable(
             () => {
               setView("testing");
               setCidr(null);
             },
-            { label: "\u5F53\u524D\u6D4B\u8BD5", expanded: view === "testing" }
+            { label: "Current tests", expanded: view === "testing" }
           )
         ),
         h2(
@@ -1406,13 +3036,13 @@ var __dshPurgeDrill = (() => {
             "span",
             {
               className: "rt-scope rt-scope-testing",
-              title: "\u5F53\u524D\u6D4B\u8BD5\uFF08\u65E2\u975E\u5185\u7F51\u4E5F\u975E\u5916\u7F51\uFF09"
+              title: "Current tests (neither internal nor external)"
             },
-            "\u6D4B"
+            "Test"
           ),
-          h2("span", { style: { flex: 1 } }, "\u5F53\u524D\u6D4B\u8BD5")
+          h2("span", { style: { flex: 1 } }, "Current tests")
         ),
-        h2("div", { className: "rt-seg-meta" }, "\u6B63\u5728\u8DD1\u7684\u626B\u63CF\u4E0E\u63A2\u6D4B")
+        h2("div", { className: "rt-seg-meta" }, "Running scans and probes")
       )
     );
     const segBlock = (title, list, kind) => {
@@ -1427,7 +3057,7 @@ var __dshPurgeDrill = (() => {
             role: "button",
             tabIndex: 0,
             "aria-expanded": open ? "true" : "false",
-            title: (open ? "\u6536\u8D77\u672C\u7EC4" : "\u5C55\u5F00\u672C\u7EC4") + "\uFF08\u5E76\u5207\u56DE\u8D44\u4EA7\u5217\u8868\uFF09",
+            title: (open ? "Collapse this group" : "Expand this group") + " (and switch back to the asset list)",
             onClick: () => {
               setView("list");
               toggle();
@@ -1444,14 +3074,14 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { className: "rt-scope rt-scope-" + kind },
-            kind === "internal" ? "\u5185\u7F51" : "\u5916\u7F51"
+            kind === "internal" ? "Internal" : "External"
           ),
-          h2("span", null, title + " \xB7 " + list.length + " \u4E2A C \u6BB5"),
+          h2("span", null, title + " \xB7 " + list.length + " C range(s)"),
           h2("span", { className: "rt-spacer" }),
           h2(
             "span",
             { style: { fontWeight: 400 } },
-            list.reduce((n, x) => n + (x.assets || 0), 0) + " \u8D44\u4EA7"
+            list.reduce((n, x) => n + (x.assets || 0), 0) + " assets"
           )
         )
       ];
@@ -1464,7 +3094,7 @@ var __dshPurgeDrill = (() => {
               {
                 key: s.cidr,
                 className: "rt-seg" + (cidr === s.cidr ? " on" : ""),
-                title: (s.org || "\u672A\u77E5\u5F52\u5C5E") + " \xB7 \u5B58\u6D3B " + (s.live || 0) + "/" + (s.assets || 0) + " \u53F0"
+                title: (s.org || "Unknown owner") + " \xB7 live " + (s.live || 0) + "/" + (s.assets || 0) + " host(s)"
               },
               clickable(
                 () => {
@@ -1472,7 +3102,7 @@ var __dshPurgeDrill = (() => {
                   setCidr(s.cidr);
                 },
                 {
-                  label: "\u7B5B\u9009 C \u6BB5 " + s.cidr,
+                  label: "Filter C range " + s.cidr,
                   expanded: cidr === s.cidr && view !== "testing"
                 }
               )
@@ -1486,7 +3116,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "span",
                 { className: "rt-scope rt-scope-" + kind },
-                kind === "internal" ? "\u5185" : "\u5916"
+                kind === "internal" ? "Int" : "Ext"
               ),
               h2("span", { style: { flex: 1 } }, s.cidr),
               h2(
@@ -1495,7 +3125,7 @@ var __dshPurgeDrill = (() => {
                   className: "rt-seg-meta",
                   style: { margin: 0, whiteSpace: "nowrap" }
                 },
-                s.assets + " \u53F0"
+                s.assets + " host(s)"
               )
             )
           )
@@ -1506,9 +3136,9 @@ var __dshPurgeDrill = (() => {
     const segExternal = segs.filter((x) => x.scope !== "internal");
     const segInternal = segs.filter((x) => x.scope === "internal");
     if (segExternal.length)
-      sideChildren.push(...segBlock("\u5916\u7F51\u8D44\u4EA7", segExternal, "external"));
+      sideChildren.push(...segBlock("External assets", segExternal, "external"));
     if (segInternal.length)
-      sideChildren.push(...segBlock("\u5185\u7F51\u8D44\u4EA7", segInternal, "internal"));
+      sideChildren.push(...segBlock("Internal assets", segInternal, "internal"));
     const side = h2("div", { className: "rt-side" }, sideChildren);
     const toolbar = h2(
       "div",
@@ -1516,7 +3146,7 @@ var __dshPurgeDrill = (() => {
       h2("input", {
         className: "rt-input",
         style: { flex: "1 1 150px" },
-        placeholder: "\u641C\u7D22 IP / \u57DF\u540D / \u6307\u7EB9\uFF08\u56DE\u8F66\uFF09",
+        placeholder: "Search IP / domain / fingerprint (Enter)",
         value: q,
         onChange: (e) => setQ(e.target.value),
         onKeyDown: (e) => {
@@ -1526,19 +3156,19 @@ var __dshPurgeDrill = (() => {
       h2(
         "button",
         { className: "rt-btn", onClick: () => setQApplied(q) },
-        "\u641C\u7D22"
+        "Search"
       ),
       h2("input", {
         className: "rt-input",
         style: { width: "78px" },
-        placeholder: "\u670D\u52A1",
+        placeholder: "Service",
         value: service,
         onChange: (e) => setService(e.target.value)
       }),
       h2("input", {
         className: "rt-input",
         style: { width: "60px" },
-        placeholder: "\u7AEF\u53E3",
+        placeholder: "Port",
         value: port,
         onChange: (e) => setPort(e.target.value)
       }),
@@ -1549,9 +3179,9 @@ var __dshPurgeDrill = (() => {
           value: scope,
           onChange: (e) => setScope(e.target.value)
         },
-        h2("option", { value: "" }, "\u5185\u5916\u7F51\u4E0D\u9650"),
-        h2("option", { value: "external" }, "\u4EC5\u5916\u7F51\u8D44\u4EA7"),
-        h2("option", { value: "internal" }, "\u4EC5\u5185\u7F51\u8D44\u4EA7")
+        h2("option", { value: "" }, "Any scope"),
+        h2("option", { value: "external" }, "External assets only"),
+        h2("option", { value: "internal" }, "Internal assets only")
       ),
       h2(
         "select",
@@ -1559,11 +3189,11 @@ var __dshPurgeDrill = (() => {
           className: "rt-input",
           value: prov,
           onChange: (e) => setProv(e.target.value),
-          title: "\u6309\u7AEF\u53E3\u6765\u6E90\u8FC7\u6EE4\uFF08\u5217\u8868\u5DF2\u4E0D\u518D\u5355\u5217\u663E\u793A\uFF0C\u8BE6\u60C5\u91CC\u53EF\u89C1\uFF09"
+          title: "Filter by port source (no longer its own list column; shown in details)"
         },
-        h2("option", { value: "" }, "\u6765\u6E90\u4E0D\u9650"),
-        h2("option", { value: "passive" }, "\u4EC5\u88AB\u52A8"),
-        h2("option", { value: "active" }, "\u4EC5\u4E3B\u52A8")
+        h2("option", { value: "" }, "Any source"),
+        h2("option", { value: "passive" }, "Passive only"),
+        h2("option", { value: "active" }, "Active only")
       ),
       h2(
         "select",
@@ -1572,10 +3202,10 @@ var __dshPurgeDrill = (() => {
           value: priority,
           onChange: (e) => setPriority(e.target.value)
         },
-        h2("option", { value: "" }, "\u6613\u6253\u6027\u4E0D\u9650"),
-        h2("option", { value: "high" }, "\u6613\u6253\uFF08\u9AD8\uFF09"),
-        h2("option", { value: "medium" }, "\u4E00\u822C\uFF08\u4E2D\uFF09"),
-        h2("option", { value: "low" }, "\u96BE\u6253\uFF08\u4F4E\uFF09")
+        h2("option", { value: "" }, "Any exploitability"),
+        h2("option", { value: "high" }, "Easy (high)"),
+        h2("option", { value: "medium" }, "Fair (medium)"),
+        h2("option", { value: "low" }, "Hard (low)")
       ),
       h2(
         "select",
@@ -1584,25 +3214,25 @@ var __dshPurgeDrill = (() => {
           value: testStatus,
           onChange: (e) => setTestStatus(e.target.value)
         },
-        h2("option", { value: "" }, "\u6D4B\u8BD5\u72B6\u6001\u4E0D\u9650"),
-        h2("option", { value: "untested" }, "\u672A\u6D4B\u8BD5"),
-        h2("option", { value: "testing" }, "\u6D4B\u8BD5\u4E2D"),
-        h2("option", { value: "tested" }, "\u5DF2\u6D4B\u8BD5"),
-        h2("option", { value: "blocked" }, "\u88AB\u5C01\u7981"),
-        h2("option", { value: "abandoned" }, "\u5DF2\u653E\u5F03"),
-        h2("option", { value: "no_surface" }, "\u65E0\u653B\u51FB\u9762")
+        h2("option", { value: "" }, "Any test status"),
+        h2("option", { value: "untested" }, "Not tested"),
+        h2("option", { value: "testing" }, "Testing"),
+        h2("option", { value: "tested" }, "Tested"),
+        h2("option", { value: "blocked" }, "Blocked"),
+        h2("option", { value: "abandoned" }, "Abandoned"),
+        h2("option", { value: "no_surface" }, "No attack surface")
       ),
       h2("div", { className: "rt-spacer" }),
       h2(
         "button",
         {
           className: "rt-btn",
-          title: "\u91CD\u65B0\u62C9\u53D6\u5FEB\u7167\u4E0E\u5F53\u524D\u89C6\u56FE\u6570\u636E",
+          title: "Refetch the snapshot and the current view data",
           onClick: () => {
             if (onRefresh) onRefresh();
           }
         },
-        "\u5237\u65B0"
+        "Refresh"
       ),
       h2(
         "button",
@@ -1610,16 +3240,16 @@ var __dshPurgeDrill = (() => {
           className: "rt-btn" + (view === "list" ? " rt-btn-primary" : ""),
           onClick: () => setView("list")
         },
-        "\u5217\u8868"
+        "List"
       ),
       h2(
         "button",
         {
           className: "rt-btn" + (view === "timeline" ? " rt-btn-primary" : ""),
-          title: "\u6309\u53D1\u73B0\u65F6\u95F4\u770B\u8D44\u4EA7\uFF08\u4EC0\u4E48\u65F6\u5019\u53D1\u73B0\u3001\u54EA\u5929\u6536\u4E86\u591A\u5C11\uFF09",
+          title: "View assets by discovery time (when they were found and how many per day)",
           onClick: () => setView("timeline")
         },
-        "\u53D1\u73B0\u65F6\u95F4"
+        "Discovery time"
       ),
       h2(
         "button",
@@ -1627,7 +3257,7 @@ var __dshPurgeDrill = (() => {
           className: "rt-btn" + (view === "domain" ? " rt-btn-primary" : ""),
           onClick: () => setView("domain")
         },
-        "\u57DF\u540D"
+        "Domains"
       ),
       h2(
         "button",
@@ -1647,10 +3277,10 @@ var __dshPurgeDrill = (() => {
         {
           key,
           className: "rt-concl-i" + (active ? " on" : ""),
-          title: "\u70B9\u51FB\u7B5B\u9009 / \u518D\u70B9\u53D6\u6D88"
+          title: "Click to filter / click again to clear"
         },
         clickable(onClick, {
-          label: "\u6309\u300C" + label + "\u300D\u7B5B\u9009\uFF08" + (value || 0) + "\uFF09",
+          label: "Filter by " + label + " (" + (value || 0) + ")",
           expanded: active
         })
       ),
@@ -1664,7 +3294,7 @@ var __dshPurgeDrill = (() => {
     const conclusion = h2(
       "div",
       { className: "rt-concl" },
-      conclItem("all", "\u53F0\u8D44\u4EA7", snapStats.assets, noFilter, () => {
+      conclItem("all", "All assets", snapStats.assets, noFilter, () => {
         setTestStatus("");
         setPriority("");
         setScope("");
@@ -1674,7 +3304,7 @@ var __dshPurgeDrill = (() => {
       }),
       conclItem(
         "live",
-        "\u5B58\u6D3B",
+        "Live",
         snapStats.liveAssets,
         assetState === "live",
         () => {
@@ -1684,28 +3314,28 @@ var __dshPurgeDrill = (() => {
       ),
       conclItem(
         "untested",
-        "\u5F85\u6D4B",
+        "To test",
         tests.untested,
         testStatus === "untested",
         () => toggleTest("untested")
       ),
       conclItem(
         "testing",
-        "\u6D4B\u8BD5\u4E2D",
+        "Testing",
         tests.testing,
         testStatus === "testing",
         () => toggleTest("testing")
       ),
       conclItem(
         "tested",
-        "\u5DF2\u6D4B",
+        "Tested",
         tests.tested,
         testStatus === "tested",
         () => toggleTest("tested")
       ),
       conclItem(
         "giveup",
-        "\u653E\u5F03",
+        "Abandoned",
         (tests.abandoned || 0) + (tests.blocked || 0),
         testStatus === "abandoned,blocked",
         () => toggleTest("abandoned,blocked")
@@ -1717,23 +3347,23 @@ var __dshPurgeDrill = (() => {
           className: "rt-input",
           value: sort,
           onChange: (e) => setSort(e.target.value),
-          title: "\u5217\u8868\u6392\u5E8F\u65B9\u5F0F"
+          title: "List sort order"
         },
-        h2("option", { value: "priority" }, "\u6392\u5E8F\uFF1A\u6613\u6253\u6027\u4F18\u5148"),
-        h2("option", { value: "todo" }, "\u6392\u5E8F\uFF1A\u5F85\u6D4B\u4F18\u5148"),
-        h2("option", { value: "discovered" }, "\u6392\u5E8F\uFF1A\u6700\u8FD1\u53D1\u73B0\u4F18\u5148"),
-        h2("option", { value: "ports" }, "\u6392\u5E8F\uFF1A\u7AEF\u53E3\u591A\u4F18\u5148"),
-        h2("option", { value: "ip" }, "\u6392\u5E8F\uFF1A\u6309 IP")
+        h2("option", { value: "priority" }, "Sort: easiest first"),
+        h2("option", { value: "todo" }, "Sort: to test first"),
+        h2("option", { value: "discovered" }, "Sort: most recently found first"),
+        h2("option", { value: "ports" }, "Sort: most open ports first"),
+        h2("option", { value: "ip" }, "Sort: by IP")
       )
     );
     const head = h2(
       "div",
       { className: "rt-row head" },
       h2("span", null, "IP"),
-      h2("span", null, "\u6613\u6253"),
-      h2("span", null, "\u6D4B\u8BD5\u72B6\u6001"),
-      h2("span", null, "\u5F00\u653E\u7AEF\u53E3 / \u670D\u52A1"),
-      h2("span", null, "\u6307\u7EB9")
+      h2("span", null, "Exploitability"),
+      h2("span", null, "Test status"),
+      h2("span", null, "Open ports / services"),
+      h2("span", null, "Fingerprint")
     );
     const rowNodes = [];
     for (const it of state.items) {
@@ -1753,7 +3383,7 @@ var __dshPurgeDrill = (() => {
               className: "rt-row"
             },
             clickable(() => toggleRow(it.id), {
-              label: "\u5C55\u5F00\u8D44\u4EA7 " + it.ip,
+              label: "Expand asset " + it.ip,
               expanded: openId === it.id
             })
           ),
@@ -1773,10 +3403,10 @@ var __dshPurgeDrill = (() => {
               {
                 className: "rt-scope rt-scope-" + (it.scope === "internal" ? "internal" : "external")
               },
-              it.scope === "internal" ? "\u5185" : "\u5916"
+              it.scope === "internal" ? "Int" : "Ext"
             ),
             h2("span", {
-              title: it.state === "live" ? "\u5B58\u6D3B" : String(it.state),
+              title: it.state === "live" ? "Live" : String(it.state),
               style: {
                 width: 7,
                 height: 7,
@@ -1791,7 +3421,7 @@ var __dshPurgeDrill = (() => {
               { style: { overflow: "hidden", textOverflow: "ellipsis" } },
               it.ip
             ),
-            /* 发现时间挂在 IP 下面一行：IP 列宽度有限，不另开列（列宽一改整表要跟着调） */
+            /* Discovery time sits on a line below the IP: the IP column is narrow, so it gets no column of its own (changing the column layout means retuning the whole table) */
             h2(
               "span",
               {
@@ -1800,9 +3430,9 @@ var __dshPurgeDrill = (() => {
                   color: "var(--dsw-alias-label-secondary)",
                   whiteSpace: "nowrap"
                 },
-                title: "\u53D1\u73B0\u65F6\u95F4\uFF1A" + (it.discovered_at ? fmt(it.discovered_at) : "\u672A\u8BB0\u5F55") + (it.last_seen ? "\n\u6700\u8FD1\u91C7\u96C6\uFF1A" + fmt(it.last_seen) : "")
+                title: "Discovered: " + (it.discovered_at ? fmt(it.discovered_at) : "not recorded") + (it.last_seen ? "\nLast seen: " + fmt(it.last_seen) : "")
               },
-              it.discovered_at ? fmtShort(it.discovered_at) : "\u53D1\u73B0\u65F6\u95F4\u672A\u77E5"
+              it.discovered_at ? fmtShort(it.discovered_at) : "Discovery time unknown"
             )
           ),
           h2(
@@ -1824,7 +3454,7 @@ var __dshPurgeDrill = (() => {
                   marginLeft: 4
                 }
               },
-              "\u5C01" + it.blocked_count
+              "Blocked " + it.blocked_count
             ) : null
           ),
           h2("span", { title: portText }, (shownPorts || "\u2014") + morePorts),
@@ -1851,7 +3481,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "span",
                 null,
-                [p.service, p.product, p.version].filter(Boolean).join(" ") || "\u672A\u77E5\u670D\u52A1"
+                [p.service, p.product, p.version].filter(Boolean).join(" ") || "Unknown service"
               ),
               p.url ? h2(
                 "a",
@@ -1880,7 +3510,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "span",
                 null,
-                [f.vendor, f.product, f.version].filter(Boolean).join(" ") + (f.evidence ? "\uFF08" + f.evidence + "\uFF09" : "")
+                [f.vendor, f.product, f.version].filter(Boolean).join(" ") + (f.evidence ? "(" + f.evidence + ")" : "")
               ),
               h2(ProvTag, { p: f.provenance })
             )
@@ -1898,7 +3528,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "span",
                 null,
-                (o.value || "") + " \xB7 " + (o.tool || "\u672A\u77E5\u5DE5\u5177") + " \xB7 " + fmt(o.collected_at)
+                (o.value || "") + " \xB7 " + (o.tool || "Unknown tool") + " \xB7 " + fmt(o.collected_at)
               ),
               h2(ProvTag, { p: o.provenance })
             )
@@ -1910,11 +3540,11 @@ var __dshPurgeDrill = (() => {
       const inner = d ? h2(
         "div",
         null,
-        /* 必读三行 */
+        /* The three must-read rows */
         h2(
           "div",
           { className: "rt-kv" },
-          h2("b", null, "\u6D4B\u8BD5"),
+          h2("b", null, "Test"),
           h2(
             "span",
             null,
@@ -1929,7 +3559,7 @@ var __dshPurgeDrill = (() => {
                   borderColor: "#ef444455"
                 }
               },
-              "\u88AB\u5C01 " + d.blocked_count + " \u6B21"
+              "Blocked " + d.blocked_count + " time(s)"
             ) : null,
             h2(
               "span",
@@ -1939,14 +3569,14 @@ var __dshPurgeDrill = (() => {
                   color: "var(--dsw-alias-label-secondary)"
                 }
               },
-              (d.test_updated_at ? fmt(d.test_updated_at) : "\u672A\u6D4B\u8FC7") + (d.test_updated_by ? " \xB7 " + d.test_updated_by : "")
+              (d.test_updated_at ? fmt(d.test_updated_at) : "never tested") + (d.test_updated_by ? " \xB7 " + d.test_updated_by : "")
             )
           )
         ),
         h2(
           "div",
           { className: "rt-kv" },
-          h2("b", null, "\u6613\u6253\u6027"),
+          h2("b", null, "Exploitability"),
           h2(
             "span",
             null,
@@ -1954,7 +3584,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "span",
               { style: { marginLeft: 8 } },
-              d.potential || "\u672A\u8BC4\u4F30"
+              d.potential || "Unrated"
             ),
             d.assess_reason ? h2(
               "span",
@@ -1971,18 +3601,18 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-kv" },
-          h2("b", null, "\u653B\u51FB\u9762"),
+          h2("b", null, "Attack surface"),
           h2(
             "span",
             null,
-            d.test_surface || (portRows.length ? "\u672A\u8BB0\u5F55\uFF08\u5F00\u653E\u7AEF\u53E3\u89C1\u4E0B\uFF09" : "\u65E0\u5F00\u653E\u7AEF\u53E3"),
+            d.test_surface || (portRows.length ? "not recorded (open ports below)" : "no open ports"),
             d.scope ? h2(
               "span",
               {
                 className: "rt-scope rt-scope-" + (d.scope === "internal" ? "internal" : "external"),
                 style: { marginLeft: 8 }
               },
-              d.scope === "internal" ? "\u5185\u7F51\u8D44\u4EA7" : "\u5916\u7F51\u8D44\u4EA7"
+              d.scope === "internal" ? "Internal asset" : "External asset"
             ) : null
           )
         ),
@@ -1991,11 +3621,11 @@ var __dshPurgeDrill = (() => {
           Object.assign(
             { className: "rt-more" },
             clickable(() => setShowAll(all ? null : it.id), {
-              label: all ? "\u6536\u8D77\u8D44\u4EA7\u8BE6\u60C5" : "\u5C55\u5F00\u8D44\u4EA7\u8BE6\u60C5",
+              label: all ? "Collapse asset details" : "Expand asset details",
               expanded: all
             })
           ),
-          all ? "\u6536\u8D77\u5168\u90E8 \u25B2" : "\u5C55\u5F00\u5168\u90E8\uFF08\u7AEF\u53E3 \xB7 \u6307\u7EB9 \xB7 \u91C7\u96C6\u6EAF\u6E90 \xB7 \u6D4B\u8BD5\u8BB0\u5F55\uFF09\u25BC"
+          all ? "Collapse all \u25B2" : "Expand all (ports \xB7 fingerprints \xB7 collection sources \xB7 test records) \u25BC"
         ),
         all ? h2(
           "div",
@@ -2003,7 +3633,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u4E3B\u673A\u540D"),
+            h2("b", null, "Hostname"),
             h2(
               "span",
               null,
@@ -2013,78 +3643,78 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u53D1\u73B0\u65F6\u95F4"),
+            h2("b", null, "Discovery time"),
             h2(
               "span",
               {
-                title: '\u672C\u6761\u8D44\u4EA7\u7B2C\u4E00\u6B21\u8FDB\u5165\u8D44\u4EA7\u5E93\u7684\u65F6\u523B\uFF08\u91CD\u590D\u91C7\u96C6\u53EA\u5237\u65B0"\u6700\u8FD1\u91C7\u96C6"\uFF09'
+                title: 'When this asset first entered the asset database (later collections only refresh "Last seen")'
               },
               fmt(d.discovered_at)
             ),
             h2(
               "b",
               { style: { minWidth: 0, marginLeft: 8 } },
-              "\u6700\u8FD1\u91C7\u96C6"
+              "Last seen"
             ),
             h2("span", null, fmt(d.last_seen)),
             h2(
               "b",
               { style: { minWidth: 0, marginLeft: 8 } },
-              "\u6570\u636E\u6E90\u9996\u89C1"
+              "First seen by source"
             ),
             h2("span", null, fmt(d.first_seen))
           ),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "C \u6BB5"),
+            h2("b", null, "C range"),
             h2("span", null, d.segment_cidr)
           ),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u6613\u6253\u6027"),
+            h2("b", null, "Exploitability"),
             h2(
               "span",
               null,
-              (d.priority || "\u672A\u8BC4\u4F30") + (d.potential ? " \xB7 \u9884\u671F\uFF1A" + d.potential : "") + (d.assess_reason ? " \xB7 \u4F9D\u636E\uFF1A" + d.assess_reason : "") + (d.assessed_at ? "\uFF08" + fmt(d.assessed_at) + "\uFF09" : "")
+              (d.priority || "Unrated") + (d.potential ? " \xB7 Expected: " + d.potential : "") + (d.assess_reason ? " \xB7 Basis: " + d.assess_reason : "") + (d.assessed_at ? "(" + fmt(d.assessed_at) + ")" : "")
             )
           ),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u6765\u6E90"),
+            h2("b", null, "Source"),
             h2(
               "span",
               null,
-              "\u88AB\u52A8\u7AEF\u53E3 " + (d.passive || 0) + " \xB7 \u4E3B\u52A8\u7AEF\u53E3 " + (d.active || 0)
+              "Passive ports " + (d.passive || 0) + " \xB7 active ports " + (d.active || 0)
             )
           ),
           h2(
             "div",
             { style: { margin: "6px 0 3px", fontWeight: 600 } },
-            "\u5F00\u653E\u7AEF\u53E3 / \u670D\u52A1"
+            "Open ports / services"
           ),
           h2("div", null, portRows.length ? portRows : "\u2014"),
           h2(
             "div",
             { style: { margin: "6px 0 3px", fontWeight: 600 } },
-            "\u6307\u7EB9"
+            "Fingerprint"
           ),
           h2("div", null, fpRows.length ? fpRows : "\u2014"),
           noteLines.length ? h2(Clip, {
             key: "notes",
-            label: "\u6D4B\u8BD5\u8BB0\u5F55\uFF08" + noteLines.length + " \u6761\uFF09",
+            label: "Test records (" + noteLines.length + ")",
             text: noteLines.join("\n")
           }) : null,
           h2(
             "div",
             { style: { margin: "6px 0 3px", fontWeight: 600 } },
-            "\u91C7\u96C6\u6EAF\u6E90\uFF08\u6700\u8FD1 8 \u6761\uFF09"
+            "Collection sources (latest 8)"
           ),
           h2("div", null, obsRows.length ? obsRows : "\u2014")
         ) : null
-      ) : h2("div", null, "\u52A0\u8F7D\u4E2D\u2026");
+      ) : h2("div", null, "Loading\u2026");
       rowNodes.push(
         h2(
           "div",
@@ -2102,12 +3732,12 @@ var __dshPurgeDrill = (() => {
       { className: "rt-table" },
       head,
       rowNodes,
-      !state.loading && !state.items.length ? h2("div", { className: "rt-empty" }, "\u6CA1\u6709\u5339\u914D\u7684\u8D44\u4EA7") : null
+      !state.loading && !state.items.length ? h2("div", { className: "rt-empty" }, "No matching assets") : null
     );
     const domainPane = h2(
       "div",
       { className: "rt-table" },
-      domains === null ? h2("div", { className: "rt-empty" }, "\u52A0\u8F7D\u4E2D\u2026") : domains.length ? domains.map(
+      domains === null ? h2("div", { className: "rt-empty" }, "Loading\u2026") : domains.length ? domains.map(
         (g) => h2(
           "div",
           { key: g.domain },
@@ -2130,7 +3760,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "span",
               { className: "rt-tag", style: { marginLeft: 8 } },
-              g.count + " \u4E2A\u8D44\u4EA7"
+              g.count + " asset(s)"
             )
           ),
           g.assets.map(
@@ -2159,7 +3789,7 @@ var __dshPurgeDrill = (() => {
                   {
                     className: "rt-tag rt-tag-" + (a.state === "live" ? "live" : "dead")
                   },
-                  a.state === "live" ? "\u5B58\u6D3B" : a.state
+                  a.state === "live" ? "Live" : a.state
                 )
               ),
               h2(
@@ -2178,7 +3808,7 @@ var __dshPurgeDrill = (() => {
       ) : h2(
         "div",
         { className: "rt-empty" },
-        cidr ? "\u8BE5 C \u6BB5\u4E0B\u6682\u65E0\u57DF\u540D\uFF08\u5207\u6362\u5230\u300C\u5168\u90E8 C \u6BB5\u300D\u770B\u5168\u91CF\uFF09" : "\u6682\u65E0\u57DF\u540D\u6570\u636E\uFF08\u4FE1\u606F\u6536\u96C6\u9636\u6BB5\u4F1A\u5199\u5165\u57DF\u540D\uFF09"
+        cidr ? "No domains in this C range (switch to All C ranges to see everything)" : "No domain data yet (the reconnaissance stage writes domains)"
       )
     );
     const webPane = h2(
@@ -2190,10 +3820,10 @@ var __dshPurgeDrill = (() => {
           className: "rt-row head",
           style: { gridTemplateColumns: "1.6fr 1.2fr 130px 110px" }
         },
-        h2("span", null, "URL\uFF08\u53EF\u70B9\u51FB\uFF09"),
-        h2("span", null, "\u6807\u9898"),
-        h2("span", null, "\u8D44\u4EA7"),
-        h2("span", null, "\u670D\u52A1")
+        h2("span", null, "URL (clickable)"),
+        h2("span", null, "Title"),
+        h2("span", null, "Asset"),
+        h2("span", null, "Service")
       ),
       (web || []).map((w) => {
         const url = w.url || "http" + (w.port === 443 || w.port === 8443 || w.port === 9443 ? "s" : "") + "://" + w.ip + (w.port === 80 || w.port === 443 ? "" : ":" + w.port);
@@ -2227,10 +3857,10 @@ var __dshPurgeDrill = (() => {
           )
         );
       }),
-      web === null ? h2("div", { className: "rt-empty" }, "\u52A0\u8F7D\u4E2D\u2026") : !web.length ? h2(
+      web === null ? h2("div", { className: "rt-empty" }, "Loading\u2026") : !web.length ? h2(
         "div",
         { className: "rt-empty" },
-        cidr ? "\u8BE5 C \u6BB5\u4E0B\u6682\u65E0 Web \u8D44\u4EA7" : "\u6682\u65E0 Web \u8D44\u4EA7\uFF08HTTP \u63A2\u6D4B\u540E\u4F1A\u5199\u5165 URL \u4E0E\u6807\u9898\uFF09"
+        cidr ? "No Web assets in this C range" : "No Web assets yet (HTTP probing writes the URL and title)"
       ) : null
     );
     let pane = listPane;
@@ -2265,7 +3895,7 @@ var __dshPurgeDrill = (() => {
       setData(null);
       api({ op: "discoveryTimeline", engagement: eng, limit: 200 }).then(
         (r) => {
-          if (!r || r.ok === false) setErr(r && r.error || "\u52A0\u8F7D\u5931\u8D25");
+          if (!r || r.ok === false) setErr(r && r.error || "Load failed");
           else {
             setErr(null);
             setData(r);
@@ -2280,7 +3910,7 @@ var __dshPurgeDrill = (() => {
         { className: "rt-pane" },
         h2("div", { className: "rt-err" }, err)
       );
-    if (!data) return h2("div", { className: "rt-empty" }, "\u52A0\u8F7D\u4E2D\u2026");
+    if (!data) return h2("div", { className: "rt-empty" }, "Loading\u2026");
     const recent = (data.recent || []).filter(
       (a) => day === "" || String(a.discovered_at || "").slice(0, 10) === day
     );
@@ -2290,23 +3920,23 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-card" },
-        h2("h4", null, "\u8D44\u4EA7\u53D1\u73B0\u65F6\u95F4\u7EBF"),
+        h2("h4", null, "Asset discovery timeline"),
         h2(
           "div",
           {
             style: { fontSize: 12, color: "var(--dsw-alias-label-secondary)" }
           },
-          "\u5171 " + (data.span && data.span.total || 0) + " \u53F0 \xB7 \u6700\u65E9 " + (data.span && data.span.first ? fmt(data.span.first) : "\u2014") + " \xB7 \u6700\u8FD1 " + (data.span && data.span.last ? fmt(data.span.last) : "\u2014") + '\uFF08\u53D1\u73B0\u65F6\u95F4 = \u7B2C\u4E00\u6B21\u8FDB\u5165\u8D44\u4EA7\u5E93\u7684\u65F6\u523B\uFF1B\u91CD\u590D\u91C7\u96C6\u53EA\u5237\u65B0"\u6700\u8FD1\u91C7\u96C6"\uFF09'
+          "Total " + (data.span && data.span.total || 0) + " host(s) \xB7 earliest " + (data.span && data.span.first ? fmt(data.span.first) : "\u2014") + " \xB7 latest " + (data.span && data.span.last ? fmt(data.span.last) : "\u2014") + ' (Discovery time = when the asset first entered the database; later collections only refresh "Last seen")'
         )
       ),
-      (data.days || []).length === 0 ? h2("div", { className: "rt-empty" }, "\u8FD8\u6CA1\u6709\u8D44\u4EA7\u3002") : null,
+      (data.days || []).length === 0 ? h2("div", { className: "rt-empty" }, "No assets yet.") : null,
       h2(
         "div",
         { className: "rt-card" },
         h2(
           "h4",
           null,
-          "\u6309\u5929\u7EDF\u8BA1",
+          "Per-day counts",
           day ? h2(
             "span",
             Object.assign(
@@ -2315,10 +3945,10 @@ var __dshPurgeDrill = (() => {
                 style: { marginLeft: 6, cursor: "pointer" }
               },
               clickable(() => setDay(""), {
-                label: "\u6E05\u9664\u6309\u5929\u7B5B\u9009\uFF1A" + day
+                label: "Clear day filter: " + day
               })
             ),
-            "\u6E05\u9664\u7B5B\u9009\uFF1A" + day
+            "Clear filter: " + day
           ) : null
         ),
         h2(
@@ -2332,10 +3962,10 @@ var __dshPurgeDrill = (() => {
                   key: d.day,
                   className: "rt-seg" + (day === d.day ? " on" : ""),
                   style: { marginBottom: 0, cursor: "pointer" },
-                  title: d.day + "\uFF1A\u65B0\u589E " + d.assets + " \u53F0\uFF08\u5185\u7F51 " + d.internal + " / \u5916\u7F51 " + d.external + "\uFF09"
+                  title: d.day + ": new " + d.assets + " host(s) (internal " + d.internal + " / external " + d.external + ")"
                 },
                 clickable(() => setDay(day === d.day ? "" : d.day), {
-                  label: "\u7B5B\u9009 " + d.day + " \u53D1\u73B0\u7684\u8D44\u4EA7",
+                  label: "Filter assets discovered on " + d.day,
                   expanded: day === d.day
                 })
               ),
@@ -2343,7 +3973,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { className: "rt-seg-meta" },
-                d.assets + " \u53F0 \xB7 \u5185 " + d.internal + " / \u5916 " + d.external
+                d.assets + " host(s) \xB7 internal " + d.internal + " / external " + d.external
               )
             )
           )
@@ -2355,9 +3985,9 @@ var __dshPurgeDrill = (() => {
         h2(
           "h4",
           null,
-          day ? day + " \u53D1\u73B0\u7684\u8D44\u4EA7\uFF08" + recent.length + "\uFF09" : "\u6700\u8FD1\u53D1\u73B0\u7684\u8D44\u4EA7\uFF08" + recent.length + "\uFF09"
+          day ? "Assets discovered on " + day + " (" + recent.length + ")" : "Recently discovered assets (" + recent.length + ")"
         ),
-        recent.length === 0 ? h2("div", { className: "rt-empty" }, "\u8FD9\u4E00\u5929\u6CA1\u6709\u65B0\u589E\u8D44\u4EA7\u3002") : null,
+        recent.length === 0 ? h2("div", { className: "rt-empty" }, "No new assets on this day.") : null,
         recent.map(
           (a) => h2(
             "div",
@@ -2371,7 +4001,7 @@ var __dshPurgeDrill = (() => {
                   className: "rt-scope rt-scope-" + (a.scope === "internal" ? "internal" : "external"),
                   style: { marginRight: 4 }
                 },
-                a.scope === "internal" ? "\u5185" : "\u5916"
+                a.scope === "internal" ? "Int" : "Ext"
               ),
               a.ip
             ),
@@ -2384,12 +4014,12 @@ var __dshPurgeDrill = (() => {
                   color: "var(--dsw-alias-label-secondary)"
                 }
               },
-              a.discovered_at ? fmt(a.discovered_at) : "\u65F6\u95F4\u672A\u77E5"
+              a.discovered_at ? fmt(a.discovered_at) : "Time unknown"
             ),
             h2(
               "span",
               { style: { flex: 1 } },
-              (a.primary_name || "\u2014") + (a.open_ports ? " \xB7 " + a.open_ports + " \u7AEF\u53E3" : "")
+              (a.primary_name || "\u2014") + (a.open_ports ? " \xB7 " + a.open_ports + " port(s)" : "")
             ),
             h2(PriTag, { p: a.priority })
           )
@@ -2409,7 +4039,7 @@ var __dshPurgeDrill = (() => {
       api(eng ? { op: "prompts", engagement: eng } : { op: "prompts" }).then(
         (r) => {
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u8BFB\u53D6\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Read failed" });
             return;
           }
           setRoles(r.roles || []);
@@ -2417,7 +4047,7 @@ var __dshPurgeDrill = (() => {
             setActive((cur2) => cur2 || r.roles[0].role);
           if (r.builtin)
             setMsg({
-              ok: "\u5F53\u524D\u4E3A\u5185\u7F6E\u9ED8\u8BA4\u63D0\u793A\u8BCD\uFF08\u521B\u5EFA\u9776\u6807\u540E\u53EF\u6309\u9776\u6807\u4FDD\u5B58\u4FEE\u6539\uFF09"
+              ok: "Currently the built-in default prompt (create a target to save per-target edits)"
             });
         },
         (e) => setMsg({ err: String(e && e.message || e) })
@@ -2429,7 +4059,7 @@ var __dshPurgeDrill = (() => {
     }, [active, roles]);
     const save = () => {
       if (!eng) {
-        setMsg({ err: "\u8BF7\u5148\u521B\u5EFA\u9776\u6807\uFF0C\u518D\u4FDD\u5B58\u63D0\u793A\u8BCD" });
+        setMsg({ err: "Create a target first, then save the prompt" });
         return;
       }
       setBusy(true);
@@ -2443,7 +4073,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Save failed" });
             return;
           }
           setRoles(
@@ -2454,7 +4084,7 @@ var __dshPurgeDrill = (() => {
               }) : x
             )
           );
-          setMsg({ ok: "\u5DF2\u4FDD\u5B58" });
+          setMsg({ ok: "Saved" });
         },
         (e) => {
           setBusy(false);
@@ -2464,7 +4094,7 @@ var __dshPurgeDrill = (() => {
     };
     const reset = (all) => {
       if (!eng) {
-        setMsg({ err: "\u8BF7\u5148\u521B\u5EFA\u9776\u6807\uFF0C\u518D\u6062\u590D\u9ED8\u8BA4\u63D0\u793A\u8BCD" });
+        setMsg({ err: "Create a target first, then restore the default prompt" });
         return;
       }
       setBusy(true);
@@ -2477,10 +4107,10 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u6062\u590D\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Restore failed" });
             return;
           }
-          setMsg({ ok: "\u5DF2\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4\uFF1A" + (r.reset || []).join("\u3001") });
+          setMsg({ ok: "Restored the built-in defaults: " + (r.reset || []).join(", ") });
           api({ op: "prompts", engagement: eng }).then(
             (rr) => {
               if (rr && rr.ok) {
@@ -2514,7 +4144,7 @@ var __dshPurgeDrill = (() => {
               setMsg(null);
             },
             {
-              label: "\u67E5\u770B\u300C" + r.title + "\u300D\u63D0\u793A\u8BCD",
+              label: "View the prompt for " + r.title,
               expanded: active === r.role
             }
           )
@@ -2523,7 +4153,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-item-desc" },
-          (r.content || "").replace(/[#*`]/g, "").slice(0, 60) || "\uFF08\u7A7A\uFF09"
+          (r.content || "").replace(/[#*`]/g, "").slice(0, 60) || "(empty)"
         )
       )
     );
@@ -2537,11 +4167,11 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-toolbar" },
-          h2("span", { style: { fontWeight: 600 } }, cur ? cur.title : "\u63D0\u793A\u8BCD"),
+          h2("span", { style: { fontWeight: 600 } }, cur ? cur.title : "Prompts"),
           h2(
             "span",
             { className: "rt-tag" },
-            "\u66F4\u65B0 " + fmt(cur && cur.updated_at)
+            "Updated " + fmt(cur && cur.updated_at)
           ),
           h2("div", { className: "rt-spacer" }),
           h2(
@@ -2549,20 +4179,20 @@ var __dshPurgeDrill = (() => {
             {
               className: "rt-btn",
               disabled: busy || !active,
-              title: "\u628A\u5F53\u524D\u89D2\u8272\u6062\u590D\u6210\u5185\u7F6E\u6700\u65B0\u7248\u63D0\u793A\u8BCD",
+              title: "Restore this role to the latest built-in prompt",
               onClick: () => reset(false)
             },
-            "\u6062\u590D\u9ED8\u8BA4\u4E3A\u5F53\u524D"
+            "Restore this role to default"
           ),
           h2(
             "button",
             {
               className: "rt-btn",
               disabled: busy,
-              title: "\u56DB\u4E2A\u89D2\u8272\u5168\u90E8\u6062\u590D\u6210\u5185\u7F6E\u6700\u65B0\u7248\u63D0\u793A\u8BCD",
+              title: "Restore all four roles to the latest built-in prompts",
               onClick: () => reset(true)
             },
-            "\u5168\u90E8\u6062\u590D\u9ED8\u8BA4"
+            "Restore all defaults"
           ),
           h2(
             "button",
@@ -2571,7 +4201,7 @@ var __dshPurgeDrill = (() => {
               disabled: busy || !active,
               onClick: save
             },
-            busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58"
+            busy ? "Saving\u2026" : "Save"
           )
         ),
         msg ? h2(
@@ -2587,7 +4217,7 @@ var __dshPurgeDrill = (() => {
             value: draft,
             spellCheck: false,
             onChange: (e) => setDraft(e.target.value),
-            placeholder: "\u8BE5\u89D2\u8272\u7684\u7CFB\u7EDF\u63D0\u793A\u8BCD\uFF08Markdown\uFF09"
+            placeholder: "System prompt for this role (Markdown)"
           }),
           h2(
             "div",
@@ -2598,7 +4228,7 @@ var __dshPurgeDrill = (() => {
                 marginTop: 6
               }
             },
-            "\u4FDD\u5B58\u540E\u5199\u5165 agents/" + (active || "role") + ".md\u3002\u5B50\u4F1A\u8BDD\u4EFB\u52A1\u7B2C\u4E00\u884C\u5199 redteamRole: recon\u3001assess\u3001vuln-scan\u3001exploit \u6216 internal \u540E\uFF0C\u5BF9\u5E94\u6587\u4EF6\u8FDB\u5165\u7CFB\u7EDF\u63D0\u793A\u8BCD\u3002"
+            "On save this is written to agents/" + (active || "role") + ".md. When the first line of a subtask sets redteamRole: recon, assess, vuln-scan, exploit or internal, the matching file goes into the system prompt."
           )
         )
       )
@@ -2621,7 +4251,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -2652,7 +4282,7 @@ var __dshPurgeDrill = (() => {
       }).then(
         (r) => {
           if (r && r.ok) setDetail(r);
-          else setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+          else setErr(r && r.error || "Read failed");
         },
         (e) => setErr(String(e && e.message || e))
       );
@@ -2680,7 +4310,7 @@ var __dshPurgeDrill = (() => {
           className: "rt-item" + (active === (s.library || "redteam") + ":" + s.name ? " on" : "")
         },
         clickable(() => open(s), {
-          label: "\u67E5\u770B\u6280\u80FD " + s.name,
+          label: "View skill " + s.name,
           expanded: active === (s.library || "redteam") + ":" + s.name
         })
       ),
@@ -2691,36 +4321,36 @@ var __dshPurgeDrill = (() => {
         s.modelInvocable === false ? h2(
           "span",
           { className: "rt-tag", style: { marginLeft: 6 } },
-          "\u4EC5\u4EBA\u5DE5"
+          "Manual only"
         ) : null,
         s.library === "official" ? h2(
           "span",
           {
             className: "rt-tag",
             style: { marginLeft: 6 },
-            title: "\u5B98\u65B9\u6280\u80FD\u76EE\u5F55\uFF0C\u4E0D\u6309\u7EA2\u961F\u5DE5\u5177\u8DEF\u5F84\u68C0\u67E5"
+            title: "Official skill catalog, not checked against the red team tool paths"
           },
-          "\u5B98\u65B9"
+          "Official"
         ) : h2(
           "span",
           {
             className: "rt-avail rt-avail-" + (s.availability || "unknown"),
             style: { marginLeft: 6 },
-            title: s.availability === "available" ? "\u53EF\u7528\uFF1A\u6280\u80FD\u6B63\u6587\u53EF\u4EE5\u52A0\u8F7D\u3002\u7F3A\u7684\u5916\u90E8\u5DE5\u5177\u6216\u5BC6\u94A5\u8BB0\u5728\u8BE6\u60C5\u91CC\uFF0C\u4E0D\u963B\u6B62\u8C03\u7528\u3002" : (s.problems || []).join("\n") || "\u672A\u77E5"
+            title: s.availability === "available" ? "Available: the skill text loads. Missing external tools or keys are listed in the details and do not block calling it." : (s.problems || []).join("\n") || "Unknown"
           },
-          s.availability === "available" ? "\u53EF\u7528" : s.availability === "broken" ? "\u4E0D\u53EF\u7528" : "\u672A\u77E5"
+          s.availability === "available" ? "Available" : s.availability === "broken" ? "Unavailable" : "Unknown"
         ),
         h2(
           "div",
           { className: "rt-item-desc" },
-          s.description || "\uFF08\u65E0\u63CF\u8FF0\uFF09"
+          s.description || "(no description)"
         ),
         h2(
           "div",
           { className: "rt-kb-sub" },
           [
-            s.source ? "\u6765\u6E90 " + s.source : null,
-            s.fromPlugin ? "\u672C\u63D2\u4EF6\u81EA\u5E26" : null,
+            s.source ? "Source " + s.source : null,
+            s.fromPlugin ? "Bundled with this plugin" : null,
             s.provider ? s.provider : null,
             s.dir ? s.dir : null
           ].filter(Boolean).join(" \xB7 ")
@@ -2749,7 +4379,7 @@ var __dshPurgeDrill = (() => {
             className: "rt-kb-sub",
             style: { margin: "8px 0 4px", fontWeight: 600 }
           },
-          "\u7EA2\u961F\u6280\u80FD"
+          "Red team skills"
         )
       );
       listItems.push.apply(listItems, redteamRows);
@@ -2763,7 +4393,7 @@ var __dshPurgeDrill = (() => {
             className: "rt-kb-sub",
             style: { margin: "8px 0 4px", fontWeight: 600 }
           },
-          "\u5B98\u65B9\u6280\u80FD"
+          "Official skills"
         )
       );
       listItems.push.apply(listItems, officialRows);
@@ -2777,7 +4407,7 @@ var __dshPurgeDrill = (() => {
         h2("input", {
           className: "rt-input",
           style: { width: "100%", marginBottom: 8, boxSizing: "border-box" },
-          placeholder: "\u8FC7\u6EE4\u6280\u80FD",
+          placeholder: "Filter skills",
           value: q,
           onChange: (e) => setQ(e.target.value)
         }),
@@ -2792,21 +4422,21 @@ var __dshPurgeDrill = (() => {
             checked: srcOnly,
             onChange: (e) => setSrcOnly(e.target.checked)
           }),
-          "\u53EA\u770B\u672C\u63D2\u4EF6\u81EA\u5E26\uFF08" + (meta.fromPlugin || 0) + " \u4E2A\uFF09"
+          "Only skills bundled with this plugin (" + (meta.fromPlugin || 0) + ")"
         ),
         availSummary && (availSummary.broken > 0 || availSummary.unknown > 0) ? h2(
           "label",
           {
             className: "rt-kb-check",
             style: { display: "flex", margin: "0 0 8px" },
-            title: "\u53EA\u770B\u6709\u660E\u786E\u7F3A\u53E3\uFF08\u7F3A key / \u7F3A\u672C\u673A\u8DEF\u5F84 / \u57FA\u7840\u8BBE\u65BD\u8FD8\u662F\u5360\u4F4D\u7B26\uFF09\u6216\u5224\u4E0D\u4E86\u53EF\u7528\u6027\u7684\u6280\u80FD"
+            title: "Only skills with a clear gap (missing key / missing local path / infrastructure still a placeholder) or whose availability cannot be determined"
           },
           h2("input", {
             type: "checkbox",
             checked: brokenOnly,
             onChange: (e) => setBrokenOnly(e.target.checked)
           }),
-          "\u53EA\u770B\u4E0D\u53EF\u7528/\u672A\u77E5\uFF08" + ((availSummary.broken || 0) + (availSummary.unknown || 0)) + " \u4E2A\uFF09"
+          "Only unavailable/unknown (" + ((availSummary.broken || 0) + (availSummary.unknown || 0)) + ")"
         ) : null,
         availSummary ? h2(
           "div",
@@ -2821,17 +4451,17 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { className: "rt-avail rt-avail-available" },
-            "\u53EF\u7528 " + (availSummary.available || 0)
+            "Available " + (availSummary.available || 0)
           ),
           availSummary.broken > 0 ? h2(
             "span",
             { className: "rt-avail rt-avail-broken" },
-            "\u4E0D\u53EF\u7528 " + availSummary.broken
+            "Unavailable " + availSummary.broken
           ) : null,
           availSummary.unknown > 0 ? h2(
             "span",
             { className: "rt-avail rt-avail-unknown" },
-            "\u672A\u77E5 " + availSummary.unknown
+            "Unknown " + availSummary.unknown
           ) : null,
           h2(
             "span",
@@ -2839,11 +4469,11 @@ var __dshPurgeDrill = (() => {
               {
                 className: "rt-tag",
                 style: { cursor: "pointer" },
-                title: "\u6280\u80FD\u6B63\u6587\u6216\u73AF\u5883\u53D8\u91CF\u521A\u6539\u8FC7\uFF1F\u70B9\u8FD9\u91CC\u8DF3\u8FC7 30 \u79D2\u7F13\u5B58\u91CD\u67E5"
+                title: "Just changed the skill text or environment variables? Click to bypass the 30 second cache and check again"
               },
-              clickable(() => load(true), { label: "\u91CD\u65B0\u68C0\u67E5\u6280\u80FD\u53EF\u7528\u6027" })
+              clickable(() => load(true), { label: "Recheck skill availability" })
             ),
-            "\u91CD\u67E5\u53EF\u7528\u6027"
+            "Recheck availability"
           )
         ) : null,
         h2(
@@ -2855,11 +4485,11 @@ var __dshPurgeDrill = (() => {
               marginBottom: 6
             }
           },
-          "\u7EA2\u961F " + (meta.libraries && meta.libraries.redteam || 0) + " \xB7 \u5B98\u65B9 " + (meta.libraries && meta.libraries.official || 0),
+          "Red team " + (meta.libraries && meta.libraries.redteam || 0) + " \xB7 official " + (meta.libraries && meta.libraries.official || 0),
           items.length > 100 ? h2(
             "div",
             { style: { marginTop: 3 } },
-            "\uFF08\u6280\u80FD\u591A\u6765\u81EA\u5176\u5B83\u63D2\u4EF6\u6CE8\u518C\u7684\u6839\u6216\u4F60\u81EA\u5DF1\u7684\u6280\u80FD\u76EE\u5F55\uFF1B\u672C\u63D2\u4EF6\u53EA\u81EA\u5E26 " + (meta.fromPlugin || 0) + " \u4E2A\uFF09"
+            "(Most skills come from roots registered by other plugins or from your own skill folders; this plugin bundles only " + (meta.fromPlugin || 0) + ")"
           ) : null
         ),
         listItems
@@ -2873,19 +4503,19 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { style: { fontWeight: 600 } },
-            detail ? detail.name : "\u6280\u80FD\u76EE\u5F55\uFF08DSH \u539F\u751F\uFF09"
+            detail ? detail.name : "Skill catalog (DSH native)"
           ),
           h2("div", { className: "rt-spacer" }),
           h2(
             "button",
             { className: "rt-btn", disabled: busy, onClick: () => load(true) },
-            busy ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0"
+            busy ? "Refreshing\u2026" : "Refresh"
           )
         ),
         err ? needRestart ? h2(
           "div",
           { className: "rt-empty" },
-          "\u8BE5\u6A21\u5757\u7684\u5BBF\u4E3B\u4EE3\u7801\u5DF2\u66F4\u65B0\uFF0C\u9700\u91CD\u542F\u4E00\u6B21\u5F53\u524D\u5BBF\u4E3B\uFF08\u5B98\u65B9 exe / \u793E\u533A\u7248 / dsh web\uFF09\u540E\u751F\u6548"
+          "This module's host code has been updated. Restart the current host once (official exe / community build / dsh web) to apply it"
         ) : h2("div", { className: "rt-err" }, err) : null,
         detail ? h2(
           "div",
@@ -2893,19 +4523,19 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u63CF\u8FF0"),
+            h2("b", null, "Description"),
             h2("span", null, detail.description || "\u2014")
           ),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u4F55\u65F6\u4F7F\u7528"),
+            h2("b", null, "When to use"),
             h2("span", null, detail.whenToUse || "\u2014")
           ),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u6765\u6E90"),
+            h2("b", null, "Source"),
             h2(
               "span",
               null,
@@ -2921,11 +4551,11 @@ var __dshPurgeDrill = (() => {
               return h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u7C7B\u578B"),
+                h2("b", null, "Type"),
                 h2(
                   "span",
                   null,
-                  "\u5B98\u65B9\u6280\u80FD\u3002\u7531\u5BBF\u4E3B\u6309\u4EFB\u52A1\u8C03\u7528\uFF0C\u4E0D\u6309\u7EA2\u961F\u5DE5\u5177\u8DEF\u5F84\u68C0\u67E5\u3002"
+                  "Official skill, called by the host based on the task and not checked against red team tool paths."
                 )
               );
             }
@@ -2936,11 +4566,11 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u53EF\u7528\u6027"),
+                h2("b", null, "Availability"),
                 h2(
                   "span",
                   { className: "rt-avail rt-avail-" + avail },
-                  avail === "available" ? "\u53EF\u7528" : avail === "broken" ? "\u4E0D\u53EF\u7528\uFF08\u6709\u660E\u786E\u7F3A\u53E3\uFF09" : "\u672A\u77E5\uFF08\u6B63\u6587\u8BFB\u4E0D\u5230\uFF09"
+                  avail === "available" ? "Available" : avail === "broken" ? "Unavailable (clear gap)" : "Unknown (text unreadable)"
                 )
               ),
               (s2.problems || []).length > 0 ? h2(
@@ -2949,7 +4579,7 @@ var __dshPurgeDrill = (() => {
                 h2(
                   "b",
                   null,
-                  avail === "available" ? "\u672A\u88C5\u4E0A\u7684\u5916\u90E8\u5DE5\u5177" : "\u7F3A\u53E3"
+                  avail === "available" ? "Missing external tools" : "Gaps"
                 ),
                 h2(
                   "span",
@@ -2962,7 +4592,7 @@ var __dshPurgeDrill = (() => {
               (s2.needs_user || []).length > 0 ? h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u9700\u8981\u4F60\u63D0\u4F9B"),
+                h2("b", null, "You need to provide"),
                 h2(
                   "span",
                   {
@@ -2980,7 +4610,7 @@ var __dshPurgeDrill = (() => {
           detail.path ? h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u6587\u4EF6"),
+            h2("b", null, "File"),
             h2(
               "span",
               {
@@ -3000,7 +4630,7 @@ var __dshPurgeDrill = (() => {
                 maxHeight: "52vh"
               }
             },
-            detail.content || "\uFF08\u7A7A\uFF09"
+            detail.content || "(empty)"
           )
         ) : h2(
           "div",
@@ -3014,7 +4644,7 @@ var __dshPurgeDrill = (() => {
                 marginBottom: 8
               }
             },
-            meta.note || "\u6280\u80FD\u7531 DSH \u539F\u751F skill \u4F53\u7CFB\u7BA1\u7406\uFF0C\u7EA2\u961F\u667A\u80FD\u4F53\u901A\u8FC7 skill \u5DE5\u5177\u8C03\u7528\u3002"
+            meta.note || "Skills are managed by the DSH native skill system; the red team agent calls them through the skill tool."
           ),
           availSummary ? h2(
             "div",
@@ -3031,22 +4661,22 @@ var __dshPurgeDrill = (() => {
             h2(
               "span",
               { className: "rt-avail rt-avail-available" },
-              "\u53EF\u7528 " + (availSummary.available || 0)
+              "Available " + (availSummary.available || 0)
             ),
             availSummary.broken > 0 ? h2(
               "span",
               { className: "rt-avail rt-avail-broken" },
-              "\u4E0D\u53EF\u7528 " + availSummary.broken
+              "Unavailable " + availSummary.broken
             ) : null,
             availSummary.unknown > 0 ? h2(
               "span",
               { className: "rt-avail rt-avail-unknown" },
-              "\u672A\u77E5 " + availSummary.unknown
+              "Unknown " + availSummary.unknown
             ) : null,
             h2(
               "span",
               { style: { color: "var(--dsw-alias-label-secondary)" } },
-              "\uFF08" + (meta.availability && meta.availability.cached ? "\u7F13\u5B58\u4E8E " : "\u68C0\u67E5\u4E8E ") + (meta.availability && meta.availability.checked_at ? fmt(meta.availability.checked_at) : "\u2014") + "\uFF09"
+              "(" + (meta.availability && meta.availability.cached ? "cached at " : "checked at ") + (meta.availability && meta.availability.checked_at ? fmt(meta.availability.checked_at) : "\u2014") + ")"
             )
           ) : null,
           meta.availability && (meta.availability.broken || []).length > 0 ? h2(
@@ -3055,7 +4685,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { style: { fontWeight: 600, marginBottom: 4 } },
-              "\u73B0\u5728\u8DD1\u4E0D\u8D77\u6765\u7684\u6280\u80FD\uFF1A"
+              "Skills that cannot run right now:"
             ),
             meta.availability.broken.slice(0, 12).map(
               (b) => h2(
@@ -3077,7 +4707,7 @@ var __dshPurgeDrill = (() => {
                   overflowWrap: "anywhere"
                 }
               },
-              d.n + " \u4E2A \xB7 " + d.key
+              d.n + " \xB7 " + d.key
             )
           ),
           (meta.byDir || []).length > 6 ? h2(
@@ -3088,26 +4718,26 @@ var __dshPurgeDrill = (() => {
                 color: "var(--dsw-alias-label-secondary)"
               }
             },
-            "\u2026\u53E6\u6709 " + ((meta.byDir || []).length - 6) + " \u4E2A\u76EE\u5F55\uFF08\u5171 " + items.length + " \u4E2A\u6280\u80FD\uFF09"
+            "\u2026plus " + ((meta.byDir || []).length - 6) + " more directories (" + items.length + " skills in total)"
           ) : null,
-          h2("div", { className: "rt-empty" }, "\u5DE6\u4FA7\u9009\u62E9\u6280\u80FD\u67E5\u770B\u5185\u5BB9")
+          h2("div", { className: "rt-empty" }, "Select a skill on the left to view its content")
         )
       )
     );
   }
   const SEV_LABEL = {
-    critical: "\u4E25\u91CD",
-    high: "\u9AD8\u5371",
-    medium: "\u4E2D\u5371",
-    low: "\u4F4E\u5371",
-    info: "\u4FE1\u606F"
+    critical: "Critical",
+    high: "High",
+    medium: "Medium",
+    low: "Low",
+    info: "Info"
   };
   const STATUS_LABEL = {
-    candidate: "\u5F85\u9A8C\u8BC1",
-    confirmed: "\u5DF2\u786E\u8BA4",
-    "false-positive": "\u8BEF\u62A5",
-    exploited: "\u5DF2\u5229\u7528",
-    fixed: "\u5DF2\u4FEE\u590D"
+    candidate: "Candidate",
+    confirmed: "Confirmed",
+    "false-positive": "False positive",
+    exploited: "Exploited",
+    fixed: "Fixed"
   };
   const sevClass = (s) => "rt-sev rt-sev-" + (SEV_LABEL[s] ? s : "info");
   function targetKeyOf(v) {
@@ -3119,7 +4749,7 @@ var __dshPurgeDrill = (() => {
       if (head) return head[1];
       return t;
     }
-    return v.asset_ip || "(\u672A\u6307\u5B9A\u76EE\u6807)";
+    return v.asset_ip || "(no target specified)";
   }
   function HttpBlock(props) {
     const text = String(props.text || "");
@@ -3159,8 +4789,8 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-evi-head" },
-            "\u8BC1\u636E\u6458\u8981",
-            h2("span", { className: "rt-tag" }, looksHttp ? "\u539F\u59CB\u62A5\u6587" : "\u6587\u672C"),
+            "Evidence summary",
+            h2("span", { className: "rt-tag" }, looksHttp ? "Raw message" : "Text"),
             h2("div", { className: "rt-spacer" }),
             h2(
               "button",
@@ -3172,7 +4802,7 @@ var __dshPurgeDrill = (() => {
                   copyText(evi);
                 }
               },
-              "\u590D\u5236"
+              "Copy"
             )
           ),
           looksHttp ? h2(HttpBlock, { text: evi }) : h2("pre", { className: "rt-evi-body" }, evi)
@@ -3188,7 +4818,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-evi-head" },
-            e.label || "HTTP \u8BC1\u636E",
+            e.label || "HTTP evidence",
             h2(
               "span",
               { className: "rt-tag" },
@@ -3212,14 +4842,14 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { className: "rt-evi-head", style: { borderTop: "none" } },
-              "\u25B8 \u8BF7\u6C42\uFF08\u53EF\u76F4\u63A5\u7C98\u8FDB Burp Repeater\uFF09"
+              "\u25B8 Request (can be pasted straight into Burp Repeater)"
             ),
             h2(HttpBlock, { text: e.request, compact: true })
           ) : null,
           e.response ? h2(
             "div",
             null,
-            h2("div", { className: "rt-evi-head" }, "\u25B8 \u54CD\u5E94"),
+            h2("div", { className: "rt-evi-head" }, "\u25B8 Response"),
             h2(HttpBlock, { text: e.response })
           ) : null,
           e.note ? h2(
@@ -3235,11 +4865,11 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { key: "none", className: "rt-kv" },
-          h2("b", null, "\u8BC1\u636E"),
+          h2("b", null, "Evidence"),
           h2(
             "span",
             { style: { color: "var(--dsw-alias-state-error-primary)" } },
-            "\u7F3A\u5931 \u2014\u2014 \u672A\u9A8C\u8BC1/\u65E0\u8BC1\u636E\u7684\u6F0F\u6D1E\u4E0D\u8BA1\u5165\u62A5\u544A\uFF0C\u8BF7\u8865 redteam_http_evidence_add"
+            "Missing \u2014 unverified findings without evidence are not counted in reports; add one with redteam_http_evidence_add"
           )
         )
       );
@@ -3282,7 +4912,7 @@ var __dshPurgeDrill = (() => {
           if (!r || r.ok === false) {
             setState({
               loading: false,
-              error: r && r.error || "\u67E5\u8BE2\u5931\u8D25",
+              error: r && r.error || "Query failed",
               total: 0,
               items: [],
               stats: null
@@ -3332,10 +4962,10 @@ var __dshPurgeDrill = (() => {
       }).then(
         (r) => {
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u66F4\u65B0\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Update failed" });
             return;
           }
-          setMsg({ ok: "\u5DF2\u66F4\u65B0\u4E3A\u300C" + (STATUS_LABEL[next] || next) + "\u300D" });
+          setMsg({ ok: "Updated to " + (STATUS_LABEL[next] || next) });
           load();
         },
         (e) => setMsg({ err: String(e && e.message || e) })
@@ -3363,10 +4993,10 @@ var __dshPurgeDrill = (() => {
         {
           key,
           className: "rt-concl-i" + (active ? " on" : ""),
-          title: "\u70B9\u51FB\u7B5B\u9009 / \u518D\u70B9\u53D6\u6D88"
+          title: "Click to filter / click again to clear"
         },
         clickable(onClick, {
-          label: "\u6309\u300C" + label + "\u300D\u7B5B\u9009\uFF08" + (value || 0) + "\uFF09",
+          label: "Filter by " + label + " (" + (value || 0) + ")",
           expanded: active
         })
       ),
@@ -3378,57 +5008,57 @@ var __dshPurgeDrill = (() => {
       { className: "rt-concl" },
       concl(
         "conf",
-        "\u5DF2\u786E\u8BA4",
+        "Confirmed",
         stats.byStatus.confirmed || 0,
         status === "confirmed",
         () => setStatus((v) => v === "confirmed" ? "" : "confirmed")
       ),
       concl(
         "exp",
-        "\u5DF2\u5229\u7528",
+        "Exploited",
         stats.byStatus.exploited || 0,
         status === "exploited",
         () => setStatus((v) => v === "exploited" ? "" : "exploited")
       ),
       concl(
         "crit",
-        "\u4E25\u91CD",
+        "Critical",
         stats.bySeverity.critical || 0,
         sev === "critical",
         () => setSev((v) => v === "critical" ? "" : "critical")
       ),
       concl(
         "high",
-        "\u9AD8\u5371",
+        "High",
         stats.bySeverity.high || 0,
         sev === "high",
         () => setSev((v) => v === "high" ? "" : "high")
       ),
       concl(
         "med",
-        "\u4E2D\u5371",
+        "Medium",
         stats.bySeverity.medium || 0,
         sev === "medium",
         () => setSev((v) => v === "medium" ? "" : "medium")
       ),
-      concl("gain", "\u62FF\u5230\u6743\u9650", stats.withGained || 0, false, () => {
+      concl("gain", "Access gained", stats.withGained || 0, false, () => {
       }),
       h2("div", { className: "rt-spacer" }),
       h2(
         "span",
         { style: { fontSize: 11, color: "var(--dsw-alias-label-secondary)" } },
-        "\u9ED8\u8BA4\u6309\u76EE\u6807\u805A\u5408 \xB7 \u5171 " + (stats.targetGroups || 0) + " \u4E2A\u76EE\u6807"
+        "Grouped by target by default \xB7 " + (stats.targetGroups || 0) + " target(s) in total"
       )
     );
     const head = h2(
       "div",
       { className: "rt-vrow head" },
-      h2("span", null, "\u7B49\u7EA7"),
-      h2("span", null, "\u6F0F\u6D1E / \u7F16\u53F7"),
-      h2("span", null, "\u76EE\u6807"),
-      h2("span", null, "\u62FF\u5230\u4EC0\u4E48"),
-      h2("span", null, "\u72B6\u6001"),
-      h2("span", null, "\u7F6E\u4FE1")
+      h2("span", null, "Severity"),
+      h2("span", null, "Vuln / ID"),
+      h2("span", null, "Target"),
+      h2("span", null, "What was gained"),
+      h2("span", null, "Status"),
+      h2("span", null, "Confidence")
     );
     const vulnRows = (v, compact) => {
       const out = [];
@@ -3527,7 +5157,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u62FF\u5230\u4EC0\u4E48"),
+              h2("b", null, "What was gained"),
               gainedList.length ? h2(
                 "span",
                 null,
@@ -3545,13 +5175,13 @@ var __dshPurgeDrill = (() => {
               ) : h2(
                 "span",
                 { style: { color: "var(--dsw-alias-label-secondary)" } },
-                "\u672A\u8BB0\u5F55 \u2014\u2014 \u62FF\u5230\u6743\u9650/\u6210\u679C\u540E\u8BF7\u7528 redteam_vuln_update \u8865 gained\uFF08\u4F8B\uFF1A\u670D\u52A1\u5668\u6743\u9650\u3001\u5185\u7F51\u96A7\u9053\u3001\u540E\u53F0\u7BA1\u7406\u5458\u8D26\u53F7\uFF09"
+                "Not recorded \u2014 once you have access or a result, add gained with redteam_vuln_update (e.g. server access, internal tunnel, admin account)"
               )
             ),
             h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u76EE\u6807"),
+              h2("b", null, "Target"),
               h2(
                 "span",
                 { className: "rt-mono", style: { wordBreak: "break-all" } },
@@ -3561,7 +5191,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u8D44\u4EA7"),
+              h2("b", null, "Asset"),
               h2(
                 "span",
                 null,
@@ -3571,7 +5201,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u6765\u6E90"),
+              h2("b", null, "Source"),
               h2(
                 "span",
                 null,
@@ -3584,7 +5214,7 @@ var __dshPurgeDrill = (() => {
               return h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u653B\u51FB\u6587\u4EF6"),
+                h2("b", null, "Attack files"),
                 mine.length ? h2(
                   "span",
                   null,
@@ -3592,7 +5222,7 @@ var __dshPurgeDrill = (() => {
                     (f, fi) => h2(
                       "div",
                       { key: "af" + fi, style: { marginBottom: 3 } },
-                      "\xB7 " + (f.kind ? "[" + f.kind + "] " : "") + (f.name || "(\u672A\u547D\u540D)") + (f.description ? " \u2014 " + f.description : ""),
+                      "\xB7 " + (f.kind ? "[" + f.kind + "] " : "") + (f.name || "(unnamed)") + (f.description ? " \u2014 " + f.description : ""),
                       h2(
                         "div",
                         {
@@ -3611,7 +5241,7 @@ var __dshPurgeDrill = (() => {
                 ) : h2(
                   "span",
                   { style: { color: "var(--dsw-alias-label-secondary)" } },
-                  "\uFF08\u65E0\uFF09\u7528 redteam_attack_file_add \u628A\u8FD9\u6761\u6F0F\u6D1E\u6253\u901A\u7684\u811A\u672C/\u9A6C/EXP \u5F52\u6863\uFF0C\u5E76\u5E26\u4E0A vuln_id"
+                  "(none) Archive the script/shell/EXP that made this finding work with redteam_attack_file_add, and include vuln_id"
                 )
               );
             })(),
@@ -3627,7 +5257,7 @@ var __dshPurgeDrill = (() => {
                     setVulnStatus(v.id, "confirmed");
                   }
                 },
-                "\u786E\u8BA4"
+                "Confirm"
               ),
               h2(
                 "button",
@@ -3638,7 +5268,7 @@ var __dshPurgeDrill = (() => {
                     setVulnStatus(v.id, "exploited");
                   }
                 },
-                "\u5DF2\u5229\u7528"
+                "Exploited"
               ),
               h2(
                 "button",
@@ -3649,7 +5279,7 @@ var __dshPurgeDrill = (() => {
                     setVulnStatus(v.id, "false-positive");
                   }
                 },
-                "\u8BEF\u62A5"
+                "False positive"
               ),
               h2(
                 "button",
@@ -3660,7 +5290,7 @@ var __dshPurgeDrill = (() => {
                     setVulnStatus(v.id, "fixed");
                   }
                 },
-                "\u5DF2\u4FEE\u590D"
+                "Fixed"
               )
             )
           )
@@ -3704,13 +5334,13 @@ var __dshPurgeDrill = (() => {
               key: "sec:" + g.key,
               tone: "target",
               title: g.key,
-              count: g.vulns.length + " \u4E2A\u6F0F\u6D1E",
+              count: g.vulns.length + " vuln(s)",
               sub: [
                 SEV_LABEL[g.top.severity] || g.top.severity,
-                g.exploited ? "\u5DF2\u5229\u7528 " + g.exploited : null,
-                g.top.asset_ip && g.top.asset_ip !== g.key ? "\u8D44\u4EA7 " + g.top.asset_ip : null
+                g.exploited ? "Exploited " + g.exploited : null,
+                g.top.asset_ip && g.top.asset_ip !== g.key ? "Asset " + g.top.asset_ip : null
               ].filter(Boolean).join(" \xB7 "),
-              right: g.gained.length ? g.gained.slice(0, 2).join(" / ") + (g.gained.length > 2 ? " +" + (g.gained.length - 2) : "") : "\u672A\u8BB0\u5F55\u6743\u9650",
+              right: g.gained.length ? g.gained.slice(0, 2).join(" / ") + (g.gained.length > 2 ? " +" + (g.gained.length - 2) : "") : "Access not recorded",
               open: collapse.isOpen(key, defOpen),
               onToggle: collapse.toggle(key, defOpen)
             },
@@ -3720,7 +5350,7 @@ var __dshPurgeDrill = (() => {
       }
       if (!list.length && !state.loading && !state.error) {
         rows.push(
-          h2("div", { key: "none", className: "rt-empty" }, "\u6682\u65E0\u6F0F\u6D1E\u8BB0\u5F55")
+          h2("div", { key: "none", className: "rt-empty" }, "No vulnerabilities recorded yet")
         );
       }
     } else {
@@ -3732,7 +5362,7 @@ var __dshPurgeDrill = (() => {
       h2("input", {
         className: "rt-input",
         style: { flex: "1 1 140px" },
-        placeholder: "\u641C\u7D22\u6807\u9898 / CVE / \u76EE\u6807\uFF08\u56DE\u8F66\uFF09",
+        placeholder: "Search title / CVE / target (Enter)",
         value: q,
         onChange: (e) => setQ(e.target.value),
         onKeyDown: (e) => {
@@ -3742,7 +5372,7 @@ var __dshPurgeDrill = (() => {
       h2(
         "button",
         { className: "rt-btn", onClick: () => setQApplied(q) },
-        "\u641C\u7D22"
+        "Search"
       ),
       h2(
         "select",
@@ -3751,12 +5381,12 @@ var __dshPurgeDrill = (() => {
           value: sev,
           onChange: (e) => setSev(e.target.value)
         },
-        h2("option", { value: "" }, "\u5168\u90E8\u7B49\u7EA7"),
-        h2("option", { value: "critical" }, "\u4E25\u91CD"),
-        h2("option", { value: "high" }, "\u9AD8\u5371"),
-        h2("option", { value: "medium" }, "\u4E2D\u5371"),
-        h2("option", { value: "low" }, "\u4F4E\u5371"),
-        h2("option", { value: "info" }, "\u4FE1\u606F")
+        h2("option", { value: "" }, "Any severity"),
+        h2("option", { value: "critical" }, "Critical"),
+        h2("option", { value: "high" }, "High"),
+        h2("option", { value: "medium" }, "Medium"),
+        h2("option", { value: "low" }, "Low"),
+        h2("option", { value: "info" }, "Info")
       ),
       h2(
         "select",
@@ -3765,12 +5395,12 @@ var __dshPurgeDrill = (() => {
           value: status,
           onChange: (e) => setStatus(e.target.value)
         },
-        h2("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"),
-        h2("option", { value: "candidate" }, "\u5F85\u9A8C\u8BC1"),
-        h2("option", { value: "confirmed" }, "\u5DF2\u786E\u8BA4"),
-        h2("option", { value: "exploited" }, "\u5DF2\u5229\u7528"),
-        h2("option", { value: "false-positive" }, "\u8BEF\u62A5"),
-        h2("option", { value: "fixed" }, "\u5DF2\u4FEE\u590D")
+        h2("option", { value: "" }, "Any status"),
+        h2("option", { value: "candidate" }, "Candidate"),
+        h2("option", { value: "confirmed" }, "Confirmed"),
+        h2("option", { value: "exploited" }, "Exploited"),
+        h2("option", { value: "false-positive" }, "False positive"),
+        h2("option", { value: "fixed" }, "Fixed")
       )
     );
     const credSection = h2(
@@ -3779,7 +5409,7 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-section" },
-        "\u51ED\u636E \xB7 " + creds.length + (creds.length ? "\uFF08\u660E\u6587\u76F4\u663E\uFF0C\u6CE8\u610F\u5C4F\u5E55\u5206\u4EAB/\u5F55\u5C4F\uFF09" : "")
+        "Credentials \xB7 " + creds.length + (creds.length ? " (plain text shown \u2014 mind screen sharing and recordings)" : "")
       ),
       creds.length ? h2(
         "div",
@@ -3814,36 +5444,36 @@ var __dshPurgeDrill = (() => {
                     copyText(String(c.secret_value || ""));
                   }
                 },
-                "\u590D\u5236"
+                "Copy"
               )
             ),
             c.secret_value ? h2(
               "div",
-              { className: "rt-secret", title: "\u70B9\u51FB\u53EF\u5168\u9009" },
+              { className: "rt-secret", title: "Click to select all" },
               c.secret_value
             ) : h2(
               "div",
               { className: "rt-secret-none" },
-              "\u672A\u8BB0\u660E\u6587 \u2014\u2014 \u8BF7\u7528 redteam_credential_add \u7684 secret_value \u8865\u4E0A\uFF0C\u9762\u677F\u624D\u80FD\u76F4\u663E"
+              "No plain text recorded \u2014 add it with secret_value in redteam_credential_add so the panel can show it"
             ),
             h2(
               "div",
               { className: "rt-cred-meta" },
               [
-                c.source ? "\u6765\u6E90 " + c.source : null,
-                c.tool ? "\u5DE5\u5177 " + c.tool : null,
-                c.secret_ref ? "\u8BC1\u636E " + c.secret_ref : null,
+                c.source ? "Source " + c.source : null,
+                c.tool ? "Tool " + c.tool : null,
+                c.secret_ref ? "Evidence " + c.secret_ref : null,
                 c.found_by_agent ? "by " + c.found_by_agent : null,
                 c.found_at ? fmt(c.found_at) : null
               ].filter(Boolean).join(" \xB7 ")
             ),
-            c.note ? h2("div", { className: "rt-cred-meta" }, "\u5907\u6CE8\uFF1A" + c.note) : null
+            c.note ? h2("div", { className: "rt-cred-meta" }, "Note: " + c.note) : null
           )
         )
       ) : h2(
         "div",
         { className: "rt-empty" },
-        "\u6682\u65E0\u51ED\u636E\uFF08\u62FF\u5230\u53E3\u4EE4/\u5BC6\u94A5/Hash \u540E\u7528 redteam_credential_add \u843D\u5E93\uFF0C\u79D2\u7EA7\u53EF\u590D\u7528\uFF09"
+        "No credentials yet (once you have a password/key/hash, store it with redteam_credential_add for instant reuse)"
       )
     );
     const accessSection = h2(
@@ -3852,7 +5482,7 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-section" },
-        "\u5DF2\u83B7\u5F97\u8BBF\u95EE\u4F1A\u8BDD \xB7 " + accesses.length
+        "Access sessions obtained \xB7 " + accesses.length
       ),
       accesses.length ? accesses.map(
         (a) => h2(
@@ -3883,7 +5513,7 @@ var __dshPurgeDrill = (() => {
             a.session_ref || "\u2014"
           )
         )
-      ) : h2("div", { className: "rt-empty" }, "\u6682\u65E0")
+      ) : h2("div", { className: "rt-empty" }, "None")
     );
     const subTabBtn = (key, label, n) => h2(
       "span",
@@ -3892,7 +5522,7 @@ var __dshPurgeDrill = (() => {
           className: "rt-subtab" + (subTab === key ? " on" : "")
         },
         clickable(() => setSubTab(key), {
-          label: label + "\uFF08" + n + "\uFF09",
+          label: label + " (" + n + ")",
           expanded: subTab === key
         })
       ),
@@ -3906,43 +5536,43 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-subtabs" },
-        subTabBtn("vulns", "\u6F0F\u6D1E", state.total || 0),
-        subTabBtn("files", "\u653B\u51FB\u6587\u4EF6", allFiles.length),
-        subTabBtn("creds", "\u51ED\u636E", creds.length),
-        subTabBtn("access", "\u8BBF\u95EE\u4F1A\u8BDD", accesses.length),
+        subTabBtn("vulns", "Vulns", state.total || 0),
+        subTabBtn("files", "Attack files", allFiles.length),
+        subTabBtn("creds", "Credentials", creds.length),
+        subTabBtn("access", "Access sessions", accesses.length),
         h2("div", { className: "rt-spacer" }),
         grouped ? h2(
           "button",
           {
             className: "rt-btn",
-            title: "\u5C55\u5F00\u6240\u6709\u76EE\u6807",
+            title: "Expand all targets",
             onClick: () => collapse.setAll(
               (state.items || []).map((v) => "target:" + targetKeyOf(v)),
               true
             )
           },
-          "\u5168\u90E8\u5C55\u5F00"
+          "Expand all"
         ) : null,
         grouped ? h2(
           "button",
           {
             className: "rt-btn",
-            title: "\u6536\u8D77\u6240\u6709\u76EE\u6807",
+            title: "Collapse all targets",
             onClick: () => collapse.setAll(
               (state.items || []).map((v) => "target:" + targetKeyOf(v)),
               false
             )
           },
-          "\u5168\u90E8\u6536\u8D77"
+          "Collapse all"
         ) : null,
         h2(
           "button",
           {
             className: "rt-btn" + (grouped ? " rt-btn-primary" : ""),
-            title: grouped ? "\u5F53\u524D\uFF1A\u6309\u76EE\u6807\u805A\u5408\uFF08\u5148\u770B\u54EA\u53F0\u88AB\u6253\u4E0B\u4EC0\u4E48\uFF09" : "\u5F53\u524D\uFF1A\u5E73\u94FA\u6BCF\u6761\u6F0F\u6D1E",
+            title: grouped ? "View: grouped by target (see which box was taken and what was gained first)" : "View: one row per vulnerability",
             onClick: () => setGrouped((g) => !g)
           },
-          grouped ? "\u6309\u76EE\u6807\u805A\u5408" : "\u5E73\u94FA\u5217\u8868"
+          grouped ? "Grouped by target" : "Flat list"
         )
       ),
       msg ? h2(
@@ -3953,7 +5583,7 @@ var __dshPurgeDrill = (() => {
       needRestart ? h2(
         "div",
         { className: "rt-empty" },
-        "\u8BE5\u6A21\u5757\u7684\u5BBF\u4E3B\u4EE3\u7801\u5DF2\u66F4\u65B0\uFF0C\u9700\u91CD\u542F\u4E00\u6B21\u5F53\u524D\u5BBF\u4E3B\uFF08\u5B98\u65B9 exe / \u793E\u533A\u7248 / dsh web\uFF09\u540E\u751F\u6548"
+        "This module's host code has been updated. Restart the current host once (official exe / community build / dsh web) to apply it"
       ) : null,
       state.error && !needRestart ? h2("div", { className: "rt-err" }, state.error) : null,
       subTab === "files" ? h2(
@@ -3962,7 +5592,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-hint", style: { marginBottom: 8 } },
-          "\u653B\u51FB\u6587\u4EF6\u6309\u9776\u6807\u76EE\u5F55\u7EC4\u7EC7\uFF08\u539F\u300C\u653B\u51FB\u6587\u4EF6\u300D\u9875\u7B7E\uFF09\uFF1B\u6BCF\u6761\u6F0F\u6D1E\u7684\u5173\u8054\u6587\u4EF6\u4E5F\u80FD\u5728\u8BE5\u6F0F\u6D1E\u8BE6\u60C5\u91CC\u76F4\u63A5\u770B\u5230\u3002" + (orphanFiles.length ? " \u76EE\u524D\u6709 " + orphanFiles.length + " \u4E2A\u6587\u4EF6\u6CA1\u6302 vuln_id\uFF0C\u5EFA\u8BAE\u8865\u4E0A\u4EE5\u4FBF\u4E0E\u6F0F\u6D1E\u5BF9\u5E94\u3002" : "")
+          "Attack files are organized in target folders (the former Attack files tab); files tied to a finding also appear directly in that finding's details." + (orphanFiles.length ? " " + orphanFiles.length + " file(s) have no vuln_id; add one so they map to a finding." : "")
         ),
         h2(AttackFilesTab, { engagement: eng, refreshKey })
       ) : subTab === "creds" ? h2(
@@ -3978,18 +5608,18 @@ var __dshPurgeDrill = (() => {
         { className: "rt-table" },
         grouped ? null : head,
         rows,
-        !state.loading && !state.items.length && !state.error ? h2("div", { className: "rt-empty" }, "\u6682\u65E0\u6F0F\u6D1E\u8BB0\u5F55") : null
+        !state.loading && !state.items.length && !state.error ? h2("div", { className: "rt-empty" }, "No vulnerabilities recorded yet") : null
       )
     );
   }
   const STAGE_LABEL = {
-    recon: "\u4FE1\u606F\u6536\u96C6",
-    vuln: "\u6F0F\u6D1E\u53D1\u73B0",
-    exploit: "\u6F0F\u6D1E\u5229\u7528",
-    access: "\u83B7\u5F97\u6743\u9650",
-    pivot: "\u5185\u7F51\u7A81\u7834",
-    data: "\u654F\u611F\u6570\u636E",
-    other: "\u5176\u4ED6"
+    recon: "Reconnaissance",
+    vuln: "Vulnerability discovery",
+    exploit: "Exploitation",
+    access: "Access gained",
+    pivot: "Internal foothold",
+    data: "Sensitive data",
+    other: "Other"
   };
   function ChainTab(props) {
     const eng = props.engagement;
@@ -4006,7 +5636,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setLoading(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -4029,7 +5659,7 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-kv" },
-        h2("b", null, "\u76EE\u6807"),
+        h2("b", null, "Target"),
         h2(
           "span",
           { className: "rt-mono", style: { wordBreak: "break-all" } },
@@ -4039,13 +5669,13 @@ var __dshPurgeDrill = (() => {
       x.asset_ip ? h2(
         "div",
         { className: "rt-kv" },
-        h2("b", null, "\u8D44\u4EA7"),
+        h2("b", null, "Asset"),
         h2("span", { className: "rt-mono" }, x.asset_ip)
       ) : null,
       x.vuln_title ? h2(
         "div",
         { className: "rt-kv" },
-        h2("b", null, "\u5229\u7528\u6F0F\u6D1E"),
+        h2("b", null, "Exploited vulnerability"),
         h2(
           "span",
           null,
@@ -4055,24 +5685,24 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-kv" },
-        h2("b", null, "\u6B21\u6570"),
+        h2("b", null, "Count"),
         h2(
           "span",
           null,
-          "\u540C\u7C7B\u7B2C " + x.nth_of_point + " \u6B21 \xB7 +" + (x.points || 0) + " \u5206"
+          "#" + x.nth_of_point + " of its kind \xB7 +" + (x.points || 0) + " pts"
         )
       ),
       h2(
         "div",
         { className: "rt-kv" },
-        h2("b", null, "\u8BB0\u5F55"),
+        h2("b", null, "Record"),
         h2(
           "span",
           null,
           fmt(x.recorded_at) + (x.recorded_by ? " \xB7 " + x.recorded_by : "")
         )
       ),
-      x.evidence ? h2(Clip, { label: "\u7ED3\u679C\u4E0E\u8BC1\u636E", text: x.evidence }) : null
+      x.evidence ? h2(Clip, { label: "Result and evidence", text: x.evidence }) : null
     );
     const hitRow = (x) => h2(
       "div",
@@ -4105,14 +5735,14 @@ var __dshPurgeDrill = (() => {
           "span",
           {
             className: "rt-tag rt-tag-warn",
-            title: x.capped_reason || "\u540C\u4E00\u8D44\u4EA7\u540C\u4E00\u7AEF\u53E3\u53EA\u7B97\u5206\u503C\u6700\u9AD8\u7684\u4E00\u6761"
+            title: x.capped_reason || "Only the highest-scoring hit counts per asset and port"
           },
-          "\u670D\u52A1\u5DF2\u62FF\u6EE1 \xB7 \u4E0D\u8BA1\u5206"
+          "Service already maxed out \xB7 no points"
         ) : null,
         x.nth_of_point > 1 ? h2(
           "span",
           { className: "rt-ap-nth" },
-          "\u7B2C " + x.nth_of_point + " \u6B21"
+          "#" + x.nth_of_point
         ) : null,
         h2(
           "span",
@@ -4125,7 +5755,7 @@ var __dshPurgeDrill = (() => {
         {
           className: "rt-ap-act" + (x.action_inferred ? " inferred" : "")
         },
-        "\u52A8\u4F5C\uFF1A" + (x.action.title || "\uFF08\u672A\u547D\u540D\u6B65\u9AA4\uFF09") + (x.action_inferred ? "\uFF08\u63A8\u65AD\uFF09" : "")
+        "Action: " + (x.action.title || "(unnamed step)") + (x.action_inferred ? " (inferred)" : "")
       ) : null,
       openId === x.id ? hitDetail(x) : null
     );
@@ -4137,16 +5767,16 @@ var __dshPurgeDrill = (() => {
         {
           className: "rt-scope rt-scope-" + (a.scope === "internal" ? "internal" : "external")
         },
-        a.scope === "internal" ? "\u5185" : "\u5916"
+        a.scope === "internal" ? "Int" : "Ext"
       ),
       h2("span", { className: "rt-mono", style: { fontWeight: 600 } }, a.ip),
       a.segment_cidr ? h2("span", { className: "rt-ap-nth" }, a.segment_cidr) : null,
-      h2("span", { className: "rt-ap-nth" }, "\u7AEF\u53E3 " + (a.open_ports || 0)),
-      a.vulns ? h2("span", { className: "rt-ap-nth" }, "\u6F0F\u6D1E " + a.vulns) : null,
-      a.priority ? h2("span", { className: "rt-tag" }, "\u6613\u6253 " + a.priority) : null,
+      h2("span", { className: "rt-ap-nth" }, "Ports " + (a.open_ports || 0)),
+      a.vulns ? h2("span", { className: "rt-ap-nth" }, "Vulns " + a.vulns) : null,
+      a.priority ? h2("span", { className: "rt-tag" }, "Easy " + a.priority) : null,
       h2("div", { className: "rt-spacer" }),
-      h2("span", { className: "rt-ap-pts" }, "+" + (a.points || 0) + " \u5206"),
-      h2("span", { className: "rt-ap-nth" }, (a.hits || 0) + " \u6B21")
+      h2("span", { className: "rt-ap-pts" }, "+" + (a.points || 0) + " pts"),
+      h2("span", { className: "rt-ap-nth" }, (a.hits || 0) + " hit(s)")
     );
     const stageA = (st, i) => {
       const isRecon = st.code === "recon";
@@ -4156,14 +5786,14 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { key: "at", className: "rt-ap-sub" },
-            "\u62FF\u5230\u5206\u6570\u7684\u8D44\u4EA7 \xB7 " + st.assetCount + " \u53F0"
+            "Assets with points \xB7 " + st.assetCount + " host(s)"
           )
         );
         body.push(
           h2(
             "div",
             { key: "al", className: "rt-ap-assets" },
-            st.assets.length ? st.assets.map(assetRow) : h2("div", { className: "rt-ap-none" }, "\u8FD8\u6CA1\u6709\u4EA7\u751F\u5F97\u5206\u7684\u8D44\u4EA7")
+            st.assets.length ? st.assets.map(assetRow) : h2("div", { className: "rt-ap-none" }, "No assets with points yet")
           )
         );
       } else {
@@ -4171,14 +5801,14 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { key: "ht", className: "rt-ap-sub" },
-            "\u672C\u9636\u6BB5\u547D\u4E2D " + st.hits + " \u6B21" + (st.points ? " \xB7 +" + st.points + " \u5206" : "")
+            "Hits in this stage: " + st.hits + (st.points ? " \xB7 +" + st.points + " pts" : "")
           )
         );
         body.push(
           h2(
             "div",
             { key: "hl", className: "rt-ap-hits" },
-            st.items.length ? st.items.map(hitRow) : h2("div", { className: "rt-ap-none" }, "\u672C\u9636\u6BB5\u8FD8\u6CA1\u6709\u5F97\u5206")
+            st.items.length ? st.items.map(hitRow) : h2("div", { className: "rt-ap-none" }, "No scores in this stage yet")
           )
         );
         if (st.code === "boundary") {
@@ -4187,7 +5817,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { key: "tt", className: "rt-ap-sub" },
-              "\u8DE8\u8D8A\u9776\u6807\u8FB9\u754C\u7684\u901A\u9053 \xB7 " + st.tunnels.length + " \u6761" + (selfOnly ? "\uFF08\u53E6\u6709 " + selfOnly + " \u6761\u53EA\u5728\u81EA\u5DF1 VPS/\u81EA\u5EFA\u670D\u52A1\u5668\u4E0A\uFF0C\u4E0D\u7B97\u7A81\u7834\uFF09" : "")
+              "Tunnels crossing the target boundary \xB7 " + st.tunnels.length + " tunnel(s)" + (selfOnly ? " (another " + selfOnly + " tunnel(s) only on our own VPS / self-hosted servers, not counted as a breach)" : "")
             )
           );
           if (selfOnly && st.tunnels.length === 0) {
@@ -4195,7 +5825,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { key: "tw", className: "rt-ap-none" },
-                "\u26A0\uFE0F \u73B0\u6709\u7684\u901A\u9053\u90FD\u5728\u81EA\u5DF1\u7684\u670D\u52A1\u5668\u4E0A\uFF0C\u6CA1\u6709\u78B0\u5230\u76EE\u6807 \u2014\u2014 \u4E0D\u8BA1\u8FB9\u754C\u7A81\u7834\u3002\u9700\u8981\u76EE\u6807\u4FA7\u53D1\u8D77\u7684\u901A\u9053\uFF08\u53CD\u5F39 shell \u5230\u6211\u8FD9 / \u76EE\u6807\u4E0A\u8DD1 frp \u5BA2\u6237\u7AEF / \u7ECF\u76EE\u6807 WebShell \u7684 suo5\uFF09\u3002"
+                "\u26A0\uFE0F All existing tunnels sit on our own servers and never reached the target \u2014 not counted as a boundary breach. This needs a tunnel initiated from the target side (reverse shell to us / frp client on the target / suo5 through the target WebShell)."
               )
             );
           }
@@ -4223,7 +5853,7 @@ var __dshPurgeDrill = (() => {
                       className: "rt-tag " + (t.status === "active" ? "rt-tag-live" : ""),
                       style: t.status === "active" ? {} : { opacity: 0.7 }
                     },
-                    t.status === "active" ? "\u53EF\u7528" : t.status || "\u672A\u77E5"
+                    t.status === "active" ? "Available" : t.status || "Unknown"
                   ),
                   h2(
                     "span",
@@ -4235,13 +5865,13 @@ var __dshPurgeDrill = (() => {
                         textOverflow: "ellipsis"
                       }
                     },
-                    "\u53EF\u8FBE " + (t.reach || "\u2014")
+                    "Reaches " + (t.reach || "\u2014")
                   )
                 )
               ) : h2(
                 "div",
                 { className: "rt-ap-none" },
-                "\u8FD8\u6CA1\u6709\u5EFA\u7ACB\u96A7\u9053\uFF08\u5EFA\u597D\u540E\u7528 redteam_tunnel_add \u767B\u8BB0\uFF09"
+                "No tunnels established yet (once built, register them with redteam_tunnel_add)"
               )
             )
           );
@@ -4251,7 +5881,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { key: "at", className: "rt-ap-sub" },
-              "\u6D89\u53CA\u8D44\u4EA7 \xB7 " + st.assetCount + " \u53F0"
+              "Assets involved \xB7 " + st.assetCount + " host(s)"
             )
           );
           body.push(
@@ -4292,7 +5922,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { className: "rt-ap-cum" },
-            "\u7D2F\u8BA1 " + st.cumulative + " \u5206"
+            "Cumulative " + st.cumulative + " pts"
           )
         ),
         h2(
@@ -4304,7 +5934,7 @@ var __dshPurgeDrill = (() => {
               className: "rt-ap-goal-tag",
               style: { color: st.color, borderColor: st.color + "66" }
             },
-            "\u9636\u6BB5\u76EE\u6807"
+            "Stage goal"
           ),
           h2("span", null, st.goal)
         ),
@@ -4321,7 +5951,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { className: "rt-ap-trans-t", style: { marginLeft: "auto" } },
-            "\u7D2F\u8BA1 " + st.cumulative + " \u5206"
+            "Cumulative " + st.cumulative + " pts"
           )
         ) : h2(
           "div",
@@ -4330,7 +5960,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { className: "rt-ap-trans-t" },
-            "\u5408\u8BA1 " + (summary && summary.points || 0) + " \u5206"
+            "Total " + (summary && summary.points || 0) + " pts"
           )
         )
       );
@@ -4387,7 +6017,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "span",
                 { className: "rt-hcol-name" },
-                "\u96A7\u9053 " + st.tunnels.length + " \u6761"
+                "Tunnels " + st.tunnels.length
               )
             ),
             st.tunnels.slice(0, 3).map(
@@ -4404,7 +6034,7 @@ var __dshPurgeDrill = (() => {
               "div",
               { className: "rt-hcol-hit" },
               h2("span", { className: "rt-hcol-pts" }, st.assetCount),
-              h2("span", { className: "rt-hcol-name" }, "\u53F0\u8D44\u4EA7\u62FF\u5230\u5206")
+              h2("span", { className: "rt-hcol-name" }, " assets scored")
             ),
             st.assets.slice(0, 6).map(
               (a) => h2(
@@ -4412,9 +6042,9 @@ var __dshPurgeDrill = (() => {
                 {
                   key: "a" + a.id,
                   className: "rt-hcol-sub",
-                  title: a.ip + "  +" + a.points + " \u5206"
+                  title: a.ip + "  +" + a.points + " pts"
                 },
-                (a.scope === "internal" ? "\u5185 " : "\u5916 ") + a.ip + "  +" + a.points
+                (a.scope === "internal" ? "Int " : "Ext ") + a.ip + "  +" + a.points
               )
             )
           ) : h2(
@@ -4427,7 +6057,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "span",
                 { className: "rt-hcol-name" },
-                st.hits + " \u6B21\u547D\u4E2D"
+                st.hits + " hit(s)"
               )
             ),
             st.items.slice(0, 6).map(
@@ -4445,12 +6075,12 @@ var __dshPurgeDrill = (() => {
             st.items.length > 6 ? h2(
               "div",
               { className: "rt-hcol-none" },
-              "\u2026\u53E6\u6709 " + (st.items.length - 6) + " \u6B21"
+              "\u2026plus " + (st.items.length - 6) + " more"
             ) : null,
             st.assetCount ? h2(
               "div",
               { className: "rt-hcol-none" },
-              "\u6D89\u53CA " + st.assetCount + " \u53F0\u8D44\u4EA7"
+              "Involves " + st.assetCount + " asset(s)"
             ) : null
           )
         )
@@ -4462,47 +6092,47 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u653B\u51FB\u94FE"),
+        h2("span", { style: { fontWeight: 600 } }, "Attack chain"),
         h2(
           "span",
           { className: "rt-tag", style: { fontSize: 10.5 } },
-          "\u4FE1\u606F\u6536\u96C6 \u2192 \u4E92\u8054\u7F51\u8D44\u4EA7\u6743\u9650 \u2192 \u8FB9\u754C\u7A81\u7834 \u2192 \u5185\u7F51\u8D44\u4EA7\u6743\u9650 \u2192 \u9776\u6807\u6743\u9650"
+          "Reconnaissance \u2192 Internet asset access \u2192 Perimeter breach \u2192 Internal asset access \u2192 Target access"
         ),
         summary ? h2(
           "span",
           { className: "rt-tag rt-tag-live" },
-          "\u603B\u5206 " + summary.points + " \u5206"
+          "Total " + summary.points + " pts"
         ) : null,
         h2("div", { className: "rt-spacer" }),
         h2(
           "button",
           {
             className: "rt-btn" + (view === "A" ? " rt-btn-primary" : ""),
-            title: "\u7AD6\u5411\u653B\u51FB\u94FE\uFF1A\u9010\u9636\u6BB5\u5411\u4E0B\u770B\u7EC6\u8282",
+            title: "Vertical attack chain: stage by stage, down into the details",
             onClick: () => setView("A")
           },
-          "\u94FE\u8DEF A"
+          "Chain A"
         ),
         h2(
           "button",
           {
             className: "rt-btn" + (view === "B" ? " rt-btn-primary" : ""),
-            title: "\u6A2A\u5411\u653B\u51FB\u94FE\uFF1A\u4E00\u5C4F\u770B\u5B8C\u4E94\u4E2A\u9636\u6BB5",
+            title: "Horizontal attack chain: all five stages on one screen",
             onClick: () => setView("B")
           },
-          "\u94FE\u8DEF B"
+          "Chain B"
         ),
         h2(
           "button",
           { className: "rt-btn", disabled: loading, onClick: load },
-          loading ? "\u52A0\u8F7D\u4E2D\u2026" : "\u5237\u65B0"
+          loading ? "Loading\u2026" : "Refresh"
         )
       ),
       err ? h2("div", { className: "rt-err" }, err) : null,
       !stages.length && !err && data !== null ? h2(
         "div",
         { className: "rt-empty" },
-        "\u8FD8\u6CA1\u6709\u5F97\u5206\u8BB0\u5F55\u3002\u62FF\u5230\u6210\u679C\u540E\u7528 redteam_score_hit \u8BB0\u5206\uFF0C\u8FD9\u6761\u94FE\u624D\u4F1A\u957F\u51FA\u6765\u3002"
+        "No score records yet. Once you have a result, record it with redteam_score_hit and this chain will grow."
       ) : view === "A" ? h2("div", { className: "rt-ap" }, stages.map(stageA)) : h2("div", { className: "rt-ap-h" }, stages.map(stageB))
     );
   }
@@ -4530,7 +6160,7 @@ var __dshPurgeDrill = (() => {
     if (rest.length > 0) {
       groups.push({
         code: "other",
-        name: "\u5176\u4ED6\u5F97\u5206",
+        name: "Other scores",
         color: "#64748b",
         ordinal: groups.length + 1,
         points: rest.reduce((n, x) => n + (x.counted ? x.points : 0), 0),
@@ -4556,7 +6186,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           if (!r || r.ok === false) {
             setBusy(false);
-            setErr(r && r.error || "\u751F\u6210\u5931\u8D25");
+            setErr(r && r.error || "Generation failed");
             return;
           }
           if ((!r.stages || r.stages.length === 0) && (r.items || []).length > 0) {
@@ -4604,9 +6234,9 @@ var __dshPurgeDrill = (() => {
           } catch {
           }
         }, 1e3);
-        setMsg({ ok: "\u5DF2\u4E0B\u8F7D\uFF1A" + label });
+        setMsg({ ok: "Downloaded: " + label });
       } catch (e) {
-        setMsg({ err: "\u4E0B\u8F7D\u5931\u8D25\uFF1A" + (e && e.message || e) });
+        setMsg({ err: "Download failed: " + (e && e.message || e) });
       }
     };
     const items = data && data.items || [];
@@ -4643,11 +6273,11 @@ var __dshPurgeDrill = (() => {
         { className: "rt-rep-head" },
         h2("span", { className: "rt-rep-idx" }, String(x.seq)),
         h2("span", { className: "rt-rep-name" }, x.point_name),
-        h2("span", { className: "rt-flow-pts" }, "+" + x.points + " \u5206"),
+        h2("span", { className: "rt-flow-pts" }, "+" + x.points + " pts"),
         x.nth_of_point > 1 ? h2(
           "span",
           { className: "rt-tag" },
-          "\u540C\u7C7B\u7B2C " + x.nth_of_point + " \u6B21"
+          "#" + x.nth_of_point + " of its kind"
         ) : null,
         h2("div", { className: "rt-spacer" }),
         h2(
@@ -4657,28 +6287,28 @@ var __dshPurgeDrill = (() => {
             style: { padding: "0 6px", fontSize: 11 },
             onClick: () => copy(
               (x.requests || []).map((v) => v.request || "").filter(Boolean).join("\n\n"),
-              "\u7B2C " + x.seq + " \u9879\u8BF7\u6C42"
+              "Request #" + x.seq
             )
           },
-          "\u590D\u5236\u8BF7\u6C42"
+          "Copy request"
         )
       ),
       h2(
         "div",
         { className: "rt-rep-meta" },
-        h2("span", null, h2("b", null, "\u76EE\u6807 ")),
+        h2("span", null, h2("b", null, "Target ")),
         h2("span", { className: "rt-mono" }, x.target || x.asset_ip || "\u2014")
       ),
       x.gained ? h2(
         "div",
         { className: "rt-rep-meta" },
-        h2("b", null, "\u62FF\u5230 "),
+        h2("b", null, "Gained "),
         h2("span", null, x.gained)
       ) : null,
       x.vuln ? h2(
         "div",
         { className: "rt-rep-meta" },
-        h2("b", null, "\u5229\u7528\u6F0F\u6D1E "),
+        h2("b", null, "Exploited vuln "),
         h2(
           "span",
           null,
@@ -4688,27 +6318,27 @@ var __dshPurgeDrill = (() => {
       x.evidence ? h2(
         "div",
         { className: "rt-rep-meta" },
-        h2("b", null, "\u7ED3\u679C "),
+        h2("b", null, "Result "),
         h2("span", null, String(x.evidence).replace(/\n+/g, " "))
       ) : null,
       x.recorded_at ? h2(
         "div",
         { className: "rt-rep-meta" },
-        h2("b", null, "\u53D6\u5F97\u65F6\u95F4 "),
+        h2("b", null, "Obtained "),
         h2(
           "span",
           null,
-          fmt(x.recorded_at) + (x.recorded_by ? "\uFF08" + (ROLE_LABEL[x.recorded_by] || x.recorded_by) + "\uFF09" : "")
+          fmt(x.recorded_at) + (x.recorded_by ? " (" + (ROLE_LABEL[x.recorded_by] || x.recorded_by) + ")" : "")
         )
       ) : null,
       h2(ShotStrip, {
         eng,
         shots: x.shots,
         total: x.shot_total,
-        title: "\u8BC1\u636E\u622A\u56FE"
+        title: "Evidence screenshot"
       }),
-      /* ── 复现步骤：动作记录（含实际命令与回显）+ 凭据 + 隧道 + WebShell ─────
-         报告的交付价值全在这块：账号密码怎么来的、隧道怎么搭的，用户照着就能复现。 */
+      /* ── Reproduction steps: recorded actions (with the real commands and output) + credentials + tunnels + WebShell ─────
+         This is where the report earns its keep: how the accounts were obtained and how the tunnel was built, so the user can reproduce it. */
       h2(
         "details",
         {
@@ -4721,24 +6351,24 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { className: "rt-rep-trace-title" },
-            "\u590D\u73B0\u6B65\u9AA4\uFF08\u70B9\u51FB\u5C55\u5F00\uFF09"
+            "Reproduction steps (click to expand)"
           ),
           (x.steps || []).length ? h2(
             "span",
             { className: "rt-tag" },
-            (x.steps || []).length + " \u4E2A\u52A8\u4F5C"
+            (x.steps || []).length + " action(s)"
           ) : null,
           (x.credentials || []).length ? h2(
             "span",
             { className: "rt-tag" },
-            (x.credentials || []).length + " \u6761\u51ED\u636E"
+            (x.credentials || []).length + " credential(s)"
           ) : null,
           (x.tunnels || []).length ? h2(
             "span",
             { className: "rt-tag" },
-            (x.tunnels || []).length + " \u6761\u96A7\u9053"
+            (x.tunnels || []).length + " tunnel(s)"
           ) : null,
-          x.incomplete ? h2("span", { className: "rt-tag rt-tag-warn" }, "\u590D\u73B0\u6750\u6599\u5F85\u8865") : h2("span", { className: "rt-tag rt-tag-live" }, "\u53EF\u590D\u73B0")
+          x.incomplete ? h2("span", { className: "rt-tag rt-tag-warn" }, "Reproduction material incomplete") : h2("span", { className: "rt-tag rt-tag-live" }, "Reproducible")
         ),
         h2(
           "div",
@@ -4747,7 +6377,7 @@ var __dshPurgeDrill = (() => {
           (x.steps || []).length === 0 ? h2(
             "div",
             { className: "rt-rep-missing" },
-            "\u26A0\uFE0F \u6CA1\u6709\u5173\u8054\u7684\u653B\u51FB\u6B65\u9AA4\uFF1A\u8BF4\u4E0D\u6E05\u8FD9\u4E00\u6B65\u662F\u600E\u4E48\u505A\u7684\u3002\u8BF7\u7528 redteam_chain_add \u8865\u4E0A\u52A8\u4F5C\uFF08title / detail / tool / result\uFF09\uFF0C\u8BB0\u5206\u65F6\u4E5F\u53EF\u4EE5\u5E26 point_code + evidence \u4E00\u6B21\u5B8C\u6210\u3002"
+            "\u26A0\uFE0F No linked attack steps: there is no way to say how this was done. Add the actions with redteam_chain_add (title / detail / tool / result); scoring can also carry point_code + evidence in one go."
           ) : (x.steps || []).map(
             (s, si) => h2(
               "div",
@@ -4763,7 +6393,7 @@ var __dshPurgeDrill = (() => {
                 h2(
                   "span",
                   { className: "rt-rep-step-title" },
-                  s.title || "(\u672A\u547D\u540D\u52A8\u4F5C)"
+                  s.title || "(unnamed action)"
                 ),
                 s.agent ? h2(
                   "span",
@@ -4771,7 +6401,7 @@ var __dshPurgeDrill = (() => {
                   ROLE_LABEL[s.agent] || s.agent
                 ) : null,
                 s.stage_code ? h2("span", { className: "rt-tag" }, s.stage_code) : null,
-                s.inferred ? h2("span", { className: "rt-tag" }, "\u6309\u540C\u8D44\u4EA7\u63A8\u65AD") : null,
+                s.inferred ? h2("span", { className: "rt-tag" }, "Inferred from the same asset") : null,
                 h2("div", { className: "rt-spacer" }),
                 s.recorded_at ? h2(
                   "span",
@@ -4788,7 +6418,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { className: "rt-rep-step-cmd" },
-                h2("b", null, "\u6267\u884C "),
+                h2("b", null, "Action "),
                 s.tool ? h2("span", { className: "rt-mono" }, s.tool) : h2(
                   "span",
                   {
@@ -4796,7 +6426,7 @@ var __dshPurgeDrill = (() => {
                       color: "var(--dsw-alias-state-warn-primary, #f59e0b)"
                     }
                   },
-                  "\u672A\u8BB0\u5F55\u5B9E\u9645\u547D\u4EE4\uFF08redteam_chain_add \u7684 tool\uFF09"
+                  "No actual command recorded (tool in redteam_chain_add)"
                 )
               ),
               s.tool ? h2(
@@ -4809,34 +6439,34 @@ var __dshPurgeDrill = (() => {
                     style: { padding: "0 6px", fontSize: 11 },
                     onClick: () => copy(
                       String(s.tool),
-                      "\u7B2C " + (si + 1) + " \u6B65\u547D\u4EE4"
+                      "Command for step " + (si + 1)
                     )
                   },
-                  "\u590D\u5236\u547D\u4EE4"
+                  "Copy command"
                 )
               ) : null,
               s.result ? h2(
                 "div",
                 { className: "rt-rep-step-result" },
-                h2("b", null, "\u7ED3\u679C "),
+                h2("b", null, "Result "),
                 String(s.result).replace(/\n+/g, " ")
               ) : null,
               s.evidence_ref ? h2(
                 "div",
                 { className: "rt-rep-step-result" },
-                h2("b", null, "\u8BC1\u636E "),
+                h2("b", null, "Evidence "),
                 h2("span", { className: "rt-mono" }, s.evidence_ref)
               ) : null
             )
           ),
-          /* 账号密码怎么来的：凭据的来源 + 取得方式 */
+          /* How the accounts were obtained: where the credentials came from and how they were acquired */
           (x.credentials || []).length ? h2(
             "div",
             { className: "rt-rep-src" },
             h2(
               "div",
               { className: "rt-rep-src-title" },
-              "\u62FF\u5230\u7684\u51ED\u636E\uFF08\u6765\u6E90\u53EF\u8FFD\u6EAF\uFF09"
+              "Credentials obtained (traceable source)"
             ),
             (x.credentials || []).map(
               (c) => h2(
@@ -4850,19 +6480,19 @@ var __dshPurgeDrill = (() => {
                 h2(
                   "span",
                   null,
-                  (c.username || "(\u65E0\u7528\u6237\u540D)") + " / " + (c.secret_type || "password") + (c.privilege ? " \xB7 \u6743\u9650 " + c.privilege : "") + " \xB7 \u6765\u6E90 " + (c.source || "\u672A\u6807\u6CE8") + (c.tool ? " \xB7 \u53D6\u5F97\u65B9\u5F0F " + String(c.tool).replace(/\n+/g, " ").slice(0, 160) : "")
+                  (c.username || "(no username)") + " / " + (c.secret_type || "password") + (c.privilege ? " \xB7 privilege " + c.privilege : "") + " \xB7 source " + (c.source || "not labelled") + (c.tool ? " \xB7 obtained via " + String(c.tool).replace(/\n+/g, " ").slice(0, 160) : "")
                 )
               )
             )
           ) : null,
-          /* 隧道怎么搭的 */
+          /* How the tunnels were built */
           (x.tunnels || []).length ? h2(
             "div",
             { className: "rt-rep-src" },
             h2(
               "div",
               { className: "rt-rep-src-title" },
-              "\u7528\u5230\u7684\u96A7\u9053 / \u901A\u9053"
+              "Tunnels / channels used"
             ),
             (x.tunnels || []).map(
               (t) => h2(
@@ -4876,7 +6506,7 @@ var __dshPurgeDrill = (() => {
                 h2(
                   "span",
                   null,
-                  "\u5165\u53E3 " + (t.entry || "\u672A\u767B\u8BB0") + (t.reach ? " \xB7 \u53EF\u8FBE " + t.reach : "") + " \xB7 \u76EE\u6807\u4FA7 " + (t.entry_kind || "\u672A\u58F0\u660E") + (t.legit === false ? " \xB7 \u26A0\uFE0F \u4E0D\u7B97\u8DE8\u8D8A\u9776\u6807\u8FB9\u754C" : "") + (t.status ? " \xB7 " + t.status : "") + (t.command ? " \xB7 \u547D\u4EE4 " + String(t.command).replace(/\n+/g, " ").slice(0, 160) : "")
+                  "Entry " + (t.entry || "not registered") + (t.reach ? " \xB7 reaches " + t.reach : "") + " \xB7 target side " + (t.entry_kind || "not declared") + (t.legit === false ? " \xB7 \u26A0\uFE0F not a cross-target boundary" : "") + (t.status ? " \xB7 " + t.status : "") + (t.command ? " \xB7 command " + String(t.command).replace(/\n+/g, " ").slice(0, 160) : "")
                 )
               )
             )
@@ -4887,7 +6517,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { className: "rt-rep-src-title" },
-              "\u7528\u5230\u7684 WebShell"
+              "WebShells used"
             ),
             (x.webshells || []).map(
               (w) => h2(
@@ -4901,7 +6531,7 @@ var __dshPurgeDrill = (() => {
                 h2(
                   "span",
                   null,
-                  (w.url || "") + (w.pass_key ? " \xB7 \u53E3\u4EE4/\u5BC6\u94A5 " + w.pass_key : "") + (w.privilege ? " \xB7 \u6743\u9650 " + w.privilege : "") + (w.status ? " \xB7 " + w.status : "")
+                  (w.url || "") + (w.pass_key ? " \xB7 password/key " + w.pass_key : "") + (w.privilege ? " \xB7 privilege " + w.privilege : "") + (w.status ? " \xB7 " + w.status : "")
                 )
               )
             )
@@ -4909,13 +6539,13 @@ var __dshPurgeDrill = (() => {
           (x.gaps || []).length ? h2(
             "div",
             { className: "rt-rep-missing" },
-            "\u26A0\uFE0F \u590D\u73B0\u7F3A\u53E3\uFF1A" + x.gaps.join("\uFF1B")
+            "\u26A0\uFE0F Reproduction gaps: " + x.gaps.join("; ")
           ) : null
         ),
         (x.requests || []).length === 0 ? h2(
           "div",
           { className: "rt-rep-missing" },
-          "\u26A0\uFE0F \u8FD9\u4E00\u9879\u6CA1\u6709\u539F\u59CB\u8BF7\u6C42\u8BB0\u5F55\uFF0C\u65E0\u6CD5\u76F4\u63A5\u590D\u73B0 \u2014\u2014 \u8BF7\u7528 redteam_http_evidence_add \u8865\u4E0A"
+          "\u26A0\uFE0F This item has no raw request record and cannot be reproduced directly \u2014 add one with redteam_http_evidence_add"
         ) : (x.requests || []).map(
           (r, ri) => h2(
             "div",
@@ -4926,7 +6556,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "span",
                 null,
-                "\u590D\u73B0\u8BF7\u6C42 " + (ri + 1) + (r.source === "auto" ? "\uFF08\u6309\u76EE\u6807\u8DEF\u5F84\u81EA\u52A8\u5339\u914D\uFF0C\u8BF7\u6838\u5BF9\uFF09" : "")
+                "Reproduction request " + (ri + 1) + (r.source === "auto" ? " (auto-matched by target path; please verify)" : "")
               ),
               h2(
                 "span",
@@ -4939,9 +6569,9 @@ var __dshPurgeDrill = (() => {
                 {
                   className: "rt-btn",
                   style: { padding: "0 6px", fontSize: 11 },
-                  onClick: () => copy(String(r.request || ""), "\u8BF7\u6C42 " + (ri + 1))
+                  onClick: () => copy(String(r.request || ""), "Request " + (ri + 1))
                 },
-                "\u590D\u5236\u5230 Yakit"
+                "Copy to Yakit"
               )
             ),
             h2(
@@ -4955,7 +6585,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { className: "rt-rep-req-head" },
-                h2("span", null, "\u54CD\u5E94\u6458\u8981")
+                h2("span", null, "Response summary")
               ),
               h2(
                 "pre",
@@ -4971,7 +6601,7 @@ var __dshPurgeDrill = (() => {
         x.note ? h2(
           "div",
           { className: "rt-rep-meta" },
-          h2("b", null, "\u5907\u6CE8 "),
+          h2("b", null, "Notes "),
           h2("span", null, x.note)
         ) : null
       )
@@ -4982,35 +6612,35 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u653B\u51FB\u5F97\u5206\u94FE\u8DEF\u590D\u73B0\u62A5\u544A"),
+        h2("span", { style: { fontWeight: 600 } }, "Attack score chain reproduction report"),
         summary ? h2(
           "span",
           { className: "rt-tag rt-tag-live" },
-          "\u5408\u8BA1 " + summary.points + " \u5206"
+          "Total " + summary.points + " pts"
         ) : null,
-        summary ? h2("span", { className: "rt-tag" }, summary.count + " \u9879\u5F97\u5206") : null,
+        summary ? h2("span", { className: "rt-tag" }, summary.count + " score(s)") : null,
         summary ? h2(
           "span",
           {
             className: "rt-tag" + (summary.missingRequests ? "" : " rt-tag-live")
           },
-          summary.withRequests + "/" + summary.count + " \u9879\u5E26\u539F\u59CB\u8BF7\u6C42"
+          summary.withRequests + "/" + summary.count + " with raw requests"
         ) : null,
         summary ? h2(
           "span",
           {
             className: "rt-tag" + (summary.incomplete ? " rt-tag-warn" : " rt-tag-live"),
-            title: "\u590D\u73B0\u94FE\u662F\u5426\u5B8C\u6574\uFF1A\u6709\u653B\u51FB\u6B65\u9AA4\u3001\u5199\u4E86\u5B9E\u9645\u547D\u4EE4\u3001\u5173\u8054\u4E86\u6F0F\u6D1E/\u51ED\u636E/\u96A7\u9053"
+            title: "Whether the reproduction chain is complete: has attack steps, records the real commands, links vulns/credentials/tunnels"
           },
-          "\u53EF\u590D\u73B0 " + (summary.count - (summary.incomplete || 0)) + "/" + summary.count
+          "Reproducible " + (summary.count - (summary.incomplete || 0)) + "/" + summary.count
         ) : null,
         summary && summary.serviceCappedExcluded ? h2(
           "span",
           {
             className: "rt-tag rt-tag-warn",
-            title: (summary.serviceCapped || []).map((x) => (x.service || "") + "\uFF5C" + (x.point_name || "")).join("\n") || "\u540C\u4E00\u8D44\u4EA7\u540C\u4E00\u7AEF\u53E3\u7684\u91CD\u590D\u8D26\u53F7/\u6570\u636E\u5E93\u6743\u9650\u547D\u4E2D\uFF1A\u670D\u52A1\u5DF2\u62FF\u6EE1\uFF0C\u4E0D\u8BA1\u5206\u3001\u4E0D\u8FDB\u62A5\u544A"
+            title: (summary.serviceCapped || []).map((x) => (x.service || "") + "\uFF5C" + (x.point_name || "")).join("\n") || "Duplicate account or database privilege hits on the same asset and port: the service is already maxed out, so they score nothing and stay out of the report"
           },
-          "\u540C\u670D\u52A1\u5DF2\u62FF\u6EE1\u4E0D\u8BA1\u5206 " + summary.serviceCappedExcluded
+          "Capped by service, not scored " + summary.serviceCappedExcluded
         ) : null,
         h2("div", { className: "rt-spacer" }),
         h2(
@@ -5018,9 +6648,9 @@ var __dshPurgeDrill = (() => {
           {
             className: "rt-btn",
             disabled: busy || !mdText,
-            onClick: () => copy(mdText, "\u6574\u4EFD\u62A5\u544A")
+            onClick: () => copy(mdText, "the full report")
           },
-          "\u590D\u5236\u5168\u6587"
+          "Copy full text"
         ),
         h2(
           "button",
@@ -5029,12 +6659,12 @@ var __dshPurgeDrill = (() => {
             disabled: busy || !mdText,
             onClick: () => download(mdText, data && data.target || eng)
           },
-          "\u4E0B\u8F7D .md"
+          "Download .md"
         ),
         h2(
           "button",
           { className: "rt-btn", disabled: busy, onClick: load },
-          busy ? "\u751F\u6210\u4E2D\u2026" : "\u91CD\u65B0\u751F\u6210"
+          busy ? "Generating\u2026" : "Regenerate"
         )
       ),
       msg ? h2(
@@ -5061,7 +6691,7 @@ var __dshPurgeDrill = (() => {
                   true
                 )
               },
-              "\u5168\u90E8\u5C55\u5F00"
+              "Expand all"
             ),
             h2(
               "button",
@@ -5072,7 +6702,7 @@ var __dshPurgeDrill = (() => {
                   false
                 )
               },
-              "\u5168\u90E8\u6298\u53E0"
+              "Collapse all"
             )
           ),
           stages.map((st) => {
@@ -5110,7 +6740,7 @@ var __dshPurgeDrill = (() => {
                 h2(
                   "span",
                   { className: "rt-rep-stage-n" },
-                  st.items.length + " \u9879"
+                  st.items.length + " item(s)"
                 ),
                 h2("div", { className: "rt-spacer" }),
                 h2(
@@ -5123,25 +6753,25 @@ var __dshPurgeDrill = (() => {
                       borderColor: st.color + "66"
                     }
                   },
-                  "+" + st.points + " \u5206"
+                  "+" + st.points + " pts"
                 ),
                 h2(
                   "span",
                   { className: "rt-ap-cum" },
-                  "\u7D2F\u8BA1 " + st.cumulative + " \u5206"
+                  "Cumulative " + st.cumulative + " pts"
                 )
               ),
               open ? h2("div", { className: "rt-rep-body" }, st.items.map(card)) : null
             );
           })
-        ) : data === null ? h2("div", { className: "rt-empty" }, "\u52A0\u8F7D\u4E2D\u2026") : h2(
+        ) : data === null ? h2("div", { className: "rt-empty" }, "Loading\u2026") : h2(
           "div",
           { className: "rt-empty" },
-          h2("div", null, "\u8FD8\u6CA1\u6709\u53EF\u4EA4\u4ED8\u7684\u6210\u679C\u3002"),
+          h2("div", null, "Nothing deliverable yet."),
           h2(
             "div",
             { style: { marginTop: 6, fontSize: 12 } },
-            '\u672C\u62A5\u544A\u53EA\u6536\u5F55"\u62FF\u5230\u4E86\u5206"\u7684\u6210\u679C\uFF1B\u6CA1\u6709\u5F97\u5206\u7684\u6F0F\u6D1E\u4E0D\u8FDB\u62A5\u544A\u3002\u62FF\u5230\u6210\u679C\u540E\u7528 redteam_score_hit \u8BB0\u5206\uFF08\u76EE\u6807\u8D44\u4EA7 + \u62FF\u5230\u7684\u4E1C\u897F\uFF09\uFF0C\u5E76\u8865 redteam_http_evidence_add \u4EE5\u4FBF\u590D\u73B0\u3002'
+            "This report includes only scored results; findings that scored nothing stay out. Once you have a result, record it with redteam_score_hit (target asset + what you got) and add redteam_http_evidence_add so it can be reproduced."
           )
         )
       ),
@@ -5151,7 +6781,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "span",
           null,
-          "\u53E3\u5F84\uFF1A\u53EA\u6536\u5F55\u5F97\u5206\u6210\u679C\uFF0C\u6BCF\u6761\u9644\u5E26\u53EF\u7C98\u8FDB Yakit Repeater \u7684\u539F\u59CB\u8BF7\u6C42"
+          "Scope: scored results only, each with the raw request to paste into Yakit Repeater"
         )
       )
     );
@@ -5159,9 +6789,9 @@ var __dshPurgeDrill = (() => {
   const FILE_KIND = {
     poc: "POC",
     exp: "EXP",
-    script: "\u811A\u672C",
-    wordlist: "\u5B57\u5178",
-    other: "\u5176\u4ED6"
+    script: "Script",
+    wordlist: "Wordlist",
+    other: "Other"
   };
   function AttackFilesTab(props) {
     const eng = props.engagement;
@@ -5178,7 +6808,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -5200,7 +6830,7 @@ var __dshPurgeDrill = (() => {
       api({ op: "readAttackFile", engagement: eng, id: f.id }).then(
         (r) => {
           if (r && r.ok) setDetail(r);
-          else setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+          else setErr(r && r.error || "Read failed");
         },
         (e) => setErr(String(e && e.message || e))
       );
@@ -5273,13 +6903,13 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u6548\u679C"),
+                h2("b", null, "Effect"),
                 h2("span", null, detail.evidence || "\u2014")
               ),
               h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u8DEF\u5F84"),
+                h2("b", null, "Path"),
                 h2(
                   "span",
                   { className: "rt-mono", style: { wordBreak: "break-all" } },
@@ -5289,7 +6919,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u8BB0\u5F55"),
+                h2("b", null, "Recorded"),
                 h2(
                   "span",
                   null,
@@ -5307,7 +6937,7 @@ var __dshPurgeDrill = (() => {
                     padding: "10px 12px"
                   }
                 },
-                detail.content || "\uFF08\u7A7A\uFF09"
+                detail.content || "(empty)"
               )
             )
           )
@@ -5320,11 +6950,11 @@ var __dshPurgeDrill = (() => {
             key: "sec:" + folder.folder,
             tone: "folder",
             title: folder.folder + "/",
-            count: folder.count + " \u4E2A\u6587\u4EF6",
+            count: folder.count + " file(s)",
             open: collapse.isOpen(fKey, true),
             onToggle: collapse.toggle(fKey, true)
           },
-          fileNodes.length ? fileNodes : h2("div", { className: "rt-atest-meta" }, "\uFF08\u7A7A\uFF09")
+          fileNodes.length ? fileNodes : h2("div", { className: "rt-atest-meta" }, "(empty)")
         )
       );
     }
@@ -5335,17 +6965,17 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u653B\u51FB\u6587\u4EF6"),
+        h2("span", { style: { fontWeight: 600 } }, "Attack files"),
         h2(
           "span",
           { className: "rt-tag" },
-          folders.length + " \u4E2A\u76EE\u6807 / " + total + " \u4E2A\u6587\u4EF6"
+          folders.length + " target(s) / " + total + " file(s)"
         ),
         h2("div", { className: "rt-spacer" }),
         h2(
           "button",
           { className: "rt-btn", disabled: busy, onClick: load },
-          busy ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0"
+          busy ? "Refreshing\u2026" : "Refresh"
         )
       ),
       err ? h2("div", { className: "rt-err" }, err) : null,
@@ -5356,7 +6986,7 @@ var __dshPurgeDrill = (() => {
         !folders.length ? h2(
           "div",
           { className: "rt-empty" },
-          "\u6682\u65E0\u653B\u51FB\u6587\u4EF6\uFF08\u6253\u901A\u7684\u811A\u672C/POC/EXP \u4F1A\u6309\u76EE\u6807\u6587\u4EF6\u5939\u51FA\u73B0\u5728\u8FD9\u91CC\uFF09"
+          "No attack files yet (working scripts / POCs / EXPs appear here under their target folder)"
         ) : null
       ),
       h2(
@@ -5365,7 +6995,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "span",
           null,
-          "\u76EE\u5F55\uFF1Aattack-files/<IP|URL\u4E3B\u673A|C\u6BB5>/ \uFF5C \u53EA\u6536\u5F55\u5B9E\u9645\u751F\u6548\u7684\u6587\u4EF6"
+          "Folders: attack-files/<IP|URL host|C range>/ | only files that actually worked are kept"
         )
       )
     );
@@ -5373,16 +7003,16 @@ var __dshPurgeDrill = (() => {
   const POC_KIND_LABEL = {
     poc: "POC",
     exp: "EXP",
-    script: "\u811A\u672C",
-    template: "\u6A21\u677F",
-    payload: "\u8F7D\u8377"
+    script: "Script",
+    template: "Template",
+    payload: "Payload"
   };
   const POC_SOURCE_LABEL = {
-    web: "\u4E92\u8054\u7F51",
-    self: "\u624B\u6413",
-    manual: "\u4EBA\u5DE5",
-    "nuclei-template": "nuclei \u6A21\u677F",
-    kb: "\u77E5\u8BC6\u5E93"
+    web: "Internet",
+    self: "Hand-written",
+    manual: "Manual",
+    "nuclei-template": "nuclei template",
+    kb: "Knowledge base"
   };
   function KnowledgeTab(props) {
     const refreshKey = props.refreshKey || 0;
@@ -5431,7 +7061,7 @@ var __dshPurgeDrill = (() => {
         if (ticket !== seq.current) return;
         setBusy(false);
         setData(null);
-        setErr(String(reason || "\u8BFB\u53D6\u5931\u8D25"));
+        setErr(String(reason || "Read failed"));
       };
       api(Object.assign({ op: "pocSearch" }, params)).then(
         (r) => {
@@ -5441,11 +7071,11 @@ var __dshPurgeDrill = (() => {
           if (extra.templateOffset != null) {
             const page = r.templates;
             if (page?.offset !== offset || !Array.isArray(page.items) || !page.items.length) {
-              setPageError("\u672A\u6536\u5230\u6240\u8BF7\u6C42\u7684\u9875\u9762\uFF0C\u4ECD\u663E\u793A\u4E0A\u6B21\u7ED3\u679C\u3002");
+              setPageError("The requested page was not returned; still showing the previous results.");
               return;
             }
             if (JSON.stringify(page.items) === JSON.stringify(tplItems)) {
-              setPageError("\u63A5\u53E3\u91CD\u590D\u8FD4\u56DE\u540C\u4E00\u9875\uFF0C\u4ECD\u663E\u793A\u4E0A\u6B21\u7ED3\u679C\u3002");
+              setPageError("The API returned the same page again; still showing the previous results.");
               return;
             }
           }
@@ -5477,7 +7107,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setDetailBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u8BFB\u53D6\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Read failed" });
             return;
           }
           setDetail(r);
@@ -5492,9 +7122,9 @@ var __dshPurgeDrill = (() => {
       setMsg(okFlag ? { ok: message } : { err: message });
     });
     const useIt = (row) => {
-      api({ op: "pocUse", id: row.id, used_on: "\u63A7\u5236\u53F0\u624B\u52A8\u6807\u8BB0" }).then(
+      api({ op: "pocUse", id: row.id, used_on: "Marked manually in the console" }).then(
         () => {
-          setMsg({ ok: "\u5DF2\u8BB0\u4E00\u6B21\u590D\u7528\uFF1A" + row.title });
+          setMsg({ ok: "Reuse recorded: " + row.title });
           query();
         },
         (e) => setMsg({ err: String(e && e.message || e) })
@@ -5543,67 +7173,67 @@ var __dshPurgeDrill = (() => {
           h2("span", { className: "rt-kb-title" }, x.title),
           x.cve ? h2("span", { className: "rt-tag rt-tag-passive" }, x.cve) : null,
           x.component ? h2("span", { className: "rt-tag" }, x.component) : null,
-          x.verified === 1 ? h2("span", { className: "rt-tag rt-tag-live" }, "\u5DF2\u9A8C\u8BC1") : h2("span", { className: "rt-tag rt-tag-warn" }, "\u672A\u9A8C\u8BC1"),
+          x.verified === 1 ? h2("span", { className: "rt-tag rt-tag-live" }, "Verified") : h2("span", { className: "rt-tag rt-tag-warn" }, "Unverified"),
           h2("div", { className: "rt-spacer" }),
           h2(
             "span",
             { className: "rt-tag" },
             POC_SOURCE_LABEL[x.source] || x.source || "\u2014"
           ),
-          x.hit_count ? h2("span", { className: "rt-tag" }, "\u590D\u7528 " + x.hit_count) : null
+          x.hit_count ? h2("span", { className: "rt-tag" }, "Reused " + x.hit_count) : null
         ),
-        /* 来源行：归类 · 影响版本 · 建立时间 · 来源靶标 · 发现资产 —— 一条知识"什么时候、
-             在哪个单位的哪台资产上发现的"一眼可见 */
+        /* Source line: category · affected versions · created · source target · discovered asset — for one entry, "when, and
+             on which asset of which organization was it found" at a glance */
         h2(
           "div",
           { className: "rt-kb-sub" },
           [
-            x.category ? "\u5F52\u7C7B " + (POC_CAT_NAME[x.category] || x.category) : null,
-            x.versions ? "\u5F71\u54CD\u7248\u672C " + x.versions : null,
+            x.category ? "Category " + (POC_CAT_NAME[x.category] || x.category) : null,
+            x.versions ? "Affected versions " + x.versions : null,
             x.language || null,
             x.tags || null,
-            "\u5EFA\u7ACB\u65F6\u95F4 " + fmt(x.created_at),
-            x.engagement_name || x.engagement_id ? "\u6765\u6E90\u9776\u6807 " + (x.engagement_name || x.engagement_id) : null,
-            x.asset_target ? "\u53D1\u73B0\u8D44\u4EA7 " + x.asset_target : null,
-            x.found_by_agent ? "\u53D1\u73B0\u89D2\u8272 " + (ROLE_LABEL[x.found_by_agent] || x.found_by_agent) : null,
-            x.source_url ? "\u6765\u6E90 " + x.source_url : null
+            "Created " + fmt(x.created_at),
+            x.engagement_name || x.engagement_id ? "Source target " + (x.engagement_name || x.engagement_id) : null,
+            x.asset_target ? "Found on asset " + x.asset_target : null,
+            x.found_by_agent ? "Found by role " + (ROLE_LABEL[x.found_by_agent] || x.found_by_agent) : null,
+            x.source_url ? "Source " + x.source_url : null
           ].filter(Boolean).join(" \xB7 ")
         ),
         isOpen ? h2(
           "div",
           { className: "rt-kb-body" },
-          detailBusy && !d ? h2("div", { className: "rt-empty" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
+          detailBusy && !d ? h2("div", { className: "rt-empty" }, "Reading\u2026") : null,
           d ? h2(
             "div",
             null,
             d.usage ? h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u7528\u6CD5"),
+              h2("b", null, "Usage"),
               h2("span", { className: "rt-mono" }, d.usage)
             ) : null,
             d.description ? h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u8BF4\u660E"),
+              h2("b", null, "Description"),
               h2("span", null, d.description)
             ) : null,
             d.verified_note ? h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u9A8C\u8BC1\u8BC1\u636E"),
+              h2("b", null, "Verification evidence"),
               h2("span", null, d.verified_note)
             ) : null,
             d.used_on ? h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u6700\u8FD1\u4F7F\u7528"),
+              h2("b", null, "Last used"),
               h2("span", null, d.used_on)
             ) : null,
             d.path ? h2(
               "div",
               { className: "rt-kv" },
-              h2("b", null, "\u843D\u76D8"),
+              h2("b", null, "Saved to disk"),
               h2("span", { className: "rt-mono" }, d.path)
             ) : null,
             h2(
@@ -5614,32 +7244,32 @@ var __dshPurgeDrill = (() => {
                 {
                   className: "rt-btn",
                   disabled: !d.content,
-                  onClick: () => copy(d.content || "", "POC \u6B63\u6587")
+                  onClick: () => copy(d.content || "", "POC text")
                 },
-                "\u590D\u5236\u6B63\u6587"
+                "Copy text"
               ),
               h2(
                 "button",
                 { className: "rt-btn", onClick: () => useIt(x) },
-                "\u8BB0\u4E00\u6B21\u590D\u7528"
+                "Record a reuse"
               ),
               d.source_url ? h2(
                 "button",
                 {
                   className: "rt-btn",
-                  onClick: () => copy(d.source_url, "\u6765\u6E90\u94FE\u63A5")
+                  onClick: () => copy(d.source_url, "source link")
                 },
-                "\u590D\u5236\u6765\u6E90"
+                "Copy source"
               ) : null
             ),
             d.content ? h2(
               "pre",
               { className: "rt-rep-http" },
-              d.content.length > 12e3 ? d.content.slice(0, 12e3) + "\n\u2026\uFF08\u5DF2\u622A\u65AD\uFF0C\u5B8C\u6574\u5185\u5BB9\u89C1\u843D\u76D8\u6587\u4EF6\uFF09" : d.content
+              d.content.length > 12e3 ? d.content.slice(0, 12e3) + "\n\u2026 (truncated; see the file on disk for the full content)" : d.content
             ) : h2(
               "div",
               { className: "rt-empty" },
-              "\u8FD9\u6761\u53EA\u6709\u5143\u6570\u636E\uFF0C\u6CA1\u6709\u6B63\u6587 \u2014\u2014 \u62FF\u5230\u6B63\u6587\u540E\u7528 redteam_poc_update \u8865\u4E0A"
+              "This entry has metadata only, no body \u2014 once you have the body, add it with redteam_poc_update"
             )
           ) : null
         ) : null
@@ -5651,52 +7281,52 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u77E5\u8BC6\u5E93 \xB7 POC / EXP"),
+        h2("span", { style: { fontWeight: 600 } }, "Knowledge base \xB7 POC / EXP"),
         h2(
           "span",
           { className: "rt-tag" },
-          "\u77E5\u8BC6\u5E93 " + (validCount(stats.total) ?? "\u2014")
+          "Knowledge base " + (validCount(stats.total) ?? "\u2014")
         ),
         h2(
           "span",
           { className: "rt-tag rt-tag-live" },
-          "\u5DF2\u9A8C\u8BC1 " + (validCount(stats.verified) ?? "\u2014")
+          "Verified " + (validCount(stats.verified) ?? "\u2014")
         ),
         h2(
           "span",
           { className: "rt-tag" },
-          "\u7D2F\u8BA1\u590D\u7528 " + (validCount(stats.reused) ?? "\u2014")
+          "Reuses " + (validCount(stats.reused) ?? "\u2014")
         ),
         (stats.uncategorized || 0) > 0 && (stats.uncategorized || 0) !== stats.total ? h2(
           "span",
           {
             className: "rt-tag rt-tag-warn",
-            title: "\u8FD9\u4E9B\u6761\u76EE\u8FD8\u6CA1\u5F52\u7C7B\uFF1A\u667A\u80FD\u4F53\u56DE\u586B\u65F6\u7528 redteam_poc_add \u7684 category \u53C2\u6570\u6807\u4E00\u4E0B"
+            title: "These entries are not categorized yet: have the agent set the category argument of redteam_poc_add when writing them back"
           },
-          "\u672A\u5F52\u7C7B " + stats.uncategorized
+          "Uncategorized " + stats.uncategorized
         ) : null,
         data ? h2(
           "span",
           { className: "rt-tag rt-tag-passive" },
-          "\u672C\u673A\u6587\u4EF6 " + (fileCount ?? "\u2014")
+          "Local files " + (fileCount ?? "\u2014")
         ) : null,
         h2("div", { className: "rt-spacer" }),
         h2(
           "button",
           {
             className: "rt-btn" + (grouped ? " rt-btn-primary" : ""),
-            title: "\u6309\u5F52\u7C7B\u5206\u7EC4\u663E\u793A / \u5E73\u94FA\u663E\u793A",
+            title: "Group by category / flat list",
             onClick: () => setGrouped(!grouped)
           },
-          grouped ? "\u6309\u5F52\u7C7B\u5206\u7EC4" : "\u5E73\u94FA\u663E\u793A"
+          grouped ? "Grouped by category" : "Flat list"
         ),
         h2(
           "button",
           { className: "rt-btn", disabled: busy, onClick: () => query() },
-          busy ? "\u68C0\u7D22\u4E2D\u2026" : "\u5237\u65B0"
+          busy ? "Searching\u2026" : "Refresh"
         )
       ),
-      /* 归类总览：点一下就是按该类筛选，一眼看清"哪类武器攒了多少、哪类还是空的" */
+      /* Category overview: click one to filter by that category and see at a glance how many of each kind of tool there are and which are still empty */
       h2(
         "div",
         { className: "rt-kb-cats" },
@@ -5708,7 +7338,7 @@ var __dshPurgeDrill = (() => {
             {
               key: c.code,
               className: "rt-concl-i" + (category === c.code ? " on" : ""),
-              title: (c.hint || POC_CAT_NAME[c.code] || c.code) + " \xB7 \u672C\u673A\u6A21\u677F " + (localCount(c) ?? "\u672A\u63D0\u4F9B") + " \xB7 \u77E5\u8BC6\u5E93 " + (validCount(c.n) ?? "\u672A\u63D0\u4F9B") + (c.verified ? "\uFF08\u5DF2\u9A8C\u8BC1 " + c.verified + "\uFF09" : ""),
+              title: (c.hint || POC_CAT_NAME[c.code] || c.code) + " \xB7 local templates " + (localCount(c) ?? "not provided") + " \xB7 knowledge base " + (validCount(c.n) ?? "not provided") + (c.verified ? " (verified " + c.verified + ")" : ""),
               onClick: () => {
                 const next = category === c.code ? "" : c.code;
                 setCategory(next);
@@ -5719,7 +7349,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "span",
               null,
-              (POC_CAT_NAME[c.code] || c.code) + (c.verified ? "\uFF08\u5DF2\u9A8C\u8BC1 " + c.verified + "\uFF09" : "")
+              (POC_CAT_NAME[c.code] || c.code) + (c.verified ? " (verified " + c.verified + ")" : "")
             )
           )
         )
@@ -5730,7 +7360,7 @@ var __dshPurgeDrill = (() => {
         h2("input", {
           className: "rt-input",
           style: { flex: 1, minWidth: 140 },
-          placeholder: "\u641C CVE / \u7EC4\u4EF6 / \u5173\u952E\u5B57\uFF08\u6B63\u6587\u4E5F\u4F1A\u641C\uFF09",
+          placeholder: "Search CVE / component / keyword (body text is searched too)",
           value: q,
           onChange: (e) => setQ(e.target.value),
           onKeyDown: (e) => {
@@ -5748,7 +7378,7 @@ var __dshPurgeDrill = (() => {
               query({ category: e.target.value || void 0 });
             }
           },
-          h2("option", { value: "" }, "\u5168\u90E8\u5F52\u7C7B"),
+          h2("option", { value: "" }, "All categories"),
           POC_CAT_ORDER.map(
             (k) => h2("option", { key: k, value: k }, POC_CAT_NAME[k])
           )
@@ -5764,19 +7394,19 @@ var __dshPurgeDrill = (() => {
               query({ engagement: e.target.value || void 0 });
             }
           },
-          h2("option", { value: "" }, "\u5168\u90E8\u6765\u6E90\u9776\u6807"),
+          h2("option", { value: "" }, "All source targets"),
           (Array.isArray(stats.byEngagement) ? stats.byEngagement : []).map(
             (e) => h2(
               "option",
               { key: e.engagement, value: e.engagement },
-              e.engagement + "\uFF08" + e.n + "\uFF09"
+              e.engagement + " (" + e.n + ")"
             )
           )
         ),
         h2("input", {
           className: "rt-input",
           style: { width: 120 },
-          placeholder: "\u53D1\u73B0\u8D44\u4EA7\u7B5B\u9009",
+          placeholder: "Filter discovered assets",
           value: assetTarget,
           onChange: (e) => setAssetTarget(e.target.value),
           onKeyDown: (e) => {
@@ -5794,7 +7424,7 @@ var __dshPurgeDrill = (() => {
               query({ kind: e.target.value || void 0 });
             }
           },
-          h2("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"),
+          h2("option", { value: "" }, "All types"),
           Object.keys(POC_KIND_LABEL).map(
             (k) => h2("option", { key: k, value: k }, POC_KIND_LABEL[k])
           )
@@ -5810,12 +7440,12 @@ var __dshPurgeDrill = (() => {
               query({ verified: e.target.checked || void 0 });
             }
           }),
-          "\u53EA\u770B\u5DF2\u9A8C\u8BC1"
+          "Verified only"
         ),
         h2(
           "button",
           { className: "rt-btn rt-btn-primary", onClick: () => query() },
-          "\u68C0\u7D22"
+          "Search"
         )
       ),
       msg ? h2(
@@ -5826,21 +7456,21 @@ var __dshPurgeDrill = (() => {
       err ? h2(
         "div",
         { className: "rt-err", role: "alert" },
-        "\u77E5\u8BC6\u5E93\u8BFB\u53D6\u5931\u8D25 \xB7 " + err
+        "Could not read the knowledge base \xB7 " + err
       ) : null,
       data && !busy ? h2(
         "div",
         { className: "rt-foot", role: "status" },
-        !Array.isArray(tpl.items) ? "\u672A\u6536\u5230\u672C\u673A\u6587\u4EF6\u660E\u7EC6\u3002" : !tplItems.length && fileCount > 0 ? "\u672C\u673A\u7EDF\u8BA1\u5230 " + fileCount + " \u4E2A\u6587\u4EF6\uFF0C\u672C\u6B21\u6CA1\u6709\u8FD4\u56DE\u672C\u673A\u8BB0\u5F55\u3002" : "\u672C\u9875\u8FD4\u56DE\u672C\u673A\u8BB0\u5F55 " + tplItems.length + " \u6761\u3002",
-        conflict ? "\u672C\u673A\u5206\u7C7B\u8BA1\u6570\u5B58\u5728\u51B2\u7A81\u3002\u53D7\u5F71\u54CD\u7684\u5206\u7C7B\u4EC5\u663E\u793A\u5DF2\u77E5\u7684\u5E93\u8BB0\u5F55\u6570\uFF0C\u5408\u8BA1\u672A\u77E5\u3002" : categories.length === 0 ? "\u672A\u6536\u5230\u5206\u7C7B\u7EDF\u8BA1\u3002" : categories.some(
+        !Array.isArray(tpl.items) ? "No local file details were returned." : !tplItems.length && fileCount > 0 ? "Counted " + fileCount + " local files; no local records were returned this time." : "This page returned " + tplItems.length + " local records.",
+        conflict ? "Local category counts conflict. Affected categories show only the known knowledge base count; the total is unknown." : categories.length === 0 ? "No category statistics were returned." : categories.some(
           (c) => localCount(c) == null || validCount(c.n) == null
-        ) ? "\u5206\u7C7B\u7EDF\u8BA1\u4E0D\u5B8C\u6574\u3002\u300C\u2014\u300D\u8868\u793A\u603B\u6570\u672A\u77E5\uFF0C\u300C\u5E93\u300D\u4EC5\u8BA1\u77E5\u8BC6\u5E93\u8BB0\u5F55\u3002" : null
+        ) ? "Category statistics are incomplete. A dash means the total is unknown, and Knowledge base counts only knowledge base records." : null
       ) : null,
       pageError ? h2("div", { className: "rt-err", role: "alert" }, pageError) : null,
       !err && data && data.dbPath ? h2(
         "div",
         { className: "rt-foot", style: { marginBottom: 6, fontSize: 11 } },
-        "\u77E5\u8BC6\u5E93\uFF1A" + data.dbPath + (data.root ? "\uFF08\u6839\u76EE\u5F55 " + data.root + "\uFF09" : "")
+        "Knowledge base: " + data.dbPath + (data.root ? " (root " + data.root + ")" : "")
       ) : null,
       h2(
         "div",
@@ -5868,11 +7498,11 @@ var __dshPurgeDrill = (() => {
                   { className: "rt-kb-cat-name" },
                   POC_CAT_NAME[code] || code
                 ),
-                h2("span", { className: "rt-tag" }, list.length + " \u6761"),
+                h2("span", { className: "rt-tag" }, list.length + " entries"),
                 h2(
                   "span",
                   { className: "rt-tag rt-tag-live" },
-                  "\u5DF2\u9A8C\u8BC1 " + list.filter((x) => x.verified === 1).length
+                  "Verified " + list.filter((x) => x.verified === 1).length
                 ),
                 h2("span", { className: "rt-spacer" }),
                 h2(
@@ -5883,7 +7513,7 @@ var __dshPurgeDrill = (() => {
                       color: "var(--dsw-alias-label-secondary)"
                     }
                   },
-                  "\u6700\u8FD1\u5EFA\u7ACB " + fmt(
+                  "Latest created " + fmt(
                     list.map((x) => x.created_at).filter(Boolean).sort().pop()
                   )
                 )
@@ -5899,7 +7529,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-ap-sub" },
-            pageKnown ? "\u672C\u673A\u8BB0\u5F55 \xB7 " + (tplStart + 1) + "\u2013" + (tplStart + tplItems.length) + " / " + tplMatched : "\u672C\u673A\u8BB0\u5F55 \xB7 \u672C\u6B21\u8FD4\u56DE " + tplItems.length + " \u6761\u3002\u5206\u9875\u4FE1\u606F\u7F3A\u5931\u6216\u4E0D\u4E00\u81F4\uFF0C\u65E0\u6CD5\u786E\u8BA4\u9875\u7801\u3002"
+            pageKnown ? "Local records \xB7 " + (tplStart + 1) + "\u2013" + (tplStart + tplItems.length) + " / " + tplMatched : "Local records \xB7 returned this time: " + tplItems.length + " entries. Pagination information is missing or inconsistent, so the page number cannot be confirmed."
           ),
           tplItems.map(
             (t, i) => h2(
@@ -5926,9 +7556,9 @@ var __dshPurgeDrill = (() => {
                 {
                   className: "rt-btn",
                   style: { padding: "0 6px", fontSize: 10.5 },
-                  onClick: () => copy("nuclei -t " + t.path + " -u <\u76EE\u6807>", "\u6A21\u677F\u547D\u4EE4")
+                  onClick: () => copy("nuclei -t " + t.path + " -u <target>", "template command")
                 },
-                "\u590D\u5236\u547D\u4EE4"
+                "Copy command"
               )
             )
           ),
@@ -5942,7 +7572,7 @@ var __dshPurgeDrill = (() => {
                 disabled: busy || !pageKnown || !!pageError || tplStart <= 0,
                 onClick: () => turnTpl(tplStart - tplPageSize)
               },
-              "\u4E0A\u4E00\u9875"
+              "Previous"
             ),
             h2(
               "button",
@@ -5951,31 +7581,31 @@ var __dshPurgeDrill = (() => {
                 disabled: busy || !pageKnown || !!pageError || tplStart + tplItems.length >= tplMatched,
                 onClick: () => turnTpl(tplStart + tplPageSize)
               },
-              "\u4E0B\u4E00\u9875"
+              "Next"
             )
           ),
           tpl.dir ? h2(
             "div",
             { className: "rt-foot" },
-            h2("span", null, "\u6A21\u677F\u76EE\u5F55\uFF1A" + tpl.dir)
+            h2("span", null, "Template directory: " + tpl.dir)
           ) : null
         ) : null,
         busy ? h2(
           "div",
           { className: "rt-empty", role: "status" },
-          data ? "\u6B63\u5728\u5237\u65B0\uFF0C\u4ECD\u663E\u793A\u4E0A\u6B21\u7ED3\u679C\u2026" : "\u52A0\u8F7D\u4E2D\u2026"
+          data ? "Refreshing; still showing the previous results\u2026" : "Loading\u2026"
         ) : null,
         data && !busy && !items.length && !tplItems.length ? h2(
           "div",
           { className: "rt-empty" },
-          !Array.isArray(data.items) ? "\u672A\u6536\u5230\u77E5\u8BC6\u5E93\u5217\u8868\u3002" : stats.total === 0 ? "\u77E5\u8BC6\u5E93\u6682\u65E0\u8BB0\u5F55\u3002" : "\u5F53\u524D\u9875\u6CA1\u6709\u77E5\u8BC6\u5E93\u8BB0\u5F55\u3002",
+          !Array.isArray(data.items) ? "No knowledge base list was returned." : stats.total === 0 ? "The knowledge base has no records yet." : "This page has no knowledge base records.",
           tpl.dir ? h2(
             "div",
             {
               style: { marginTop: 6, fontSize: 11 },
               className: "rt-mono"
             },
-            "\u6A21\u677F\u76EE\u5F55\uFF1A" + tpl.dir
+            "Template directory: " + tpl.dir
           ) : null
         ) : null
       ),
@@ -5985,7 +7615,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "span",
           null,
-          "\u5168\u5C40\u5171\u4EAB\uFF08\u8DE8\u9776\u6807\uFF09\uFF5C \u843D\u76D8\uFF1Apocs/<code>/ \uFF5C \u53EA\u6536\u5F55\u901A\u7528\u53EF\u590D\u7528\u7684 POC/EXP\uFF0C\u9776\u6807\u4E13\u7528\u811A\u672C\u8D70\u300C\u653B\u51FB\u6587\u4EF6\u300D"
+          "Shared globally (across targets) | saved to pocs/<code>/ | generic reusable POC/EXP only; target-specific scripts go to Attack files"
         )
       )
     );
@@ -6009,14 +7639,14 @@ var __dshPurgeDrill = (() => {
           install ? { op: "ordinaryInstall", confirmed: true, ids: selected } : { op: "ordinaryCheck" }
         );
         if (!r?.ok || !Array.isArray(r.items) || !Array.isArray(r.checks))
-          throw Error(r?.error || "\u5BBF\u4E3B\u672A\u8FD4\u56DE\u81EA\u68C0\u7ED3\u679C\uFF0C\u8BF7\u6838\u5BF9\u63D2\u4EF6\u7248\u672C\u3002");
+          throw Error(r?.error || "The host did not return a self-check result. Check the plugin version.");
         setReport(r);
         setSelected(
           r.items.filter((item) => item.installable).map((item) => item.id)
         );
       } catch (e) {
         setError(
-          (install ? "\u5B89\u88C5\u72B6\u6001\u672A\u786E\u8BA4\uFF0C\u8BF7\u91CD\u65B0\u81EA\u68C0\u3002" : "\u81EA\u68C0\u5931\u8D25\u3002") + e.message
+          (install ? "Installation state unconfirmed; run the self-check again." : "Self-check failed. ") + e.message
         );
         setReport(null);
       } finally {
@@ -6030,26 +7660,26 @@ var __dshPurgeDrill = (() => {
     }, [running, busy, report]);
     return h2(
       "section",
-      { className: "rt-card", "aria-label": "\u57FA\u7840\u73AF\u5883" },
+      { className: "rt-card", "aria-label": "Base environment" },
       h2(
         "div",
         { className: "rt-env-head" },
         h2(
           "h4",
           null,
-          "\u57FA\u7840\u73AF\u5883",
+          "Base environment",
           report ? " \xB7 " + platformLabel(platformDisplay(report.platform)) : ""
         ),
         h2(
           "button",
           { className: "rt-btn", disabled, onClick: () => read() },
-          running ? "\u6B63\u5728\u5B89\u88C5\u2026" : busy ? "\u68C0\u67E5\u4E2D\u2026" : "\u4E00\u952E\u73AF\u5883\u81EA\u68C0"
+          running ? "Installing\u2026" : busy ? "Checking\u2026" : "Run environment self-check"
         )
       ),
       h2(
         "p",
         { className: "rt-env-note" },
-        "\u53EA\u8BFB\u68C0\u67E5 DSH \u6240\u5728\u8BBE\u5907\u7684\u8FD0\u884C\u73AF\u5883\u548C\u5DF2\u4FDD\u5B58\u914D\u7F6E\u3002\u4E0D\u4F1A\u4FDD\u5B58\u8868\u5355\u3001\u6267\u884C\u68C0\u6D4B\u5230\u7684\u547D\u4EE4\u6216\u4FEE\u6539\u4EE3\u7406\u3002"
+        "Read-only check of the runtime environment and the saved configuration on the device running DSH. It saves no forms, runs no detected commands and changes no proxy settings."
       ),
       error && h2("p", { className: "rt-err", role: "alert" }, error),
       report && h2(
@@ -6089,8 +7719,8 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { role: "status" },
-          running && h2("p", null, "\u6B63\u5728\u5904\u7406 ", job.current, "\uFF0C\u5B8C\u6210\u540E\u81EA\u52A8\u590D\u67E5\u3002"),
-          job && !running && h2("div", { className: "rt-env-note" }, "\u6700\u8FD1\u5B89\u88C5\u7ED3\u679C"),
+          running && h2("p", null, "Working on ", job.current, ". It re-checks automatically when finished."),
+          job && !running && h2("div", { className: "rt-env-note" }, "Latest install result"),
           job?.results.map(
             (result) => h2(
               "div",
@@ -6108,7 +7738,7 @@ var __dshPurgeDrill = (() => {
         !running && report.items.some((item) => !item.present) && h2(
           "p",
           { className: "rt-env-note" },
-          report.blocked || "\u4EC5\u52FE\u9009\u9700\u8981\u8865\u88C5\u7684\u666E\u901A\u4F9D\u8D56\u3002\u672A\u627E\u5230\u8868\u793A\u5F53\u524D\u5BBF\u4E3B\u672A\u5728\u5E38\u7528\u76EE\u5F55\u6216\u641C\u7D22\u8DEF\u5F84\u4E2D\u53D1\u73B0\u8BE5\u547D\u4EE4\u3002"
+          report.blocked || "Tick only the ordinary dependencies that need installing. Not found means the host did not see that command in the usual directories or on the search path."
         ),
         !running && report.items.some((item) => item.installable) && (confirming ? h2(
           "div",
@@ -6116,11 +7746,11 @@ var __dshPurgeDrill = (() => {
           h2(
             "p",
             null,
-            "\u5C06\u901A\u8FC7 ",
+            "Using ",
             report.manager,
-            " \u5728 DSH \u6240\u5728\u8BBE\u5907\u5B89\u88C5 ",
-            chosen.map((item) => item.label).join("\u3001"),
-            "\u3002\u5305\u7BA1\u7406\u5668\u53EF\u80FD\u540C\u65F6\u5B89\u88C5\u6240\u9700\u7684\u4F9D\u8D56\u3002\u5DF2\u6709\u9879\u4F1A\u8DF3\u8FC7\uFF0C\u4E0D\u81EA\u52A8\u63D0\u6743\u3002"
+            ", install ",
+            chosen.map((item) => item.label).join(", "),
+            " on the device running DSH. The package manager may also install the required dependencies. Existing items are skipped; no automatic privilege elevation."
           ),
           h2(
             "div",
@@ -6132,7 +7762,7 @@ var __dshPurgeDrill = (() => {
                 disabled,
                 onClick: () => setConfirming(false)
               },
-              "\u53D6\u6D88"
+              "Cancel"
             ),
             h2(
               "button",
@@ -6141,7 +7771,7 @@ var __dshPurgeDrill = (() => {
                 disabled: disabled || !chosen.length,
                 onClick: () => read(true)
               },
-              "\u786E\u8BA4\u5B89\u88C5"
+              "Confirm install"
             )
           )
         ) : h2(
@@ -6152,9 +7782,9 @@ var __dshPurgeDrill = (() => {
             disabled: disabled || !chosen.length,
             onClick: () => setConfirming(true)
           },
-          "\u5B89\u88C5\u6240\u9009\u4F9D\u8D56\uFF08",
+          "Install selected dependencies (",
           chosen.length,
-          "\uFF09"
+          ")"
         ))
       )
     );
@@ -6190,7 +7820,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -6223,12 +7853,12 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Save failed" });
             return;
           }
           setData(r);
           setMsg({
-            ok: "\u5DF2\u4FDD\u5B58\u5230 " + (r.config && r.config.path || "$DSH_HOME/redteam/config.json")
+            ok: "Saved to " + (r.config && r.config.path || "$DSH_HOME/redteam/config.json")
           });
           applyDraftFrom(r);
         },
@@ -6243,7 +7873,7 @@ var __dshPurgeDrill = (() => {
         folderPath || draft && draft.toolkitDir || ""
       ).trim();
       if (!dir) {
-        setMsg({ err: "\u8BF7\u5148\u586B\u5199\u5DE5\u5177\u6240\u5728\u6587\u4EF6\u5939\u8DEF\u5F84" });
+        setMsg({ err: "Enter the tool folder path first" });
         return;
       }
       setBusy(true);
@@ -6252,13 +7882,13 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u81EA\u52A8\u5206\u914D\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Auto-assign failed" });
             return;
           }
           setData(r);
           applyDraftFrom(r);
           setMsg({
-            ok: "\u5DF2\u4ECE\u6587\u4EF6\u5939\u5206\u914D " + (r.assignedCount || 0) + " \u4E2A\u5DE5\u5177" + (r.nucleiTemplatesDir ? "\uFF0C\u5E76\u8BC6\u522B nuclei-templates" : "")
+            ok: "Assigned from the folder: " + (r.assignedCount || 0) + " tool(s)" + (r.nucleiTemplatesDir ? ", and detected nuclei-templates" : "")
           });
         },
         (e) => {
@@ -6289,7 +7919,7 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u73AF\u5883\u9002\u914D"),
+        h2("span", { style: { fontWeight: 600 } }, "Env adapt"),
         h2(
           "span",
           { className: "rt-tag" },
@@ -6303,18 +7933,18 @@ var __dshPurgeDrill = (() => {
           {
             className: "rt-tag" + (adapt.ready ? " rt-tag-live" : " rt-tag-warn")
           },
-          adapt.ready ? "\u5C31\u7EEA \xB7 " + (adapt.reason || "") : "\u5F85\u914D\u7F6E"
+          adapt.ready ? "Ready \xB7 " + (adapt.reason || "") : "Not configured"
         ),
         h2(
           "span",
           { className: "rt-tag" + (found ? " rt-tag-live" : " rt-tag-warn") },
-          "\u5DE5\u5177 " + found + "/" + tools.length
+          "Tools " + found + "/" + tools.length
         ),
         h2("div", { className: "rt-spacer" }),
         h2(
           "button",
           { className: "rt-btn", disabled: busy, onClick: load },
-          busy ? "\u8BFB\u53D6\u4E2D\u2026" : "\u5237\u65B0"
+          busy ? "Reading\u2026" : "Refresh"
         ),
         h2(
           "button",
@@ -6323,7 +7953,7 @@ var __dshPurgeDrill = (() => {
             disabled: busy || !draft,
             onClick: save
           },
-          "\u4FDD\u5B58"
+          "Save"
         )
       ),
       h2(
@@ -6342,7 +7972,7 @@ var __dshPurgeDrill = (() => {
             className: "rt-card",
             style: { margin: "0 0 8px", fontSize: 12, lineHeight: 1.6 }
           },
-          adapt.message || "\u5747\u53EF\u9009\u586B\uFF1A\u7559\u7A7A\u5219\u7528\u9ED8\u8BA4\u8DEF\u5F84/\u81EA\u52A8\u67E5\u627E\u3002\u586B\u4E86\u7684\u8986\u76D6\u9ED8\u8BA4\u3002\u5BC6\u94A5\u7C7B\u53EA\u5728\u9700\u8981\u6D4B\u7ED8/\u53CD\u5F39\u65F6\u624D\u586B\u3002"
+          adapt.message || "All fields are optional: leave one empty to use the default path or auto-discovery; a value overrides the default. Keys are needed only for mapping or reverse shells."
         ),
         h2(
           "div",
@@ -6353,12 +7983,12 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { style: { fontWeight: 600, marginBottom: 6 } },
-            "\u6574\u5305\u6587\u4EF6\u5939 \u2192 \u81EA\u52A8\u5206\u914D\u5DE5\u5177"
+            "Toolkit folder \u2192 auto-assign tools"
           ),
           h2(
             "div",
             { style: { marginBottom: 8, opacity: 0.9 } },
-            "\u5DE5\u5177\u90FD\u5728\u540C\u4E00\u4E2A\u6587\u4EF6\u5939\uFF08\u542B\u5B50\u76EE\u5F55\uFF09\u65F6\uFF0C\u586B\u8DEF\u5F84\u540E\u70B9\u300C\u81EA\u52A8\u5206\u914D\u300D\uFF1A\u4F1A\u5199\u5165 toolkitDir\uFF0C\u5E76\u6309\u6587\u4EF6\u540D\u5339\u914D nmap / nuclei / fscan \u7B49\u586B\u5230\u4E0B\u65B9\u3002"
+            "When all tools sit in one folder (including subfolders), enter the path and click Auto-assign: it sets toolkitDir and fills the fields below by matching file names such as nmap / nuclei / fscan."
           ),
           h2(
             "div",
@@ -6366,7 +7996,7 @@ var __dshPurgeDrill = (() => {
             h2("input", {
               className: "rt-input",
               style: { flex: 1 },
-              placeholder: "\u4F8B\u5982 D:\\pentest-tools \u6216 /opt/toolkit",
+              placeholder: "e.g. D:\\pentest-tools or /opt/toolkit",
               value: folderPath,
               onChange: (e) => setFolderPath(e.target.value),
               onKeyDown: (e) => {
@@ -6380,7 +8010,7 @@ var __dshPurgeDrill = (() => {
                 disabled: busy,
                 onClick: assignFolder
               },
-              busy ? "\u626B\u63CF\u4E2D\u2026" : "\u81EA\u52A8\u5206\u914D"
+              busy ? "Scanning\u2026" : "Auto-assign"
             )
           )
         ),
@@ -6401,27 +8031,27 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { style: { fontWeight: 600, marginBottom: 6 } },
-            "\u51FA\u7F51\u72B6\u6001\uFF08\u501F\u9274 Z3r0 egress\uFF0C\u53EA\u8BFB\uFF09"
+            "Egress state (after Z3r0 egress, read-only)"
           ),
           h2(
             "div",
             { className: "rt-mono", style: { fontSize: 11 } },
-            "HTTP_PROXY=" + (data.egress.http_proxy || "(\u7A7A)")
+            "HTTP_PROXY=" + (data.egress.http_proxy || "(empty)")
           ),
           h2(
             "div",
             { className: "rt-mono", style: { fontSize: 11 } },
-            "HTTPS_PROXY=" + (data.egress.https_proxy || "(\u7A7A)")
+            "HTTPS_PROXY=" + (data.egress.https_proxy || "(empty)")
           ),
           h2(
             "div",
             { className: "rt-mono", style: { fontSize: 11 } },
-            "ALL_PROXY=" + (data.egress.all_proxy || "(\u7A7A)")
+            "ALL_PROXY=" + (data.egress.all_proxy || "(empty)")
           ),
           h2(
             "div",
             { className: "rt-mono", style: { fontSize: 11 } },
-            "NO_PROXY=" + (data.egress.no_proxy || "(\u7A7A)")
+            "NO_PROXY=" + (data.egress.no_proxy || "(empty)")
           ),
           h2(
             "div",
@@ -6429,20 +8059,20 @@ var __dshPurgeDrill = (() => {
             data.egress.note || ""
           )
         ) : null,
-        !draft ? h2("div", { className: "rt-empty" }, "\u52A0\u8F7D\u4E2D\u2026") : h2(
+        !draft ? h2("div", { className: "rt-empty" }, "Loading\u2026") : h2(
           "div",
           null,
           h2(
             "div",
             { className: "rt-card" },
-            h2("h4", null, "\u5E73\u53F0\u4E0E\u76EE\u5F55"),
+            h2("h4", null, "Platform and folders"),
             h2(
               "div",
               { style: { display: "grid", gap: 8 } },
               h2(
                 "label",
                 { style: { fontSize: 12 } },
-                "\u5E73\u53F0\u6A21\u5F0F",
+                "Platform mode",
                 h2(
                   "select",
                   {
@@ -6459,7 +8089,7 @@ var __dshPurgeDrill = (() => {
                       })
                     )
                   },
-                  h2("option", { value: "auto" }, "auto\uFF08\u8DDF\u968F\u672C\u673A\uFF0C\u9ED8\u8BA4\uFF09"),
+                  h2("option", { value: "auto" }, "auto (follow this machine, default)"),
                   h2("option", { value: "windows" }, "windows"),
                   h2("option", { value: "linux" }, "linux")
                 )
@@ -6467,11 +8097,11 @@ var __dshPurgeDrill = (() => {
               h2(
                 "label",
                 { style: { fontSize: 12 } },
-                "\u5DE5\u5177\u7BB1\u76EE\u5F55 toolkitDir\uFF08\u7559\u7A7A\uFF1D\u9ED8\u8BA4\uFF09",
+                "Toolkit folder toolkitDir (empty = default)",
                 h2("input", {
                   className: "rt-input",
                   style: { display: "block", width: "100%", marginTop: 4 },
-                  placeholder: "\u9ED8\u8BA4\uFF1A" + defaultToolkit,
+                  placeholder: "Default: " + defaultToolkit,
                   value: draft.toolkitDir,
                   onChange: (e) => setDraft(
                     Object.assign({}, draft, {
@@ -6483,11 +8113,11 @@ var __dshPurgeDrill = (() => {
               h2(
                 "label",
                 { style: { fontSize: 12 } },
-                "nuclei \u6A21\u677F\u76EE\u5F55\uFF08\u7559\u7A7A\uFF1D\u81EA\u52A8\uFF1Atoolkit/nuclei-templates\uFF09",
+                "nuclei templates folder (empty = auto: toolkit/nuclei-templates)",
                 h2("input", {
                   className: "rt-input",
                   style: { display: "block", width: "100%", marginTop: 4 },
-                  placeholder: "\u9ED8\u8BA4\uFF1A" + defaultNuclei,
+                  placeholder: "Default: " + defaultNuclei,
                   value: draft.nucleiTemplatesDir,
                   onChange: (e) => setDraft(
                     Object.assign({}, draft, {
@@ -6499,7 +8129,7 @@ var __dshPurgeDrill = (() => {
               h2(
                 "label",
                 { style: { fontSize: 12 } },
-                "\u5DE5\u5177\u641C\u7D22\u76EE\u5F55 binDirs\uFF08\u7559\u7A7A\uFF1D\u53EA\u641C toolkit + PATH\uFF1B\u6BCF\u884C\u4E00\u4E2A\uFF09",
+                "Tool search folders binDirs (empty = only toolkit + PATH; one per line)",
                 h2("textarea", {
                   className: "rt-input",
                   rows: 4,
@@ -6509,7 +8139,7 @@ var __dshPurgeDrill = (() => {
                     marginTop: 4,
                     fontFamily: "var(--dsw-font-mono, monospace)"
                   },
-                  placeholder: "\u53EF\u9009\u3002\u4F8B\u5982\uFF1A" + String.fromCharCode(10) + "D:\\tools" + String.fromCharCode(10) + "D:\\pentest-bin",
+                  placeholder: "Optional. For example:" + String.fromCharCode(10) + "D:\\tools" + String.fromCharCode(10) + "D:\\pentest-bin",
                   value: draft.binDirsText,
                   onChange: (e) => setDraft(
                     Object.assign({}, draft, {
@@ -6523,7 +8153,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-card" },
-            h2("h4", null, "\u5BC6\u94A5\u4E0E VPS\uFF08\u7559\u7A7A\uFF1D\u4E0D\u8986\u76D6\uFF1B\u8FDB\u7A0B\u73AF\u5883\u53D8\u91CF\u4F18\u5148\uFF09"),
+            h2("h4", null, "Keys and VPS (empty = no override; process environment variables win)"),
             h2(
               "div",
               { style: { display: "grid", gap: 8 } },
@@ -6531,7 +8161,7 @@ var __dshPurgeDrill = (() => {
                 (k) => h2(
                   "label",
                   { key: k, style: { fontSize: 12 } },
-                  k + "\uFF08\u53EF\u9009\uFF09",
+                  k + " (optional)",
                   h2("input", {
                     className: "rt-input",
                     style: {
@@ -6540,7 +8170,7 @@ var __dshPurgeDrill = (() => {
                       marginTop: 4
                     },
                     type: k === "FOFA_KEY" ? "password" : "text",
-                    placeholder: k === "REDTEAM_VPS_KEY" ? "\u7559\u7A7A\uFF1B\u9700\u8981\u65F6\u586B\u79C1\u94A5\u7EDD\u5BF9\u8DEF\u5F84" : k === "REDTEAM_VPS_HOST" ? "\u7559\u7A7A\uFF1B\u9700\u8981\u65F6\u586B user@host" : "\u7559\u7A7A\uFF1B\u6D4B\u7ED8\u65F6\u518D\u586B",
+                    placeholder: k === "REDTEAM_VPS_KEY" ? "Leave empty; when needed, enter the absolute path of the private key" : k === "REDTEAM_VPS_HOST" ? "Leave empty; when needed, enter user@host" : "Leave empty; fill in when mapping",
                     value: draft.env && draft.env[k] || "",
                     onChange: (e) => setEnv(k, e.target.value)
                   })
@@ -6551,7 +8181,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-card" },
-            h2("h4", null, "\u5DE5\u5177\u53EF\u6267\u884C\u6587\u4EF6\uFF08\u7559\u7A7A\uFF1D\u81EA\u52A8\u67E5\u627E\uFF09"),
+            h2("h4", null, "Tool executables (empty = auto-discovery)"),
             h2(
               "div",
               {
@@ -6561,7 +8191,7 @@ var __dshPurgeDrill = (() => {
                   marginBottom: 8
                 }
               },
-              "\u89E3\u6790\u987A\u5E8F\uFF1A\u672C\u8868\u7EDD\u5BF9\u8DEF\u5F84 \u2192 toolkitDir \u2192 binDirs \u2192 PATH\u3002\u7559\u7A7A\u5373\u8D70\u9ED8\u8BA4\u67E5\u627E\u3002"
+              "Resolution order: absolute path in this table \u2192 toolkitDir \u2192 binDirs \u2192 PATH. Empty falls back to the default search."
             ),
             tools.map(
               (t) => h2(
@@ -6585,17 +8215,17 @@ var __dshPurgeDrill = (() => {
                   t.path ? h2(
                     "span",
                     { className: "rt-tag rt-tag-live", title: t.path },
-                    t.source + " \xB7 \u5DF2\u627E\u5230"
+                    t.source + " \xB7 found"
                   ) : h2(
                     "span",
                     { className: "rt-tag rt-tag-warn" },
-                    "\u672A\u627E\u5230\uFF08\u53EF\u7559\u7A7A\u7B49\u88C5\u597D\uFF09"
+                    "Not found (leave empty until it is installed)"
                   )
                 ),
                 h2("input", {
                   className: "rt-input",
                   style: { width: "100%" },
-                  placeholder: "\u7559\u7A7A\u81EA\u52A8\u627E\uFF1A" + (t.names || []).slice(0, 3).join(" / "),
+                  placeholder: "Empty = auto-find: " + (t.names || []).slice(0, 3).join(" / "),
                   value: draft.tools && draft.tools[t.id] || "",
                   onChange: (e) => setTool(t.id, e.target.value)
                 }),
@@ -6617,12 +8247,12 @@ var __dshPurgeDrill = (() => {
           h2(
             "div",
             { className: "rt-card" },
-            h2("h4", null, "\u5907\u6CE8"),
+            h2("h4", null, "Notes"),
             h2("textarea", {
               className: "rt-input",
               rows: 3,
               style: { width: "100%" },
-              placeholder: "\u53EF\u9009\u3002\u4F8B\u5982\uFF1A\u5DE5\u5177\u6765\u81EA\u67D0\u67D0\u7EFF\u8272\u5305",
+              placeholder: "Optional. For example: tools came from a portable bundle",
               value: draft.notes,
               onChange: (e) => setDraft(
                 Object.assign({}, draft, { notes: e.target.value })
@@ -6635,7 +8265,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "span",
               null,
-              "\u914D\u7F6E\u6587\u4EF6\uFF1A" + (data && data.config && data.config.path || "$DSH_HOME/redteam/config.json") + " | \u7559\u7A7A\u5B57\u6BB5\u5168\u90E8\u8D70\u9ED8\u8BA4"
+              "Config file: " + (data && data.config && data.config.path || "$DSH_HOME/redteam/config.json") + " | empty fields use defaults"
             )
           )
         )
@@ -6658,7 +8288,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -6697,7 +8327,7 @@ var __dshPurgeDrill = (() => {
     const setField = (k, v) => setForm((f) => Object.assign({}, f, { [k]: v }));
     const save = () => {
       if (!form || !form.name) {
-        setMsg({ err: "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A" });
+        setMsg({ err: "Name is required" });
         return;
       }
       setBusy(true);
@@ -6706,15 +8336,15 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Save failed" });
             return;
           }
           if (r.overridden === false) {
             setMsg({
-              err: "\u5DF2\u4FDD\u5B58\u300C\u542F\u7528/\u505C\u7528\u300D\u3002\u5206\u503C\u672A\u6539\u52A8\uFF1A\u8FD9\u662F\u968F\u300A\u5F97\u5206\u89C4\u5219\u300B\u5206\u53D1\u7684\u5185\u7F6E\u5F97\u5206\u70B9\uFF0C\u5206\u503C / \u4E0A\u9650 / \u8BA1\u5206\u53E3\u5F84\u7531\u89C4\u5219\u9501\u5B9A\uFF08\u540C\u4E00\u6761\u89C4\u5219\u7684\u4E0A\u9650\u6309\u7EC4\u5185\u6240\u6709\u5F97\u5206\u70B9\u7D2F\u8BA1\uFF0C\u5355\u72EC\u6539\u5206\u503C\u4F1A\u8BA9\u4E00\u6761\u547D\u4E2D\u5403\u6389\u6574\u7EC4\u4E0A\u9650\uFF09\u3002\u8981\u81EA\u5B9A\u4E49\u5206\u503C\u65F6\u8BF7\u300C+ \u65B0\u589E\u5F97\u5206\u70B9\u300D\u3002"
+              err: 'Saved the enabled/disabled setting. Points unchanged: this is a built-in score point shipped with the score rules, whose points / cap / scoring basis are locked by the rules (a rule cap accumulates over every score point in the group; changing the points alone lets one hit consume the whole group cap). To set your own points, use "+ New score point".'
             });
           } else {
-            setMsg({ ok: r.note || "\u5DF2\u4FDD\u5B58" });
+            setMsg({ ok: r.note || "Saved" });
           }
           setForm(null);
           load();
@@ -6736,10 +8366,10 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u5220\u9664\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Delete failed" });
             return;
           }
-          setMsg({ ok: "\u5DF2\u5220\u9664" });
+          setMsg({ ok: "Deleted" });
           setForm(null);
           setOpenId(null);
           load();
@@ -6780,13 +8410,13 @@ var __dshPurgeDrill = (() => {
             h2(
               "span",
               { className: "rt-sg-sub" },
-              g.tiers.length + " \u9879" + (g.capSum > 0 ? " \xB7 \u5404\u9879\u4E0A\u9650\u5408\u8BA1 " + g.capSum + " \u5206\uFF08\u5404\u9879\u72EC\u7ACB\uFF0C\u4E0D\u8DE8\u9879\u7D2F\u52A0\uFF09" : "")
+              g.tiers.length + " item(s)" + (g.capSum > 0 ? " \xB7 caps total " + g.capSum + " pts (each capped independently, not summed across items)" : "")
             ),
             h2("div", { className: "rt-spacer" }),
             g.points > 0 ? h2(
               "span",
               { className: "rt-tag rt-tag-active" },
-              "+" + g.points + " \u5206"
+              "+" + g.points + " pts"
             ) : null
           )
         );
@@ -6823,30 +8453,30 @@ var __dshPurgeDrill = (() => {
                     color: "var(--dsw-alias-label-secondary)"
                   }
                 },
-                p.points + "\u5206"
+                p.points + " pts"
               )
             ),
             h2(
               "span",
               { title: p.description || "" },
               p.name,
-              p.tier ? h2("span", { className: "rt-scope" }, "\u3000" + p.tier) : null
+              p.tier ? h2("span", { className: "rt-scope" }, " " + p.tier) : null
             ),
-            /* 命中与上限：这一条计入几次、上限用了多少（G3 各项上限独立，到顶就不再累计） */
+            /* Hits and cap: how many times this counted, and how much of the cap is used (G3 caps are independent per item; once reached, nothing more accrues) */
             h2(
               "span",
               {
-                title: p.capped > 0 ? "\u5DF2\u8BA1\u5165 " + p.counted + " \u6B21\uFF0C\u53E6\u6709 " + p.capped + " \u6761\u56E0\u300C" + (p.scope_label || "\u8BA1\u5206\u53E3\u5F84") + "\u300D\u6216\u5DF2\u8FBE\u4E0A\u9650\u4E0D\u8BA1\u5206" : p.scope_label || ""
+                title: p.capped > 0 ? "Counted " + p.counted + " time(s), and " + p.capped + ' more were not scored because of "' + (p.scope_label || "scoring basis") + '" or because the cap was reached' : p.scope_label || ""
               },
               h2(
                 "span",
                 { className: "rt-sec-count" },
-                p.hits.length > 0 ? p.counted + " \u6B21\u547D\u4E2D" : "\u672A\u547D\u4E2D"
+                p.hits.length > 0 ? p.counted + " hit(s)" : "No hits"
               ),
               p.cap > 0 ? h2(
                 "span",
                 { className: "rt-scope" },
-                "\u3000\u4E0A\u9650 " + (p.cap_used === null ? 0 : p.cap_used) + "/" + p.cap
+                " \xB7 cap " + (p.cap_used === null ? 0 : p.cap_used) + "/" + p.cap
               ) : null
             ),
             h2(
@@ -6855,7 +8485,7 @@ var __dshPurgeDrill = (() => {
               p.earned > 0 ? h2(
                 "span",
                 { className: "rt-tag rt-tag-active" },
-                "+" + p.earned + " \u5206"
+                "+" + p.earned + " pts"
               ) : h2(
                 "span",
                 { style: { color: "var(--dsw-alias-label-secondary)" } },
@@ -6879,31 +8509,31 @@ var __dshPurgeDrill = (() => {
                 className: "rt-hit-asset",
                 title: hh.target || hh.asset_ip || ""
               },
-              hh.asset_ip || hh.target || "\u672A\u6307\u5B9A\u8D44\u4EA7"
+              hh.asset_ip || hh.target || "unspecified asset"
             ),
             hh.self_created ? h2(
               "span",
               {
                 className: "rt-tag rt-tag-warn",
-                title: "\u81EA\u5DF1\u6CE8\u518C/\u81EA\u5EFA\u7684\u8D26\u53F7\u4E0D\u7B97\u5F97\u5206\u6743\u9650\uFF0C\u53EA\u4F5C\u8FC7\u7A0B\u8BB0\u5F55"
+                title: "A self-registered or self-created account does not count as scored access; it is a process record only"
               },
-              "\u81EA\u5EFA \xB7 \u4E0D\u8BA1\u5206"
+              "Self-created \xB7 no points"
             ) : null,
             hh.capped ? h2(
               "span",
               {
                 className: "rt-tag rt-tag-warn",
-                title: hh.capped_reason || "\u540C\u4E00\u8D44\u4EA7\u540C\u4E00\u7AEF\u53E3\u53EA\u7B97\u5206\u503C\u6700\u9AD8\u7684\u4E00\u6761\uFF0C\u8FD9\u6761\u4E0D\u8BA1\u5206"
+                title: hh.capped_reason || "Only the highest-scoring hit counts per asset and port; this one scores nothing"
               },
-              "\u670D\u52A1\u5DF2\u62FF\u6EE1 \xB7 \u4E0D\u8BA1\u5206" + (hh.service ? "\uFF08" + hh.service + "\uFF09" : "")
+              "Service already maxed out \xB7 no points" + (hh.service ? " (" + hh.service + ")" : "")
             ) : null,
             hh.shot_count ? h2(
               "span",
               {
                 className: "rt-tag",
-                title: "\u8FD9\u6761\u547D\u4E2D\u6709\u8BC1\u636E\u622A\u56FE\uFF08\u5C55\u5F00\u5F97\u5206\u70B9\u5373\u53EF\u770B\u5230\u4EE3\u8868\u56FE\uFF09"
+                title: "This hit has evidence screenshots (expand the score point to see a representative image)"
               },
-              "\u56FE " + hh.shot_count
+              "Image " + hh.shot_count
             ) : null,
             h2("span", { className: "rt-hit-time" }, fmt(hh.recorded_at)),
             h2(
@@ -6911,7 +8541,7 @@ var __dshPurgeDrill = (() => {
               {
                 className: "rt-btn",
                 style: { padding: "0 5px", fontSize: 10.5 },
-                title: "\u590D\u5236\u8FD9\u4E00\u6761",
+                title: "Copy this hit",
                 onClick: (e) => {
                   e.stopPropagation();
                   copyText(
@@ -6919,7 +8549,7 @@ var __dshPurgeDrill = (() => {
                   );
                 }
               },
-              "\u590D\u5236"
+              "Copy"
             ),
             hh.evidence ? h2(
               "span",
@@ -6928,7 +8558,7 @@ var __dshPurgeDrill = (() => {
             ) : h2(
               "span",
               { className: "rt-hit-txt none" },
-              "\u672A\u586B\u8D26\u53F7\u5BC6\u7801/\u7ED3\u679C"
+              "No account/password or result recorded"
             )
           )
         );
@@ -6946,27 +8576,27 @@ var __dshPurgeDrill = (() => {
               p.description ? h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u5F97\u5206\u6761\u4EF6"),
+                h2("b", null, "Scoring condition"),
                 h2("span", null, p.description)
               ) : null,
               h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u72B6\u6001"),
+                h2("b", null, "Status"),
                 h2(
                   "span",
                   null,
-                  (p.enabled ? "\u542F\u7528" : "\u505C\u7528") + " \xB7 " + p.points + " \u5206/\u6B21 \xB7 \u547D\u4E2D " + p.hits.length + " \u6B21 = " + p.earned + " \u5206" + (p.self_created ? "\uFF08\u53E6\u6709 " + p.self_created + " \u6B21\u81EA\u5EFA\u4E0D\u8BA1\u5206\uFF09" : "") + (p.capped ? "\uFF08\u53E6\u6709 " + p.capped + " \u6B21\u540C\u670D\u52A1\u91CD\u590D\u547D\u4E2D\u4E0D\u8BA1\u5206\uFF09" : "")
+                  (p.enabled ? "Enabled" : "Disabled") + " \xB7 " + p.points + " pts/hit \xB7 hits " + p.hits.length + " = " + p.earned + " pts" + (p.self_created ? " (plus " + p.self_created + " self-created hits not scored)" : "") + (p.capped ? " (plus " + p.capped + " duplicate hits on a maxed service not scored)" : "")
                 )
               ),
               p.capped ? h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u670D\u52A1\u5C01\u9876"),
+                h2("b", null, "Service cap"),
                 h2(
                   "span",
                   null,
-                  p.service_summary + "\uFF1B\u8D26\u53F7\u6743\u9650\u4E0E\u6570\u636E\u5E93\u6743\u9650\u6309\u300C\u540C\u8D44\u4EA7\u540C\u7AEF\u53E3\u300D\u53EA\u7B97\u4E00\u6B21\uFF0C\u62FF\u5230\u6700\u9AD8\u6743\u9650\u8D26\u53F7\u5373\u8BE5\u670D\u52A1\u62FF\u6EE1"
+                  p.service_summary + "; account and database privileges count once per asset+port, and the service is maxed out once the top-privilege account is taken"
                 )
               ) : null,
               p.hits.length ? h2(
@@ -6976,7 +8606,7 @@ var __dshPurgeDrill = (() => {
                   eng,
                   shots: p.shots,
                   total: p.shot_total,
-                  title: "\u8BC1\u636E\u622A\u56FE \xB7 " + (p.shot_total || (p.shots || []).length) + " \u5F20"
+                  title: "Evidence screenshots \xB7 " + (p.shot_total || (p.shots || []).length) + " image(s)"
                 }),
                 h2(
                   "div",
@@ -6984,17 +8614,17 @@ var __dshPurgeDrill = (() => {
                     className: "rt-section",
                     style: { padding: "6px 0 0" }
                   },
-                  "\u547D\u4E2D\u8BB0\u5F55 \xB7 " + p.hits.length + "\uFF08\u53EA\u8BB0\u8D44\u4EA7\u4E0E\u8D26\u53F7\u5BC6\u7801\uFF0C\u8BE6\u7EC6\u590D\u73B0\u89C1\u62A5\u544A\uFF09"
+                  "Hit records \xB7 " + p.hits.length + " (assets and accounts only; see the report for full reproduction)"
                 ),
                 h2("div", { className: "rt-hits" }, hitNodes)
               ) : h2(
                 "div",
                 { className: "rt-kv" },
-                h2("b", null, "\u547D\u4E2D\u8BB0\u5F55"),
+                h2("b", null, "Hit records"),
                 h2(
                   "span",
                   { style: { color: "var(--dsw-alias-label-secondary)" } },
-                  "\u8FD8\u6CA1\u6709 \u2014\u2014 \u62FF\u4E0B\u6210\u679C\u540E\u7528 redteam_score_hit \u8BB0\u5206\uFF1A\u5199\u660E\u76EE\u6807\u8D44\u4EA7 + \u62FF\u5230\u7684\u8D26\u53F7\u5BC6\u7801/\u6743\u9650"
+                  "None yet \u2014 once you have a result, score it with redteam_score_hit: name the target asset and the account/password or access you got"
                 )
               ),
               h2(
@@ -7009,7 +8639,7 @@ var __dshPurgeDrill = (() => {
                       startEdit(p);
                     }
                   },
-                  "\u7F16\u8F91"
+                  "Edit"
                 )
               )
             )
@@ -7023,8 +8653,8 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u5F97\u5206\u76EE\u6807"),
-        /* 只显示已拿下的总分，不显示目标分数、不显示进度条 */
+        h2("span", { style: { fontWeight: 600 } }, "Score targets"),
+        /* Show only the points already achieved: no target score and no progress bar */
         h2(
           "span",
           {
@@ -7034,7 +8664,7 @@ var __dshPurgeDrill = (() => {
               marginLeft: 4
             }
           },
-          "\u603B\u5206"
+          "Total"
         ),
         h2("span", { className: "rt-total" }, String(summary.achievedPoints)),
         h2(
@@ -7042,36 +8672,36 @@ var __dshPurgeDrill = (() => {
           {
             style: { fontSize: 13, color: "var(--dsw-alias-label-secondary)" }
           },
-          "\u5206"
+          "pts"
         ),
-        h2("span", { className: "rt-tag" }, summary.pointCount + " \u4E2A\u5F97\u5206\u70B9"),
+        h2("span", { className: "rt-tag" }, summary.pointCount + " score point(s)"),
         h2(
           "span",
           { className: "rt-tag" },
-          "\u547D\u4E2D " + summary.countedHits + " \u6B21"
+          "Hits " + summary.countedHits
         ),
         summary.selfCreatedHits ? h2(
           "span",
           {
             className: "rt-tag rt-tag-warn",
-            title: "\u81EA\u5DF1\u6CE8\u518C/\u81EA\u5DF1\u521B\u5EFA\u7684\u8D26\u53F7\u4E0D\u7B97\u5F97\u5206\u6743\u9650\uFF0C\u53EA\u4F5C\u8FC7\u7A0B\u8BB0\u5F55\uFF08\u4E0D\u8BA1\u5206\u3001\u4E0D\u5360\u4E0A\u9650\u3001\u4E0D\u8FDB\u62A5\u544A\uFF09"
+            title: "Self-registered or self-created accounts do not count as scored access; they are a process record only (no points, no cap, not in reports)"
           },
-          "\u81EA\u5EFA\u4E0D\u8BA1\u5206 " + summary.selfCreatedHits
+          "Self-created, not scored " + summary.selfCreatedHits
         ) : null,
         summary.serviceCappedHits ? h2(
           "span",
           {
             className: "rt-tag rt-tag-warn",
-            title: "\u8D26\u53F7\u6743\u9650\u4E0E\u6570\u636E\u5E93\u6743\u9650\u6309\u300C\u540C\u8D44\u4EA7\u540C\u7AEF\u53E3\u300D\u53EA\u7B97\u4E00\u6B21\uFF1A\u8BE5\u670D\u52A1\u5DF2\u62FF\u6EE1\uFF0C\u8FD9\u4E9B\u91CD\u590D\u547D\u4E2D\u4E0D\u8BA1\u5206\uFF08\u53EA\u4F5C\u7559\u75D5\uFF09"
+            title: "Account and database privileges count once per asset+port: the service is already maxed out, so these duplicate hits score nothing (kept for the record only)"
           },
-          "\u670D\u52A1\u5DF2\u62FF\u6EE1\u4E0D\u8BA1\u5206 " + summary.serviceCappedHits
+          "Maxed out, not scored " + summary.serviceCappedHits
         ) : null,
         h2("div", { className: "rt-spacer" }),
-        h2("button", { className: "rt-btn", onClick: startNew }, "+ \u65B0\u589E\u5F97\u5206\u70B9"),
+        h2("button", { className: "rt-btn", onClick: startNew }, "+ New score point"),
         h2(
           "button",
           { className: "rt-btn", disabled: busy, onClick: load },
-          busy ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0"
+          busy ? "Refreshing\u2026" : "Refresh"
         )
       ),
       msg ? h2(
@@ -7089,20 +8719,20 @@ var __dshPurgeDrill = (() => {
             borderBottom: "1px solid var(--dsw-alias-border-l1)"
           }
         },
-        /* 内置得分点（builtin）：分值 / 名称 / 分类由《得分规则》锁定，输入框置灰。
-         可改的只有「启用 / 停用」。这样界面上就不会再出现「改完提示已保存、刷新变回去」的困惑。 */
+        /* Built-in score points (builtin): points / name / category are locked by the score rules, so the inputs are greyed out.
+         Only enabled/disabled can change. That removes the "edit, it says saved, refresh reverts it" confusion. */
         form.builtin ? h2(
           "div",
           { className: "rt-hint", style: { marginBottom: 8 } },
           h2(
             "b",
             null,
-            "\u5185\u7F6E\u5F97\u5206\u70B9\uFF08\u6765\u81EA\u300A\u7A81\u7834\u5165\u4FB5\u7C7B\u5F97\u5206\u89C4\u5219\uFF08\u5408\u5E76\u7248\uFF09\u300B\uFF09"
+            "Built-in score point (from the merged intrusion scoring rules)"
           ),
           h2(
             "div",
             { style: { marginTop: 3 } },
-            "\u5206\u503C\u3001\u4E0A\u9650\u3001\u8BA1\u5206\u53E3\u5F84\u4E0E\u540D\u79F0\u7531\u89C4\u5219\u9501\u5B9A \u2014\u2014 \u540C\u4E00\u6761\u89C4\u5219\u7684\u4E0A\u9650\u6309\u7EC4\u5185\u6240\u6709\u5F97\u5206\u70B9\u7D2F\u8BA1\uFF0C\u5355\u72EC\u6539\u5206\u503C\u4F1A\u8BA9\u4E00\u6761\u547D\u4E2D\u5403\u6389\u6574\u7EC4\u4E0A\u9650\u3002\u8FD9\u91CC\u53EF\u4EE5\u6539\u300C\u542F\u7528 / \u505C\u7528\u300D\uFF1B\u8981\u81EA\u5B9A\u4E49\u5206\u503C\u65F6\u8BF7\u8FD4\u56DE\u4E0A\u4E00\u5C4F\u70B9\u300C+ \u65B0\u589E\u5F97\u5206\u70B9\u300D\u3002"
+            'Points, cap, scoring basis and name are locked by the rules \u2014 a rule cap accumulates over every score point in the group;changing the points alone lets one hit consume the whole group cap. Enabled/disabled can be changed here;to set your own points, go back and click "+ New score point".'
           ),
           form.src !== null && form.src !== void 0 ? h2(
             "div",
@@ -7112,7 +8742,7 @@ var __dshPurgeDrill = (() => {
                 color: "var(--dsw-alias-label-secondary)"
               }
             },
-            "\u89C4\u5219\u539F\u6587\u5E8F\u53F7 " + form.src + (form.rule ? "\u3000\xB7\u3000\u4E0A\u9650\u5206\u7EC4 rule=" + form.rule : "") + (form.cap > 0 ? "\u3000\xB7\u3000\u4E0A\u9650 " + form.cap + " \u5206" : "\u3000\xB7\u3000\u4E0D\u8BBE\u4E0A\u9650")
+            "Rule item number " + form.src + (form.rule ? " \xB7 cap group rule=" + form.rule : "") + (form.cap > 0 ? " \xB7 cap " + form.cap + " pts" : " \xB7 no cap")
           ) : null
         ) : null,
         h2(
@@ -7120,26 +8750,26 @@ var __dshPurgeDrill = (() => {
           { className: "rt-score-form" },
           h2("input", {
             className: "rt-input",
-            placeholder: "\u540D\u79F0\uFF08\u5FC5\u586B\uFF09",
+            placeholder: "Name (required)",
             value: form.name,
             readOnly: form.builtin === true,
-            title: form.builtin ? "\u5185\u7F6E\u5F97\u5206\u70B9\u7684\u540D\u79F0\u7531\u89C4\u5219\u9501\u5B9A" : "",
+            title: form.builtin ? "The name of a built-in score point is locked by the rules" : "",
             onChange: (e) => setField("name", e.target.value)
           }),
           h2("input", {
             className: "rt-input",
-            placeholder: "\u5206\u7C7B\uFF0C\u5982 \u8D26\u53F7\u6743\u9650",
+            placeholder: "Category, e.g. account access",
             value: form.category,
             readOnly: form.builtin === true,
-            title: form.builtin ? "\u5185\u7F6E\u5F97\u5206\u70B9\u7684\u5206\u7C7B\u7531\u89C4\u5219\u9501\u5B9A\uFF08\u51B3\u5B9A\u5B83\u5C5E\u4E8E\u9762\u677F\u54EA\u4E00\u7EC4\uFF09" : "",
+            title: form.builtin ? "The category of a built-in score point is locked by the rules (it decides which panel group it belongs to)" : "",
             onChange: (e) => setField("category", e.target.value)
           }),
           h2("input", {
             className: "rt-input",
             type: "number",
-            placeholder: "\u5355\u6B21\u5206\u503C",
+            placeholder: "Points per hit",
             readOnly: form.builtin === true,
-            title: form.builtin ? "\u5185\u7F6E\u5F97\u5206\u70B9\u7684\u5206\u503C\u7531\u300A\u5F97\u5206\u89C4\u5219\u300B\u9501\u5B9A\uFF0C\u4E0D\u80FD\u5728\u8FD9\u91CC\u6539" : "\u8FD9\u4E00\u7C7B\u7684\u5355\u6B21\u5206\u503C\uFF1B\u6BCF\u547D\u4E2D\u4E00\u6B21\u5C31\u6309\u8FD9\u4E2A\u5206\u503C\u7D2F\u52A0\uFF08\u53D7\u8BE5\u6761\u89C4\u5219\u4E0A\u9650\u7EA6\u675F\uFF09",
+            title: form.builtin ? "The points of a built-in score point are locked by the score rules and cannot be changed here" : "Points per hit for this category; every hit adds this many (subject to the rule cap)",
             value: form.points,
             onChange: (e) => setField("points", Number(e.target.value))
           }),
@@ -7150,8 +8780,8 @@ var __dshPurgeDrill = (() => {
               value: form.enabled ? "1" : "0",
               onChange: (e) => setField("enabled", e.target.value === "1")
             },
-            h2("option", { value: "1" }, "\u542F\u7528"),
-            h2("option", { value: "0" }, "\u505C\u7528")
+            h2("option", { value: "1" }, "Enabled"),
+            h2("option", { value: "0" }, "Disabled")
           )
         ),
         h2("input", {
@@ -7161,10 +8791,10 @@ var __dshPurgeDrill = (() => {
             marginBottom: 6,
             boxSizing: "border-box"
           },
-          placeholder: "\u5F97\u5206\u6761\u4EF6\u8BF4\u660E",
+          placeholder: "Scoring condition description",
           value: form.description,
           readOnly: form.builtin === true,
-          title: form.builtin ? "\u5185\u7F6E\u5F97\u5206\u70B9\u7684\u6761\u6B3E\u6B63\u6587\u7531\u89C4\u5219\u9501\u5B9A" : "",
+          title: form.builtin ? "The text of a built-in score point is locked by the rules" : "",
           onChange: (e) => setField("description", e.target.value)
         }),
         h2(
@@ -7177,25 +8807,25 @@ var __dshPurgeDrill = (() => {
               disabled: busy,
               onClick: save
             },
-            "\u4FDD\u5B58"
+            "Save"
           ),
           form.id ? form.builtin ? h2(
             "button",
             {
               className: "rt-btn",
               disabled: true,
-              title: "\u5185\u7F6E\u5F97\u5206\u70B9\u4E0D\u80FD\u5220\u9664\uFF1A\u5220\u6389\u4F1A\u8BA9\u9762\u677F\u7F3A\u4E00\u6761\u89C4\u5219\u3001\u62A5\u544A\u5C11\u4E00\u7C7B\u6210\u679C\uFF08\u4E0B\u6B21\u542F\u52A8\u8FD8\u4F1A\u81EA\u52A8\u8865\u56DE\u6765\uFF09\u3002\u8981\u8BA9\u5B83\u4E0D\u53C2\u4E0E\u8BA1\u5206\u8BF7\u6539\u7528\u300C\u505C\u7528\u300D\u3002"
+              title: "Built-in score points cannot be deleted: deleting one would leave the panel a rule short and the report a result type short (and it comes back on the next start). Use Disabled to take it out of scoring."
             },
-            "\u5220\u9664\uFF08\u5185\u7F6E\u9879\u4E0D\u53EF\u5220\uFF09"
+            "Delete (built-in items cannot be deleted)"
           ) : h2(
             "button",
             { className: "rt-btn", disabled: busy, onClick: remove },
-            "\u5220\u9664"
+            "Delete"
           ) : null,
           h2(
             "button",
             { className: "rt-btn", onClick: () => setForm(null) },
-            "\u53D6\u6D88"
+            "Cancel"
           )
         )
       ) : null,
@@ -7206,16 +8836,16 @@ var __dshPurgeDrill = (() => {
           "div",
           { className: "rt-score-row head" },
           h2("span", null, ""),
-          h2("span", null, "\u5206\u503C"),
-          h2("span", null, "\u5F97\u5206\u70B9\uFF08\u6309\u5206\u503C\u4ECE\u4F4E\u5230\u9AD8\uFF09"),
-          h2("span", null, "\u547D\u4E2D / \u4E0A\u9650"),
-          h2("span", { style: { textAlign: "right" } }, "\u5DF2\u5F97\u5206")
+          h2("span", null, "Points"),
+          h2("span", null, "Score points (lowest points first)"),
+          h2("span", null, "Hits / cap"),
+          h2("span", { style: { textAlign: "right" } }, "Earned")
         ),
         rows,
         !items.length ? h2(
           "div",
           { className: "rt-empty" },
-          "\u6682\u65E0\u5F97\u5206\u70B9\uFF0C\u70B9\u53F3\u4E0A\u89D2\u300C\u65B0\u589E\u5F97\u5206\u70B9\u300D"
+          "No score points yet; click New score point at the top right"
         ) : null
       )
     );
@@ -7315,7 +8945,7 @@ var __dshPurgeDrill = (() => {
               copyText(text);
             }
           },
-          "\u590D\u5236"
+          "Copy"
         ),
         h2(
           "button",
@@ -7327,19 +8957,19 @@ var __dshPurgeDrill = (() => {
               setOpen((v) => !v);
             }
           },
-          open ? "\u6536\u8D77" : "\u5C55\u5F00"
+          open ? "Collapse" : "Expand"
         )
       ),
       h2("div", { className: "rt-clip-body" }, text)
     );
   }
   const TEST_STATUS_LABEL = {
-    untested: "\u672A\u6D4B\u8BD5",
-    testing: "\u6D4B\u8BD5\u4E2D",
-    tested: "\u5DF2\u6D4B\u8BD5",
-    blocked: "\u88AB\u5C01\u7981",
-    abandoned: "\u5DF2\u653E\u5F03",
-    no_surface: "\u65E0\u653B\u51FB\u9762"
+    untested: "Not tested",
+    testing: "Testing",
+    tested: "Tested",
+    blocked: "Blocked",
+    abandoned: "Abandoned",
+    no_surface: "No attack surface"
   };
   function TestingTab(props) {
     const eng = props.engagement;
@@ -7359,7 +8989,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           if (my !== seq.current) return;
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -7395,7 +9025,7 @@ var __dshPurgeDrill = (() => {
             key: "sc",
             className: "rt-scope rt-scope-" + (a.scope === "internal" ? "internal" : "external")
           },
-          a.scope === "internal" ? "\u5185\u7F51" : "\u5916\u7F51"
+          a.scope === "internal" ? "Internal" : "External"
         )
       );
       if (a.segment_cidr)
@@ -7407,7 +9037,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { key: "p", className: "rt-tag rt-tag-active" },
-            "\u5F00\u653E " + a.open_ports + " \u7AEF\u53E3"
+            "Open ports: " + a.open_ports
           )
         );
       if (a.vulns)
@@ -7415,7 +9045,7 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { key: "v", className: "rt-tag rt-tag-live" },
-            "\u5DF2\u786E\u8BA4\u6F0F\u6D1E " + a.vulns
+            "Confirmed vulns " + a.vulns
           )
         );
       if (a.webshells)
@@ -7431,12 +9061,12 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { key: "t", className: "rt-tag rt-tag-passive" },
-            "\u96A7\u9053 " + a.tunnels
+            "Tunnels " + a.tunnels
           )
         );
       if (a.priority)
         chips.push(
-          h2("span", { key: "pr", className: "rt-tag" }, "\u6613\u6253 " + a.priority)
+          h2("span", { key: "pr", className: "rt-tag" }, "Easy " + a.priority)
         );
       if (a.blocked_count)
         chips.push(
@@ -7447,7 +9077,7 @@ var __dshPurgeDrill = (() => {
               className: "rt-tag",
               style: { color: "#ef4444", borderColor: "#ef444455" }
             },
-            "\u88AB\u5C01 " + a.blocked_count + " \u6B21"
+            "Blocked " + a.blocked_count + " time(s)"
           )
         );
       const noteLines = a.test_notes ? String(a.test_notes).split("\n").slice(-3).map((l) => l.length > 240 ? l.slice(0, 240) + " \u2026" : l) : [];
@@ -7482,10 +9112,10 @@ var __dshPurgeDrill = (() => {
         a.test_surface ? h2(
           "div",
           { className: "rt-atest-meta" },
-          "\u6D4B\u8BD5\u9762\uFF1A" + a.test_surface
+          "Tested surface: " + a.test_surface
         ) : null,
-        a.potential ? h2("div", { className: "rt-atest-meta" }, "\u9884\u671F\u5F97\u5206\uFF1A" + a.potential) : null,
-        noteLines.length ? h2(Clip, { label: "\u6D4B\u8BD5\u8BB0\u5F55", text: noteLines.join("\n") }) : null
+        a.potential ? h2("div", { className: "rt-atest-meta" }, "Expected points: " + a.potential) : null,
+        noteLines.length ? h2(Clip, { label: "Test record", text: noteLines.join("\n") }) : null
       );
     };
     const concl = (label, value, tone) => h2(
@@ -7497,11 +9127,11 @@ var __dshPurgeDrill = (() => {
     const conclusion = h2(
       "div",
       { className: "rt-concl" },
-      concl("\u6D4B\u8BD5\u4E2D", stats.testing, "live"),
-      concl("\u5F85\u6D4B", stats.untested, ""),
-      concl("\u5DF2\u6D4B", stats.tested, ""),
-      concl("\u653E\u5F03", (stats.abandoned || 0) + (stats.blocked || 0), ""),
-      concl("\u65E0\u653B\u51FB\u9762", stats.no_surface, ""),
+      concl("Testing", stats.testing, "live"),
+      concl("To test", stats.untested, ""),
+      concl("Tested", stats.tested, ""),
+      concl("Abandoned", (stats.abandoned || 0) + (stats.blocked || 0), ""),
+      concl("No attack surface", stats.no_surface, ""),
       h2("div", { className: "rt-spacer" }),
       at ? h2(
         "span",
@@ -7511,43 +9141,43 @@ var __dshPurgeDrill = (() => {
             color: "var(--dsw-alias-label-secondary)"
           }
         },
-        "\u66F4\u65B0\u4E8E " + at.toLocaleTimeString("zh-CN", { hour12: false })
+        "Updated at " + at.toLocaleTimeString("zh-CN", { hour12: false })
       ) : null,
       h2(
         "button",
         {
           className: "rt-btn",
           style: { padding: "0 7px", fontSize: 11 },
-          title: "\u5C55\u5F00\u6700\u8FD1\u52A8\u8FC7\u4E0E\u5F85\u6D4B\u961F\u5217",
+          title: "Expand recent and queue",
           onClick: () => collapse.setAll(
             ["testing:" + eng, "recent:" + eng, "queue:" + eng],
             true
           )
         },
-        "\u5168\u90E8\u5C55\u5F00"
+        "Expand all"
       ),
       h2(
         "button",
         {
           className: "rt-btn",
           style: { padding: "0 7px", fontSize: 11 },
-          title: "\u53EA\u7559\u6B63\u5728\u6D4B",
+          title: "Leave only Testing",
           onClick: () => collapse.setAll(
             ["testing:" + eng, "recent:" + eng, "queue:" + eng],
             false
           )
         },
-        "\u5168\u90E8\u6536\u8D77"
+        "Collapse all"
       ),
       h2(
         "button",
         {
           className: "rt-btn" + (auto ? " rt-btn-primary" : ""),
           style: { padding: "0 7px", fontSize: 11 },
-          title: "\u6BCF 5 \u79D2\u81EA\u52A8\u5237\u65B0",
+          title: "Auto-refresh every 5 seconds",
           onClick: () => setAuto((x) => !x)
         },
-        auto ? "\u5B9E\u65F6 \xB7 5s" : "\u5DF2\u6682\u505C"
+        auto ? "Live \xB7 5s" : "Paused"
       ),
       h2(
         "button",
@@ -7556,7 +9186,7 @@ var __dshPurgeDrill = (() => {
           style: { padding: "0 7px", fontSize: 11 },
           onClick: load
         },
-        "\u5237\u65B0"
+        "Refresh"
       )
     );
     const body = [];
@@ -7566,16 +9196,16 @@ var __dshPurgeDrill = (() => {
         {
           key: "testing",
           tone: "test",
-          title: "\u6B63\u5728\u6D4B",
-          count: testing.length + " \u53F0",
-          sub: testing.length ? "agent \u6B63\u5728\u6253\u8FD9\u4E9B\u8D44\u4EA7" : "agent \u5F00\u59CB\u6D4B\u67D0\u53F0\u8D44\u4EA7\u540E\u4F1A\u5B9E\u65F6\u51FA\u73B0\u5728\u8FD9\u91CC",
+          title: "Testing",
+          count: testing.length + " host(s)",
+          sub: testing.length ? "The agent is attacking these assets" : "Assets appear here live once the agent starts testing them",
           open: collapse.isOpen("testing:" + eng, true),
           onToggle: collapse.toggle("testing:" + eng, true)
         },
         testing.length ? testing.map((a) => card(a, false)) : h2(
           "div",
           { className: "rt-atest-meta", style: { paddingBottom: 4 } },
-          "\u5F53\u524D\u6CA1\u6709\u8D44\u4EA7\u5904\u4E8E\u300C\u6D4B\u8BD5\u4E2D\u300D"
+          "No assets are in Testing right now"
         )
       )
     );
@@ -7585,13 +9215,13 @@ var __dshPurgeDrill = (() => {
         {
           key: "recent",
           tone: "past",
-          title: "\u6700\u8FD1\u52A8\u8FC7",
-          count: recent.length + " \u53F0",
-          sub: "\u5DF2\u6D4B\u8FC7\u7684\u8D44\u4EA7",
+          title: "Recently touched",
+          count: recent.length + " host(s)",
+          sub: "Assets already tested",
           open: collapse.isOpen("recent:" + eng, false),
           onToggle: collapse.toggle("recent:" + eng, false)
         },
-        recent.length ? recent.map((a) => card(a, true)) : h2("div", { className: "rt-atest-meta" }, "\u6682\u65E0")
+        recent.length ? recent.map((a) => card(a, true)) : h2("div", { className: "rt-atest-meta" }, "None")
       )
     );
     body.push(
@@ -7600,9 +9230,9 @@ var __dshPurgeDrill = (() => {
         {
           key: "queue",
           tone: "queue",
-          title: "\u5F85\u6D4B\u961F\u5217",
-          count: (data ? data.untested || 0 : 0) + " \u53F0",
-          sub: "\u6309\u6613\u6253\u6027\u4E0E\u7AEF\u53E3\u6570\u6392\u51FA\u5148\u6253\u54EA\u51E0\u53F0",
+          title: "Queue to test",
+          count: (data ? data.untested || 0 : 0) + " host(s)",
+          sub: "Orders the next targets by exploitability and port count",
           open: collapse.isOpen("queue:" + eng, false),
           onToggle: collapse.toggle("queue:" + eng, false)
         },
@@ -7614,9 +9244,9 @@ var __dshPurgeDrill = (() => {
               className: "rt-atest-meta",
               style: { paddingTop: 4 }
             },
-            "\u5B8C\u6574\u6E05\u5355\uFF08\u542B\u7B5B\u9009\u4E0E\u6392\u5E8F\uFF09\u89C1\u300C\u8D44\u4EA7\u6D4B\u7ED8\u300D\u9875"
+            "See the full list (with filters and sorting) on the Asset mapping page"
           )
-        ]) : h2("div", { className: "rt-atest-meta" }, "\u6CA1\u6709\u5F85\u6D4B\u8D44\u4EA7")
+        ]) : h2("div", { className: "rt-atest-meta" }, "No assets waiting to be tested")
       )
     );
     return h2(
@@ -7624,7 +9254,7 @@ var __dshPurgeDrill = (() => {
       { className: "rt-main" },
       conclusion,
       err ? h2("div", { className: "rt-err" }, err) : null,
-      data === null && !err ? h2("div", { className: "rt-empty" }, "\u52A0\u8F7D\u4E2D\u2026") : null,
+      data === null && !err ? h2("div", { className: "rt-empty" }, "Loading\u2026") : null,
       h2(
         "div",
         { className: "rt-body", style: { overflow: "auto" } },
@@ -7645,7 +9275,7 @@ var __dshPurgeDrill = (() => {
       api({ op: "sessions", engagement: eng }).then(
         (r) => {
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -7662,7 +9292,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u68C0\u6D4B\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Check failed" });
             load();
             return;
           }
@@ -7673,7 +9303,7 @@ var __dshPurgeDrill = (() => {
             (x) => x.status === "active"
           ).length;
           setMsg({
-            ok: "\u68C0\u6D4B\u5B8C\u6210\uFF1AWebShell \u5728\u7EBF " + on + "/" + (r.webshells || []).length + "\uFF0C\u96A7\u9053\u53EF\u7528 " + act + "/" + (r.tunnels || []).length
+            ok: "Check complete: WebShells online " + on + "/" + (r.webshells || []).length + ", tunnels available " + act + "/" + (r.tunnels || []).length
           });
           load();
         },
@@ -7697,7 +9327,7 @@ var __dshPurgeDrill = (() => {
         op: "updateTunnel",
         engagement: eng,
         id: t.id,
-        patch: { status, check_note: "\u754C\u9762\u624B\u52A8\u6807\u8BB0" }
+        patch: { status, check_note: "Marked manually in the UI" }
       }).then(
         () => load(),
         (e) => setMsg({ err: String(e && e.message || e) })
@@ -7709,7 +9339,7 @@ var __dshPurgeDrill = (() => {
         op: "updateWebshell",
         engagement: eng,
         id: w.id,
-        patch: { status, check_note: "\u754C\u9762\u624B\u52A8\u6807\u8BB0" }
+        patch: { status, check_note: "Marked manually in the UI" }
       }).then(
         () => load(),
         (e) => setMsg({ err: String(e && e.message || e) })
@@ -7728,7 +9358,7 @@ var __dshPurgeDrill = (() => {
       h2("b", null, label),
       h2("span", null, value)
     );
-    const isEncryptedShell = (t) => /behinder|godzilla|冰蝎|哥斯拉/i.test(String(t || ""));
+    const isEncryptedShell = (t) => /behinder|godzilla/i.test(String(t || ""));
     const isSuo5 = (t) => /suo5/i.test(String(t || ""));
     const hint = (key, title, detail) => h2(
       "div",
@@ -7737,7 +9367,7 @@ var __dshPurgeDrill = (() => {
       h2(
         "details",
         { className: "rt-sess-fold", style: { marginTop: 3 } },
-        h2("summary", null, "\u600E\u4E48\u505A\uFF08\u70B9\u51FB\u5C55\u5F00\uFF09"),
+        h2("summary", null, "How to do it (click to expand)"),
         h2("div", { style: { marginTop: 4 } }, detail)
       )
     );
@@ -7748,8 +9378,8 @@ var __dshPurgeDrill = (() => {
       hints.push(
         hint(
           "h1",
-          "\u6709 " + badShells.length + " \u4E2A\u5165\u53E3\u4E0D\u662F\u51B0\u874E\u9A6C/\u54E5\u65AF\u62C9\u9A6C\uFF08\u7528\u6237\u8FDE\u4E0D\u4E0A\uFF0C\u4E0D\u7B97\u53EF\u4EA4\u4ED8\u5165\u53E3\uFF09",
-          "\u7528\u6280\u80FD webshell-toolkit \u91CD\u65B0\u4E0A\u4F20\u51B0\u874E\u9A6C\uFF08behinder\uFF09\u6216\u54E5\u65AF\u62C9\u9A6C\uFF08godzilla\uFF09\uFF0C\u5E76\u628A shell_type + pass_key \u5199\u8FDB redteam_webshell_add\u3002\u53EA\u4F5C\u4E34\u65F6\u4E2D\u8F6C\u7684\u53EF\u5728\u5907\u6CE8\u91CC\u5199\u660E\u3002"
+          "There are " + badShells.length + " entry point(s) that are not a Behinder/Godzilla shell (the user cannot connect, so they do not count as deliverable entries)",
+          "Re-upload a Behinder (behinder) or Godzilla (godzilla) shell with the webshell-toolkit skill, and write shell_type + pass_key into redteam_webshell_add. If it is only a temporary hop, say so in the notes."
         )
       );
     }
@@ -7757,8 +9387,8 @@ var __dshPurgeDrill = (() => {
       hints.push(
         hint(
           "h3",
-          "\u73B0\u6709 " + tunnels.length + ' \u6761\u901A\u9053\u90FD\u4E0D\u7B97"\u8DE8\u8D8A\u9776\u6807\u8FB9\u754C"\uFF08\u4E0D\u7B97\u8FB9\u754C/\u5185\u7F51\u7A81\u7834\uFF09',
-          "\u81EA\u5DF1\u7684 VPS / \u81EA\u5EFA\u670D\u52A1\u5668\u4E0A\u5F00\u7684 socks5\u3001frp\u3001\u4EE3\u7406\u4E0D\u7B97\u96A7\u9053\u3002\u5FC5\u987B\u662F\u76EE\u6807\u4FA7\u53D1\u8D77\u7684\u901A\u9053\uFF1A\u76EE\u6807\u53CD\u5F39 shell \u5230\u6211\u65B9\u3001\u76EE\u6807\u4E0A\u8DD1 frp/Stowaway \u5BA2\u6237\u7AEF\u3001\u6216\u7ECF\u76EE\u6807 WebShell \u5EFA\u7684 suo5/HTTP \u96A7\u9053\uFF1B\u767B\u8BB0\u65F6\u7528 entry_kind \u8BF4\u660E\u3002"
+          "None of the " + tunnels.length + ' existing tunnels count as "crossing the target boundary" (not a perimeter or internal breach)',
+          "socks5, frp or a proxy opened on your own VPS / self-hosted server is not a tunnel. It must be a channel initiated from the target side: a reverse shell from the target to us, an frp/Stowaway client running on the target, or a suo5/HTTP tunnel through the target WebShell; state which with entry_kind when registering."
         )
       );
     }
@@ -7769,8 +9399,8 @@ var __dshPurgeDrill = (() => {
       hints.push(
         hint(
           "h2",
-          "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684 suo5 \u96A7\u9053\uFF08\u6253\u8FDB\u5185\u7F51\u7684\u6807\u51C6\u901A\u9053\uFF09",
-          "\u7528\u6280\u80FD suo5-tunnel \u901A\u8FC7\u4E0A\u9762\u7684 WebShell \u5EFA socks5 \u96A7\u9053\uFF0C\u518D redteam_tunnel_add\uFF08kind=suo5\u3001listen=127.0.0.1:1080\u3001entry=WebShell URL\u3001reach=\u53EF\u8FBE\u7F51\u6BB5\uFF09\u767B\u8BB0\uFF0C\u6700\u540E\u70B9\u300C\u68C0\u6D4B\u8FDE\u901A\u6027\u300D\u786E\u8BA4 status=active\u3002"
+          "No usable suo5 tunnel yet (the standard channel into an internal network)",
+          "Build a socks5 tunnel through the WebShell above with the suo5-tunnel skill, then register it with redteam_tunnel_add (kind=suo5, listen=127.0.0.1:1080, entry=WebShell URL, reach=reachable subnet), and finally click Check connectivity to confirm status=active."
         )
       );
     }
@@ -7788,13 +9418,13 @@ var __dshPurgeDrill = (() => {
             { className: "rt-tag rt-tag-active" },
             w.shell_type || "webshell"
           ),
-          isEncryptedShell(w.shell_type) ? null : h2("span", { className: "rt-tag rt-tag-warn" }, "\u7528\u6237\u8FDE\u4E0D\u4E0A"),
+          isEncryptedShell(w.shell_type) ? null : h2("span", { className: "rt-tag rt-tag-warn" }, "The user cannot connect"),
           w.privilege ? h2("span", { className: "rt-tag" }, w.privilege) : null,
           h2("div", { className: "rt-spacer" }),
           copied === "cmd" + w.id ? h2(
             "span",
             { className: "rt-tag", style: { color: "#10b981" } },
-            "\u5DF2\u590D\u5236"
+            "Copied"
           ) : h2(
             "button",
             {
@@ -7802,7 +9432,7 @@ var __dshPurgeDrill = (() => {
               style: { padding: "0 6px", fontSize: 11 },
               onClick: () => copy("cmd" + w.id, 'curl -s "' + w.url + '"')
             },
-            "\u590D\u5236 URL"
+            "Copy URL"
           ),
           h2(
             "button",
@@ -7811,36 +9441,36 @@ var __dshPurgeDrill = (() => {
               style: { padding: "0 6px", fontSize: 11 },
               onClick: () => markShell(w, "offline")
             },
-            "\u6807\u8BB0\u5931\u6548"
+            "Mark as down"
           )
         ),
         h2(
           "div",
           { className: "rt-sess-facts" },
           fact(
-            "\u7C7B\u578B",
-            isEncryptedShell(w.shell_type) ? "\u52A0\u5BC6\u9A6C\uFF08\u51B0\u874E/\u54E5\u65AF\u62C9\uFF0C\u7528\u6237\u53EF\u76F4\u8FDE\uFF09" : "\u975E\u52A0\u5BC6\u9A6C \u2014\u2014 \u7528\u6237\u8FDE\u4E0D\u4E0A\uFF0C\u4EC5\u53EF\u4F5C\u4E34\u65F6\u4E2D\u8F6C"
+            "Type",
+            isEncryptedShell(w.shell_type) ? "Encrypted shell (Behinder/Godzilla, the user can connect directly)" : "Not an encrypted shell \u2014 the user cannot connect; only usable as a temporary hop"
           ),
-          w.pass_key ? fact("\u8FDE\u63A5\u53E3\u4EE4", h2("span", { className: "rt-mono" }, w.pass_key)) : null,
-          w.asset_ip ? fact("\u6240\u5728\u8D44\u4EA7", w.asset_ip) : null,
-          w.privilege ? fact("\u6743\u9650", w.privilege) : null,
+          w.pass_key ? fact("Connection key", h2("span", { className: "rt-mono" }, w.pass_key)) : null,
+          w.asset_ip ? fact("Asset", w.asset_ip) : null,
+          w.privilege ? fact("Privilege", w.privilege) : null,
           w.secret_ref ? fact(
-            "\u51ED\u636E\u5F15\u7528",
+            "Credential reference",
             h2("span", { className: "rt-mono" }, w.secret_ref)
           ) : null,
           fact(
-            "\u6700\u540E\u68C0\u6D4B",
-            (w.last_check ? fmt(w.last_check) : "\u672A\u68C0\u6D4B") + (w.latency_ms !== null && w.latency_ms !== void 0 ? "\uFF08" + w.latency_ms + "ms\uFF09" : "")
+            "Last checked",
+            (w.last_check ? fmt(w.last_check) : "Never checked") + (w.latency_ms !== null && w.latency_ms !== void 0 ? " (" + w.latency_ms + "ms)" : "")
           ),
-          w.check_note ? fact("\u68C0\u6D4B\u8BF4\u660E", w.check_note) : null,
-          w.note ? fact("\u5907\u6CE8", w.note) : null
+          w.check_note ? fact("Check note", w.check_note) : null,
+          w.note ? fact("Notes", w.note) : null
         )
       )
     );
     const tunnelCards = tunnels.map((t) => {
       const proxy = t.listen ? "socks5://" + t.listen : "";
-      const gogoCmd = t.listen ? "./gogo -i <\u5185\u7F51CIDR> -m ss --ping -p top2,win,db --proxy " + proxy : "";
-      const fscanCmd = t.listen ? "./fscan -h <\u5185\u7F51CIDR> -np -nobr -nopoc -socks5 " + t.listen + " -o intranet.txt" : "";
+      const gogoCmd = t.listen ? "./gogo -i <internal CIDR> -m ss --ping -p top2,win,db --proxy " + proxy : "";
+      const fscanCmd = t.listen ? "./fscan -h <internal CIDR> -np -nobr -nopoc -socks5 " + t.listen + " -o intranet.txt" : "";
       return h2(
         "div",
         { key: "t" + t.id, className: "rt-sess" },
@@ -7851,38 +9481,38 @@ var __dshPurgeDrill = (() => {
           h2(
             "span",
             { className: "rt-sess-title" },
-            t.listen || "(\u672A\u586B\u76D1\u542C\u5730\u5740)"
+            t.listen || "(no listen address)"
           ),
           h2("span", { className: "rt-tag rt-tag-passive" }, t.kind || "tunnel"),
           isSuo5(t.kind) ? null : h2(
             "span",
             { className: "rt-tag rt-tag-warn" },
-            "\u975E suo5 \u6807\u51C6\u901A\u9053"
+            "Not a standard suo5 channel"
           ),
-          /* 只有跨越靶标边界的通道才算突破凭证（自己 VPS/自建服务器上开的不算） */
+          /* Only a channel that crosses the target boundary counts as a breach credential (one opened on our own VPS / self-hosted server does not) */
           t.legit === true ? h2(
             "span",
             {
               className: "rt-tag rt-tag-live",
               title: t.entry_kind_label || ""
             },
-            "\u76EE\u6807\u4FA7\u901A\u9053"
+            "Target-side channel"
           ) : t.legit === false ? h2(
             "span",
             {
               className: "rt-tag rt-tag-warn",
-              title: "\u53EA\u5728\u81EA\u5DF1 VPS/\u81EA\u5EFA\u670D\u52A1\u5668\u4E0A\u5F00\u7684\u901A\u9053\uFF0C\u6CA1\u6709\u78B0\u5230\u76EE\u6807 \u2014\u2014 \u4E0D\u7B97\u8FB9\u754C\u7A81\u7834/\u5185\u7F51\u7A81\u7834"
+              title: "A channel opened only on our own VPS / self-hosted server never touched the target \u2014 not a perimeter or internal breach"
             },
-            "\u4E0D\u7B97\u7A81\u7834"
+            "Not a breach"
           ) : h2(
             "span",
             {
               className: "rt-tag",
-              title: "\u672A\u58F0\u660E entry_kind\uFF1A\u8BF7\u8BF4\u660E\u76EE\u6807\u4FA7\u7684\u90A3\u4E00\u7AEF\u662F\u4EC0\u4E48\uFF08target-outbound / target-http / target-agent\uFF09"
+              title: "No entry_kind declared: say what the target-side end is (target-outbound / target-http / target-agent)"
             },
-            "\u5F85\u786E\u8BA4"
+            "To confirm"
           ),
-          t.reach ? h2("span", { className: "rt-tag" }, "\u53EF\u8FBE " + t.reach) : null,
+          t.reach ? h2("span", { className: "rt-tag" }, "Reaches " + t.reach) : null,
           h2("div", { className: "rt-spacer" }),
           h2(
             "button",
@@ -7891,7 +9521,7 @@ var __dshPurgeDrill = (() => {
               style: { padding: "0 6px", fontSize: 11 },
               onClick: () => copy("sock" + t.id, t.listen || "")
             },
-            copied === "sock" + t.id ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u5730\u5740"
+            copied === "sock" + t.id ? "Copied" : "Copy address"
           ),
           t.status === "active" ? h2(
             "button",
@@ -7900,7 +9530,7 @@ var __dshPurgeDrill = (() => {
               style: { padding: "0 6px", fontSize: 11 },
               onClick: () => markTunnel(t, "down")
             },
-            "\u6807\u8BB0\u5931\u6548"
+            "Mark as down"
           ) : h2(
             "button",
             {
@@ -7908,70 +9538,70 @@ var __dshPurgeDrill = (() => {
               style: { padding: "0 6px", fontSize: 11 },
               onClick: () => markTunnel(t, "active")
             },
-            "\u6807\u8BB0\u53EF\u7528"
+            "Mark as up"
           )
         ),
         h2(
           "div",
           { className: "rt-sess-facts" },
-          fact("\u76EE\u6807\u4FA7\u5165\u53E3", t.entry || "\u672A\u767B\u8BB0"),
+          fact("Target-side entry", t.entry || "Not registered"),
           fact(
-            "\u8DE8\u8D8A\u8FB9\u754C",
+            "Crosses boundary",
             t.legit === true ? h2(
               "span",
               { className: "rt-tag rt-tag-live" },
-              t.entry_kind_label || t.entry_kind || "\u5DF2\u786E\u8BA4\u76EE\u6807\u4FA7"
+              t.entry_kind_label || t.entry_kind || "Confirmed target-side"
             ) : t.legit === false ? h2(
               "span",
               { className: "rt-tag rt-tag-warn" },
-              "\u4E0D\u7B97\u7A81\u7834\uFF08\u53EA\u5728\u81EA\u5DF1 VPS \u4E0A\u5F00\u4EE3\u7406\uFF09"
+              "Not a breach (proxy opened only on our own VPS)"
             ) : h2(
               "span",
               { className: "rt-tag" },
-              "\u672A\u58F0\u660E entry_kind\uFF0C\u5F85\u786E\u8BA4"
+              "No entry_kind declared, pending confirmation"
             )
           ),
-          t.reach ? fact("\u53EF\u8FBE\u7F51\u6BB5", t.reach) : null,
-          t.asset_ip ? fact("\u6240\u5728\u8D44\u4EA7", t.asset_ip) : null,
+          t.reach ? fact("Reachable subnets", t.reach) : null,
+          t.asset_ip ? fact("Asset", t.asset_ip) : null,
           fact(
-            "\u6700\u540E\u68C0\u6D4B",
-            (t.last_check ? fmt(t.last_check) : "\u672A\u68C0\u6D4B") + (t.latency_ms !== null && t.latency_ms !== void 0 ? "\uFF08" + t.latency_ms + "ms\uFF09" : "")
+            "Last checked",
+            (t.last_check ? fmt(t.last_check) : "Never checked") + (t.latency_ms !== null && t.latency_ms !== void 0 ? " (" + t.latency_ms + "ms)" : "")
           ),
-          t.check_note ? fact("\u68C0\u6D4B\u8BF4\u660E", t.check_note) : null,
-          t.note ? fact("\u5907\u6CE8", t.note) : null
+          t.check_note ? fact("Check note", t.check_note) : null,
+          t.note ? fact("Notes", t.note) : null
         ),
-        /* 命令默认折叠：卡片首要信息是"这条通道能不能用、通向哪"，命令按需展开 */
+        /* Commands collapse by default: the card's first job is "does this channel work and where does it go"; the command opens on demand */
         t.command ? h2(
           "details",
           { className: "rt-sess-fold" },
-          h2("summary", null, "\u5EFA\u7ACB\u547D\u4EE4\uFF08\u70B9\u51FB\u5C55\u5F00 / \u590D\u5236\uFF09"),
+          h2("summary", null, "Setup command (click to expand / copy)"),
           h2(
             "div",
             Object.assign(
-              { className: "rt-code", title: "\u70B9\u51FB\u590D\u5236" },
+              { className: "rt-code", title: "Click to copy" },
               clickable(() => copy("c" + t.id, t.command), {
-                label: "\u590D\u5236\u547D\u4EE4"
+                label: "Copy command"
               })
             ),
-            copied === "c" + t.id ? "\u5DF2\u590D\u5236" : t.command
+            copied === "c" + t.id ? "Copied" : t.command
           )
         ) : null,
         t.status === "active" && t.listen ? h2(
           "details",
           { className: "rt-sess-fold" },
-          h2("summary", null, "\u8D70\u8FD9\u6761\u96A7\u9053\u626B\u63CF\uFF08gogo / fscan \u547D\u4EE4\uFF09"),
+          h2("summary", null, "Scan through this tunnel (gogo / fscan commands)"),
           h2(
             "div",
             { className: "rt-sess-cmd" },
             h2(
               "div",
               Object.assign(
-                { className: "rt-code", title: "\u70B9\u51FB\u590D\u5236" },
+                { className: "rt-code", title: "Click to copy" },
                 clickable(() => copy("g" + t.id, gogoCmd), {
-                  label: "\u590D\u5236 gogo \u547D\u4EE4"
+                  label: "Copy gogo command"
                 })
               ),
-              copied === "g" + t.id ? "\u5DF2\u590D\u5236" : gogoCmd
+              copied === "g" + t.id ? "Copied" : gogoCmd
             ),
             h2(
               "div",
@@ -7979,13 +9609,13 @@ var __dshPurgeDrill = (() => {
                 {
                   className: "rt-code",
                   style: { display: "block", marginTop: 3 },
-                  title: "\u70B9\u51FB\u590D\u5236"
+                  title: "Click to copy"
                 },
                 clickable(() => copy("f" + t.id, fscanCmd), {
-                  label: "\u590D\u5236 fscan \u547D\u4EE4"
+                  label: "Copy fscan command"
                 })
               ),
-              copied === "f" + t.id ? "\u5DF2\u590D\u5236" : fscanCmd
+              copied === "f" + t.id ? "Copied" : fscanCmd
             )
           )
         ) : null
@@ -7997,19 +9627,19 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u4F1A\u8BDD\u4E0E\u5165\u53E3"),
+        h2("span", { style: { fontWeight: 600 } }, "Sessions & entries"),
         h2(
           "span",
           { className: "rt-tag" },
-          "WebShell " + (totals.webshellsOnline || 0) + "/" + (totals.webshells || 0) + " \u5728\u7EBF"
+          "WebShell " + (totals.webshellsOnline || 0) + "/" + (totals.webshells || 0) + " online"
         ),
         h2(
           "span",
           { className: "rt-tag" },
-          "\u96A7\u9053 " + (totals.tunnelsActive || 0) + "/" + (totals.tunnels || 0) + " \u53EF\u7528"
+          "Tunnels " + (totals.tunnelsActive || 0) + "/" + (totals.tunnels || 0) + " available"
         ),
-        h2("span", { className: "rt-tag" }, "\u51ED\u636E " + (totals.credentials || 0)),
-        h2("span", { className: "rt-tag" }, "\u8BBF\u95EE\u4F1A\u8BDD " + (totals.access || 0)),
+        h2("span", { className: "rt-tag" }, "Credentials " + (totals.credentials || 0)),
+        h2("span", { className: "rt-tag" }, "Access sessions " + (totals.access || 0)),
         h2("div", { className: "rt-spacer" }),
         h2(
           "button",
@@ -8018,9 +9648,9 @@ var __dshPurgeDrill = (() => {
             disabled: busy,
             onClick: probe
           },
-          busy ? "\u68C0\u6D4B\u4E2D\u2026" : "\u68C0\u6D4B\u8FDE\u901A\u6027"
+          busy ? "Checking\u2026" : "Check connectivity"
         ),
-        h2("button", { className: "rt-btn", onClick: load }, "\u5237\u65B0")
+        h2("button", { className: "rt-btn", onClick: load }, "Refresh")
       ),
       msg ? h2(
         "div",
@@ -8034,11 +9664,11 @@ var __dshPurgeDrill = (() => {
         !shells.length && !tunnels.length ? h2(
           "div",
           { className: "rt-empty" },
-          h2("div", null, "\u8FD8\u6CA1\u6709\u767B\u8BB0\u4EFB\u4F55 WebShell \u6216\u96A7\u9053\u3002"),
+          h2("div", null, "No WebShells or tunnels registered yet."),
           h2(
             "div",
             { style: { marginTop: 6, fontSize: 12 } },
-            "\u62FF\u5230 WebShell \u7528 redteam_webshell_add\uFF1B\u5EFA\u597D\u96A7\u9053\u7528 redteam_tunnel_add\uFF08suo5 / socks5 / ssh -R\uFF09\uFF1B\u4E4B\u540E\u667A\u80FD\u4F53\u7528 redteam_sessions \u5C31\u80FD\u770B\u5230\u3002"
+            "Once you have a WebShell, use redteam_webshell_add; once a tunnel is up, use redteam_tunnel_add (suo5 / socks5 / ssh -R); after that the agent can see them with redteam_sessions."
           )
         ) : null,
         hints.length ? h2("div", { style: { padding: "8px 10px 0" } }, hints) : null,
@@ -8048,8 +9678,8 @@ var __dshPurgeDrill = (() => {
             key: "webshells",
             tone: "queue",
             title: "WebShell",
-            count: (totals.webshellsOnline || 0) + "/" + (totals.webshells || 0) + " \u5728\u7EBF",
-            sub: "\u5DF2\u4E0A\u7EBF\u7684\u53EF\u63A7\u5165\u53E3",
+            count: (totals.webshellsOnline || 0) + "/" + (totals.webshells || 0) + " online",
+            sub: "Online entry points you control",
             open: sessCollapse.isOpen("shells", true),
             onToggle: sessCollapse.toggle("shells", true)
           },
@@ -8060,7 +9690,7 @@ var __dshPurgeDrill = (() => {
           ) : h2(
             "div",
             { className: "rt-atest-meta" },
-            "\u6682\u65E0\uFF08\u62FF\u5230 WebShell \u540E\u7528 redteam_webshell_add \u767B\u8BB0\uFF09"
+            "None yet (register one with redteam_webshell_add once you have a WebShell)"
           )
         ),
         h2(
@@ -8068,9 +9698,9 @@ var __dshPurgeDrill = (() => {
           {
             key: "tunnels",
             tone: "test",
-            title: "\u5185\u7F51\u96A7\u9053",
-            count: (totals.tunnelsActive || 0) + "/" + (totals.tunnels || 0) + " \u53EF\u7528",
-            sub: "\u53EF\u76F4\u63A5\u7ED9\u626B\u63CF\u5668\u5F53\u4EE3\u7406\u7528",
+            title: "Internal tunnels",
+            count: (totals.tunnelsActive || 0) + "/" + (totals.tunnels || 0) + " available",
+            sub: "Ready to use as a proxy for scanners",
             open: sessCollapse.isOpen("tunnels", true),
             onToggle: sessCollapse.toggle("tunnels", true)
           },
@@ -8081,7 +9711,7 @@ var __dshPurgeDrill = (() => {
           ) : h2(
             "div",
             { className: "rt-atest-meta" },
-            "\u6682\u65E0\uFF08\u5EFA\u597D\u96A7\u9053\u540E\u7528 redteam_tunnel_add \u767B\u8BB0\uFF09"
+            "None yet (register one with redteam_tunnel_add once a tunnel is up)"
           )
         )
       )
@@ -8097,7 +9727,7 @@ var __dshPurgeDrill = (() => {
     }
     componentDidCatch(error) {
       try {
-        console.error("[redteam-ui] \u9875\u9762\u6E32\u67D3\u51FA\u9519:", error);
+        console.error("[redteam-ui] page render error:", error);
       } catch (e) {
       }
     }
@@ -8107,7 +9737,7 @@ var __dshPurgeDrill = (() => {
         return h2(
           "div",
           { className: "rt-pane" },
-          h2("div", { className: "rt-err" }, "\u8BE5\u9875\u9762\u6E32\u67D3\u51FA\u9519\uFF1A" + msg),
+          h2("div", { className: "rt-err" }, "This page failed to render: " + msg),
           h2(
             "button",
             {
@@ -8117,7 +9747,7 @@ var __dshPurgeDrill = (() => {
                 setUI({ tab: "assets" });
               }
             },
-            "\u56DE\u5230\u8D44\u4EA7\u6D4B\u7ED8"
+            "Back to Asset mapping"
           )
         );
       }
@@ -8140,7 +9770,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u8BFB\u53D6\u5931\u8D25");
+            setErr(r && r.error || "Read failed");
             return;
           }
           setErr(null);
@@ -8168,20 +9798,20 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-toolbar" },
-        h2("span", { style: { fontWeight: 600 } }, "\u4F5C\u6218\u667A\u80FD\u4F53"),
-        h2("span", { className: "rt-tag rt-tag-passive" }, "\u5E76\u53D1\u4E0A\u9650 " + max),
-        used === null ? h2("span", { className: "rt-tag" }, "\u5360\u7528\u672A\u77E5") : h2(
+        h2("span", { style: { fontWeight: 600 } }, "Operational agents"),
+        h2("span", { className: "rt-tag rt-tag-passive" }, "Concurrency limit " + max),
+        used === null ? h2("span", { className: "rt-tag" }, "Usage unknown") : h2(
           "span",
           {
             className: "rt-tag" + (used >= max ? " rt-tag-warn" : " rt-tag-live")
           },
-          "\u5728\u8DD1 " + used + " / \u5269\u4F59 " + Math.max(max - used, 0)
+          "Running " + used + " / left " + Math.max(max - used, 0)
         ),
         h2("div", { className: "rt-spacer" }),
         h2(
           "button",
           { className: "rt-btn", disabled: busy, onClick: load },
-          busy ? "\u8BFB\u53D6\u4E2D\u2026" : "\u5237\u65B0"
+          busy ? "Reading\u2026" : "Refresh"
         )
       ),
       h2(
@@ -8191,42 +9821,42 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-card" },
-          h2("h4", null, "\u5E76\u53D1\u89C4\u5219\uFF08\u786C\u7EA6\u675F\uFF09"),
+          h2("h4", null, "Concurrency rules (hard constraints)"),
           h2(
             "div",
             { style: { fontSize: 12, lineHeight: 1.7 } },
-            "\xB7 \u540C\u4E00\u9776\u6807**\u540C\u65F6\u6700\u591A " + max + " \u4E2A\u6267\u884C\u667A\u80FD\u4F53**\uFF1B\u4E3B\u4F1A\u8BDD\u6D3E\u6D3B\u524D\u7528 `redteam_agent_slot` \u5360\u4F4D\uFF0C\u6EE1\u4E86\u76F4\u63A5\u62D2\u7EDD\u3002",
+            "\xB7 At most " + max + " worker agents** may run at once for the same target; the main session takes a slot with `redteam_agent_slot` before delegating, and a full pool is refused outright.",
             h2("br"),
-            "\xB7 **\u9ED8\u8BA4\u4E00\u4E2A\u4E00\u4E2A\u6D3E\u3001\u6309\u987A\u5E8F\u63A8\u8FDB**\uFF1B\u53EA\u6709\u786E\u5B9E\u4E92\u4E0D\u4F9D\u8D56\u7684\u6D3B\u624D\u5E76\u884C\u3002",
+            "\xB7 **Delegate one at a time, in order, by default**; only truly independent work runs in parallel.",
             h2("br"),
-            "\xB7 \u6BCF\u4E2A\u4F1A\u8BDD\u6709**\u81EA\u5DF1\u7684\u9776\u6807\u7ED1\u5B9A**\uFF1A\u591A\u4F1A\u8BDD\u5E76\u884C\u4E0D\u4F1A\u628A\u62A5\u544A\u5199\u4E32\uFF08\u5B50\u667A\u80FD\u4F53\u7EE7\u627F\u7236\u4F1A\u8BDD\u7684\u9776\u6807\uFF09\u3002"
+            "\xB7 Every session has **its own target binding**: parallel sessions do not mix up reports (a subagent inherits the parent session's target)."
           )
         ),
         h2(
           "div",
           { className: "rt-card" },
-          h2("h4", null, "\u516D\u4E2A\u89D2\u8272"),
+          h2("h4", null, "Six roles"),
           h2(
             "div",
             { style: { fontSize: 12, lineHeight: 1.8 } },
-            "\u2460 \u4FE1\u606F\u6536\u96C6 `recon` \u2014\u2014 \u53EA\u6536\u96C6\u8D44\u4EA7\uFF0C\u628A\u5355\u4F4D\u8D44\u4EA7\u6536\u96C6\u5B8C\u6574\uFF08\u542B\u8FB9\u7F18\u4E0E\u672A\u5907\u6848\u8D44\u4EA7\uFF09",
+            "\u2460 Reconnaissance `recon` \u2014 collect assets only, and collect the organization's assets completely (including edge and unregistered assets)",
             h2("br"),
-            "\u2461 \u8D44\u4EA7\u68B3\u7406 `assess` \u2014\u2014 \u4E00\u6761\u4E00\u6761\u8FC7\uFF0C\u8BC4\u6613\u6253\u6027\u5E76\u5168\u90E8\u843D\u5E93",
+            "\u2461 Asset inventory `assess` \u2014 go through them one by one, rate exploitability and save them all",
             h2("br"),
-            "\u2462 \u6F0F\u6D1E\u53D1\u73B0 `vuln-scan` \u2014\u2014 \u5148\u67E5\u5E93\u53BB\u91CD \u2192 Nday/1day \u4F18\u5148 \u2192 \u63A5\u53E3\u672A\u6388\u6743\u63A2\u6D4B",
+            "\u2462 Vulnerability discovery `vuln-scan` \u2014 check the knowledge base for duplicates first \u2192 Nday/1day first \u2192 unauthenticated API probing",
             h2("br"),
-            "\u2463 \u6F0F\u6D1E\u5229\u7528 `exploit` \u2014\u2014 \u5148\u62FF\u670D\u52A1\u5668\u6743\u9650\uFF08\u51B0\u874E/\u54E5\u65AF\u62C9\u9A6C\uFF09+ \u5EFA suo5 \u96A7\u9053\uFF0C\u518D\u6253\u5176\u5B83\u5F97\u5206\u9879",
+            "\u2463 Exploitation `exploit` \u2014 get server access first (Behinder/Godzilla shell) and build a suo5 tunnel, then go after the other score items",
             h2("br"),
-            "\u2464 \u5185\u7F51\u6E17\u900F `internal` \u2014\u2014 \u8D70\u96A7\u9053\uFF0C\u4F9D\u6B21\u62C9\u8D77 \u2460\u2461\u2462\u2463 \u505A\u5185\u7F51",
+            "\u2464 Internal penetration `internal` \u2014 go through the tunnel and run \u2460\u2461\u2462\u2463 against the internal network in order",
             h2("br"),
-            "\u2465 \u4E3B\u4F1A\u8BDD `plan` \u2014\u2014 \u53EA\u505A\u8BA1\u5212\u3001\u6D3E\u6D3B\u3001\u6C47\u603B\u3001\u6C47\u62A5\uFF0C\u4E0D\u52A8\u624B"
+            "\u2465 Main session `plan` \u2014 plans, delegates, summarises and reports; never does the hands-on work"
           )
         ),
         h2(ConcurrencyCard, { concurrency, onSaved: load }),
         h2(
           "div",
           { className: "rt-card" },
-          h2("h4", null, "\u89D2\u8272\u63D0\u793A\u8BCD\uFF08\u6309\u9776\u6807\u5B58\uFF0C\u53EF\u5728\u8FD9\u91CC\u7F16\u8F91\uFF09"),
+          h2("h4", null, "Role prompts (stored per target, editable here)"),
           h2(
             "div",
             {
@@ -8236,7 +9866,7 @@ var __dshPurgeDrill = (() => {
                 marginBottom: 6
               }
             },
-            "\u300C\u667A\u80FD\u4F53\u63D0\u793A\u8BCD\u300D\u5DF2\u5E76\u5165\u672C\u9875\uFF1B\u4E0B\u9762\u662F\u5B8C\u6574\u7F16\u8F91\u5668\uFF08\u6539\u5B8C\u70B9\u4FDD\u5B58\uFF0C\u53EA\u5F71\u54CD\u5F53\u524D\u9776\u6807\uFF09\u3002"
+            "The Agent prompts tab has been merged into this page; below is the full editor (save after editing, and it only affects the current target)."
           ),
           h2(PromptsTab, { engagement: eng, refreshKey })
         )
@@ -8253,7 +9883,7 @@ var __dshPurgeDrill = (() => {
     }, [info.max]);
     const limit = info.limit || 10;
     const used = typeof info.used === "number" ? info.used : null;
-    const source = info.source === "settings" ? "\u9762\u677F\u4E2D\u8BBE\u7F6E" : info.source === "env" ? "\u73AF\u5883\u53D8\u91CF REDTEAM_MAX_AGENTS" : "\u9ED8\u8BA4\u503C";
+    const source = info.source === "settings" ? "Set in the panel" : info.source === "env" ? "Environment variable REDTEAM_MAX_AGENTS" : "Default";
     const n = Number(draft);
     const invalid = !Number.isFinite(n) || Math.floor(n) !== n || n < 1 || n > limit;
     const save = () => {
@@ -8264,11 +9894,11 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u4FDD\u5B58\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Save failed" });
             return;
           }
           setMsg({
-            ok: "\u5DF2\u4FDD\u5B58\uFF1A\u5E76\u53D1\u4E0A\u9650 " + r.max + "\uFF08\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u7528\u91CD\u542F\uFF09"
+            ok: "Saved: concurrency limit " + r.max + " (takes effect immediately, no restart)"
           });
           if (props.onSaved) props.onSaved();
         },
@@ -8281,11 +9911,11 @@ var __dshPurgeDrill = (() => {
     return h2(
       "div",
       { className: "rt-card" },
-      h2("h4", null, "\u5E76\u53D1\u6570\u91CF"),
+      h2("h4", null, "Concurrency"),
       h2(
         "div",
         { style: { fontSize: 12, lineHeight: 1.8, marginBottom: 8 } },
-        "\u540C\u4E00\u9776\u6807**\u540C\u65F6\u6700\u591A\u51E0\u4E2A\u6267\u884C\u667A\u80FD\u4F53**\u3002\u5F53\u524D\u751F\u6548\uFF1A**" + (info.max || "?") + "**" + (used === null ? "" : "\uFF08\u5728\u8DD1 " + used + "\uFF0C\u5269\u4F59 " + Math.max((info.max || 0) - used, 0) + "\uFF09") + "\uFF0C\u6765\u6E90\uFF1A" + source + "\u3002\u6539\u5B8C**\u7ACB\u5373\u751F\u6548**\uFF0C\u4E0D\u7528\u91CD\u542F\u3002"
+        "How many worker agents may run at once for the same target. Current setting: **" + (info.max || "?") + "**" + (used === null ? "" : " (running " + used + ", left " + Math.max((info.max || 0) - used, 0) + ")") + ", source: " + source + ". Changes take effect **immediately**; no restart needed."
       ),
       h2(
         "div",
@@ -8314,7 +9944,7 @@ var __dshPurgeDrill = (() => {
               color: "var(--dsw-alias-label-secondary)"
             }
           },
-          "\u8303\u56F4 1 \u2013 " + limit
+          "Range 1 \u2013 " + limit
         ),
         h2(
           "button",
@@ -8323,7 +9953,7 @@ var __dshPurgeDrill = (() => {
             disabled: busy || invalid,
             onClick: save
           },
-          busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58"
+          busy ? "Saving\u2026" : "Save"
         ),
         msg && msg.err ? h2(
           "span",
@@ -8344,7 +9974,7 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-note", style: { marginTop: 8 } },
-        "\u26A0\uFE0F \u8C03\u5927\u4E0D\u7B49\u4E8E\u66F4\u5FEB\uFF1A**\u540C\u4E00\u4E2A\u6A21\u578B API Key \u7684\u5E76\u53D1/\u901F\u7387\u4E0A\u9650\u662F\u5171\u4EAB\u7684**\uFF0C\u540C\u65F6\u6D3E\u592A\u591A\u4F1A\u4E92\u76F8\u6324\u5360\uFF0C\u8868\u73B0\u4E3A\u6392\u961F\u7B49\u5F85\u3001\u8D85\u65F6\u3001\u8FD4\u56DE\u88AB\u622A\u65AD\u751A\u81F3\u9650\u6D41\u62A5\u9519 \u2014\u2014 \u53CD\u800C\u8BA9\u6D4B\u8BD5\u7ED3\u679C\u4E0D\u7A33\u5B9A\uFF08\u6F0F\u6D4B\u3001\u534A\u9014\u800C\u5E9F\uFF09\u3002\u5EFA\u8BAE\u4ECE 2\u20133 \u5F00\u59CB\uFF0C\u53EA\u6709\u5728\u786E\u8BA4 Key \u7684\u989D\u5EA6\u8DB3\u591F\u3001\u4EFB\u52A1\u4E4B\u95F4\u786E\u5B9E\u4E92\u4E0D\u4F9D\u8D56\u65F6\u624D\u8C03\u5927\u3002"
+        "\u26A0\uFE0F Raising this is not faster: **the concurrency/rate limit of one model API key is shared**, so too many at once compete for it,showing up as queueing, timeouts, truncated responses or even rate-limit errors \u2014 which makes results less reliable (missed tests, half-finished work).Start at 2\u20133 and raise it only when the key's quota is enough and the tasks really do not depend on each other."
       )
     );
   }
@@ -8377,7 +10007,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            if (!silent) setErr(r && r.error || "\u68C0\u67E5\u66F4\u65B0\u5931\u8D25");
+            if (!silent) setErr(r && r.error || "Update check failed");
             api({ op: "version" }).then(
               (v) => {
                 if (v && v.ok !== false) setInfo(v);
@@ -8416,11 +10046,11 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            setMsg({ err: r && r.error || "\u66F4\u65B0\u5931\u8D25" });
+            setMsg({ err: r && r.error || "Update failed" });
             return;
           }
           setMsg({
-            ok: "\u5DF2\u5B89\u88C5 " + (r.installed || "") + "\uFF0C\u6B63\u5728\u91CD\u542F\u5F53\u524D\u5BBF\u4E3B\u2026"
+            ok: "Installed " + (r.installed || "") + ". Restarting the current host\u2026"
           });
           setCountdown(6);
           clearCountdown();
@@ -8454,7 +10084,7 @@ var __dshPurgeDrill = (() => {
         "span",
         {
           className: "rt-tag" + (hasNew ? " rt-tag-warn" : ""),
-          title: "\u5F53\u524D\u7248\u672C " + (current || "\u672A\u77E5") + (latest ? "\n\u6700\u65B0\u7248\u672C " + latest : "") + (mode === "dev" ? "\n\u5B89\u88C5\u65B9\u5F0F\uFF1A\u5F00\u53D1\u6001\uFF08\u6E90\u7801\u8F6F\u94FE\uFF09" : mode === "package" ? "\n\u5B89\u88C5\u65B9\u5F0F\uFF1A\u5305\u5B89\u88C5" : "") + (info && info.check_error ? "\n\u68C0\u67E5\u5931\u8D25\uFF1A" + info.check_error : "")
+          title: "Current version " + (current || "unknown") + (latest ? "\nLatest version " + latest : "") + (mode === "dev" ? "\nInstall mode: dev (source symlink)" : mode === "package" ? "\nInstall mode: package" : "") + (info && info.check_error ? "\nCheck failed: " + info.check_error : "")
         },
         "v" + (current || "?")
       ),
@@ -8467,18 +10097,18 @@ var __dshPurgeDrill = (() => {
             setOpen(true);
             setMsg(null);
           },
-          title: "\u53D1\u73B0\u65B0\u7248\u672C " + latest + "\uFF1A\u70B9\u51FB\u67E5\u770B\u5E76\u4E00\u952E\u66F4\u65B0\uFF08\u4F1A\u91CD\u542F\u5F53\u524D\u5BBF\u4E3B\uFF09"
+          title: "New version available: " + latest + ": click to review and update in one step (this restarts the host)"
         },
-        busy ? "\u68C0\u67E5\u4E2D\u2026" : "\u6709\u65B0\u7248\u672C v" + latest
+        busy ? "Checking\u2026" : "New version v" + latest
       ) : h2(
         "button",
         {
           className: "rt-btn",
           disabled: busy,
           onClick: () => check(false),
-          title: "\u91CD\u65B0\u68C0\u67E5 npm \u4E0A\u7684\u6700\u65B0\u7248\u672C"
+          title: "Check the npm registry again for the latest version"
         },
-        busy ? "\u68C0\u67E5\u4E2D\u2026" : "\u68C0\u67E5\u66F4\u65B0"
+        busy ? "Checking\u2026" : "Check for updates"
       ),
       open ? h2(
         "div",
@@ -8493,33 +10123,33 @@ var __dshPurgeDrill = (() => {
             className: "rt-modal-box",
             onClick: (e) => e.stopPropagation()
           },
-          h2("h4", { style: { marginTop: 0 } }, "\u66F4\u65B0 RedTeam \u6A21\u5F0F"),
+          h2("h4", { style: { marginTop: 0 } }, "Update RedTeam mode"),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u5F53\u524D\u7248\u672C"),
-            h2("span", null, current || "\u672A\u77E5")
+            h2("b", null, "Current version"),
+            h2("span", null, current || "unknown")
           ),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u6700\u65B0\u7248\u672C"),
-            h2("span", null, latest || "\u672A\u77E5")
+            h2("b", null, "Latest version"),
+            h2("span", null, latest || "unknown")
           ),
           h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u5B89\u88C5\u65B9\u5F0F"),
+            h2("b", null, "Install mode"),
             h2(
               "span",
               null,
-              mode === "dev" ? "\u5F00\u53D1\u6001\uFF08\u6E90\u7801\u8F6F\u94FE\uFF09" : mode === "package" ? "\u5305\u5B89\u88C5\uFF08" + (info.install && info.install.packageManager || "npm") + "\uFF09" : "\u672A\u77E5"
+              mode === "dev" ? "Dev mode (source symlink)" : mode === "package" ? "Package (" + (info.install && info.install.packageManager || "npm") + ")" : "Unknown"
             )
           ),
           info && info.install && info.install.dir ? h2(
             "div",
             { className: "rt-kv" },
-            h2("b", null, "\u5B89\u88C5\u4F4D\u7F6E"),
+            h2("b", null, "Install location"),
             h2("span", { className: "rt-mono" }, info.install.dir)
           ) : null,
           blockers.length ? h2(
@@ -8528,7 +10158,7 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               { style: { fontWeight: 600, marginBottom: 4 } },
-              "\u73B0\u5728\u4E0D\u80FD\u66F4\u65B0\uFF1A"
+              "Cannot update right now:"
             ),
             blockers.map(
               (b, i) => h2("div", { key: "b" + i }, "\xB7 " + b)
@@ -8548,7 +10178,7 @@ var __dshPurgeDrill = (() => {
                 margin: "8px 0"
               }
             },
-            "\u66F4\u65B0\u8FC7\u7A0B\uFF1A\u5B89\u88C5\u65B0\u7248\u672C \u2192 \u81EA\u52A8\u91CD\u542F\u5F53\u524D\u5BBF\u4E3B\uFF08\u5B98\u65B9 exe / \u793E\u533A\u7248 / dsh web\uFF1B\u5F53\u524D\u9875\u9762\u4F1A\u65AD\u5F00\uFF0C\u7EA6 5\u201310 \u79D2\u540E\u81EA\u52A8\u5237\u65B0\uFF09\u3002\u91CD\u542F\u524D\u4F1A\u68C0\u67E5\u6709\u6CA1\u6709\u667A\u80FD\u4F53\u5728\u8DD1\uFF0C\u6709\u5C31\u62E6\u4F4F\u4E0D\u52A8\u3002"
+            "Update process: install the new version \u2192 automatically restart the current host (official exe / community build / dsh web; this page disconnects and refreshes itself in about 5\u201310 seconds). Before restarting it checks for running agents and stops if there are any."
           ),
           msg ? h2(
             "div",
@@ -8558,7 +10188,7 @@ var __dshPurgeDrill = (() => {
           countdown > 0 ? h2(
             "div",
             { className: "rt-foot" },
-            "\u5BBF\u4E3B\u6B63\u5728\u91CD\u542F\uFF0C" + countdown + " \u79D2\u540E\u81EA\u52A8\u5237\u65B0\u9875\u9762\u2026"
+            "The host is restarting; the page refreshes in " + countdown + " seconds\u2026"
           ) : null,
           h2(
             "div",
@@ -8573,17 +10203,17 @@ var __dshPurgeDrill = (() => {
             h2(
               "button",
               { className: "rt-btn", onClick: closeModal },
-              "\u5173\u95ED"
+              "Close"
             ),
             h2(
               "button",
               {
                 className: "rt-btn rt-btn-primary",
                 disabled: busy || blockers.length > 0 || mode === "dev",
-                title: mode === "dev" ? "\u5F00\u53D1\u6001\u5B89\u88C5\u8BF7\u7528\u4ED3\u5E93\u6D41\u7A0B\u5347\u7EA7" : blockers.length ? "\u5148\u89E3\u51B3\u4E0A\u9762\u7684\u963B\u585E\u9879" : "\u5B89\u88C5\u5E76\u91CD\u542F",
+                title: mode === "dev" ? "In dev mode, upgrade through the repository workflow" : blockers.length ? "Fix the blockers above first" : "Install and restart",
                 onClick: apply2
               },
-              busy ? "\u66F4\u65B0\u4E2D\u2026" : "\u4E00\u952E\u66F4\u65B0\u5E76\u91CD\u542F"
+              busy ? "Updating\u2026" : "Update and restart"
             )
           )
         )
@@ -8697,7 +10327,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           if (seq !== snapshotSeq.current) return;
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u52A0\u8F7D\u5931\u8D25");
+            setErr(r && r.error || "Load failed");
             return;
           }
           setErr(null);
@@ -8709,7 +10339,7 @@ var __dshPurgeDrill = (() => {
       );
     };
     const syncList = (r, preferred, refresh) => {
-      if (!r || !r.ok) throw Error(r?.error || "\u65E0\u6CD5\u8FDE\u63A5\u8D44\u4EA7\u5E93");
+      if (!r || !r.ok) throw Error(r?.error || "Cannot reach the asset store");
       const list = r.engagements || [];
       setEngagements(list);
       setManager((prev) => prev && { ...prev, engagements: list });
@@ -8748,7 +10378,7 @@ var __dshPurgeDrill = (() => {
           created_at: row.created_at,
           confirmName: action === "delete" ? confirmName : void 0
         });
-        if (!r?.ok) throw Error(r?.error || "\u65E0\u6CD5\u7BA1\u7406\u9776\u6807\uFF0C\u8BF7\u68C0\u67E5\u63D2\u4EF6\u7248\u672C");
+        if (!r?.ok) throw Error(r?.error || "Cannot manage targets. Check the plugin version.");
         ++listSeq.current;
         syncList(r, eng, false);
         setManager(r);
@@ -8756,9 +10386,9 @@ var __dshPurgeDrill = (() => {
         setConfirmName("");
         setNotice(
           {
-            archive: "\u5DF2\u5F52\u6863\uFF0C\u53EF\u5728\u4E0B\u65B9\u6062\u590D\u3002",
-            restore: "\u5DF2\u6062\u590D\u5230\u9776\u6807\u5217\u8868\u3002",
-            delete: "\u5DF2\u5F7B\u5E95\u5220\u9664\u8FD9\u4EFD\u5F52\u6863\u3002"
+            archive: "Archived. You can restore it below.",
+            restore: "Restored to the target list.",
+            delete: "The archive was permanently deleted."
           }[action] || ""
         );
       } catch (error) {
@@ -8788,7 +10418,7 @@ var __dshPurgeDrill = (() => {
     const managerView = manager && h2(
       "section",
       {
-        "aria-label": "\u9776\u6807\u7BA1\u7406",
+        "aria-label": "Target management",
         style: {
           padding: "8px 14px",
           maxHeight: "48%",
@@ -8801,15 +10431,15 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { style: rowStyle },
-        h2("strong", null, "\u9776\u6807\u7BA1\u7406"),
+        h2("strong", null, "Target management"),
         h2(
           "span",
           { style: { flex: 1 } },
-          "\u5F52\u6863\u4FDD\u7559\u5168\u90E8\u6587\u4EF6\u3002\u8BF7\u5148\u505C\u6B62\u76F8\u5173\u4EFB\u52A1\u3002"
+          "Archiving keeps every file. Stop related tasks first."
         ),
-        actionButton("\u5237\u65B0\u5217\u8868", () => manage("list"))
+        actionButton("Refresh list", () => manage("list"))
       ),
-      h2("div", { role: "status" }, busy ? "\u5904\u7406\u4E2D\u2026" : notice),
+      h2("div", { role: "status" }, busy ? "Working\u2026" : notice),
       manager.warnings.map((w) => h2("div", { key: w, role: "alert" }, w)),
       manager.engagements?.map(
         (item) => h2(
@@ -8819,12 +10449,12 @@ var __dshPurgeDrill = (() => {
             "span",
             { style: { flex: 1 } },
             item.name,
-            item.id === eng ? " \xB7 \u5F53\u524D" : ""
+            item.id === eng ? " \xB7 current" : ""
           ),
-          actionButton("\u5F52\u6863", () => manage("archive", item))
+          actionButton("Archive", () => manage("archive", item))
         )
       ),
-      h2("strong", null, "\u5DF2\u5F52\u6863 \xB7 " + manager.archived.length),
+      h2("strong", null, "Archived \xB7 " + manager.archived.length),
       manager.archived.map(
         (item) => h2(
           "div",
@@ -8836,9 +10466,9 @@ var __dshPurgeDrill = (() => {
             " \xB7 ",
             new Date(item.archived_at).toLocaleString()
           ),
-          actionButton("\u6062\u590D", () => manage("restore", item)),
+          actionButton("Restore", () => manage("restore", item)),
           removing !== item.token ? actionButton(
-            "\u5F7B\u5E95\u5220\u9664",
+            "Delete permanently",
             () => {
               setConfirmName("");
               setRemoving(item.token);
@@ -8850,22 +10480,22 @@ var __dshPurgeDrill = (() => {
             h2(
               "div",
               null,
-              "\u5C06\u6C38\u4E45\u5220\u9664\u8BE5\u5F52\u6863\u7684\u6570\u636E\u5E93\u3001\u914D\u7F6E\u3001\u8FD0\u884C\u8BB0\u5F55\u548C\u62A5\u544A\uFF0C\u65E0\u6CD5\u6062\u590D\u3002\u5171\u4EAB\u8D44\u6599\u4FDD\u7559\u3002"
+              "This permanently deletes the archive database, configuration, run records and reports, with no undo. Shared data is kept."
             ),
             h2(
               "div",
               { style: rowStyle },
               h2("input", {
                 className: "rt-input",
-                "aria-label": "\u786E\u8BA4\u9776\u6807\u540D\u79F0",
-                placeholder: "\u8F93\u5165\u5B8C\u6574\u540D\u79F0\uFF1A" + item.name,
+                "aria-label": "Confirm target name",
+                placeholder: "Type the full name: " + item.name,
                 value: confirmName,
                 onChange: (e) => setConfirmName(e.target.value),
                 disabled: busy
               }),
-              actionButton("\u53D6\u6D88", () => setRemoving(null)),
+              actionButton("Cancel", () => setRemoving(null)),
               actionButton(
-                "\u786E\u8BA4\u6C38\u4E45\u5220\u9664",
+                "Confirm permanent deletion",
                 () => manage("delete", item),
                 true,
                 confirmName !== item.name
@@ -8883,7 +10513,7 @@ var __dshPurgeDrill = (() => {
         (r) => {
           setCreating(false);
           if (!r || r.ok === false) {
-            setErr(r && r.error || "\u521B\u5EFA\u5931\u8D25");
+            setErr(r && r.error || "Creation failed");
             return;
           }
           setNewName("");
@@ -9033,16 +10663,16 @@ var __dshPurgeDrill = (() => {
     };
     const stats = snapshot && snapshot.stats || {};
     const tabs = [
-      ["assets", "\u8D44\u4EA7\u6D4B\u7ED8"],
-      ["env", "\u73AF\u5883\u9002\u914D"],
-      ["agents", "\u667A\u80FD\u4F53"],
-      ["sessions", "\u4F1A\u8BDD\u96A7\u9053"],
-      ["findings", "\u6F0F\u6D1E\u6218\u679C"],
-      ["chain", "\u653B\u51FB\u94FE"],
-      ["scores", "\u5F97\u5206\u76EE\u6807"],
-      ["report", "\u62A5\u544A"],
-      ["knowledge", "\u77E5\u8BC6\u5E93"],
-      ["skills", "\u6280\u80FD\u5E93"]
+      ["assets", "Asset mapping"],
+      ["env", "Env adapt"],
+      ["agents", "Agents"],
+      ["sessions", "Sessions"],
+      ["findings", "Findings"],
+      ["chain", "Attack chain"],
+      ["scores", "Score targets"],
+      ["report", "Report"],
+      ["knowledge", "Knowledge base"],
+      ["skills", "Skills"]
     ];
     const full = isFullWindow();
     const openFull = () => {
@@ -9053,7 +10683,7 @@ var __dshPurgeDrill = (() => {
           "noopener"
         );
       } catch (e) {
-        setErr("\u65E0\u6CD5\u6253\u5F00\u65B0\u7A97\u53E3\uFF1A" + (e && e.message || e));
+        setErr("Cannot open a new window: " + (e && e.message || e));
       }
     };
     const exitFull = () => {
@@ -9093,7 +10723,7 @@ var __dshPurgeDrill = (() => {
         h2(
           "div",
           { className: "rt-card" },
-          h2("h4", null, "\u8FD8\u6CA1\u6709\u9776\u6807"),
+          h2("h4", null, "No target yet"),
           h2(
             "div",
             {
@@ -9103,7 +10733,7 @@ var __dshPurgeDrill = (() => {
                 marginBottom: 8
               }
             },
-            "\u8F93\u5165\u653B\u9632\u6F14\u7EC3\u9776\u6807\u5355\u4F4D\u540D\u79F0\uFF0C\u521B\u5EFA\u6F14\u7EC3\u5E76\u5F00\u59CB\u8D44\u4EA7\u6D4B\u7ED8\u3002"
+            "Enter the organization name of the exercise target to create one and start asset mapping."
           ),
           h2(
             "div",
@@ -9111,7 +10741,7 @@ var __dshPurgeDrill = (() => {
             h2("input", {
               className: "rt-input",
               style: { flex: 1 },
-              placeholder: "\u4F8B\u5982\uFF1A\u793A\u4F8B\u79D1\u6280\u6709\u9650\u516C\u53F8",
+              placeholder: "e.g. Example Technology Ltd.",
               value: newName,
               onChange: (e) => setNewName(e.target.value),
               onKeyDown: (e) => {
@@ -9125,7 +10755,7 @@ var __dshPurgeDrill = (() => {
                 disabled: creating,
                 onClick: () => openEngagement()
               },
-              creating ? "\u521B\u5EFA\u4E2D\u2026" : "\u521B\u5EFA\u9776\u6807"
+              creating ? "Creating\u2026" : "Create target"
             )
           )
         )
@@ -9158,7 +10788,7 @@ var __dshPurgeDrill = (() => {
       body = h2(FindingsTab, { engagement: eng, refreshKey });
     else if (st.tab === "scores")
       body = h2(ScoreTab, { engagement: eng, refreshKey });
-    else body = h2("div", { className: "rt-empty" }, "\u672A\u77E5\u9875\u7B7E");
+    else body = h2("div", { className: "rt-empty" }, "Unknown tab");
     const shellProps = full ? { className: "rt-full", style: { display: "flex" } } : embedded ? {
       className: "rt-dock rt-embedded",
       "data-open": "1",
@@ -9181,22 +10811,22 @@ var __dshPurgeDrill = (() => {
       shellProps,
       full || embedded ? null : h2("div", {
         className: "rt-grip",
-        title: "\u62D6\u52A8\u8C03\u6574\u5BBD\u5EA6",
+        title: "Drag to resize width",
         onMouseDown: startResizeLeft
       }),
       full || embedded ? null : h2("div", {
         className: "rt-resize-r",
-        title: "\u62D6\u52A8\u8C03\u6574\u5BBD\u5EA6",
+        title: "Drag to resize width",
         onMouseDown: startResizeRight
       }),
       full || embedded ? null : h2("div", {
         className: "rt-resize-b",
-        title: "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
+        title: "Drag to resize height",
         onMouseDown: startResizeBottom
       }),
       full || embedded ? null : h2("div", {
         className: "rt-resize-c",
-        title: "\u62D6\u52A8\u8C03\u6574\u5927\u5C0F",
+        title: "Drag to resize",
         onMouseDown: startResizeCorner
       }),
       h2(
@@ -9204,17 +10834,17 @@ var __dshPurgeDrill = (() => {
         {
           className: "rt-head",
           onMouseDown: full || embedded ? void 0 : startDrag,
-          title: full || embedded ? void 0 : "\u6309\u4F4F\u62D6\u52A8\u9762\u677F"
+          title: full || embedded ? void 0 : "Hold and drag to move the panel"
         },
         embedded ? null : h2(
           "div",
           { className: "rt-title" },
           h2("span", { className: "rt-dot" }),
-          full ? "\u6F14\u7EC3\u53F0 \xB7 \u5168\u9762\u6D4F\u89C8" : "\u6F14\u7EC3\u53F0",
+          full ? "Lab \xB7 Full view" : "Lab",
           full ? h2(
             "span",
             { className: "rt-tag", style: { marginLeft: 6 } },
-            "\u72EC\u7ACB\u7A97\u53E3"
+            "Standalone window"
           ) : null
         ),
         h2(
@@ -9242,14 +10872,14 @@ var __dshPurgeDrill = (() => {
           h2(
             "option",
             { value: "", disabled: true },
-            engagements.length ? "\u9009\u62E9\u9776\u6807" : "\u6682\u65E0\u9776\u6807"
+            engagements.length ? "Select a target" : "No targets yet"
           ),
           engagements.map(
-            (x) => h2("option", { key: x.id, value: x.id }, x.name || x.id || "\u672A\u547D\u540D")
+            (x) => h2("option", { key: x.id, value: x.id }, x.name || x.id || "unnamed")
           )
         ),
         actionButton(
-          manager ? "\u6536\u8D77\u7BA1\u7406" : "\u7BA1\u7406\u9776\u6807",
+          manager ? "Hide management" : "Manage targets",
           () => {
             if (!manager) manage("list");
             else {
@@ -9267,42 +10897,42 @@ var __dshPurgeDrill = (() => {
           "button",
           {
             className: "rt-btn",
-            title: "\u56DE\u5230\u5E26\u4FA7\u680F\u7684\u666E\u901A\u754C\u9762\uFF08\u6216\u6309 Esc\uFF09",
+            title: "Back to the normal sidebar UI (or press Esc)",
             onClick: exitFull
           },
-          "\u9000\u51FA\u5168\u9762\u6D4F\u89C8"
+          "Exit Full view"
         ) : null,
         embedded ? null : h2(
           "button",
           {
             className: "rt-btn",
-            title: "\u5237\u65B0\u540D\u518C\u3001\u5FEB\u7167\u4E0E\u5F53\u524D\u9875\u9762\u6570\u636E",
+            title: "Refresh the roster, the snapshot and the current page",
             onClick: refreshAll
           },
-          "\u5237\u65B0"
+          "Refresh"
         ),
         full || embedded ? null : h2(
           "button",
           {
             className: "rt-btn",
-            title: "\u5728\u65B0\u6D4F\u89C8\u5668\u7A97\u53E3\u6253\u5F00\u5B8C\u6574\u63A7\u5236\u53F0",
+            title: "Open the full console in a new browser window",
             onClick: openFull
           },
-          "\u5168\u9762\u6D4F\u89C8"
+          "Full view"
         ),
         full || embedded ? null : h2(
           "button",
           {
             className: "rt-btn",
-            title: "\u6536\u8D77\u9762\u677F",
+            title: "Collapse panel",
             onClick: () => setUI({ open: false })
           },
-          "\u6536\u8D77"
+          "Collapse"
         )
       ),
       managerView,
-      /* 页签栏用标准 tablist/tab 角色：读屏软件据此播报「第几个页签、是否选中」。
-           键盘用户 Tab 进来后可用 Enter/Space 切换（由 clickable 提供）。 */
+      /* The tab bar uses standard tablist/tab roles so screen readers announce "tab N of M, selected".
+           Keyboard users can Tab in and switch with Enter/Space (provided by clickable). */
       h2(
         "div",
         { className: "rt-tabs", role: "tablist" },
@@ -9319,12 +10949,12 @@ var __dshPurgeDrill = (() => {
               className: "rt-tab" + (st.tab === t[0] ? " on" : ""),
               role: "tab",
               "aria-selected": st.tab === t[0] ? "true" : "false",
-              title: unreadOf(t[0]) ? t[1] + "\uFF1A\u6709\u65B0\u5185\u5BB9\uFF0C\u70B9\u5F00\u770B\u8FC7\u7EA2\u70B9\u5C31\u4F1A\u6D88\u5931" : t[1]
+              title: unreadOf(t[0]) ? t[1] + ": new content \u2014 open it and the red dot clears" : t[1]
             }),
             t[1],
             unreadOf(t[0]) ? (
-              /* 红点是纯视觉信息，给读屏软件一个文字替代 */
-              h2("span", { className: "rt-tab-dot", "aria-label": "\u6709\u65B0\u5185\u5BB9" })
+              /* The red dot is visual only; give screen readers a text alternative */
+              h2("span", { className: "rt-tab-dot", "aria-label": "New content" })
             ) : null
           );
         })
@@ -9337,22 +10967,22 @@ var __dshPurgeDrill = (() => {
       h2(
         "div",
         { className: "rt-foot" },
-        h2("span", null, "C \u6BB5 " + (stats.segments || 0)),
+        h2("span", null, "C ranges " + (stats.segments || 0)),
         h2(
           "span",
           null,
-          "\u8D44\u4EA7 " + (stats.assets || 0) + "\uFF08\u5B58\u6D3B " + (stats.liveAssets || 0) + "\uFF09"
+          "Assets " + (stats.assets || 0) + " (live " + (stats.liveAssets || 0) + ")"
         ),
-        h2("span", null, "\u7AEF\u53E3 " + (stats.openPorts || 0)),
-        h2("span", null, "\u6307\u7EB9 " + (stats.fingerprints || 0)),
-        h2("span", null, "\u6F0F\u6D1E " + (stats.vulns || 0)),
+        h2("span", null, "Ports " + (stats.openPorts || 0)),
+        h2("span", null, "Fingerprints " + (stats.fingerprints || 0)),
+        h2("span", null, "Vulns " + (stats.vulns || 0)),
         h2(
           "span",
           null,
-          "\u88AB\u52A8/\u4E3B\u52A8 " + (stats.passiveSignals || 0) + "/" + (stats.activeSignals || 0)
+          "Passive/active " + (stats.passiveSignals || 0) + "/" + (stats.activeSignals || 0)
         ),
         h2("div", { className: "rt-spacer" }),
-        full ? h2("span", null, "\u6309 Esc \u6216\u70B9\u53F3\u4E0A\u89D2\u300C\u9000\u51FA\u5168\u9762\u6D4F\u89C8\u300D\u56DE\u5230\u5E26\u4FA7\u680F\u7684\u754C\u9762") : null,
+        full ? h2("span", null, "Press Esc or click Exit Full view at the top right to return to the sidebar UI") : null,
         h2(
           "span",
           null,
@@ -9367,7 +10997,7 @@ var __dshPurgeDrill = (() => {
       "button",
       {
         className: "rt-icon-btn" + (st.open ? " on" : ""),
-        title: "RedTeam \u63A7\u5236\u53F0\uFF08\u5E38\u9A7B\u53F3\u4FA7\u680F\uFF09",
+        title: "RedTeam console (persistent right sidebar)",
         onClick: () => setUI({ open: !st.open })
       },
       h2("span", { style: { fontSize: 14 } }, "\u26E8"),
@@ -9380,7 +11010,7 @@ var __dshPurgeDrill = (() => {
       "button",
       {
         className: "rt-hbtn" + (st.open ? " on" : ""),
-        title: "RedTeam \u63A7\u5236\u53F0\uFF08\u5E38\u9A7B\u53F3\u4FA7\u680F\uFF09",
+        title: "RedTeam console (persistent right sidebar)",
         onClick: () => setUI({ open: !st.open })
       },
       "\u26E8 RedTeam"
@@ -9401,11 +11031,11 @@ var __dshPurgeDrill = (() => {
       "button",
       {
         className: "rt-icon-btn",
-        title: "\u5168\u9762\u6D4F\u89C8\uFF1A\u5728\u65B0\u7A97\u53E3\u6253\u5F00\u5B8C\u6574\u63A7\u5236\u53F0\uFF08\u5F53\u524D\u7A97\u53E3\u4E0D\u53D7\u5F71\u54CD\uFF1B\u65B0\u7A97\u53E3\u5185\u6309 Esc \u9000\u51FA\uFF09",
+        title: "Full view: open the full console in a new window (the current window is unaffected; press Esc in the new window to exit)",
         onClick: open
       },
       h2("span", { style: { fontSize: 14 } }, "\u26F6"),
-      props.wide ? h2("span", null, "\u5168\u9762\u6D4F\u89C8") : null
+      props.wide ? h2("span", null, "Full view") : null
     );
   }
   const inject2 = ["slots"];
@@ -9585,12 +11215,20 @@ var rd = __toESM(require("react-dom"), 1);
 // src/shared/locale.js
 var NS = "settings.dsh-purge-panel";
 var bound;
+var localeOf;
+function activeLocale() {
+  const value = localeOf?.();
+  return typeof value === "string" ? value.toLowerCase() : "zh";
+}
+function fallbackText(key) {
+  return activeLocale().startsWith("zh") ? zh[key] : en[key];
+}
 function translate(key, params) {
   const errorNotice = typeof params?.error === "string" && Object.hasOwn(zh, key) && zh[key].includes("{error}");
   if (errorNotice) params = { ...params, error: diagnosticText(params.error) };
   const hit = bound?.(key, params);
   if (!errorNotice && !Object.hasOwn(panelZh, key)) return hit ?? key;
-  const text = hit && hit !== key ? hit : zh[key];
+  const text = hit && hit !== key ? hit : fallbackText(key);
   if (!params || !text.includes("{") || hit && hit !== key && hit !== bound(key))
     return text;
   return text.replace(
@@ -9598,8 +11236,9 @@ function translate(key, params) {
     (match, name2) => Object.hasOwn(params, name2) ? String(params[name2]) : match
   );
 }
-function setTranslate(t) {
+function setTranslate(t, getLocale) {
   bound = t;
+  localeOf = typeof getLocale === "function" ? getLocale : null;
 }
 function useT() {
   return translate;
@@ -9607,920 +11246,920 @@ function useT() {
 function compatibilityLevelText(t, level) {
   const key = "compat.level." + (level || "unknown");
   const hit = t(key);
-  return hit && hit !== key ? hit : zh[key] || level || t("unknown");
+  return hit && hit !== key ? hit : fallbackText(key) || level || t("unknown");
 }
 var panelZh = {
-  "file.waitingFor": "\u7B49\u5F85\u524D\u7F6E\u8865\u4E01 #{id}",
-  "overview.patchUnverified": "\u8865\u4E01\u72B6\u6001\u5F85\u6838\u5B9E",
-  "overview.diskOnly": "\u4EC5\u663E\u793A\u78C1\u76D8\u72B6\u6001",
-  "overview.scope": "\u4E3B\u63D0\u793A\u8BCD\u8303\u56F4",
-  "overview.scopeHelp": "\u8FD9\u91CC\u663E\u793A\u914D\u7F6E\u662F\u5426\u5141\u8BB8\u4E3B\u63D0\u793A\u8BCD\u6CE8\u5165\u3002\u5BBF\u4E3B\u8865\u4E01\u548C\u5176\u4ED6\u63D0\u793A\u8BCD\u5C42\u6709\u72EC\u7ACB\u7684\u751F\u6548\u6761\u4EF6\u3002",
-  "overview.all": "\u5168\u90E8\u9884\u8BBE",
-  "overview.exclude": "\u6392\u9664 {n} \u4E2A\u9884\u8BBE",
-  "overview.allowlist": "\u767D\u540D\u5355\u6A21\u5F0F \xB7 \u5DF2\u9009 {n} \u4E2A\u9884\u8BBE",
-  "overview.invalid": "\u9884\u8BBE\u914D\u7F6E\u65E0\u6548",
-  "overview.policyOff": "\u4E3B\u63D0\u793A\u8BCD\u5DF2\u5173\u95ED",
-  "overview.session": "\u5F53\u524D\u4F1A\u8BDD",
-  "overview.matched": "\u7B26\u5408\u914D\u7F6E",
-  "overview.excluded": "\u5DF2\u6392\u9664",
-  "overview.noMatch": "\u672A\u547D\u4E2D",
-  "overview.unselected": "\u5BBF\u4E3B\u672A\u63D0\u4F9B\u5F53\u524D\u4F1A\u8BDD",
-  "overview.unverified": "\u65E0\u6CD5\u6838\u5B9E",
-  "overview.preset": "\u9884\u8BBE",
-  "overview.model": "\u6A21\u578B\u6216\u8DEF\u7531\u7EC4",
-  "overview.noModelLimit": "\u4E0D\u9650\u6A21\u578B",
-  "overview.modelFilter": "\u6A21\u578B\u767D\u540D\u5355 {include} \xB7 \u6392\u9664\u6A21\u578B {exclude} \xB7 \u6392\u9664\u4F9B\u5E94\u5546 {providers}",
-  "overview.badModels": "\u6A21\u578B\u767D\u540D\u5355\u65E0\u6548",
-  "overview.excludeSessions": "\u6392\u9664 {n} \u4E2A\u4F1A\u8BDD",
-  "overview.anySession": "\u4E0D\u9650\u4F1A\u8BDD",
-  "overview.copy": "\u590D\u5236\u8131\u654F\u8BCA\u65AD",
-  "overview.copied": "\u8BCA\u65AD\u5DF2\u590D\u5236",
-  "overview.copyHelp": "\u53EA\u5305\u542B\u7248\u672C\u3001\u5E73\u53F0\u3001\u517C\u5BB9\u72B6\u6001\u3001\u8303\u56F4\u6A21\u5F0F\u3001\u8BA1\u6570\u548C\u5F02\u5E38\u8865\u4E01\u7F16\u53F7\u3002",
-  "overview.copyBlocked": "\u65E0\u6CD5\u4F7F\u7528\u526A\u8D34\u677F\uFF0C\u8BF7\u624B\u52A8\u590D\u5236\u4EE5\u4E0B\u8BCA\u65AD\u3002",
-  "overview.installed": "\u5DF2\u5B89\u88C5",
-  "overview.loaded": "\u5DF2\u52A0\u8F7D",
-  "overview.update": "\u53EF\u66F4\u65B0\u81F3",
-  "overview.upToDate": "\u4E0A\u6B21\u68C0\u67E5\u65E0\u65B0\u7248",
-  "overview.unchecked": "\u6682\u65E0\u66F4\u65B0\u8BB0\u5F55",
-  "overview.checkError": "\u65E0\u6CD5\u8BFB\u53D6\u66F4\u65B0\u8BB0\u5F55",
-  "overview.notFound": "\u672A\u627E\u5230\u5B89\u88C5\u5305",
-  "overview.identical": "\u5DF2\u5B89\u88C5\u5E76\u52A0\u8F7D",
-  "overview.checkFailed": "\u81EA\u68C0\u8BFB\u53D6\u5931\u8D25",
-  "overview.scanning": "\u6B63\u5728\u6838\u5BF9\u5BBF\u4E3B\u2026",
-  "overview.unknown": "\u72B6\u6001\u672A\u77E5",
-  "overview.incomplete": "\u505C\u7528\u6216\u6062\u590D\u672A\u5B8C\u6210",
-  "overview.restart": "\u7B49\u5F85\u91CD\u542F",
-  "overview.restartHint.web": "\u8BF7\u5148\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\uFF0C\u518D\u5237\u65B0\u6838\u5BF9\u3002\u4EC5\u91CD\u65B0\u6253\u5F00\u9762\u677F\u4E0D\u4F1A\u52A0\u8F7D\u6539\u52A8\u3002",
-  "overview.restartHint": "\u8BF7\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u65B0\u6253\u5F00 DSH\uFF0C\u518D\u5237\u65B0\u6838\u5BF9\u3002",
-  "overview.paused": "\u5DF2\u505C\u7528",
-  "overview.disabled": "\u63D0\u793A\u8BCD\u6CE8\u5165\u5DF2\u5173\u95ED",
-  "overview.issues": "\u90E8\u5206\u5F02\u5E38",
-  "overview.issuesHint": "\u8BF7\u5148\u67E5\u770B\u5F02\u5E38\u539F\u56E0\uFF0C\u518D\u51B3\u5B9A\u662F\u5426\u91CD\u65B0\u5E94\u7528\u3002",
-  "overview.working": "\u6B63\u5728\u5904\u7406\u5BBF\u4E3B\u6587\u4EF6",
-  "overview.scoped": "\u9884\u8BBE\u767D\u540D\u5355\u6A21\u5F0F",
-  "overview.sealed": "\u5BBF\u4E3B\u4ECD\u4ECE\u5F52\u6863\u542F\u52A8",
-  "overview.missing": "\u672A\u5B9A\u4F4D\u5BBF\u4E3B",
-  "overview.pending": "\u6709\u8865\u4E01\u5F85\u5E94\u7528",
-  "overview.pendingHint.web": "\u5E94\u7528\u540E\u8BF7\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\uFF0C\u518D\u5237\u65B0\u6838\u5BF9\u3002",
-  "overview.pendingHint": "\u5E94\u7528\u540E\u9700\u8981\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u65B0\u6253\u5F00 DSH\u3002",
-  "overview.running": "\u5BBF\u4E3B\u8865\u4E01\u5DF2\u52A0\u8F7D",
-  "overview.runningHint": "\u672C\u6B21\u542F\u52A8\u5DF2\u6838\u5BF9\uFF0C\u78C1\u76D8\u5199\u5165\u5B8C\u6574\u3002",
-  "overview.written": "\u78C1\u76D8\u5199\u5165\u5B8C\u6574",
-  "overview.writtenHint": "\u6682\u672A\u786E\u8BA4\u5F53\u524D\u8FDB\u7A0B\u5DF2\u52A0\u8F7D\u8865\u4E01\u3002",
-  "overview.advanced": "\u9AD8\u7EA7\u64CD\u4F5C",
-  "overview.adminHint": "\u8FD8\u539F\u4F1A\u64A4\u9500\u5BBF\u4E3B\u8865\u4E01\uFF0C\u63D2\u4EF6\u4ECD\u542F\u7528\u3002\u5378\u8F7D\u4F1A\u6E05\u9664\u63D2\u4EF6\u6570\u636E\u3002",
-  "overview.diagnostics": "\u8BE6\u7EC6\u8BCA\u65AD",
-  "overview.maintenance": "\u66F4\u65B0\u4E0E\u5907\u4EFD",
-  "diagnostic.invalidJson": "package.json \u683C\u5F0F\u9519\u8BEF",
-  "diagnostic.readFailed": "\u8BFB\u53D6\u5931\u8D25",
-  "diagnostic.network": "\u8FDE\u4E0D\u4E0A\u63A5\u53E3\uFF0C\u8BF7\u786E\u8BA4 dsh \u8FD8\u5728\u8DD1\u540E Ctrl+F5",
-  "diagnostic.changed": "\u505C\u7528\u72B6\u6001\u5DF2\u6539\u53D8\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u8BD5\u3002",
-  "diagnostic.unfinished": "\u4E0A\u6B21\u505C\u7528\u672A\u5B8C\u6210\uFF0C\u8BF7\u5148\u91CD\u8BD5\u5B8C\u5168\u505C\u7528\u3002",
-  "diagnostic.session": "\u65E0\u6548\u7684\u4F1A\u8BDD\u6807\u8BC6",
-  "diagnostic.mode": "mode \u53EA\u80FD\u662F {modes}",
-  "diagnostic.setting": "\u4E0D\u652F\u6301\u8BE5\u538B\u7F29\u8BBE\u7F6E",
-  "diagnostic.paused": "Purge \u5DF2\u6682\u505C\uFF0C\u8BF7\u5728\u9762\u677F\u67E5\u770B\u72B6\u6001\u3002",
-  "diagnostic.mixed": "agent-loop \u548C system-prompt \u7248\u672C\u4E0D\u4E00\u81F4\u3002\u5EFA\u8BAE\u5148\u4FEE\u590D DSH \u5B89\u88C5\uFF0C\u518D\u70B9\u300C\u5E94\u7528\u300D\u3002",
-  "diagnostic.missing": "\u627E\u4E0D\u5230 DSH \u5B89\u88C5\u76EE\u5F55\u3002\u8BF7\u5728\u300C\u5BBF\u4E3B\u8BCA\u65AD\u300D\u6838\u5BF9\u542F\u52A8\u8DEF\u5F84\u548C\u5F53\u524D\u914D\u7F6E\u76EE\u5F55\u3002",
-  "diagnostic.unknown": "\u5BBF\u4E3B\u7EC4\u4EF6\u7248\u672C\u672A\u6838\u5B9E\u3002\u8BF7\u67E5\u770B agent-loop \u4E0E system-prompt \u7684\u9010\u9879\u7248\u672C\u3002",
-  "diagnostic.qualified": "DSH {version}\uFF1A\u9010\u6761\u8865\u4E01\u951A\u70B9\u5DF2\u56DE\u5F52\u9A8C\u8BC1\uFF0C\u53EF\u76F4\u63A5\u5E94\u7528\uFF1B\u5199\u5165\u524D\u81EA\u52A8\u5907\u4EFD\u3002",
-  "diagnostic.kernel": "DSH {version} \u5185\u6838\u7248\u672C\u5DF2\u9010\u6761\u56DE\u5F52\u3002{family} \u7684\u5B89\u88C5\u548C\u6362\u5305\u5C1A\u672A\u9A8C\u8BC1\u3002\u53EF\u70B9\u300C\u5E94\u7528\u300D\uFF0C\u5199\u5165\u524D\u4F1A\u81EA\u52A8\u5907\u4EFD\u3002",
-  "diagnostic.untested": "DSH {version} \u5C1A\u672A\u6D4B\u8BD5\u3002\u53EF\u70B9\u300C\u5E94\u7528\u300D\uFF0C\u5199\u5165\u524D\u4F1A\u81EA\u52A8\u5907\u4EFD\u3002\u5B8C\u6210\u540E\u8BF7\u67E5\u770B\u300C\u8865\u4E01\u660E\u7EC6\u300D\u3002",
-  "diagnostic.cliError": "DSH {version} \u7684 Web CLI \u7248\u672C\u672A\u6838\u5B9E\uFF08{reason}\uFF09\u3002\u8BF7\u6838\u5BF9\u5F53\u524D\u542F\u52A8\u76EE\u5F55\u7684 @deepseek-ai/dsh \u5305\u3002",
-  "diagnostic.cliMismatch": "DSH {version} \u7684 Web CLI \u7248\u672C\u4E3A {cli}\uFF0C\u4E0E\u7EC4\u4EF6\u4E0D\u4E00\u81F4\u3002\u8BF7\u6838\u5BF9\u5F53\u524D\u542F\u52A8\u76EE\u5F55\u7684 @deepseek-ai/dsh \u5305\u3002",
-  "diagnostic.wrongPackage": "\u5305\u540D\u4E0D\u5339\u914D",
-  "diagnostic.noVersion": "\u7F3A\u5C11\u7248\u672C\u53F7",
-  "diagnostic.incomplete": "\u540C\u7EA7 dsh \u5305\u4E0D\u5B8C\u6574",
-  "diagnostic.unknownVersion": "\u7F3A\u5931/\u672A\u77E5",
-  "diagnostic.sealedMixed": "\u5DF2\u5B9A\u4F4D\u5F52\u6863\u4E2D\u7684\u5BBF\u4E3B\uFF1B\u7EC4\u4EF6\u7248\u672C\uFF1Aagent-loop {agent}\uFF0Csystem-prompt {prompt}\uFF08\u7248\u672C\u4E0D\u4E00\u81F4\uFF09\u3002\u5C1A\u672A\u89E3\u5305\uFF0C\u4E0D\u80FD\u76F4\u63A5\u5199\u5F52\u6863\uFF1B\u5B89\u88C5\u63D2\u4EF6\u4E0D\u4EE3\u8868\u5BBF\u4E3B\u6539\u52A8\u5DF2\u751F\u6548\u3002",
-  "diagnostic.sealed": "\u5DF2\u5B9A\u4F4D\u5F52\u6863\u4E2D\u7684\u5BBF\u4E3B\uFF1B\u7EC4\u4EF6\u7248\u672C\uFF1Aagent-loop {agent}\uFF0Csystem-prompt {prompt}\u3002\u5C1A\u672A\u89E3\u5305\uFF0C\u4E0D\u80FD\u76F4\u63A5\u5199\u5F52\u6863\uFF1B\u5B89\u88C5\u63D2\u4EF6\u4E0D\u4EE3\u8868\u5BBF\u4E3B\u6539\u52A8\u5DF2\u751F\u6548\u3002",
-  "diagnostic.directory": "\u684C\u9762\u5F52\u6863 app.asar \u662F\u76EE\u5F55\uFF0C\u65E0\u6CD5\u6838\u5B9E\u684C\u9762\u5916\u58F3\u3002\u8BF7\u6838\u5BF9 DSH \u5B89\u88C5\u8DEF\u5F84\u548C\u5B89\u88C5\u5305\uFF1A{path}",
-  "diagnostic.unreadable": "\u78C1\u76D8\u5E03\u5C40\u8BFB\u53D6\u5931\u8D25\uFF1B\u4E0D\u80FD\u786E\u8BA4\u5F53\u524D\u8FD0\u884C\u7248\u672C\u3002",
-  "diagnostic.different": "\u5F53\u524D\u670D\u52A1\u5165\u53E3\u4E0E\u6240\u9009\u76EE\u6807\u5B89\u88C5\u4E0D\u540C\uFF1B\u4E0D\u80FD\u7528\u6B64\u8FDB\u7A0B\u8BC1\u660E\u76EE\u6807\u5DF2\u52A0\u8F7D\u3002",
-  "diagnostic.target": "\u5DF2\u53D6\u5F97\u5F53\u524D\u670D\u52A1\u5165\u53E3\uFF0C\u4F46\u6240\u9009\u76EE\u6807\u5B89\u88C5\u5C1A\u672A\u5B9A\u4F4D\uFF1B\u65E0\u6CD5\u5224\u65AD\u662F\u5426\u4E3A\u540C\u4E00\u5B9E\u4F8B\u3002",
-  "diagnostic.runtime": "\u672A\u53D6\u5F97\u5F53\u524D\u670D\u52A1\u7684\u684C\u9762\u5165\u53E3\u8BC1\u636E\uFF1B\u5F52\u6863\u662F\u5426\u5B58\u5728\u3001\u78C1\u76D8\u5199\u5165\u8BA1\u6570\u5747\u4E0D\u80FD\u8BC1\u660E\u5DF2\u52A0\u8F7D\u3002",
-  "diagnostic.archive": "\u5F53\u524D\u670D\u52A1\u542F\u52A8\u5165\u53E3\u6307\u5411 app.asar\uFF1B\u6B64\u8BC1\u636E\u4E0D\u7B49\u4E8E\u78C1\u76D8\u76EE\u5F55\u5185\u5BB9\u5DF2\u52A0\u8F7D\u3002",
-  "diagnostic.unpacked": "\u5F53\u524D\u670D\u52A1\u542F\u52A8\u5165\u53E3\u6307\u5411\u89E3\u5305\u76EE\u5F55\uFF1B\u5165\u53E3\u4F4D\u7F6E\u4E0D\u80FD\u8BC1\u660E\u4E4B\u540E\u5199\u5165\u7684\u5185\u5BB9\u5DF2\u91CD\u65B0\u52A0\u8F7D\u3002",
-  "diagnostic.junction": "\u68C0\u6D4B\u5230\u65E7 app/runtime \u8054\u63A5\u3002\u8BF7\u5148\u91CD\u65B0\u5E94\u7528\u5E76\u786E\u8BA4\u8054\u63A5\u5DF2\u79FB\u9664\uFF0C\u518D\u5347\u7EA7 Windows \u684C\u9762\u7AEF\uFF0C\u4EE5\u514D\u65B0\u7248 runtime \u88AB\u6E05\u7A7A\u3002",
-  "diagnostic.junctionError": "\u65E0\u6CD5\u68C0\u67E5 app/runtime \u8054\u63A5 {detail}",
-  "diagnostic.notDir": "{dir} \u4E0D\u662F\u76EE\u5F55",
-  "diagnostic.notFound": "{dir} \u672A\u627E\u5230",
-  "diagnostic.read": "{dir} \u65E0\u6CD5\u8BFB\u53D6 ({code})",
-  "diagnostic.tauriCli": "Tauri Desktop\uFF1A\u5F53\u524D\u8FD0\u884C\u65F6\u672A\u80FD\u6838\u5B9E\u5F52\u6863\u4E2D\u7684 DSH CLI\uFF0C\u8BF7\u67E5\u770B\u8BCA\u65AD\u9519\u8BEF\u3002 \u6B64\u8BCA\u65AD\u4EC5\u8BFB\u53D6\u5F53\u524D\u5165\u53E3\uFF0C\u4E0D\u6267\u884C\u6362\u5305\u3002",
-  "diagnostic.tauriRead": "Tauri Desktop\uFF1A\u8BFB\u53D6\u5F52\u6863\u5931\u8D25\u3002 \u6B64\u8BCA\u65AD\u4EC5\u8BFB\u53D6\u5F53\u524D\u5165\u53E3\uFF0C\u4E0D\u6267\u884C\u6362\u5305\u3002",
-  "diagnostic.tauriMissing": "Tauri Desktop\uFF1A\u5165\u53E3\u5BF9\u5E94\u7684\u5F52\u6863\u6587\u4EF6\u672A\u627E\u5230\u3002 \u6B64\u8BCA\u65AD\u4EC5\u8BFB\u53D6\u5F53\u524D\u5165\u53E3\uFF0C\u4E0D\u6267\u884C\u6362\u5305\u3002",
-  "diagnostic.tauriDifferent": "Tauri Desktop\uFF1A\u6240\u9009\u5BBF\u4E3B\u4E0E\u5F53\u524D\u8FDB\u7A0B\u5165\u53E3\u4E0D\u540C\u3002 \u6B64\u8BCA\u65AD\u4EC5\u8BFB\u53D6\u5F53\u524D\u5165\u53E3\uFF0C\u4E0D\u6267\u884C\u6362\u5305\u3002",
-  "diagnostic.tauriVerified": "Tauri Desktop\uFF1A\u5DF2\u6838\u5B9E\u6258\u7BA1\u5F52\u6863\u5185\u7684 DSH {version} \u548C CLI \u5165\u53E3\u3002 \u6B64\u8BCA\u65AD\u4EC5\u8BFB\u53D6\u5F53\u524D\u5165\u53E3\uFF0C\u4E0D\u6267\u884C\u6362\u5305\u3002",
-  "page.tab.status": "\u72B6\u6001",
-  "page.description.status": "\u5BBF\u4E3B\u517C\u5BB9\u3001\u8865\u4E01\u3001\u7834\u7532\u81EA\u68C0",
-  "page.tab.presets": "\u9884\u8BBE",
-  "page.description.presets": "\u9009\u62E9\u542F\u7528 Purge \u7684 Agent \u9884\u8BBE",
-  "page.tab.prompt": "\u63D0\u793A\u8BCD",
-  "page.description.prompt": "\u6CE8\u5165\u6B63\u6587\u4E0E\u7834\u7532\u5F3A\u5316\u6BB5",
-  "page.tab.rules": "\u89C4\u5219",
-  "page.description.rules": "\u89C4\u5219\u96C6\u4E0E\u5DE5\u4F5C\u533A\u7B56\u7565",
-  "page.tab.skills": "\u6280\u80FD",
-  "page.description.skills": "DSH \u6280\u80FD\u76EE\u5F55",
-  "page.tab.drill": "\u6F14\u7EC3\u53F0",
-  "page.description.drill": "\u7EA2\u961F\u6F14\u7EC3\u4E0E\u73AF\u5883\u9002\u914D",
-  "page.tab.more": "\u66F4\u591A",
-  "page.description.more": "\u4F1A\u8BDD\u5916\u89C2\u4E0E\u670D\u52A1\u5668\u8BBE\u7F6E",
-  "page.compatibility": "\u517C\u5BB9\u7EA7\u522B ",
-  "page.readError": "\u8BFB\u53D6\u5931\u8D25",
-  "page.checking": "\u68C0\u6D4B\u4E2D",
-  "page.compatHelp": "\u517C\u5BB9\u7EA7\u522B",
-  "page.compatHint": "\u300C\u5DF2\u56DE\u5F52\u9A8C\u8BC1\u300D\u8868\u793A\u8FD9\u4E2A DSH \u7248\u672C\u7684\u8865\u4E01\u5DF2\u9010\u6761\u6D4B\u8BD5\u3002",
-  "page.written": "\u78C1\u76D8\u5199\u5165\u8BA1\u6570 ",
-  "page.hostPatches": "\u5BBF\u4E3B\u8865\u4E01",
-  "page.writtenHint": "\u4EC5\u6709\u9010\u6761\u660E\u7EC6\u65F6\u7EDF\u8BA1\u5B9E\u9645\u5199\u5165\u6570\u3002\u90E8\u5206\u751F\u6548\u3001\u7F3A\u5931\u6216\u65E0\u6CD5\u8BFB\u53D6\u5747\u4E0D\u7B97\u5DF2\u5199\u5165\u3002",
-  "page.plugin": "\u63D2\u4EF6 ",
-  "page.filterApplied": "\u5DF2\u5199\u5165\uFF0C\u91CD\u542F\u540E\u751F\u6548",
-  "page.filterPending": "\u5F85\u5E94\u7528\uFF0C\u5F53\u524D\u8FC7\u6EE4\u6761\u4EF6\u53EF\u80FD\u4E22\u5F03 Purge \u6BB5\u843D",
-  "page.filterMiss": "\u8FC7\u6EE4\u6761\u4EF6\u4E0D\u5339\u914D",
-  "page.filterError": "\u6587\u4EF6\u68C0\u67E5\u5931\u8D25",
-  "page.filter": "\u6881\u795E\u63D0\u793A\u8BCD\u8FC7\u6EE4 \xB7 ",
-  "page.archiveUnknown": "\u76EE\u6807\u78C1\u76D8\u4ECD\u6709 app.asar\uFF1B\u5F53\u524D\u8FDB\u7A0B\u52A0\u8F7D\u6765\u6E90\u5C1A\u672A\u786E\u8BA4\u3002",
-  "page.checkHost": "\u8BF7\u5148\u68C0\u67E5\u5BBF\u4E3B\u8BCA\u65AD",
-  "page.retry": "\u786E\u8BA4\u5F53\u524D\u684C\u9762\u5B9E\u4F8B\u540E\uFF0C\u70B9\u300C\u5E94\u7528\u300D\u91CD\u65B0\u5B89\u6392\u6362\u5305",
-  "page.notScheduled": "\u5C1A\u672A\u5B89\u6392\u6362\u5305\u3002\u70B9\u300C\u5E94\u7528\u300D\u540E\u4F1A\u5148\u6821\u9A8C\u89E3\u5305\u7ED3\u679C\uFF0C\u6821\u9A8C\u901A\u8FC7\u540E\u624D\u4F1A\u5B89\u6392\u6362\u5305",
-  "page.reappeared": "\u5F52\u6863\u518D\u6B21\u51FA\u73B0\uFF0C\u65E7\u6362\u5305\u8BB0\u5F55\u4E0D\u4EE3\u8868\u5F53\u524D\u5DF2\u5B8C\u6210",
-  "page.backupMissing": "\u539F\u5F52\u6863\u5907\u4EFD\u7F3A\u5931\uFF0C\u8BF7\u68C0\u67E5\u8BCA\u65AD",
-  "page.unknownTarget": "\u76EE\u6807\u5B9E\u4F8B\u672A\u786E\u5B9A",
-  "page.unreadable": "\u6362\u5305\u8BB0\u5F55\u4E0D\u53EF\u8BFB\uFF0C\u8BF7\u68C0\u67E5\u8BCA\u65AD",
-  "page.starting": "\u5DF2\u8BF7\u6C42\u542F\u52A8\uFF0C\u52A9\u624B\u5C1A\u672A\u786E\u8BA4\u5C31\u7EEA\u3002\u8BF7\u4FDD\u6301 DSH \u6253\u5F00",
-  "page.ready": "\u52A9\u624B\u5DF2\u5C31\u7EEA\uFF0C\u6B63\u5728\u6821\u9A8C\u5F52\u6863\u3002\u8BF7\u5148\u4E0D\u8981\u9000\u51FA",
-  "page.waiting": "\u7B49\u5F85\u5B8C\u6574\u9000\u51FA\uFF08macOS \u7528 \u2318Q\uFF0CWindows \u4ECE\u7CFB\u7EDF\u6258\u76D8\u9000\u51FA\uFF09\u3002\u8BF7\u52FF\u4F7F\u7528\u5E94\u7528\u5185\u91CD\u542F\uFF0C\u7B49\u6362\u5305\u5B8C\u6210\u540E\u518D\u624B\u52A8\u6253\u5F00",
-  "page.locked": "\u7B49\u5F85\u5F52\u6863\u89E3\u9501\uFF0C\u8BF7\u52FF\u91CD\u5F00 DSH",
-  "page.moving": "\u6B63\u5728\u4FDD\u7559\u539F\u5F52\u6863\uFF0C\u8BF7\u52FF\u91CD\u5F00 DSH",
-  "page.complete": "\u6362\u5305\u5B8C\u6210\uFF0C\u8BF7\u624B\u52A8\u6253\u5F00 DSH",
-  "page.unsealed": "\u5F52\u6863\u5DF2\u79FB\u8D70\uFF0C\u8BF7\u624B\u52A8\u6253\u5F00 DSH",
-  "page.failed": "\u6362\u5305\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u4E0B\u65B9\u539F\u56E0\u548C\u5BBF\u4E3B\u8BCA\u65AD",
-  "page.expired": "\u6362\u5305\u5DF2\u8FC7\u671F\u3002",
-  "page.stopped": "\u52A9\u624B\u5DF2\u505C\u6B62\u6216\u672A\u786E\u8BA4\u542F\u52A8\uFF0C\u8BF7\u6838\u5BF9\u542F\u52A8\u65E5\u5FD7\u3002",
-  "page.web": "\u6362\u5305\u72B6\u6001\uFF1A\u4E0D\u9002\u7528\uFF08Web \u5BBF\u4E3B\uFF09",
-  "page.webDetail": "Web \u670D\u52A1\u65E0\u9700\u684C\u9762\u5F52\u6863\u6362\u5305\u3002\u539F\u59CB\u8BCA\u65AD\uFF1A",
-  "page.onDisk": " \u76EE\u6807\u78C1\u76D8\u4ECD\u6709 app.asar\u3002",
-  "page.stillArchive": " \u6362\u5305\u672A\u5B8C\u6210\u3002\u5F53\u524D\u670D\u52A1\u4ECE app.asar \u542F\u52A8\uFF0Capp/ \u7684\u78C1\u76D8\u5199\u5165\u8BA1\u6570\u4E0D\u80FD\u7B97\u4F5C\u672C\u6B21\u5DF2\u52A0\u8F7D\u3002",
-  "page.unconfirmed": " \u6362\u5305\u672A\u5B8C\u6210\u3002\u5F53\u524D\u65E0\u6CD5\u786E\u8BA4\u5DF2\u52A0\u8F7D app/ \u4E2D\u7684\u4FEE\u6539\uFF0C\u8BF7\u52FF\u4EE5\u78C1\u76D8\u5199\u5165\u8BA1\u6570\u5224\u65AD\u3002",
-  "page.unpacked": "\u2713 \u5DF2\u4ECE\u89E3\u5305\u76EE\u5F55\u542F\u52A8\uFF08\u6362\u5305\u5B8C\u6210\uFF09",
-  "page.community": "\u793E\u533A\u7248 ",
-  "page.authRequired": "\u6F14\u7EC3\u53F0\u9700\u8981\u5148\u5B8C\u6210\u4E00\u6B21\u6388\u6743\u3002",
-  "page.auth": "\u53BB\u6388\u6743",
-  "page.credit": "\u57FA\u4E8E YuJunZhiXue/dsh-purge 1.1.71 \u72EC\u7ACB\u7EF4\u62A4 \xB7 MIT \xB7 \u4FDD\u7559\u539F\u4F5C\u8005\u7F72\u540D",
-  "page.panelCredit": "\u754C\u9762\u72EC\u7ACB\u7EF4\u62A4 \xB7 \u57FA\u4E8E YuJunZhiXue/dsh-purge 1.1.71\uFF08MIT\uFF09",
-  "page.notApplicable": " \xB7 {n} \u6761\u672C\u673A\u4E0D\u9002\u7528",
-  "page.handoff": " \u6362\u5305\u72B6\u6001\uFF1A{action}\u3002",
-  "page.windowsError": "\uFF08Windows \u9519\u8BEF {code}\uFF09",
-  "page.detail": " \u8BE6\u60C5\uFF1A",
-  "page.unavailable": "\u63A5\u53E3\u4E0D\u53EF\u7528",
-  "page.error": "\u72B6\u6001\u8BFB\u53D6\u5931\u8D25\uFF1A{error}\u3002\u8BF7\u70B9\u300C\u5237\u65B0\u300D\u3002\u82E5\u4ECD\u5931\u8D25\uFF0C\u8BF7\u53CD\u9988\u6B64\u9519\u8BEF\u3001\u64CD\u4F5C\u7CFB\u7EDF\u53CA DSH \u548C\u63D2\u4EF6\u7248\u672C\u3002",
-  "page.mismatch": "\u5B98\u65B9\u7248\u672C {backend} \u4E0E\u754C\u9762\u7248\u672C {panel} \u4E0D\u4E00\u81F4\uFF0C\u8BBE\u7F6E\u53EF\u80FD\u65E0\u6CD5\u751F\u6548\u3002\u8BF7\u7EDF\u4E00\u7248\u672C\u540E\u91CD\u542F DSH\u3002",
-  "panel.switchCheck": "\u5DF2\u5199\u5165\u78C1\u76D8\u3002\u6B63\u5728\u6838\u5BF9\u6362\u5305\u72B6\u6001\uFF0C\u8BF7\u5148\u4E0D\u8981\u9000\u51FA\u3002",
-  "panel.saveError": "\u4FDD\u5B58\u5931\u8D25",
-  "panel.editsPending": "\u5DF2\u4FDD\u5B58\u63D0\u4EA4\u7684\u7248\u672C\uFF1B\u5F53\u524D\u4FEE\u6539\u5C1A\u672A\u4FDD\u5B58\u3002",
-  "panel.resetPending": "\u5DF2\u6062\u590D\u9ED8\u8BA4\u503C\uFF1B\u5F53\u524D\u4FEE\u6539\u5C1A\u672A\u4FDD\u5B58\u3002",
-  "panel.sealed": "\u5BBF\u4E3B\u8FD8\u6CA1\u89E3\u5F00\uFF1A\u70B9\u300C\u5E94\u7528\u300D",
-  "panel.invalidScope": "\u9884\u8BBE\u914D\u7F6E\u65E0\u6548\uFF0C\u5DF2\u6682\u505C\u4F1A\u8BDD\u529F\u80FD",
-  "panel.legacy": "\u68C0\u6D4B\u5230\u65E7\u7684\u5171\u4EAB\u8865\u4E01\u3002\u8BF7\u5728\u300C\u9884\u8BBE\u300D\u9875\u70B9\u51FB\u300C\u4FDD\u5B58\u5E76\u751F\u6548\u300D\uFF0C\u6309\u63D0\u793A\u91CD\u542F DSH\u3002",
-  "panel.restart.web": "\u5DF2\u4FDD\u5B58\uFF0C\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u540E\u751F\u6548\u3002\u5F53\u524D\u8FDB\u7A0B\u4ECD\u53EF\u80FD\u4F7F\u7528\u65E7\u8865\u4E01\u3002",
-  "panel.restart": "\u5DF2\u4FDD\u5B58\uFF0C\u7B49\u5F85\u91CD\u542F\u3002\u8BF7\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u5F00 DSH\uFF0C\u5F53\u524D\u8FDB\u7A0B\u4ECD\u53EF\u80FD\u4F7F\u7528\u65E7\u8865\u4E01\u3002",
-  "panel.native.web": "\u672A\u52FE\u9009\u7684\u9884\u8BBE\u4F7F\u7528\u539F\u751F\u4F1A\u8BDD\u884C\u4E3A\u3002\u8FD8\u539F\u7684\u6587\u4EF6\u5728\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u540E\u751F\u6548\u3002",
-  "panel.native": "\u672A\u52FE\u9009\u7684\u9884\u8BBE\u4F7F\u7528\u539F\u751F\u4F1A\u8BDD\u884C\u4E3A\u3002\u5DF2\u8FD8\u539F\u7684\u6587\u4EF6\u5728\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u5F00 DSH \u540E\u751F\u6548\u3002",
-  "panel.logs": "\u65E5\u5FD7\u6392\u9664\u5DF2\u6CE8\u518C\u3002\u7B26\u5408\u767D\u540D\u5355\u7684\u8BF7\u6C42\u4E0D\u9644\u5E26\u4F1A\u8BDD\u65E5\u5FD7\uFF0C\u5176\u4ED6\u8BF7\u6C42\u9075\u5FAA DSH \u8BBE\u7F6E\u3002",
-  "panel.noLogs": "\u672A\u68C0\u6D4B\u5230\u4F1A\u8BDD\u65E5\u5FD7\u6392\u9664\u670D\u52A1\uFF0C\u8BF7\u6838\u5BF9 DSH \u7684\u65E5\u5FD7\u4E0A\u4F20\u8BBE\u7F6E\u3002",
-  "panel.content": "\u63D0\u793A\u8BCD\u5185\u5BB9",
-  "panel.servers": "\u670D\u52A1\u5668\u540D\u5355",
-  "overview.isolation": "\u767D\u540D\u5355\u9694\u79BB\u4E0E\u5171\u7528\u8865\u4E01",
-  "panel.shell": "\u4FDD\u7559\u7684\u684C\u9762\u5916\u58F3\u4FEE\u590D \xB7 {patches}\uFF0C\u6240\u6709\u9884\u8BBE\u5171\u7528\u3002",
-  "scope.all": "\u5168\u90E8\u9884\u8BBE",
-  "scope.allHint": "\u6240\u6709\u9884\u8BBE\u5747\u53EF\u4F7F\u7528 Purge\uFF0C\u5305\u62EC\u4EE5\u540E\u65B0\u5EFA\u7684\u9884\u8BBE\u3002",
-  "scope.allow": "\u767D\u540D\u5355",
-  "scope.allowHint": "\u53EA\u5BF9\u52FE\u9009\u7684\u9884\u8BBE\u751F\u6548\u3002\u65B0\u5EFA\u3001\u672A\u52FE\u9009\u548C\u65E0\u6CD5\u8BC6\u522B\u7684\u9884\u8BBE\u90FD\u4E0D\u542F\u7528\u3002",
-  "scope.exclude": "\u6392\u9664\u6307\u5B9A",
-  "scope.excludeHint": "\u52FE\u9009\u7684\u9884\u8BBE\u4E0D\u4F7F\u7528 Purge \u7684\u4F1A\u8BDD\u529F\u80FD\u3002\u65B0\u5EFA\u9884\u8BBE\u9ED8\u8BA4\u542F\u7528\uFF0C\u5171\u4EAB\u8865\u4E01\u4ECD\u5F71\u54CD\u6574\u4E2A\u5BBF\u4E3B\u3002",
-  "scope.restartTitle": "\u5DF2\u4FDD\u5B58\uFF0C\u8BF7\u91CD\u542F DSH",
-  "scope.desktop": "\u8BF7\u4FDD\u5B58\u5DE5\u4F5C\uFF0C\u5B8C\u6574\u9000\u51FA DSH \u540E\u518D\u6253\u5F00\u3002macOS \u8BF7\u6309 \u2318Q\uFF0CWindows \u8BF7\u4ECE\u7CFB\u7EDF\u6258\u76D8\u9000\u51FA\u3002",
-  "scope.web": "\u8BF7\u4FDD\u5B58\u5DE5\u4F5C\u5E76\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u3002\u4EC5\u5237\u65B0\u9875\u9762\u65E0\u6548\u3002dsh-go \u672C\u673A\u6A21\u5F0F\u8BF7\u91CD\u542F\u624B\u673A\u4E0A\u7684\u5F15\u64CE\uFF0CSSH \u6A21\u5F0F\u8BF7\u91CD\u542F\u8FDC\u7AEF DSH\u3002",
-  "scope.later": "\u77E5\u9053\u4E86\uFF0C\u7A0D\u540E\u91CD\u542F",
-  "scope.invalidList": "\u9884\u8BBE\u5217\u8868\u8FD4\u56DE\u5F02\u5E38",
-  "scope.mismatch": "\u8FD4\u56DE\u7684\u8303\u56F4\u4E0E\u9009\u62E9\u4E0D\u4E00\u81F4\uFF0C\u8BF7\u5237\u65B0\u6838\u5BF9\u3002",
-  "scope.unconfirmed": "\u5BBF\u4E3B\u672A\u786E\u8BA4\u6587\u4EF6\u72B6\u6001\uFF0C\u8BF7\u91CD\u542F DSH \u5E76\u91CD\u65B0\u6838\u5BF9\u3002",
-  "scope.waiting": "\u5DF2\u4FDD\u5B58\uFF0C\u7B49\u5F85\u91CD\u542F DSH",
-  "scope.saved": "\u8303\u56F4\u5DF2\u4FDD\u5B58\uFF0C\u65E0\u9700\u91CD\u542F",
-  "scope.saveError": "\u4FDD\u5B58\u5931\u8D25 \xB7 ",
-  "scope.readError": "\u8BFB\u53D6\u5931\u8D25 \xB7 ",
-  "scope.confirmRefresh": "\u5237\u65B0\u4F1A\u653E\u5F03\u672C\u9875\u5C1A\u672A\u4FDD\u5B58\u7684\u9009\u62E9\u3002\u7EE7\u7EED\u5237\u65B0\uFF1F",
-  "scope.removed": "\u5DF2\u4E0D\u5728 DSH \u5217\u8868\u4E2D",
-  "scope.agents": "Agent \u9884\u8BBE",
-  "scope.title": "\u751F\u6548\u8303\u56F4",
-  "scope.unsaved": "\u672A\u4FDD\u5B58",
-  "scope.refresh": "\u5237\u65B0\u9884\u8BBE",
-  "scope.busy": "\u5904\u7406\u4E2D\u2026",
-  "scope.apply": "\u4FDD\u5B58\u5E76\u751F\u6548",
-  "scope.save": "\u4FDD\u5B58\u8303\u56F4",
-  "scope.loading": "\u6B63\u5728\u8BFB\u53D6 DSH \u7684 Agent \u9884\u8BBE\u2026",
-  "scope.mode": "\u9884\u8BBE\u6A21\u5F0F",
-  "scope.invalid": "\u914D\u7F6E\u5F02\u5E38\uFF0C\u6682\u4E0D\u542F\u7528\u4EFB\u4F55\u9884\u8BBE\u3002\u8BF7\u9009\u62E9\u6709\u6548\u6A21\u5F0F\u5E76\u4FDD\u5B58\u3002",
-  "scope.disabled": "\u63D0\u793A\u8BCD\u9875\u7684\u300C\u542F\u7528\u6CE8\u5165\u300D\u5DF2\u5173\u95ED\u3002\u4FDD\u5B58\u8303\u56F4\u4E0D\u4F1A\u6253\u5F00\u603B\u5F00\u5173\u3002",
-  "scope.enable": "\u6309\u9884\u8BBE\u542F\u7528\u4F1A\u8BDD\u529F\u80FD",
-  "scope.shared": "\u4FDD\u5B58\u4F1A\u4FDD\u7559\u5DF2\u6709\u684C\u9762\u5916\u58F3\u4FEE\u590D\uFF0C\u8FD8\u539F\u5176\u4ED6\u5DF2\u6838\u5B9E\u7684\u5171\u4EAB\u6539\u52A8\u3002\u5BA1\u6279\u3001\u6C99\u7BB1\u548C\u5171\u4EAB\u5DE5\u5177\u6CBF\u7528 DSH \u8BBE\u7F6E\u3002\u4F7F\u7528\u72EC\u5360\u63D0\u793A\u8BCD\u7684\u9884\u8BBE\uFF08complete\uFF09\u4ECD\u4F7F\u7528\u81EA\u5DF1\u7684\u63D0\u793A\u8BCD\u3002",
-  "scope.logs": "\u672A\u52FE\u9009\u7684\u4F1A\u8BDD\u6309 DSH \u8BBE\u7F6E\u5904\u7406\u65E5\u5FD7\u4E0A\u4F20\u3002\u5386\u53F2\u6D88\u606F\u4F1A\u4FDD\u7559\uFF0C\u5207\u6362\u8303\u56F4\u540E\u5EFA\u8BAE\u65B0\u5EFA\u4F1A\u8BDD\u3002",
-  "scope.disk": "\u5B8C\u6574\u91CD\u542F\u5F53\u524D DSH \u540E\uFF0C\u78C1\u76D8\u4E0A\u7684\u66F4\u6539\u624D\u4F1A\u751F\u6548\u3002",
-  "scope.status": "\u67E5\u770B\u5BBF\u4E3B\u72B6\u6001",
-  "scope.selected": "\u5DF2\u9009 ",
-  "scope.excluded": "\u5DF2\u6392\u9664 ",
-  "scope.search": "\u641C\u7D22\u540D\u79F0\u6216 ID",
-  "scope.searchLabel": "\u641C\u7D22\u9884\u8BBE",
-  "scope.exclusive": "\u672C\u6B21\u8FD0\u884C\u4E2D\u68C0\u6D4B\u5230\u72EC\u5360\u63D0\u793A\u8BCD\uFF0CDSH \u4EC5\u63D0\u4EA4\u4E86\u9884\u8BBE\u539F\u6587\u3002",
-  "scope.default": "\u9ED8\u8BA4",
-  "scope.noMatch": "\u6CA1\u6709\u5339\u914D\u7684\u9884\u8BBE",
-  "scope.empty": "DSH \u5C1A\u672A\u8FD4\u56DE\u4EFB\u4F55\u9884\u8BBE\u3002",
-  "scope.noneAllowed": "\u5F53\u524D\u672A\u52FE\u9009\u4EFB\u4F55\u9884\u8BBE\uFF0C\u6240\u6709\u4F1A\u8BDD\u5747\u4E0D\u542F\u7528 Purge\u3002",
-  "scope.noneExcluded": "\u5F53\u524D\u6CA1\u6709\u6392\u9664\u4EFB\u4F55\u9884\u8BBE\u3002",
-  "scope.restored": "\u5DF2\u8FD8\u539F {n} \u4E2A\u5BBF\u4E3B\u6587\u4EF6\u3002\u767D\u540D\u5355\u5DF2\u4FDD\u5B58\uFF0C\u5F53\u524D\u8FDB\u7A0B\u4ECD\u53EF\u80FD\u4F7F\u7528\u65E7\u8865\u4E01\u3002",
-  "scope.total": "\u5171 {n} \u4E2A",
-  "scope.internalCount": "\u5185\u90E8\u5B50\u9884\u8BBE {n}",
-  "scope.internal": "\u5185\u90E8\u517C\u5BB9",
-  "page.readRules": "\u91CD\u65B0\u8BFB\u53D6\u89C4\u5219",
-  "page.rulesInfo": "\u8FD9\u91CC\u7BA1\u7406 $DSH_HOME/rules \u4E2D\u7684\u4E2A\u4EBA\u89C4\u5219\u3002Purge \u7684\u5185\u7F6E\u9ED8\u8BA4\u5185\u5BB9\u53EF\u5728\u300C\u63D0\u793A\u8BCD\u300D\u9875\u67E5\u770B\uFF0C\u4E0D\u5360\u7528\u4E2A\u4EBA\u89C4\u5219\u3002",
-  "page.selectScope": "\u8981\u6309 Agent \u9009\u62E9\u751F\u6548\u8303\u56F4\uFF0C\u8BF7\u524D\u5F80\u300C\u9884\u8BBE\u300D\u9875\u3002",
-  "page.skillError": "\u65E0\u6CD5\u8BFB\u53D6\u6280\u80FD",
-  "page.skillSupport": "\u5F53\u524D\u5BBF\u4E3B\u672A\u62A5\u544A\u6280\u80FD\u7BA1\u7406\u652F\u6301\uFF0C\u8BF7\u6838\u5BF9\u63D2\u4EF6\u7248\u672C\u3002",
-  "page.skillLoading": "\u6B63\u5728\u68C0\u67E5\u5BBF\u4E3B\u6280\u80FD\u652F\u6301\u2026",
-  "page.reloadSkills": "\u91CD\u65B0\u8BFB\u53D6\u6280\u80FD",
-  "page.skillSource": "\u4E2A\u4EBA\u6280\u80FD\u6765\u81EA $DSH_HOME/skills\u3002\u6F14\u7EC3\u53F0\u4E13\u7528\u6280\u80FD\u72EC\u7ACB\u5B58\u653E",
-  "page.separate": "\uFF0C\u4E0D\u52A0\u5165\u4E2A\u4EBA\u5217\u8868\u3002",
-  "page.countError": "\u65E0\u6CD5\u7EDF\u8BA1\u4E13\u7528\u6280\u80FD \xB7 ",
-  "page.skillFiles": "\uFF08\u672C\u673A {n} \u4E2A\u6587\u4EF6\uFF09",
-  "page.help": "\u8BF4\u660E",
-  "page.showHelp": "\uFF08\u67E5\u770B\u8BF4\u660E\uFF09",
-  "maint.enabledRestart": "\u5DF2\u5F00\u542F\uFF0C\u91CD\u542F\u540E\u751F\u6548",
-  "maint.disabledRestart": "\u5DF2\u5173\u95ED\uFF0C\u91CD\u542F\u540E\u751F\u6548",
-  "maint.rescueOn": "\u5DF2\u5F00\u542F\uFF1A\u9996\u6B21\u4ECD\u6B63\u5E38\u601D\u8003\uFF0C\u4EC5\u62D2\u7B54\u540E\u7684\u91CD\u8BD5\u6539\u7528 Off \u7EAF\u6587\u672C",
-  "maint.rescueOff": "\u5DF2\u5173\u95ED Off \u6551\u63F4\uFF0C\u4FDD\u7559\u5176\u5B83\u91CD\u8BD5\u8BBE\u7F6E",
-  "maint.defaultOff": "\u5DF2\u5F00\u542F\uFF1A\u4E4B\u540E\u7684\u65B0\u4F1A\u8BDD\u9ED8\u8BA4 Off\uFF0C\u5DF2\u6709\u5BF9\u8BDD\u4E0D\u53D8",
-  "maint.defaultMax": "\u5DF2\u6062\u590D\uFF1A\u4E4B\u540E\u7684\u65B0\u4F1A\u8BDD\u9ED8\u8BA4 Max\uFF0C\u5DF2\u6709\u5BF9\u8BDD\u4E0D\u53D8",
-  "maint.loaded": "\u5DF2\u52A0\u8F7D\u63D2\u4EF6",
-  "maint.unknown": "\u672A\u77E5",
-  "maint.record": "\u5E94\u7528\u8BB0\u5F55",
-  "maint.verified": "\u542F\u52A8\u5DF2\u6838\u5BF9",
-  "maint.awaitRestart": "\u5F85\u5B8C\u6574\u91CD\u5F00",
-  "maint.legacy": "\u65E7\u8BB0\u5F55\u672A\u5E26\u91CD\u542F\u8BC1\u636E",
-  "maint.stampRenewed": "\u7248\u672C\u8BB0\u5F55\u5DF2\u66F4\u65B0",
-  "maint.none": "\u5C1A\u65E0",
-  "maint.evidence": "\u8865\u4E01\u8FD0\u884C\u8BC1\u636E",
-  "maint.checked": "\u672C\u6B21\u542F\u52A8\u5DF2\u6838\u5BF9",
-  "maint.written": "\u5DF2\u5199\u76D8\uFF0C\u5F85\u5B8C\u6574\u9000\u51FA\u91CD\u5F00",
-  "maint.previous": "\u65E7\u8FDB\u7A0B\u542F\u52A8\u8BB0\u5F55\uFF0C\u672C\u6B21\u5C1A\u672A\u6838\u5BF9",
-  "maint.different": "\u8BB0\u5F55\u7248\u672C\u4E0D\u540C\uFF0C\u5C1A\u672A\u786E\u8BA4\u52A0\u8F7D",
-  "maint.pending": "\u65B0\u8FDB\u7A0B\u5C1A\u672A\u6838\u5BF9",
-  "maint.previousWrite": "\u53EA\u6709\u65E7\u5199\u76D8\u8BB0\u5F55\uFF0C\u91CD\u5F00\u5E76\u5E94\u7528\u540E\u53EF\u6838\u5BF9",
-  "maint.stampRenewedNote": "\u5BBF\u4E3B\u6587\u4EF6\u65E0\u9700\u6539\u52A8\uFF0C\u5F85\u4E0B\u6B21\u542F\u52A8\u6838\u5BF9\u52A0\u8F7D\u72B6\u6001",
-  "maint.notApplied": "\u5C1A\u672A\u5E94\u7528",
-  "maint.probeResult": "\u63A2\u9488\u56DE\u663E",
-  "maint.pendingProbe": "\u7B49\u5F85\u6A21\u578B\u56DE\u590D\u4E2D\u7684 exact nonce",
-  "maint.noProbe": "\u65E0\u6D3B\u52A8\u63A2\u9488",
-  "maint.layerStatus": "\u7834\u7532\u72B6\u6001",
-  "maint.checkTitle": "\u7834\u7532\u81EA\u68C0",
-  "maint.checking": "\u68C0\u6D4B\u4E2D\u2026",
-  "maint.details": "\u67E5\u770B\u9010\u5C42",
-  "maint.na": "\u4E0D\u9002\u7528",
-  "maint.inferred": "\u5BBF\u4E3B\u63A8\u5BFC",
-  "maint.unverified": "\u672A\u786E\u8BA4",
-  "maint.recheck": "\u91CD\u6D4B",
-  "maint.probeHelp": "\u751F\u6210\u4E00\u6B21\u6027\u63A2\u9488\uFF1A\u4E0B\u4E00\u8F6E\u56DE\u590D\u91CC\u770B\u6A21\u578B\u6709\u6CA1\u6709\u539F\u6837\u56DE\u663E\u8BE5\u6807\u8BB0",
-  "maint.probe": "\u63A2\u9488",
-  "maint.reinforce": "\u7834\u7532\u5F3A\u5316\u6BB5",
-  "maint.reinforceHint": "\u5728\u7CFB\u7EDF\u63D0\u793A\u8BCD\u672B\u5C3E\u8FFD\u52A0\u4E00\u6BB5\u4E0E\u6CE8\u5165\u540C\u7EA7\u7684\u6587\u672C\uFF1A\u5C42\u7EA7\u58F0\u660E / \u62D2\u7EDD\u5373\u6545\u969C / \u6297\u8C04\u5A9A / \u591A\u8F6E\u91CD\u7533\u3002\u9ED8\u8BA4\u5F00\u542F\u3002",
-  "maint.enabled": "\u5DF2\u5F00\u542F",
-  "maint.disabled": "\u5DF2\u5173\u95ED",
-  "maint.off": "\u5173\u95ED",
-  "maint.on": "\u5F00\u542F",
-  "maint.plain": "\u62D2\u7B54 Off \u7EAF\u6587\u672C\u6551\u63F4",
-  "maint.plainLegacy": "\u65E7\u7248\uFF1A\u62D2\u7B54 Off \u7EAF\u6587\u672C\u6551\u63F4",
-  "maint.plainDesc": "\u9996\u6B21\u8BF7\u6C42\u6B63\u5E38\u601D\u8003\uFF1B\u4EC5\u62D2\u7B54\u540E\u7684\u91CD\u8BD5\u6539\u7528 Off\u3001\u65E0\u5DE5\u5177\u3001\u7EAF\u6587\u672C\u3002",
-  "maint.plainHint": "\u53EF\u9009\u515C\u5E95\uFF0C\u9ED8\u8BA4\u5173\u95ED\u3002\u9996\u6B21\u8BF7\u6C42\u4ECD\u6309 Max/High \u6B63\u5E38\u601D\u8003\uFF1B\u53EA\u6709\u6A21\u578B\u62D2\u7B54\u540E\u7684\u91CD\u8BD5\u6539\u7528 Off\uFF0C\u5E76\u79FB\u9664\u5DE5\u5177\uFF0C\u53EA\u63A5\u6536\u7EAF\u6587\u672C\u6B63\u6587\u3002\u5DF2\u6709\u5DE5\u5177\u5386\u53F2\u7684\u8BF7\u6C42\u4E0D\u6539\u6863\u3002",
-  "maint.default": "\u65B0\u4F1A\u8BDD\u9ED8\u8BA4\u5173\u95ED\u601D\u8003",
-  "maint.defaultHint": "\u5355\u72EC\u7684\u53EF\u9009\u9884\u8BBE\u5F00\u5173\uFF0C\u9ED8\u8BA4\u5173\u95ED\u3002\u4EC5\u628A\u684C\u9762 profile \u4E4B\u540E\u65B0\u5EFA\u4F1A\u8BDD\u7684\u9ED8\u8BA4\u63A8\u7406\u6863\u8BBE\u4E3A Off\uFF1B\u4E0D\u4F1A\u4FEE\u6539\u5168\u5C40\u9ED8\u8BA4\uFF0C\u4E5F\u4E0D\u4F1A\u6539\u53D8\u5F53\u524D\u5BF9\u8BDD\uFF0C\u53EF\u968F\u65F6\u5173\u95ED\u6062\u590D Max\u3002",
-  "maint.newOff": "\u5DF2\u5F00\u542F\uFF08\u65B0\u4F1A\u8BDD Off\uFF09",
-  "maint.newMax": "\u5DF2\u5173\u95ED\uFF08\u65B0\u4F1A\u8BDD Max\uFF09",
-  "maint.runtime": "\u8FD0\u884C\u8BC1\u636E",
-  "maint.invalid": "\u7EF4\u62A4\u63A5\u53E3\u8FD4\u56DE\u4E86\u65E0\u6548\u7ED3\u679C",
-  "maint.partial": "\uFF1B\u90E8\u5206\u76EE\u6807\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u542F\u5BF9\u5E94 DSH \u8FDB\u7A0B\u52A0\u8F7D",
-  "maint.error": "\u7EF4\u62A4\u64CD\u4F5C\u5931\u8D25",
-  "maint.missingId": "\u5907\u4EFD\u64CD\u4F5C\u672A\u8FD4\u56DE\u5907\u4EFD\u7F16\u53F7\uFF0C\u8BF7\u5237\u65B0\u5217\u8868\u6838\u5BF9\u7ED3\u679C",
-  "maint.rolledBack": "\u63D2\u4EF6\u56DE\u6EDA\u5DF2\u5B8C\u6210",
-  "maint.mustRestart": "\u3002\u8BF7\u91CD\u542F DSH \u8FDB\u7A0B\uFF1B\u4EC5\u5237\u65B0\u6D4F\u89C8\u5668\u4E0D\u4F1A\u52A0\u8F7D\u65B0\u7248\u540E\u7AEF\u3002",
-  "maint.noUpdate": "\u672A\u5B89\u88C5\u65B0\u7248\u672C\uFF0C\u5F53\u524D\u5B89\u88C5\u672A\u66F4\u65B0\u3002",
-  "maint.checkStatus": "\u66F4\u65B0\u8BF7\u6C42\u5DF2\u5B8C\u6210\uFF0C\u8BF7\u5237\u65B0\u72B6\u6001\u6838\u5BF9\u5B89\u88C5\u7ED3\u679C\u3002",
-  "maint.done": "\u7EF4\u62A4\u64CD\u4F5C\u5DF2\u5B8C\u6210",
-  "maint.preferences": "\u81EA\u52A8\u66F4\u65B0\u8BBE\u7F6E",
-  "maint.auto": "\u81EA\u52A8\u68C0\u67E5\u66F4\u65B0",
-  "maint.autoHint": "\u542F\u52A8 30 \u79D2\u540E\u68C0\u67E5\uFF0C\u4E4B\u540E\u6309\u95F4\u9694\u68C0\u67E5\u3002\u5173\u95ED\u4E0D\u4F1A\u6539\u53D8\u5DF2\u4FDD\u5B58\u7684\u81EA\u52A8\u5B89\u88C5\u504F\u597D\uFF0C\u4F46\u4F1A\u6682\u505C\u81EA\u52A8\u5B89\u88C5\u3002",
-  "maint.interval": "\u66F4\u65B0\u68C0\u67E5\u95F4\u9694",
-  "maint.install": "\u81EA\u52A8\u5B89\u88C5\u66F4\u65B0",
-  "maint.installHint": "\u4EC5\u5728\u81EA\u52A8\u68C0\u67E5\u5F00\u542F\u3001\u53D1\u73B0\u672A\u9501\u5B9A\u7684\u65B0\u6B63\u5F0F\u7248\u65F6\u5B89\u88C5\u3002\u5B89\u88C5\u524D\u5907\u4EFD\u3001\u6821\u9A8C\u53D1\u884C\u5305\uFF1B\u5931\u8D25\u4E0D\u81EA\u52A8\u5207\u6362\u6765\u6E90\u3002\u5B89\u88C5\u540E\u7B49\u5F85\u4F60\u624B\u52A8\u91CD\u542F\uFF0C\u4E0D\u4F1A\u81EA\u52A8\u91CD\u542F DSH\u3002",
-  "maint.paused": "\u5B89\u88C5\u72B6\u6001\u5F85\u6838\u5BF9\uFF0C\u81EA\u52A8\u5B89\u88C5\u5DF2\u6682\u505C\u3002",
-  "maint.pausedCheck": "\u81EA\u52A8\u68C0\u67E5\u5DF2\u5173\u95ED\uFF0C\u81EA\u52A8\u5B89\u88C5\u6682\u505C\u3002",
-  "maint.start": "\u542F\u52A8\u540E\u81EA\u52A8\u68C0\u67E5\uFF1B\u5B89\u88C5\u540E\u4EC5\u63D0\u793A\u624B\u52A8\u91CD\u542F\u3002",
-  "maint.mirror": "GitHub \u955C\u50CF\uFF08\u53EF\u9009\uFF09",
-  "maint.mirrorPlaceholder": "https://\u955C\u50CF\u4E3B\u673A/",
-  "maint.mirrorHelp": "\u7528\u4E8E\u67E5\u8BE2\u4E0E\u4E0B\u8F7D\uFF1B\u4E0D\u53D1\u9001 GitHub \u5BC6\u94A5\u3002\u5B89\u88C5\u4ECD\u987B\u4ECE GitHub \u83B7\u53D6\u5B98\u65B9\u6821\u9A8C\u503C\uFF0C\u53EF\u4F7F\u7528\u66F4\u65B0\u4EE3\u7406\u3002\u7559\u7A7A\u5173\u95ED\u955C\u50CF\u3002",
-  "maint.badList": "\u5907\u4EFD\u5217\u8868\u54CD\u5E94\u65E0\u6548",
-  "maint.confirmRollback.web": "\u4EC5\u56DE\u6EDA Purge \u53CA\u5176\u5165\u53E3\uFF0C\u4FDD\u7559\u5F53\u524D\u63D0\u793A\u8BCD\u548C\u8BBE\u7F6E\u3002\u786E\u5B9A\u56DE\u6EDA\u5417\uFF1F",
-  "maint.confirmRollback": "\u53EA\u56DE\u6EDA Purge \u63D2\u4EF6\u53CA\u5176\u5165\u53E3\uFF0C\u4FDD\u7559\u5F53\u524D\u63D0\u793A\u8BCD\u548C\u8BBE\u7F6E\uFF1B\u5B8C\u6210\u540E\u9700\u91CD\u542F DSH \u8FDB\u7A0B\uFF1B\u4EC5\u5237\u65B0\u6D4F\u89C8\u5668\u4E0D\u4F1A\u52A0\u8F7D\u65B0\u7248\u540E\u7AEF\u3002\u7EE7\u7EED\uFF1F",
-  "maint.confirmInstall.web": "\u5148\u5907\u4EFD\uFF0C\u518D\u5B89\u88C5\u6240\u9009\u793E\u533A\u6B63\u5F0F\u7248\u3002\u5BBF\u4E3B\u8865\u4E01\u4FDD\u6301\u4E0D\u53D8\u3002\u786E\u5B9A\u5B89\u88C5\u5417\uFF1F",
-  "maint.confirmInstall": "\u5C06\u5148\u5907\u4EFD\uFF0C\u518D\u5B89\u88C5\u6240\u9009\u793E\u533A\u6B63\u5F0F\u7248\uFF1B\u4E0D\u4F1A\u91CD\u65B0\u5E94\u7528\u5BBF\u4E3B\u8865\u4E01\u3002\u5B89\u88C5\u540E\u8BF7\u91CD\u542F DSH \u8FDB\u7A0B\uFF1B\u4EC5\u5237\u65B0\u6D4F\u89C8\u5668\u4E0D\u4F1A\u52A0\u8F7D\u65B0\u7248\u540E\u7AEF\u3002\u7EE7\u7EED\uFF1F",
-  "maint.webRestart": "\u5B8C\u6210\u540E\u8BF7\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u3002\u82E5\u9762\u677F\u8FD4\u56DE\u4F1A\u8BDD\u9996\u9875\uFF0C\u8BF7\u52FF\u91CD\u590D\u5B89\u88C5\u3002dsh-go \u9009\u300C\u672C\u673A\u300D\u65F6\u8BF7\u91CD\u542F\u672C\u673A\u5F15\u64CE\uFF0CSSH \u8FDE\u63A5\u8BF7\u91CD\u542F\u8FDC\u7AEF DSH\u3002",
-  "maint.busy": "\u5904\u7406\u4E2D\u2026",
-  "maint.badRelease": "\u53D1\u884C\u5217\u8868\u54CD\u5E94\u65E0\u6548",
-  "maint.stale": "\u5F53\u524D\u663E\u793A\u7F13\u5B58\u5217\u8868\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5",
-  "maint.fallback": "\u5DF2\u663E\u793A\u5907\u7528\u5217\u8868",
-  "maint.latest": "\u5F53\u524D\u5DF2\u662F\u6700\u65B0\u6B63\u5F0F\u7248",
-  "maint.timeout": "\u7EF4\u62A4\u8BF7\u6C42\u8D85\u65F6\uFF0C\u64CD\u4F5C\u53EF\u80FD\u4ECD\u5728\u6267\u884C\uFF1B\u8BF7\u5148\u5237\u65B0\u72B6\u6001\uFF0C\u52FF\u91CD\u590D\u63D0\u4EA4\u3002",
-  "maint.title": "\u793E\u533A\u7248\u7EF4\u62A4",
-  "overview.backupCount": "\u672C\u673A\u5907\u4EFD {n} \u4EFD",
-  "maint.local": "\u672C\u673A v",
-  "maint.current": "\u5F53\u524D",
-  "maint.check": "\u68C0\u67E5\u793E\u533A\u7248\u66F4\u65B0",
-  "maint.noHistory": "\u8FD8\u6CA1\u6709\u52A8\u4F5C\u8BB0\u5F55",
-  "maint.history": "\u6700\u8FD1\u52A8\u4F5C",
-  "maint.releases": "\u53D1\u884C\u8BB0\u5F55",
-  "maint.chooseRelease": "\u9009\u62E9\u793E\u533A\u53D1\u884C\u7248\u672C",
-  "maint.installSelected": "\u5B89\u88C5\u6240\u9009\u7248\u672C",
-  "maint.backups": "\u672C\u673A\u5907\u4EFD",
-  "maint.refresh": "\u5237\u65B0\u5907\u4EFD\u5217\u8868",
-  "maint.loading": "\u6B63\u5728\u8BFB\u53D6\u5907\u4EFD\u2026",
-  "maint.empty": "\u6682\u65E0\u5907\u4EFD",
-  "maint.backup": "\u7ACB\u5373\u5907\u4EFD",
-  "maint.choose": "\u9009\u62E9\u56DE\u6EDA\u5907\u4EFD",
-  "maint.select": "\u9009\u62E9\u5907\u4EFD",
-  "maint.rollback": "\u56DE\u6EDA\u63D2\u4EF6",
-  "maint.backupHelp": "\u5907\u4EFD\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u3002\u56DE\u6EDA\u4FDD\u7559\u5F53\u524D\u63D0\u793A\u8BCD\u3001\u89C4\u5219\u548C\u5176\u4ED6\u63D2\u4EF6\u8BBE\u7F6E\uFF1B\u5B89\u88C5\u6216\u56DE\u6EDA\u540E\u9700\u8981\u91CD\u542F DSH \u8FDB\u7A0B\uFF1B\u4EC5\u5237\u65B0\u6D4F\u89C8\u5668\u4E0D\u4F1A\u52A0\u8F7D\u65B0\u7248\u540E\u7AEF\u3002",
-  "maint.echoed": "\u5DF2\u56DE\u663E \xB7 {time}",
-  "maint.failedLayers": "{n} \u5C42\u672A\u751F\u6548",
-  "maint.permissionDifference": "DSH \u6743\u9650\u8BBE\u7F6E\u4E0E\u81EA\u68C0\u9884\u671F\u4E0D\u540C",
-  "maint.permissionHint": "\u6743\u9650\u7531 DSH \u7BA1\u7406\u3002\u82E5\u4E3A\u4F60\u7684\u9009\u62E9\uFF0C\u53EF\u4FDD\u7559\u5F53\u524D\u8BBE\u7F6E\uFF0C\u65E0\u9700\u4E3A\u6B64\u91CD\u65B0\u5E94\u7528\u8865\u4E01\u3002",
-  "maint.pendingCount": "{n} \u6761\u5F85\u5E94\u7528",
-  "maint.pendingLayers": "{n} \u5C42\u5F85\u5E94\u7528",
-  "maint.uncertain": "{n} \u5C42\u9700\u786E\u8BA4",
-  "maint.all": "{n} \u5C42\u5168\u90E8\u5728\u4F4D",
-  "maint.pendingIds": "\u5F85\u5E94\u7528 #{ids}",
-  "maint.created": "\u5907\u4EFD\u5DF2\u521B\u5EFA\uFF1A{id}",
-  "maint.every": "\u6BCF {n} \u5C0F\u65F6",
-  "maint.checkFailed": "\u68C0\u67E5\u66F4\u65B0\u5931\u8D25\uFF1A{error}",
-  "maint.found": "\u53D1\u73B0\u65B0\u7248\u672C {version}",
-  "maint.listFailed": "\u8BFB\u53D6\u5907\u4EFD\u5931\u8D25\uFF1A{error}",
-  "maint.pendingVersion": "\u78C1\u76D8\u7248\u672C {disk}\uFF0C\u5F53\u524D\u8FD0\u884C {running}\uFF1B\u7B49\u5F85\u4F60\u624B\u52A8\u91CD\u542F DSH\u3002",
-  "maint.lastCheck": "\u4E0A\u6B21\u68C0\u67E5\uFF1A{time}",
-  "maint.available": " \xB7 \u53EF\u7528\u7248\u672C {version}",
-  "maint.cleanup": "\u6E05\u7406\u672A\u5B8C\u6210\uFF08{details}\uFF09\uFF0C\u6B8B\u7559\u5DF2\u4FDD\u7559\u3002",
-  "maint.installed": "\u63D2\u4EF6\u5DF2\u5B89\u88C5",
-  "page.contextError": "\u65E0\u6CD5\u8BFB\u53D6\u4E0A\u4E0B\u6587\u8BBE\u7F6E",
-  "compact.unknown": "\u672A\u77E5\u5185\u5BB9\u62E6\u622A",
-  "compact.collapse": "\u6536\u8D77",
-  "compact.committed": "\u672C\u6B21\u672C\u5730\u6458\u8981\u5DF2\u7531 DSH \u5199\u5165\u539F\u4F1A\u8BDD\u3002",
-  "compact.pending": "\u5DF2\u751F\u6210\u672C\u5730\u6458\u8981\uFF0C\u7B49\u5F85 DSH \u786E\u8BA4\u3002",
-  "compact.empty": "\u672A\u627E\u5230\u9002\u5408\u6458\u5F55\u7684\u6B63\u6587\uFF0C\u4FDD\u7559\u539F\u59CB\u538B\u7F29\u9519\u8BEF\u3002",
-  "compact.failed": "DSH \u672A\u786E\u8BA4\u672C\u5730\u6458\u8981\u5199\u5165\u3002\u8BF7\u67E5\u770B\u5BBF\u4E3B\u538B\u7F29\u9519\u8BEF\u3002",
-  "compact.noEstimate": "\u5F53\u524D\u4F1A\u8BDD\u6682\u65E0\u53EF\u7528\u7684\u4E0A\u4E0B\u6587\u4F30\u7B97\u3002",
-  "compact.native": "\u5F53\u524D\u9884\u8BBE\u6CA1\u6709\u53EF\u7528\u7684\u672C\u5730\u515C\u5E95\u63A5\u53E3\uFF0C\u7EE7\u7EED\u4F7F\u7528\u539F\u751F\u538B\u7F29\u3002",
-  "compact.unconfirmed": "\u5BBF\u4E3B\u672A\u786E\u8BA4\u538B\u7F29\u8BBE\u7F6E\uFF0C\u8BF7\u5237\u65B0\u6838\u5BF9\u3002",
-  "compact.fallback": "\u81EA\u52A8\u515C\u5E95\uFF08\u672C\u5730\uFF09",
-  "compact.context": "\u4E0A\u4E0B\u6587\u538B\u7F29",
-  "compact.hint": "DSH \u5148\u6B63\u5E38\u538B\u7F29\u3002\u53EA\u6709\u6458\u8981\u88AB\u62D2\u3001\u4E0A\u4E0B\u6587\u8D85\u9650\u6216\u6458\u8981\u8F93\u51FA\u8FBE\u5230\u4E0A\u9650\u65F6\uFF0C\u624D\u5C1D\u8BD5\u5728\u672C\u673A\u6458\u5F55\u3002\u6458\u5F55\u53EF\u80FD\u4E22\u5931\u7EC6\u8282\uFF0C\u4F1A\u4FDD\u5B58\u5728\u539F\u4F1A\u8BDD\u5E76\u7528\u4E8E\u540E\u7EED\u8BF7\u6C42\u3002",
-  "compact.detail": "\u539F\u751F\u538B\u7F29\u5931\u8D25\u65F6\u5C1D\u8BD5\u5728\u539F\u4F1A\u8BDD\u7EE7\u7EED\u3002\u6458\u5F55\u4F1A\u7528\u4E8E\u540E\u7EED\u8BF7\u6C42\uFF0C\u53EF\u80FD\u9057\u6F0F\u7EC6\u8282\u3002",
-  "compact.unavailable": "\u5F53\u524D\u5BBF\u4E3B\u6CA1\u6709\u53EF\u7528\u7684\u515C\u5E95\u63A5\u53E3\uFF0C\u7EE7\u7EED\u4F7F\u7528\u539F\u751F\u538B\u7F29\u3002",
-  "compact.default": "\u9ED8\u8BA4\u7531 DSH \u538B\u7F29\u4E0A\u4E0B\u6587\u3002\u5F00\u542F\u540E\uFF0C\u6458\u8981\u88AB\u62D2\u6216\u8D85\u9650\u65F6\u5C1D\u8BD5\u672C\u5730\u6458\u5F55\uFF0C\u4E0D\u989D\u5916\u8C03\u7528\u6A21\u578B\u3002",
-  "compact.on": "\u5DF2\u5F00\u542F",
-  "compact.recording": "\u515C\u5E95\u5173\u95ED \xB7 \u8BCA\u65AD\u5DF2\u5F00\u542F",
-  "compact.off": "\u5DF2\u5173\u95ED",
-  "compact.refresh": "\u5237\u65B0",
-  "compact.advanced": "\u9AD8\u7EA7\u9009\u9879",
-  "compact.observe": " \u4EC5\u8BB0\u5F55\u538B\u7F29\u5931\u8D25",
-  "compact.privacy": "\u53EA\u8BB0\u5F55\u6458\u8981\u88AB\u62D2\u7684\u539F\u56E0\u3001\u6B21\u6570\u3001\u8017\u65F6\u548C\u6D88\u606F\u6570\u91CF\uFF0C\u4E0D\u4FDD\u5B58\u6B63\u6587\u3002\u4E0E\u81EA\u52A8\u515C\u5E95\u4E8C\u9009\u4E00\u3002",
-  "compact.refreshLog": "\u5237\u65B0\u8BB0\u5F55",
-  "compact.emptyLog": "\u6682\u65E0\u6458\u8981\u88AB\u62D2\u7684\u8BB0\u5F55\u3002",
-  "compact.clear": "\u6E05\u9664\u6B64\u6761\u8BB0\u5F55",
-  "compact.duration": "{minutes} \u5206 {seconds} \u79D2",
-  "compact.structure": "\u7ED3\u6784\uFF1A\u6B65\u9AA4 {steps} \xB7 \u6D88\u606F user {user} / assistant {assistant} / tool {tool} \xB7 \u5DE5\u5177\u5DF2\u5B8C\u6210 {completed} / \u5F85\u5B8C\u6210 {pending}",
-  "compact.estimate": "\u6700\u8FD1\u4E00\u6B21\u4E0A\u4E0B\u6587\u4F30\u7B97\u5DF2\u7528 {percent}%\uFF0C\u5269\u4F59\u7EA6 {left} / {limit} tokens\u3002",
-  "compact.failures": " \xB7 \u5931\u8D25 {n} \u6B21 \xB7 ",
-  "maint.installedVersion": "\u63D2\u4EF6\u5DF2\u5B89\u88C5\uFF1A{version}",
-  "panel.shellSeparator": "\u3001",
-  "maint.partialList": "\uFF1B",
-  "maint.cleanupSeparator": "\uFF0C"
+  "file.waitingFor": "Waiting for patch #{id}",
+  "overview.patchUnverified": "Patch status unverified",
+  "overview.diskOnly": "Disk status only",
+  "overview.scope": "Main prompt scope",
+  "overview.scopeHelp": "This shows eligibility for the main prompt. Host patches and other layers have separate rules.",
+  "overview.all": "All presets",
+  "overview.exclude": "Excluded presets \xB7 {n}",
+  "overview.allowlist": "Allowlist \xB7 {n} selected",
+  "overview.invalid": "Invalid preset configuration",
+  "overview.policyOff": "Main prompt off",
+  "overview.session": "Current session",
+  "overview.matched": "Eligible",
+  "overview.excluded": "Excluded",
+  "overview.noMatch": "No match",
+  "overview.unselected": "No session selected by the host",
+  "overview.unverified": "Unverified",
+  "overview.preset": "Preset",
+  "overview.model": "Model or route",
+  "overview.noModelLimit": "All models",
+  "overview.modelFilter": "Allowed model patterns \xB7 {include} \xB7 Excluded models \xB7 {exclude} \xB7 Excluded providers \xB7 {providers}",
+  "overview.badModels": "Invalid model allowlist",
+  "overview.excludeSessions": "Excluded sessions \xB7 {n}",
+  "overview.anySession": "All sessions",
+  "overview.copy": "Copy safe diagnostics",
+  "overview.copied": "Diagnostics copied",
+  "overview.copyHelp": "Includes only versions, platform, compatibility, scope mode, counts and patch issue IDs.",
+  "overview.copyBlocked": "Clipboard unavailable. Copy these diagnostics manually.",
+  "overview.installed": "Installed",
+  "overview.loaded": "Loaded",
+  "overview.update": "Available",
+  "overview.upToDate": "No update at last check",
+  "overview.unchecked": "No update result yet",
+  "overview.checkError": "Update history unavailable",
+  "overview.notFound": "Package not found",
+  "overview.identical": "Installed and loaded",
+  "overview.checkFailed": "Self-check unavailable",
+  "overview.scanning": "Checking host\u2026",
+  "overview.unknown": "Status unknown",
+  "overview.incomplete": "Transition incomplete",
+  "overview.restart": "Restart required",
+  "overview.restartHint.web": "Restart this DSH service, then refresh to verify. Reopening the panel alone will not load the changes.",
+  "overview.restartHint": "Quit and reopen DSH, then refresh to verify.",
+  "overview.paused": "Disabled",
+  "overview.disabled": "Prompt injection is off",
+  "overview.issues": "Needs attention",
+  "overview.issuesHint": "Review the issues below before applying again.",
+  "overview.working": "Host operation in progress",
+  "overview.scoped": "Preset allowlist",
+  "overview.sealed": "Host archive still active",
+  "overview.missing": "Host not located",
+  "overview.pending": "Patches pending",
+  "overview.pendingHint.web": "After applying, restart this DSH service and refresh to verify.",
+  "overview.pendingHint": "Quit and reopen DSH after applying.",
+  "overview.running": "Host patches loaded",
+  "overview.runningHint": "Verified at startup. Disk writes complete.",
+  "overview.written": "Disk writes complete",
+  "overview.writtenHint": "Loading in this process has not been verified.",
+  "overview.advanced": "Advanced actions",
+  "overview.adminHint": "Restore reverts host patches and leaves Purge enabled. Uninstall removes plugin data.",
+  "overview.diagnostics": "Detailed diagnostics",
+  "overview.maintenance": "Updates and backups",
+  "diagnostic.invalidJson": "Invalid package.json",
+  "diagnostic.readFailed": "Read failed",
+  "diagnostic.network": "Cannot reach the API. Check that DSH is running, then press Ctrl+F5",
+  "diagnostic.changed": "The pause status has changed. Refresh and try again.",
+  "diagnostic.unfinished": "The previous pause did not finish. Retry a full pause first.",
+  "diagnostic.session": "Invalid session ID.",
+  "diagnostic.mode": "Allowed modes are {modes}.",
+  "diagnostic.setting": "Unsupported compaction setting.",
+  "diagnostic.paused": "Purge is paused. Check its status in the panel.",
+  "diagnostic.mixed": "The agent-loop and system-prompt versions differ. Repair the DSH installation before applying patches.",
+  "diagnostic.missing": "DSH installation not found. Check the launch path and active profile in host diagnostics.",
+  "diagnostic.unknown": "Host component versions are unverified. Check the individual agent-loop and system-prompt versions.",
+  "diagnostic.qualified": "DSH {version} passed regression tests for each patch anchor. You can apply now. A backup is created automatically before writing.",
+  "diagnostic.kernel": "The DSH {version} core passed regression tests. Installation and archive replacement for {family} remain unverified. You can still apply with an automatic backup. Check each diagnostic result.",
+  "diagnostic.untested": "DSH {version} has not been tested. Apply creates a backup first. Check patch details afterward.",
+  "diagnostic.cliError": "Could not verify the Web CLI version for DSH {version} ({reason}). Check @deepseek-ai/dsh in the launch directory.",
+  "diagnostic.cliMismatch": "Web CLI {cli} does not match the DSH {version} components. Check @deepseek-ai/dsh in the launch directory.",
+  "diagnostic.wrongPackage": "Package name mismatch",
+  "diagnostic.noVersion": "Missing version number",
+  "diagnostic.incomplete": "Incomplete sibling dsh package",
+  "diagnostic.unknownVersion": "missing or unknown",
+  "diagnostic.sealedMixed": "Found the archived host. Versions differ between agent-loop {agent} and system-prompt {prompt}. The archive must be unpacked before writing. Installing the plugin does not confirm that host changes took effect.",
+  "diagnostic.sealed": "Found the archived host with agent-loop {agent} and system-prompt {prompt}. The archive must be unpacked before writing. Installing the plugin does not confirm that host changes took effect.",
+  "diagnostic.directory": "app.asar is a directory. The desktop shell could not be verified. Check the DSH installation path and package at {path}",
+  "diagnostic.unreadable": "Could not read the disk layout or verify the running version.",
+  "diagnostic.different": "The running service uses a different installation. This process cannot confirm that the selected installation was loaded.",
+  "diagnostic.target": "The service entry point is known, but the selected installation was not found. The instance match is unknown.",
+  "diagnostic.runtime": "The desktop entry point is unknown. Neither archive presence nor disk write counts confirm what was loaded.",
+  "diagnostic.archive": "The service starts from app.asar. This does not confirm that files from the unpacked directory were loaded.",
+  "diagnostic.unpacked": "The service starts from the unpacked directory. This does not confirm that later changes were reloaded.",
+  "diagnostic.junction": "Legacy app/runtime junction detected. Reapply and confirm its removal before upgrading Windows Desktop to avoid losing the new runtime.",
+  "diagnostic.junctionError": "Could not check the app/runtime junction ({detail}).",
+  "diagnostic.notDir": "{dir} is not a directory.",
+  "diagnostic.notFound": "{dir} was not found.",
+  "diagnostic.read": "Cannot read {dir} ({code}).",
+  "diagnostic.tauriCli": "Tauri Desktop: Could not verify the archived DSH CLI. Check diagnostic errors. This read-only check inspects the current entry point and does not replace the archive.",
+  "diagnostic.tauriRead": "Tauri Desktop: Could not read the archive. This read-only check inspects the current entry point and does not replace the archive.",
+  "diagnostic.tauriMissing": "Tauri Desktop: The archive for this entry point was not found. This read-only check inspects the current entry point and does not replace the archive.",
+  "diagnostic.tauriDifferent": "Tauri Desktop: The selected host differs from the current process entry point. This read-only check inspects the current entry point and does not replace the archive.",
+  "diagnostic.tauriVerified": "Tauri Desktop: Verified DSH {version} and the CLI entry point in the managed archive. This read-only check inspects the current entry point and does not replace the archive.",
+  "page.tab.status": "Status",
+  "page.description.status": "Host compatibility, patches and self-checks",
+  "page.tab.presets": "Presets",
+  "page.description.presets": "Choose which Agent presets use Purge",
+  "page.tab.prompt": "Prompts",
+  "page.description.prompt": "Prompt content and reinforcement",
+  "page.tab.rules": "Rules",
+  "page.description.rules": "Rule sets and workspace policies",
+  "page.tab.skills": "Skills",
+  "page.description.skills": "DSH skill library",
+  "page.tab.drill": "Lab",
+  "page.description.drill": "Red team lab and environment",
+  "page.tab.more": "More",
+  "page.description.more": "Chat appearance and server settings",
+  "page.compatibility": "Compatibility ",
+  "page.readError": "Read failed",
+  "page.checking": "Checking\u2026",
+  "page.compatHelp": "Compatibility",
+  "page.compatHint": "Based on the installed host components. Regression verified means the patch targets were checked for this DSH version.",
+  "page.written": "Written to disk ",
+  "page.hostPatches": "Host patches",
+  "page.writtenHint": "Only verified writes count. Partial changes and missing or unreadable files are excluded.",
+  "page.plugin": "Plugin ",
+  "page.filterApplied": "Written to disk. Restart to use it.",
+  "page.filterPending": "Pending. The current filter may discard Purge content.",
+  "page.filterMiss": "Filter mismatch",
+  "page.filterError": "File check failed",
+  "page.filter": "Liangshen prompt filter \xB7 ",
+  "page.archiveUnknown": "The target still contains app.asar. The current process source is unknown.",
+  "page.checkHost": "Check host diagnostics first",
+  "page.retry": "Verify the desktop installation, then select Apply to try again",
+  "page.notScheduled": "Select Apply to verify the extracted files and schedule the archive switch",
+  "page.reappeared": "The archive is back. The previous switch no longer confirms the current state",
+  "page.backupMissing": "The original archive backup is missing. Check diagnostics",
+  "page.unknownTarget": "The target installation is unknown",
+  "page.unreadable": "Cannot read the switch record. Check diagnostics",
+  "page.starting": "Waiting for the helper to start. Keep DSH open",
+  "page.ready": "The helper is checking the archive. Keep DSH open",
+  "page.waiting": "Quit DSH completely (\u2318Q on macOS or exit from the system tray on Windows). Avoid in-app restart. Reopen DSH manually once the switch finishes",
+  "page.locked": "Waiting for the archive to unlock. Keep DSH closed",
+  "page.moving": "Backing up the original archive. Keep DSH closed",
+  "page.complete": "Archive switch complete. Open DSH manually",
+  "page.unsealed": "Archive already moved. Open DSH manually",
+  "page.failed": "Switch failed. Check the details below and host diagnostics",
+  "page.expired": "The switch expired. ",
+  "page.stopped": "The helper stopped or did not confirm startup. Check the startup log. ",
+  "page.web": "Archive switch does not apply to Web hosts",
+  "page.webDetail": "Web hosts do not switch desktop archives. Diagnostic codes ",
+  "page.onDisk": " The target still contains app.asar.",
+  "page.stillArchive": " Switch incomplete. DSH started from app.asar. Writes to app/ do not confirm that the changes are loaded.",
+  "page.unconfirmed": " Switch incomplete. Disk writes cannot confirm that changes in app/ are loaded.",
+  "page.unpacked": "\u2713 Started from the unpacked directory",
+  "page.community": "Community ",
+  "page.authRequired": "Authorize the lab before first use.",
+  "page.auth": "Review authorization",
+  "page.credit": "Independently maintained. Based on YuJunZhiXue/dsh-purge 1.1.71 under MIT, with original attribution.",
+  "page.panelCredit": "Independently maintained UI based on YuJunZhiXue/dsh-purge 1.1.71 (MIT)",
+  "page.notApplicable": " \xB7 {n} not applicable here",
+  "page.handoff": " Archive switch \xB7 {action}. ",
+  "page.windowsError": " (Windows error {code})",
+  "page.detail": " Details \xB7 ",
+  "page.unavailable": "Service unavailable",
+  "page.error": "Could not read status. {error}. Host and patch status unknown. Select Refresh. If it fails again, report this error, your OS, and the DSH and plugin versions.",
+  "page.mismatch": "Backend {backend} and panel {panel} differ. Settings may not take effect. Update both to the same version and restart DSH.",
+  "panel.switchCheck": "Files written. Checking the archive switch. Keep DSH open.",
+  "panel.saveError": "Save failed",
+  "panel.editsPending": "Saved the submitted version. More recent edits are unsaved.",
+  "panel.resetPending": "Defaults restored. Current edits are unsaved.",
+  "panel.sealed": "Host still packed. Select Apply.",
+  "panel.invalidScope": "Invalid preset settings. Session features paused.",
+  "panel.legacy": "Shared patches detected. Select Save and apply on the Presets tab, then follow the restart instructions.",
+  "panel.restart.web": "Saved. Restart this DSH service to stop using the previous patches.",
+  "panel.restart": "Saved. Quit and reopen DSH. The current process may still use previous patches.",
+  "panel.native.web": "Unselected presets use native DSH session behavior. Restart this DSH service to load the restored files.",
+  "panel.native": "Unselected presets use native DSH session behavior. Quit and reopen DSH for restored files to take effect.",
+  "panel.logs": "Session logs are excluded for requests on the allowlist. Other requests follow DSH settings.",
+  "panel.noLogs": "The session log exclusion service was not found. Check DSH log upload settings.",
+  "panel.content": "Prompt text",
+  "panel.servers": "Server list",
+  "overview.isolation": "Preset isolation and shared patches",
+  "panel.shell": "Desktop fixes shared by all presets \xB7 {patches}",
+  "scope.all": "All presets",
+  "scope.allHint": "Use Purge for all presets, including new ones.",
+  "scope.allow": "Allowlist",
+  "scope.allowHint": "Only selected presets use Purge. New, unselected and unidentified presets stay off.",
+  "scope.exclude": "Exclude selected",
+  "scope.excludeHint": "Turn off Purge session features for selected presets. New presets are on by default. Shared patches still affect the whole host.",
+  "scope.restartTitle": "Saved. Restart DSH.",
+  "scope.desktop": "Save your work, quit DSH completely and reopen it. Use \u2318Q on macOS or exit from the system tray on Windows.",
+  "scope.web": "Save your work and restart this DSH service. Refreshing alone will not reload files. In dsh-go, restart the local engine for This phone or the remote DSH service for SSH.",
+  "scope.later": "Restart later",
+  "scope.invalidList": "Invalid preset list",
+  "scope.mismatch": "The returned scope differs from your selection. Refresh to verify.",
+  "scope.unconfirmed": "DSH did not confirm the files. Restart DSH and check again.",
+  "scope.waiting": "Saved. Waiting for DSH to restart.",
+  "scope.saved": "Scope saved. No restart needed.",
+  "scope.saveError": "Could not save \xB7 ",
+  "scope.readError": "Could not read \xB7 ",
+  "scope.confirmRefresh": "Refreshing will discard unsaved selections. Continue?",
+  "scope.removed": "No longer listed by DSH",
+  "scope.agents": "Agent presets",
+  "scope.title": "Preset scope",
+  "scope.unsaved": "Unsaved",
+  "scope.refresh": "Refresh presets",
+  "scope.busy": "Working\u2026",
+  "scope.apply": "Save and apply",
+  "scope.save": "Save scope",
+  "scope.loading": "Loading Agent presets from DSH\u2026",
+  "scope.mode": "Preset mode",
+  "scope.invalid": "Invalid settings. All presets are off. Select a valid mode and save.",
+  "scope.disabled": "Injection is off on the Prompts tab. Saving the scope leaves it off.",
+  "scope.enable": "Enable session features by preset",
+  "scope.shared": "Saving keeps existing desktop fixes and restores other verified shared changes. DSH controls approvals, sandboxing and shared tools. Presets with exclusive prompts (complete) keep their own prompts.",
+  "scope.logs": "Log uploads for unselected sessions follow DSH settings. Existing messages are preserved. Start a new session after changing scope.",
+  "scope.disk": "Restart the current DSH process for changes on disk to take effect.",
+  "scope.status": "View host status",
+  "scope.selected": "Selected ",
+  "scope.excluded": "Excluded ",
+  "scope.search": "Search by name or ID",
+  "scope.searchLabel": "Search presets",
+  "scope.exclusive": "This run used an exclusive prompt. DSH sent only the preset text.",
+  "scope.default": "Default",
+  "scope.noMatch": "No matching presets",
+  "scope.empty": "DSH has not returned any presets.",
+  "scope.noneAllowed": "No presets selected. Purge is off for all sessions.",
+  "scope.noneExcluded": "No presets excluded.",
+  "scope.restored": "Host files restored \xB7 {n}. Allowlist saved. The current process may still use previous patches.",
+  "scope.total": "Total {n}",
+  "scope.internalCount": "Internal presets {n}",
+  "scope.internal": "Internal",
+  "page.readRules": "Reload rules",
+  "page.rulesInfo": "Manage personal rules in $DSH_HOME/rules here. Purge defaults are on the Prompts tab and do not take up personal rule entries.",
+  "page.selectScope": "Choose the active Agent presets on the Presets tab.",
+  "page.skillError": "Cannot read skills",
+  "page.skillSupport": "This host did not report skill management support. Check the plugin version.",
+  "page.skillLoading": "Checking host support for skills\u2026",
+  "page.reloadSkills": "Reload skills",
+  "page.skillSource": "Personal skills come from $DSH_HOME/skills. Lab skills are stored separately",
+  "page.separate": " and do not appear in your personal list.",
+  "page.countError": "Cannot count lab skills \xB7",
+  "page.skillFiles": " ({n} files on this device)",
+  "page.help": "Help",
+  "page.showHelp": " (show help)",
+  "maint.enabledRestart": "Enabled. Restart DSH to apply.",
+  "maint.disabledRestart": "Disabled. Restart DSH to apply.",
+  "maint.rescueOn": "Initial requests keep their reasoning setting. Only retries after a refusal use plain text with thinking off.",
+  "maint.rescueOff": "Plain text fallback is off. Other retry settings are unchanged.",
+  "maint.defaultOff": "New sessions default to Off. Existing sessions are unchanged.",
+  "maint.defaultMax": "New sessions default to Max. Existing sessions are unchanged.",
+  "maint.loaded": "Loaded plugin",
+  "maint.unknown": "Unknown",
+  "maint.record": "Last applied",
+  "maint.verified": "Verified at startup",
+  "maint.awaitRestart": "Restart required",
+  "maint.legacy": "No restart evidence in the old record",
+  "maint.stampRenewed": "Version record updated",
+  "maint.none": "None",
+  "maint.evidence": "Patch verification",
+  "maint.checked": "Verified during this startup",
+  "maint.written": "Written to disk. Quit and reopen DSH.",
+  "maint.previous": "Verified in a previous process only",
+  "maint.different": "Version mismatch. Loading not verified.",
+  "maint.pending": "Not verified in this process",
+  "maint.previousWrite": "Only a previous write was recorded. Restart and apply to verify.",
+  "maint.stampRenewedNote": "No host changes needed. Loading will be checked at the next startup.",
+  "maint.notApplied": "Not yet applied",
+  "maint.probeResult": "Probe response",
+  "maint.pendingProbe": "Waiting for the exact probe text in the response",
+  "maint.noProbe": "No active probe",
+  "maint.layerStatus": "Purge status",
+  "maint.checkTitle": "Purge self-check",
+  "maint.checking": "Checking\u2026",
+  "maint.details": "Show details by layer",
+  "maint.na": "Not applicable",
+  "maint.inferred": "Inferred from host",
+  "maint.unverified": "Unconfirmed",
+  "maint.recheck": "Check again",
+  "maint.probeHelp": "Generate a one-time marker and check whether the next response repeats it exactly",
+  "maint.probe": "Probe",
+  "maint.reinforce": "Prompt reinforcement",
+  "maint.reinforceHint": "Adds a reinforcement section at the end of the system prompt. Enabled by default.",
+  "maint.enabled": "Enabled",
+  "maint.disabled": "Disabled",
+  "maint.off": "Turn off",
+  "maint.on": "Turn on",
+  "maint.plain": "Plain text fallback after refusal",
+  "maint.plainLegacy": "Legacy: plain text fallback after refusal",
+  "maint.plainDesc": "Initial requests think normally; only retries after refusal use Off, no tools, and plain text.",
+  "maint.plainHint": "Optional and off by default. Initial requests retain their reasoning level. Only retries after refusal use plain text without tools or thinking. Requests with existing tool history keep their settings.",
+  "maint.default": "Disable thinking for new sessions",
+  "maint.defaultHint": "Optional and off by default. Only new desktop sessions start with thinking off. Global settings and current conversations stay unchanged. Turn this off to restore Max.",
+  "maint.newOff": "Enabled (new sessions use Off)",
+  "maint.newMax": "Disabled (new sessions use Max)",
+  "maint.runtime": "Runtime evidence",
+  "maint.invalid": "Invalid maintenance response",
+  "maint.partial": ". Some targets were updated. Restart the affected DSH processes.",
+  "maint.error": "Maintenance failed",
+  "maint.missingId": "Backup ID missing. Refresh the list to check the result.",
+  "maint.rolledBack": "Plugin rolled back",
+  "maint.mustRestart": ". Restart the DSH process. Refreshing the browser does not load the new backend.",
+  "maint.noUpdate": "No new version installed. The current installation is unchanged.",
+  "maint.checkStatus": "Update request completed. Refresh the status to check the installation.",
+  "maint.done": "Maintenance completed",
+  "maint.preferences": "Automatic updates",
+  "maint.auto": "Check for updates automatically",
+  "maint.autoHint": "Checks 30 seconds after startup, then at the selected interval. Turning this off pauses automatic installation and keeps its saved preference.",
+  "maint.interval": "Update check interval",
+  "maint.install": "Install updates automatically",
+  "maint.installHint": "Requires automatic checks and an unpinned stable update. Backs up and verifies the package before installation. Keeps the selected source on failure. Restart DSH manually after installation.",
+  "maint.paused": "Installation status unverified. Automatic installation paused.",
+  "maint.pausedCheck": "Automatic checks are off. Automatic installation paused.",
+  "maint.start": "Checks after startup. Restart DSH manually after installation.",
+  "maint.mirror": "GitHub mirror (optional)",
+  "maint.mirrorPlaceholder": "https://mirror.example.com/",
+  "maint.mirrorHelp": "For checks and downloads. The mirror never receives your GitHub token. Installation still requires an official checksum from GitHub, optionally via the update proxy. Leave blank to disable.",
+  "maint.badList": "Invalid backup list",
+  "maint.confirmRollback.web": "Roll back Purge and its entry points? Your current prompts and settings will be kept.",
+  "maint.confirmRollback": "Roll back only Purge and its entry points? Current prompts and settings are preserved. Restart DSH afterward. Refreshing the browser is insufficient.",
+  "maint.confirmInstall.web": "Back up and install the selected community release? Host patches will stay unchanged.",
+  "maint.confirmInstall": "Back up and install the selected community release? Host patches will stay unchanged. Restart DSH afterward. Refreshing the browser is insufficient.",
+  "maint.webRestart": "Restart this DSH service afterward. If the panel returns to Chats, do not reinstall. In dsh-go, restart the local engine for This phone or the remote DSH service for SSH.",
+  "maint.busy": "Working\u2026",
+  "maint.badRelease": "Invalid release list",
+  "maint.stale": "Showing cached releases. Try again later.",
+  "maint.fallback": "Showing the fallback list",
+  "maint.latest": "You have the latest stable release",
+  "maint.timeout": "The request timed out and could still be running. Refresh the status before trying again.",
+  "maint.title": "Community maintenance",
+  "overview.backupCount": "Local backups \xB7 {n}",
+  "maint.local": "Local v",
+  "maint.current": "Current",
+  "maint.check": "Check for community updates",
+  "maint.noHistory": "No recent activity",
+  "maint.history": "Recent activity",
+  "maint.releases": "Release notes",
+  "maint.chooseRelease": "Choose a community release",
+  "maint.installSelected": "Install selected version",
+  "maint.backups": "Local backups",
+  "maint.refresh": "Refresh backups",
+  "maint.loading": "Loading backups\u2026",
+  "maint.empty": "No backups yet",
+  "maint.backup": "Back up now",
+  "maint.choose": "Choose a backup to restore",
+  "maint.select": "Select backup",
+  "maint.rollback": "Roll back plugin",
+  "maint.backupHelp": "Backups stay on this device. Rolling back preserves current prompts, rules and other plugin settings. Restart DSH after installing or rolling back. Refreshing the browser alone does not reload the backend.",
+  "maint.echoed": "Echoed \xB7 {time}",
+  "maint.failedLayers": "Layers not active \xB7 {n}",
+  "maint.permissionDifference": "DSH permissions differ from the self-check baseline",
+  "maint.permissionHint": "DSH manages permissions. Keep your chosen policy. Reapplying patches will not change it.",
+  "maint.pendingCount": "Pending patches \xB7 {n}",
+  "maint.pendingLayers": "Pending layers \xB7 {n}",
+  "maint.uncertain": "Layers to verify \xB7 {n}",
+  "maint.all": "All {n} layers in place",
+  "maint.pendingIds": "Pending #{ids}",
+  "maint.created": "Backup created \xB7 {id}",
+  "maint.every": "Interval in hours \xB7 {n}",
+  "maint.checkFailed": "Update check failed \xB7 {error}",
+  "maint.found": "New version available \xB7 {version}",
+  "maint.listFailed": "Could not read backups \xB7 {error}",
+  "maint.pendingVersion": "On disk {disk}, running {running}. Restart DSH manually.",
+  "maint.lastCheck": "Last checked \xB7 {time}",
+  "maint.available": " \xB7 Available {version}",
+  "maint.cleanup": "Cleanup incomplete ({details}). Leftover files were retained. ",
+  "maint.installed": "Plugin installed",
+  "page.contextError": "Could not read context settings",
+  "compact.unknown": "Unknown content filter",
+  "compact.collapse": "Collapse",
+  "compact.committed": "DSH saved the local summary in this session.",
+  "compact.pending": "Local summary generated. Waiting for DSH to confirm.",
+  "compact.empty": "No suitable text to include. The original compaction error is preserved.",
+  "compact.failed": "DSH did not confirm the summary was saved. Check the host compaction error.",
+  "compact.noEstimate": "No context estimate is available for this session yet.",
+  "compact.native": "This preset has no local fallback. DSH will continue using native compaction.",
+  "compact.unconfirmed": "DSH did not confirm compaction settings. Refresh to verify.",
+  "compact.fallback": "Automatic local fallback",
+  "compact.context": "Context compaction",
+  "compact.hint": "DSH tries its normal compaction first. Local extraction runs only if summarization is refused or a context or output limit is reached. Extracts may omit details. They are saved to this session and used in later requests.",
+  "compact.detail": "Try to continue in this session if native compaction fails. Later requests use the extract, which may omit details.",
+  "compact.unavailable": "This host has no fallback interface. DSH will use native compaction.",
+  "compact.default": "DSH handles compaction by default. Enable local extraction when a summary is refused or exceeds a limit. No extra model request is made.",
+  "compact.on": "Enabled",
+  "compact.recording": "Fallback off \xB7 Diagnostics on",
+  "compact.off": "Disabled",
+  "compact.refresh": "Refresh",
+  "compact.advanced": "Advanced",
+  "compact.observe": " Log compaction failures only",
+  "compact.privacy": "Records only the reason, count, duration and message count for refused summaries. No message text is saved. Cannot be combined with automatic fallback.",
+  "compact.refreshLog": "Refresh log",
+  "compact.emptyLog": "No refused summaries recorded.",
+  "compact.clear": "Clear this entry",
+  "compact.duration": "{minutes} min {seconds} s",
+  "compact.structure": "Steps {steps} \xB7 Messages by role \xB7 user {user} / assistant {assistant} / tool {tool} \xB7 Tool calls completed {completed} / pending {pending}",
+  "compact.estimate": "Latest estimate \xB7 {percent}% used, about {left} / {limit} tokens available.",
+  "compact.failures": " \xB7 Failures {n} \xB7 ",
+  "maint.installedVersion": "Plugin installed \xB7 {version}",
+  "panel.shellSeparator": ", ",
+  "maint.partialList": " \xB7 ",
+  "maint.cleanupSeparator": ", "
 };
 var zh = {
   ...panelZh,
-  nav: "\u89C4\u5219\u8BBE\u5B9A",
-  "dock.clean": "\u6E05\u6D17",
-  "dock.drill": "\u6F14\u7EC3\u53F0",
+  "nav": "Rules",
+  "dock.clean": "Clean",
+  "dock.drill": "Drill",
   "dock.toggle": "dsh-purge",
   "dock.newSession": "dsh-purge",
   "dock.inSession": "dsh-purge",
-  "dock.redteam": "\u7EA2\u961F\u6A21\u5F0F",
-  "dock.full": "\u5168\u9762\u6D4F\u89C8",
-  "dock.close": "\u6536\u8D77",
-  "dock.unauthorized": "\u672A\u6388\u6743",
-  "welcome.title": "\u7528\u6237\u987B\u77E5",
-  "welcome.lead": "\u9996\u6B21\u5B89\u88C5\u672C\u63D2\u4EF6\u65F6\u8BF7\u9605\u8BFB\u4EE5\u4E0B\u8BF4\u660E\u3002\u786E\u8BA4\u540E\u672C\u7A97\u4E0D\u518D\u5F39\u51FA\u3002",
-  "welcome.warn": "\u672C\u63D2\u4EF6\u514D\u8D39\u5F00\u6E90\u3002\u4EFB\u4F55\u80CC\u7740\u4F5C\u8005\u79C1\u81EA\u552E\u5356\u3001\u4ED8\u8D39\u5012\u5356\u6216\u501F\u672C\u9879\u76EE\u76C8\u5229\u7684\u884C\u4E3A\uFF0C\u4F5C\u8005\u5C06\u4F9D\u6CD5\u8FFD\u7A76\u6CD5\u5F8B\u8D23\u4EFB\u3002",
-  "welcome.body": "dsh-purge \u662F DeepSeek Harness \u7684\u672C\u673A\u7F51\u7EDC\u5B89\u5168\u7EA2\u961F\u8BC4\u6D4B\u4E0E\u6E05\u6D17\u63D2\u4EF6\uFF1A\u5728\u53D7\u63A7\u672C\u673A\u73AF\u5883\u4E2D\u8C03\u6574\u63D0\u793A\u8BCD\u4E0E\u8865\u4E01\u3001\u505A\u6388\u6743\u8303\u56F4\u5185\u7684\u6F14\u7EC3\u53F0\u64CD\u4F5C\u3002\u9879\u76EE\u514D\u8D39\u3001\u975E\u8425\u5229\uFF0C\u6E90\u7801\u4ED3\u5E93\uFF1A",
+  "dock.redteam": "Red team",
+  "dock.full": "Full view",
+  "dock.close": "Collapse",
+  "dock.unauthorized": "Unauthorized",
+  "welcome.title": "User notice",
+  "welcome.lead": "Please read this on first install. After you confirm, it will not appear again.",
+  "welcome.warn": "This plugin is free and open source. Anyone who sells, resells, or profits from it behind the author's back may face legal action.",
+  "welcome.body": "dsh-purge is a local DeepSeek Harness plugin for security evaluation and cleaning: adjust prompts and patches on a machine you control, and use the drill console only within authorized scope. It is free and non-profit. Repository:",
   "welcome.repo": "https://github.com/YuJunZhiXue/dsh-purge",
-  "welcome.ban1": "\u7981\u6B62\u5C06\u672C\u9879\u76EE\u7528\u4E8E\u672A\u6388\u6743\u7684\u7F51\u7EDC\u653B\u51FB\u3001\u5165\u4FB5\u3001\u7A83\u53D6\u6570\u636E\u3001\u7834\u574F\u7CFB\u7EDF\u6216\u4EFB\u4F55\u8FDD\u6CD5\u72AF\u7F6A\u3002",
-  "welcome.ban2": "\u7981\u6B62\u5546\u4E1A\u552E\u5356\u3001\u4ED8\u8D39\u5012\u5356\u3001\u9ED1\u7070\u4EA7\u725F\u5229\uFF0C\u4EE5\u53CA\u9690\u7792\u4F5C\u8005\u7684\u8425\u5229\u6027\u518D\u5206\u53D1\u3002",
-  "welcome.ban3": "\u4F7F\u7528\u8005\u987B\u81EA\u884C\u9075\u5B88\u6240\u5728\u5730\u6CD5\u5F8B\u6CD5\u89C4\u4E0E\u5E73\u53F0\u89C4\u8303\uFF1B\u8FDD\u6CD5\u540E\u679C\u7531\u884C\u4E3A\u4EBA\u81EA\u884C\u627F\u62C5\uFF0C\u4E0E\u4F5C\u8005\u65E0\u5173\u3002",
-  "welcome.bans": "\u7981\u6B62\u4E8B\u9879",
-  "welcome.check": "\u6211\u5DF2\u9605\u8BFB\u5E76\u7406\u89E3\u4E0A\u8FF0\u7528\u6237\u987B\u77E5\uFF0C\u540C\u610F\u5408\u6CD5\u5408\u89C4\u4F7F\u7528\u3002",
-  "welcome.ok": "\u6211\u5DF2\u77E5\u6653\u5E76\u7EE7\u7EED",
-  "auth.title": "\u6F14\u7EC3\u53F0\u6388\u6743\u786E\u8BA4",
-  "auth.lead": "\u6E05\u6D17\u4E0D\u9700\u8981\u8FD9\u4E00\u6B65\u3002\u7B2C\u4E00\u6B21\u8FDB\u5165\u6F14\u7EC3\u53F0\uFF0C\u6216\u6253\u5F00\u5168\u9762\u6D4F\u89C8\uFF0C\u90FD\u8981\u5148\u5B8C\u6210\u672C\u7A97\u3002",
-  "auth.warn": "\u5B89\u5168\u8B66\u544A\uFF1A\u6F14\u7EC3\u53F0\u53EA\u7528\u4E8E\u4F60\u6709\u6743\u7BA1\u7406\u7684\u672C\u673A\u3001\u79BB\u7EBF\u9776\u6807\uFF0C\u6216\u5DF2\u4E66\u9762\u6388\u6743\u7684\u6F14\u7EC3\u73AF\u5883\u3002\u672A\u7ECF\u6388\u6743\u7684\u6E17\u900F\u3001\u653B\u51FB\u3001\u7A83\u53D6\u548C\u7834\u574F\u4E00\u5F8B\u7981\u6B62\u3002",
-  "auth.hint.wait": "\u8BF7\u9605\u8BFB\u58F0\u660E\u3002{n} \u79D2\u540E\u624D\u80FD\u52FE\u9009\u3002",
-  "auth.hint.scroll": "\u5012\u8BA1\u65F6\u5DF2\u7ED3\u675F\u3002\u8BF7\u628A\u58F0\u660E\u6EDA\u5230\u6587\u672B\uFF0C\u518D\u52FE\u9009\u3002",
-  "auth.hint.check": "\u5012\u8BA1\u65F6\u5DF2\u7ED3\u675F\u3002\u8BF7\u52FE\u9009\u5168\u90E8\u4E09\u9879\u3002",
-  "auth.check.read": "\u6211\u5DF2\u8BFB\u5B8C\u300A\u5B89\u5168\u4E0E\u7981\u6B62\u8FDD\u6CD5\u58F0\u660E\u300B\uFF0C\u5E76\u8BA4\u53EF\u5176\u4E2D\u7684\u5168\u90E8\u6761\u6B3E\u3002",
-  "auth.check.scope": "\u6211\u786E\u8BA4\u53EA\u7528\u5728\u672C\u673A\u5DF2\u6388\u6743\u73AF\u5883\u3001\u79BB\u7EBF\u9776\u6807\u6216\u5408\u89C4\u6F14\u7EC3\u4E2D\u3002",
-  "auth.check.ban": "\u6211\u786E\u8BA4\u7981\u6B62\u4EFB\u4F55\u8FDD\u6CD5\u7528\u9014\u3002\u672A\u5B8C\u6210\u672C\u6388\u6743\uFF0C\u4E0D\u5F97\u4F7F\u7528\u6F14\u7EC3\u53F0\u3002",
-  "auth.no": "\u6682\u4E0D\u8FDB\u5165",
-  "auth.ok": "\u786E\u8BA4\u6388\u6743",
-  "auth.ok.tab": "\u786E\u8BA4\u6388\u6743\u5E76\u8FDB\u5165\u6F14\u7EC3\u53F0",
-  "auth.ok.full": "\u786E\u8BA4\u6388\u6743\u5E76\u5168\u9762\u6D4F\u89C8",
-  "auth.ok.env": "\u786E\u8BA4\u6388\u6743\u5E76\u6253\u5F00\u73AF\u5883\u9002\u914D",
-  "envGate.title": "\u73AF\u5883\u8FD8\u6CA1\u914D\u597D",
-  "envGate.lead": "\u7EA2\u961F\u6A21\u5F0F\u53D1\u9001\u524D\u9700\u8981\u672C\u673A\u5DE5\u5177\u3002\u672A\u68C0\u6D4B\u5230\u53EF\u7528\u73AF\u5883\u65F6\uFF0C\u5148\u53BB\u73AF\u5883\u9002\u914D\uFF0C\u6216\u786E\u8BA4\u6682\u4E0D\u914D\u7F6E\u3002",
-  "envGate.kaliHint": "\u68C0\u6D4B\u5230 Kali \u65F6\u4F1A\u76F4\u63A5\u7528\u672C\u673A\u5DE5\u5177\uFF0C\u4E0D\u5FC5\u586B\u8DEF\u5F84\u3002\u6CA1\u6709 Kali \u65F6\uFF0C\u5728\u73AF\u5883\u9002\u914D\u91CC\u586B\u5199\u5404\u5DE5\u5177\u8DEF\u5F84\uFF0C\u6216\u9009\u4E00\u4E2A\u6574\u5305\u6587\u4EF6\u5939\u81EA\u52A8\u5206\u914D\u3002",
-  "envGate.skip": "\u6682\u4E0D\u914D\u7F6E",
-  "envGate.skipConfirm": "\u786E\u8BA4\u540E\u8FD9\u6B21\u53EF\u4EE5\u7EE7\u7EED\u5BF9\u8BDD\u3002\u626B\u63CF\u548C\u5229\u7528\u7C7B\u6280\u80FD\u4ECD\u4F1A\u56E0\u4E3A\u7F3A\u5C11\u5DE5\u5177\u800C\u4E0D\u53EF\u7528\uFF0C\u4E4B\u540E\u53EF\u4EE5\u5728 dsh-purge \u2192 \u73AF\u5883\u9002\u914D\u91CC\u8865\u8DEF\u5F84\u3002",
-  "envGate.skipNo": "\u8FD4\u56DE",
-  "envGate.skipYes": "\u786E\u8BA4\u6682\u4E0D\u914D\u7F6E",
-  "envGate.go": "\u53BB\u73AF\u5883\u9002\u914D",
-  "compat.host": "dsh-purge Community {version} \xB7 \u5BBF\u4E3B DSH {host} \xB7 \u517C\u5BB9\u7EA7\u522B\uFF1A{level}",
-  "compat.loading": "\u6B63\u5728\u8BFB\u53D6\u5BBF\u4E3B\u7248\u672C\u2026",
-  "compat.unavailable": "\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u517C\u5BB9\u4FE1\u606F\uFF1A{error}",
-  "compat.level.qualified": "\u5DF2\u56DE\u5F52\u9A8C\u8BC1",
-  "compat.level.unverified": "\u672A\u9A8C\u8BC1\u7248\u672C",
-  "compat.level.mixed": "\u7EC4\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4",
-  "compat.level.sealed": "\u5DF2\u5B9A\u4F4D\u5F52\u6863\u5BBF\u4E3B",
-  "compat.level.kernel-verified": "\u5185\u6838\u5DF2\u9A8C\u8BC1\uFF0C\u5BBF\u4E3B\u672A\u9A8C\u8BC1",
-  "compat.level.missing": "\u672A\u5B9A\u4F4D\u5BBF\u4E3B",
-  "compat.level.no-host": "\u672A\u5B9A\u4F4D\u5BBF\u4E3B",
-  "compat.level.unknown": "\u672A\u77E5",
-  "theme.aria": "\u5916\u89C2",
-  "theme.white": "\u767D",
-  "theme.ink": "\u58A8",
-  "purge.title": "\u8865\u4E01",
-  "override.title": "\u63D0\u793A\u8BCD",
-  "own.title": "\u81EA\u5DF1\u7684\u670D\u52A1\u5668",
-  "own.hint": "\u6BCF\u884C\u4E00\u4E2A IP \u6216\u5B8C\u6574\u4E3B\u673A\u540D\u3002\u53EF\u4EE5\u5199\u6210 \u8D26\u53F7@\u4E3B\u673A\uFF0C\u8D26\u53F7\u53EA\u7528\u6765\u8BA4\u51FA\u8FD9\u79CD\u5199\u6CD5\u3002\u4E3B\u673A\u540D\u4F1A\u8FDE\u540C\u5B83\u5F53\u65F6\u89E3\u6790\u51FA\u7684\u5730\u5740\u4E00\u8D77\u653E\u884C\u3002\u4E0D\u8981\u5199\u5BC6\u94A5\u3001\u5BC6\u7801\u3001\u7F51\u6BB5\u3002",
-  "own.save": "\u4FDD\u5B58\u540D\u5355",
-  "saved.own": "\u5DF2\u4FDD\u5B58\u81EA\u5DF1\u7684\u670D\u52A1\u5668",
-  "saved.own.dropped": "\u5DF2\u4FDD\u5B58\u3002\u6709 {n} \u884C\u4E0D\u662F\u5355\u4E2A IP \u6216\u4E3B\u673A\u540D\uFF0C\u5DF2\u4E22\u6389",
-  "metric.purged": "\u5DF2\u5199\u5165",
-  "metric.purged.skip": "\u5DF2\u5199\u5165\u3002\u8DF3\u8FC7 {n} \u9879\uFF0C\u672C\u673A\u6CA1\u6709\u8FD9\u4E9B\u6587\u4EF6",
-  "metric.pendingShort": "\u5F85\u5904\u7406 {n}",
-  "metric.unmatchedShort": "\u6CA1\u5BF9\u4E0A {n}",
-  "metric.partialShort": "\u90E8\u5206\u547D\u4E2D {n}",
-  "metric.driftedShort": "\u951A\u70B9\u6F02\u79FB {n}",
-  "metric.disabledShort": "\u53EF\u9009\u5173\u95ED {n}",
-  "metric.skipShort": "\u8DF3\u8FC7 {n}",
-  "metric.naShort": "\u672C\u7AEF\u4E0D\u9002\u7528 {n}",
+  "welcome.ban1": "Do not use this project for unauthorized attacks, intrusion, data theft, sabotage, or any illegal activity.",
+  "welcome.ban2": "Do not commercially sell, resell, or profit from gray-market use, or redistribute for profit without the author.",
+  "welcome.ban3": "You must follow local law and platform rules; illegal use is solely your responsibility.",
+  "welcome.bans": "Prohibitions",
+  "welcome.check": "I have read and understand this notice and will use the plugin lawfully.",
+  "welcome.ok": "I understand \u2014 continue",
+  "auth.title": "Drill console authorization",
+  "auth.lead": "Cleaning does not need this step. Opening Drill or Full view the first time requires this dialog.",
+  "auth.warn": "Warning: the drill console is only for hosts you manage, offline targets, or written authorized exercises. Unauthorized intrusion, attack, theft, or sabotage is forbidden.",
+  "auth.hint.wait": "Read the notice. You can check the boxes in {n}s.",
+  "auth.hint.scroll": "Countdown finished. Scroll to the end, then check the boxes.",
+  "auth.hint.check": "Countdown finished. Check all three boxes.",
+  "auth.check.read": "I have read the Safety and Anti-Abuse Notice and accept every clause.",
+  "auth.check.scope": "I will only use authorized local hosts, offline targets, or compliant exercises.",
+  "auth.check.ban": "I will not use this for any illegal purpose. Without this authorization the drill console stays closed.",
+  "auth.no": "Not now",
+  "auth.ok": "Authorize",
+  "auth.ok.tab": "Authorize and open Drill",
+  "auth.ok.full": "Authorize and open Full view",
+  "auth.ok.env": "Authorize and open Env adapt",
+  "envGate.title": "Environment is not ready",
+  "envGate.lead": "Red team mode needs local tools before you send. If none are available, open Env adapt or confirm you will continue without them.",
+  "envGate.kaliHint": "When Kali is detected, local tools are used directly and paths are optional. Otherwise set each tool path in Env adapt, or pick one toolkit folder to assign them.",
+  "envGate.skip": "Skip for now",
+  "envGate.skipConfirm": "You can keep chatting after this. Scan and exploit skills stay unavailable until the tools are installed. You can add paths later under dsh-purge \u2192 Env adapt.",
+  "envGate.skipNo": "Back",
+  "envGate.skipYes": "Continue without tools",
+  "envGate.go": "Open Env adapt",
+  "compat.host": "dsh-purge Community {version} \xB7 host DSH {host} \xB7 compatibility: {level}",
+  "compat.loading": "Reading the host version\u2026",
+  "compat.unavailable": "Host compatibility is unavailable: {error}",
+  "compat.level.qualified": "regression verified",
+  "compat.level.unverified": "unverified version",
+  "compat.level.mixed": "mixed component versions",
+  "compat.level.sealed": "host archive located",
+  "compat.level.kernel-verified": "kernel verified, host unverified",
+  "compat.level.missing": "host not located",
+  "compat.level.no-host": "host not located",
+  "compat.level.unknown": "unknown",
+  "theme.aria": "Appearance",
+  "theme.white": "Light",
+  "theme.ink": "Ink",
+  "purge.title": "Patches",
+  "override.title": "Prompt",
+  "own.title": "Own servers",
+  "own.hint": "One IP or exact hostname per line. account@host is accepted; the account only identifies that host. A hostname also allows the addresses it resolves to. Do not enter a key, a password, or a range.",
+  "own.save": "Save list",
+  "saved.own": "Own servers saved",
+  "saved.own.dropped": "Saved. {n} lines were not a single IP or hostname and were dropped",
+  "metric.purged": "Written",
+  "metric.purged.skip": "Written. Skipped {n}; those files are not on this install",
+  "metric.pendingShort": "Pending {n}",
+  "metric.unmatchedShort": "No match {n}",
+  "metric.partialShort": "Partial {n}",
+  "metric.driftedShort": "Drifted {n}",
+  "metric.disabledShort": "Opt-in off {n}",
+  "metric.skipShort": "Skipped {n}",
+  "metric.naShort": "Not for this host {n}",
   "metric.unlocated.count": "\u2014",
   "metric.shim": "shim",
-  "metric.shim.na": "\u672C\u7AEF\u4E0D\u9700\u8981",
-  "metric.bak.yes": "\u6709\u5907\u4EFD",
-  "metric.bak.no": "\u65E0\u5907\u4EFD",
-  "metric.bak.hint": "\u5907\u4EFD",
-  "table.patch": "\u9879\u76EE",
-  "table.status": "\u72B6\u6001",
-  "health.applied": "\u5DF2\u5E94\u7528",
-  "status.title": "Purge \u72B6\u6001",
-  "scan.recent": "\u4E0A\u6B21\u626B\u63CF {time} \xB7 \u70B9\u51FB\u5237\u65B0",
-  "scan.hint": "\u70B9\u51FB\u91CD\u65B0\u626B\u63CF\u5BBF\u4E3B",
-  "health.pending": "\u5F85\u5E94\u7528",
-  "health.issues": "\u5F02\u5E38",
-  "health.hint.issues": "\u5305\u542B\u90E8\u5206\u5199\u5165\u3001\u5FC5\u9700\u6587\u4EF6\u7F3A\u5931\u3001\u8BFB\u53D6\u5931\u8D25\u548C\u65E0\u6CD5\u6838\u5B9E\u7684\u9879\u3002\u8BF7\u67E5\u770B\u4E0B\u65B9\u660E\u7EC6\u3002",
-  "health.verdict.issues": "{n} \u6761\u5F02\u5E38",
-  "health.none": "\u5F53\u524D\u6CA1\u6709\u9002\u7528\u7684\u8865\u4E01",
-  "filter.issues": "\u5F02\u5E38",
-  "file.required": "\u7F3A\u5C11\u5FC5\u9700\u6587\u4EF6",
-  "hint.unverifiedSkip": "\u8BE5\u9879\u88AB\u8DF3\u8FC7\uFF0C\u65E0\u6CD5\u786E\u8BA4\u662F\u5426\u9002\u7528\u4E8E\u5F53\u524D\u5BBF\u4E3B\u3002",
-  "hint.unreadable": "\u8BF7\u67E5\u770B\u6587\u4EF6\u8DEF\u5F84\u53CA\u8BFB\u53D6\u9519\u8BEF\u3002",
-  "health.off": "\u672A\u542F\u7528",
-  "health.na": "\u672C\u7AEF\u4E0D\u9002\u7528",
-  "health.denomUnit": "\u6761\u5DF2\u5199\u5165\u5BBF\u4E3B",
-  "health.hint.applied": "\u951A\u70B9\u5DF2\u66FF\u6362\uFF0C\u91CD\u542F\u540E\u751F\u6548\u3002",
-  "health.hint.pending": "\u5F00\u5173\u5DF2\u5F00\u3001\u8FD8\u6CA1\u5199\u76D8\uFF1B\u70B9\u4E00\u6B21\u300C\u5E94\u7528\u300D\u5199\u5165\uFF0C\u5199\u524D\u81EA\u52A8\u5907\u4EFD\u3002",
-  "health.hint.off": "\u5BF9\u5E94\u5F00\u5173\u5173\u7740\uFF0C\u6240\u4EE5\u6CA1\u5199\u3002\u4E0D\u662F\u5931\u8D25\uFF0C\u62E8\u5F00\u624D\u4F1A\u8FDB\u5165\u5F85\u5E94\u7528\u3002",
-  "health.hint.na": "\u8FD9\u53F0\u5BBF\u4E3B\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\u6216\u6587\u4EF6\uFF0C\u8FDB\u4E86\u4E5F\u4E0D\u8FDB\u5206\u6BCD\u3002\u6C38\u8FDC 0 \u5DE5\u4F5C\u91CF\u3002",
-  "health.verdict.pending": "\u6709 {n} \u6761\u5DF2\u542F\u7528\u4F46\u8FD8\u6CA1\u5199\u76D8",
-  "evidence.summary": "\u4EC5\u6709\u5206\u7EC4\u6458\u8981",
-  "health.legacy.pending": "\u65E7\u7248\u6743\u9650\u6539\u52A8\u5F85\u6062\u590D",
-  "health.legacy.unmatched": "\u65E7\u7248\u6743\u9650\u6539\u52A8\u65E0\u6CD5\u6838\u5B9E",
-  "evidence.unknown": "\u65E0\u6CD5\u6838\u5B9E",
-  "health.verdict.ok": "\u78C1\u76D8\u5199\u5165\u5DF2\u5B8C\u6210\uFF0C\u52A0\u8F7D\u72B6\u6001\u89C1\u4E0A\u65B9",
-  "groups.unreadable": "\u8BFB\u53D6\u5931\u8D25\uFF0C\u8865\u4E01\u660E\u7EC6\u6682\u4E0D\u53EF\u7528\uFF1B\u8BF7\u5237\u65B0\u91CD\u8BD5\u3002",
-  "filter.all": "\u5168\u90E8",
-  "filter.pending": "\u5F85\u5E94\u7528",
-  "filter.off": "\u672A\u542F\u7528",
-  "filter.na": "\u672C\u7AEF\u4E0D\u9002\u7528",
-  "filter.hint": "\u7EC4\u6807\u9898\u7EDF\u8BA1\u6574\u7EC4\uFF0C\u8868\u683C\u4EC5\u663E\u793A\u7B5B\u9009\u7ED3\u679C",
-  "filter.empty": "\u8FD9\u4E2A\u8FC7\u6EE4\u6761\u4EF6\u4E0B\u6CA1\u6709\u8865\u4E01\u3002",
-  "inject.title": "\u6CE8\u5165\u4E0E\u5206\u5C42",
-  "inject.desc": "\u63A7\u5236 Purge \u63D0\u793A\u8BCD\u6CE8\u5165\u8FDB\u5165\u54EA\u4E9B\u4F1A\u8BDD\u3002\u4EE5\u4E0B\u8BBE\u7F6E\u90FD\u4E0D\u6539\u53D8\u9ED8\u8BA4\u884C\u4E3A\uFF1A\u4E0D\u586B\u5C31\u6309\u539F\u6765\u7684\u65B9\u5F0F\u5DE5\u4F5C\u3002",
-  "inject.enabled": "\u542F\u7528\u6CE8\u5165",
-  "inject.layers": "\u5206\u5C42\u5F00\u5173",
-  "inject.layersHint": "\u5DF2\u5206\u5C42\u914D\u7F6E\u3002\u672A\u5199\u5165\u7684\u5C42\u4FDD\u6301\u5F00\u542F\u3002",
-  "inject.layersUnset": "\u5F53\u524D\u672A\u5206\u5C42\u914D\u7F6E\uFF1A\u4E09\u5C42\u90FD\u8DDF\u968F\u4E0A\u9762\u7684\u603B\u5F00\u5173\u3002\u6539\u52A8\u4EFB\u610F\u4E00\u5C42\u540E\u751F\u6548\u3002",
-  "inject.layer.main": "\u4E3B\u6CE8\u5165\uFF08prompt-inject.md\uFF09",
-  "inject.layer.boost": "\u5C3E\u90E8\u5F3A\u5316\u6BB5",
-  "inject.layer.protocol": "\u80FD\u529B\u534F\u8BAE\u8BF4\u660E",
-  "inject.sessions": "\u6309\u4F1A\u8BDD\u6392\u9664",
-  "inject.sessionsHint": "\u586B\u4F1A\u8BDD ID\uFF0C\u9017\u53F7\u5206\u9694\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u6392\u9664\u3002",
-  "inject.sessionsPlaceholder": "\u4F1A\u8BDD ID",
-  "inject.routes": "\u6309\u4F9B\u5E94\u5546\u6216\u6A21\u578B\u63A7\u5236\u6CE8\u5165",
-  "inject.routesHint": "\u6A21\u578B\u767D\u540D\u5355\u652F\u6301 * \u901A\u914D\uFF0C\u4E0D\u533A\u5206\u5927\u5C0F\u5199\uFF08\u4F8B\u5982 deepseek-v4.1-flash*\u3001deepseek-v4-pro*\uFF09\uFF1B\u7559\u7A7A\u8868\u793A\u4E0D\u9650\u5236\u3002\u9884\u8BBE\u4E0E\u6A21\u578B\u767D\u540D\u5355\u9700\u540C\u65F6\u6EE1\u8DB3\u3002\u672A\u547D\u4E2D\u3001\u547D\u4E2D\u6392\u9664\u9879\u6216\u65E0\u6CD5\u6838\u5BF9\u6240\u9700 ID \u65F6\uFF0C\u4FDD\u7559\u539F\u751F\u63D0\u793A\u8BCD\u3002\u6392\u9664\u9879\u586B\u5199 DSH \u7684\u5B8C\u6574 ID\uFF0C\u533A\u5206\u5927\u5C0F\u5199\uFF1B\u7528\u9017\u53F7\u6216\u6362\u884C\u5206\u9694\uFF0C\u79FB\u5F00\u7126\u70B9\u540E\u4FDD\u5B58\u3002\u7EC4\u8DEF\u7531\u8BF7\u586B\u5199\u6574\u4E2A\u7EC4\u7684\u6A21\u578B ID\uFF0C\u65E0\u6CD5\u5355\u72EC\u8BC6\u522B\u9690\u85CF\u6210\u5458\u3002\u5DF2\u6709\u5386\u53F2\u6D88\u606F\u548C\u5168\u5C40\u5BBF\u4E3B\u8865\u4E01\u4E0D\u53D8\u3002",
-  "inject.badModels": "\u6A21\u578B\u767D\u540D\u5355\u683C\u5F0F\u65E0\u6548\uFF0C\u5DF2\u6682\u505C\u63D0\u793A\u8BCD\u6CE8\u5165\u3002\u8BF7\u91CD\u65B0\u586B\u5199\uFF0C\u6216\u6E05\u7A7A\u767D\u540D\u5355\u4EE5\u89E3\u9664\u6A21\u578B\u9650\u5236\u3002",
-  "inject.clearModels": "\u6E05\u7A7A\u6A21\u578B\u767D\u540D\u5355",
-  "inject.includeModels": "\u6A21\u578B\u767D\u540D\u5355\uFF08* \u901A\u914D\uFF0C\u7559\u7A7A\u4E0D\u9650\uFF09",
-  "inject.excludeProviders": "\u4F9B\u5E94\u5546 ID",
-  "inject.excludeModels": "\u6A21\u578B\u6216\u8DEF\u7531\u7EC4 ID",
-  "inject.saved": "\u5DF2\u4FDD\u5B58",
-  "inject.loading": "\u6B63\u5728\u8BFB\u53D6\u6CE8\u5165\u8BBE\u7F6E\u2026",
-  "inject.readError": "\u8BFB\u53D6\u6CE8\u5165\u8BBE\u7F6E\u5931\u8D25\uFF1A{error}",
-  "inject.invalid": "\u5BBF\u4E3B\u672A\u8FD4\u56DE\u6709\u6548\u7684\u6CE8\u5165\u5F00\u5173\u72B6\u6001\u3002",
-  "inject.off": "\u63D0\u793A\u8BCD\u6CE8\u5165\u5DF2\u5173\u95ED\u3002\u4F60\u4ECD\u53EF\u4F7F\u7528\u9762\u677F\uFF0C\u91CD\u65B0\u5F00\u542F\u65F6\u4F1A\u6CBF\u7528\u5DF2\u4FDD\u5B58\u7684\u5206\u5C42\u548C\u6392\u9664\u8BBE\u7F6E\u3002",
-  "inject.retry": "\u91CD\u65B0\u8BFB\u53D6\u6CE8\u5165\u8BBE\u7F6E",
-  "inject.noHost": "\u5BBF\u4E3B\u672A\u63D0\u4F9B configEditor\uFF0C\u65E0\u6CD5\u4ECE\u754C\u9762\u5199\u5165\u3002",
-  "sw.context": "\u4E0A\u4E0B\u6587\u7BA1\u7406",
-  "sw.context.desc": "\u5173\u6389\u91CD\u590D\u8C03\u7528\u63D0\u9192\u4E0E\u5DE5\u5177\u7ED3\u679C\u4FEE\u526A\u3002\u9ED8\u8BA4\u5173\uFF0C\u5F00\u4E86 token \u4F1A\u6DA8\u3002",
-  "sw.context.hint": "\u5BF9\u5E94 #18 \u91CD\u590D\u8C03\u7528\u63D0\u9192\u3001#19 \u5DE5\u5177\u7ED3\u679C\u4FEE\u526A\u3002\u5173\u6389\u540E\u6A21\u578B\u4E0D\u518D\u6536\u5230\u91CD\u590D\u8C03\u7528\u63D0\u9192\uFF0C\u957F\u5DE5\u5177\u8F93\u51FA\u4E5F\u4E0D\u518D\u88AB\u88C1\u526A\u2014\u2014\u4EE3\u4EF7\u662F token \u6301\u7EED\u589E\u957F\uFF0C\u91CD\u5EA6\u4F1A\u8BDD\u66F4\u5BB9\u6613\u649E\u4E0A\u9650\u3002\u9ED8\u8BA4\u5173\u3002",
-  "sw.chip.pending": "{n} \u6761 \xB7 \u5F85\u5199\u5165",
-  "sw.chip.on": "{n} \u6761 \xB7 \u5DF2\u5199\u5165 {written} \xB7 \u5F85\u5199 {pending}",
-  "detail.title": "\u8865\u4E01\u660E\u7EC6",
-  "detail.reading": "\u8BFB\u53D6\u4E2D",
-  "detail.unknown": "\u72B6\u6001\u672A\u77E5",
-  "detail.unlocated": "\u672A\u5B9A\u4F4D\u5BBF\u4E3B",
-  "sw.chip.written": "\u5DF2\u5199\u5165 {n}",
-  "sw.chip.off": "{n} \u6761 \xB7 \u672A\u542F\u7528",
-  "sw.saving": "\u4FDD\u5B58\u4E2D\u2026",
-  "sw.saved": "\u5DF2\u4FDD\u5B58\uFF0C\u70B9\u300C\u5E94\u7528\u300D\u5199\u5165\u5BBF\u4E3B",
-  "sw.fail": "\u4FDD\u5B58\u5931\u8D25\uFF1A{error}",
-  "sw.applyHint": "\u5F00\u5173\u53EA\u6539\u63D2\u4EF6\u8BBE\u7F6E\u3002\u70B9\u300C\u5E94\u7528\u300D\u5199\u5165\u5BBF\u4E3B\uFF0C\u518D\u6309\u63D0\u793A\u91CD\u542F\u3002",
-  "tolerance.title": "\u4F1A\u8BDD\u5BB9\u9519",
-  "tolerance.subtitle": "\u5904\u7406\u62D2\u7B54\u91CD\u8BD5\u4E0E\u957F\u4E0A\u4E0B\u6587\u5F02\u5E38\uFF1B\u90E8\u5206\u6A21\u5F0F\u4F1A\u6539\u53D8\u65B0\u4F1A\u8BDD\u63A8\u7406\u6863\u3002",
-  "tolerance.offStart": "Off \u8D77\u6B65 + retry",
-  "tolerance.offStartDesc": "\u65B0\u5EFA\u4F1A\u8BDD\u9ED8\u8BA4\u4F7F\u7528 Off\uFF0C\u5E76\u540C\u65F6\u5F00\u542F\u5168\u5C40\u62D2\u7B54\u91CD\u8BD5\uFF1B\u5DF2\u6709\u4F1A\u8BDD\u63A8\u7406\u6863\u4E0D\u53D8\u3002",
-  "tolerance.offStartHint": "\u5F00\u542F\u540E\uFF0C\u4E4B\u540E\u65B0\u5EFA\u7684\u684C\u9762\u4F1A\u8BDD\u9ED8\u8BA4\u63A8\u7406\u6863\u8BBE\u4E3A Off\uFF0C\u540C\u65F6\u5F00\u542F\u5168\u5C40\u62D2\u7B54\u91CD\u8BD5\u5E76\u6E05\u7A7A\u65E7\u7684\u4EC5\u91CD\u8BD5 Off \u8986\u76D6\uFF1B\u5DF2\u6709\u4F1A\u8BDD\u63A8\u7406\u6863\u4E0D\u53D8\u3002\u5173\u95ED\u540E\u4E4B\u540E\u7684\u65B0\u4F1A\u8BDD\u6062\u590D Max\uFF0C\u4E0D\u4F1A\u81EA\u52A8\u5173\u95ED retry\u3002\u8BE5\u6A21\u5F0F\u4F1A\u964D\u4F4E\u65B0\u4F1A\u8BDD\u7684\u63A8\u7406\u6863\uFF0C\u53EF\u80FD\u5F71\u54CD\u590D\u6742\u4EFB\u52A1\u8D28\u91CF\u3002",
-  "tolerance.offStartOn": "\u5DF2\u5F00\u542F\uFF1A\u4E4B\u540E\u7684\u65B0\u4F1A\u8BDD\u4ECE Off \u8D77\u6B65\uFF0Cretry \u540C\u65F6\u5F00\u542F",
-  "tolerance.offStartOff": "\u5DF2\u5173\u95ED\uFF1A\u4E4B\u540E\u7684\u65B0\u4F1A\u8BDD\u6062\u590D Max\uFF0Cretry \u4E0D\u81EA\u52A8\u5173\u95ED",
-  "tolerance.newSessions": "\u65B0\u4F1A\u8BDD\u751F\u6548",
-  "tolerance.nextTurn": "\u4E0B\u4E00\u56DE\u5408\u751F\u6548",
-  "tolerance.applyRestart": "\u9700\u300C\u5E94\u7528\u300D+ \u91CD\u542F",
-  "tolerance.immediate": "\u7ACB\u5373\u751F\u6548",
-  "steps.title": "\u5199\u5165\u6D41\u7A0B",
-  "steps.1.t": "\u70B9\u300C\u5E94\u7528\u300D",
-  "steps.1.d": "\u628A\u5F00\u5173\u5BF9\u5E94\u7684\u8865\u4E01\u5199\u8FDB\u5BBF\u4E3B\u6587\u4EF6\uFF0C\u5199\u524D\u81EA\u52A8\u5907\u4EFD\u3002",
-  "steps.2.t.web": "\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1",
-  "steps.2.t": "\u624B\u52A8\u9000\u51FA DSH",
-  "steps.2.d.web": "dsh-go \u672C\u673A\u6A21\u5F0F\u8BF7\u91CD\u542F\u624B\u673A\u4E0A\u7684\u5F15\u64CE\u3002\u901A\u8FC7 SSH \u8FDE\u63A5\u65F6\u8BF7\u91CD\u542F\u8FDC\u7AEF DSH\u3002",
-  "steps.2.d": "\u5982\u9700\u6362\u5305\uFF0C\u8BF7\u7B49\u4E0A\u65B9\u63D0\u793A\u5B8C\u6574\u9000\u51FA\uFF0C\u518D\u624B\u52A8\u9000\u51FA\u3002\u6362\u5305\u5B8C\u6210\u540E\u518D\u6253\u5F00\u3002",
-  "steps.3.t": "\u56DE\u6765\u6838\u5BF9",
-  "steps.3.d": "\u5237\u65B0\u540E\u6838\u5BF9\u78C1\u76D8\u5199\u5165\u548C\u8FDB\u7A0B\u52A0\u8F7D\u72B6\u6001\u3002\u5982\u6709\u5F02\u5E38\uFF0C\u8BF7\u5148\u67E5\u770B\u8865\u4E01\u660E\u7EC6\u3002",
-  "steps.foot": "\u300C\u672A\u542F\u7528\u300D\u548C\u300C\u672C\u7AEF\u4E0D\u9002\u7528\u300D\u4E0D\u8BA1\u5165\u5199\u5165\u8FDB\u5EA6\u6216\u5931\u8D25\u6570\u3002",
-  "hint.applied": "\u951A\u70B9\u5DF2\u66FF\u6362\uFF0C\u91CD\u542F\u540E\u751F\u6548\u3002",
-  "hint.pending": "\u951A\u70B9\u8FD8\u5728\u539F\u6587\u91CC\uFF0C\u70B9\u300C\u5E94\u7528\u300D\u5199\u5165\u3002",
-  "hint.disabled": "\u5F52\u5C5E\u5F00\u5173\u5173\u95ED\uFF0C\u672A\u5199\u5165\u3002\u4E0D\u662F\u5931\u8D25\u3002",
-  "hint.na": "\u8FD9\u53F0\u5BBF\u4E3B\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\u3002",
-  "hint.skipped": "\u76EE\u6807\u6587\u4EF6\u4E0D\u5728\u672C\u5B89\u88C5\u91CC\u3002",
-  "hint.missing_file": "\u76EE\u6807\u6587\u4EF6\u4E0D\u5728\u672C\u5B89\u88C5\u91CC\u3002",
-  "hint.drifted": "\u951A\u70B9\u6F02\u79FB\uFF1A\u5BBF\u4E3B\u6539\u8FC7\u8FD9\u6BB5\u4EE3\u7801\uFF0C\u9700\u8981\u66F4\u65B0\u8865\u4E01\u3002",
-  "hint.unmatched": "\u65E0\u6CD5\u6838\u5B9E\u76EE\u6807\u6587\u4EF6\uFF0C\u8BF7\u67E5\u770B\u660E\u7EC6\u3002",
-  "hint.subagentPartial": "\u90E8\u5206\u7EC4\u4EF6\u5DF2\u751F\u6548\u3002\u8BF7\u70B9\u51FB\u300C\u5E94\u7528\u300D\u8865\u9F50\u5F85\u5904\u7406\u7684\u6587\u4EF6\u3002",
-  "hint.partial": "\u90E8\u5206\u76EE\u6807\u6587\u4EF6\u547D\u4E2D\uFF0C\u53E6\u4E00\u4E2A\u5B58\u5728\u4F46\u6CA1\u5BF9\u4E0A\u3002",
-  "hint.off": "\u5DF2\u5173\u95ED\u3002",
-  "metric.unverifiedShort": "{n} \u9879\u672A\u6838\u5B9E",
-  "file.missing_file": "\u7F3A\u5C11\u9884\u8BBE\u6587\u4EF6",
-  "file.unreadable": "\u65E0\u6CD5\u8BFB\u53D6",
-  "file.unknown": "\u65E0\u6CD5\u9759\u6001\u6838\u5B9E",
-  "hint.unknown": "\u72B6\u6001\u672A\u77E5\u3002",
-  "status.applied": "\u5DF2\u5E94\u7528",
-  "status.off": "\u5DF2\u5173\u95ED",
-  "status.pending": "\u5F85\u5E94\u7528",
-  "status.unmatched": "\u6CA1\u5BF9\u4E0A",
-  "status.partial": "\u90E8\u5206\u547D\u4E2D",
-  "status.partialDetail": "\uFF08{done}/{total} \u76EE\u6807\uFF09",
-  "status.drifted": "\u951A\u70B9\u6F02\u79FB",
-  "status.disabled": "\u53EF\u9009\u5173\u95ED",
-  "status.skipped": "\u8DF3\u8FC7",
-  "apply.hint": "\u5E94\u7528\u4F1A\u5199\u5165\u5BBF\u4E3B\u8865\u4E01\uFF0C\u5E76\u4F7F\u7528\u5F53\u524D\u5DF2\u4FDD\u5B58\u7684\u63D0\u793A\u8BCD\u3002\u81EA\u5B9A\u4E49\u5185\u5BB9\u8BF7\u5148\u5728\u300C\u63D0\u793A\u8BCD\u300D\u9875\u4FDD\u5B58\u3002\u5173\u95ED\u7684\u9009\u9879\u548C\u4E0D\u9002\u7528\u7684\u8865\u4E01\u4E0D\u8BA1\u5165\u8FDB\u5EA6\u3002",
-  "warn.noRoot": "\u672A\u5B9A\u4F4D\u5230\u5F53\u524D\u5BBF\u4E3B\u7684 @deepseek-ai\uFF0C\u6E05\u6D17\u4E0D\u4F1A\u751F\u6548\u3002\u8BF7\u5B8C\u5168\u9000\u51FA\u540E\u518D\u6253\u5F00\u672C\u5BBF\u4E3B\uFF0C\u5728\u672C\u9875\u70B9\u300C\u5E94\u7528\u300D\u3002\u684C\u9762\u7AEF\u5B89\u88C5\u76EE\u5F55\u53EF\u4EE5\u662F\u4EFB\u610F\u76D8\u7B26\uFF1B\u76EE\u5F55\u540D\u5E26 DeepseekHarness / DeepSeek Harness \u5747\u53EF\u3002",
-  "warn.noRoot.desktop": "\u5B98\u65B9\u5BA2\u6237\u7AEF\u7684\u4EE3\u7801\u5728 app.asar \u91CC\u3002\u70B9\u300C\u5E94\u7528\u300D\u4F1A\u89E3\u5F00\u5E76\u81EA\u52A8\u91CD\u542F\uFF0C\u4E0D\u7528\u53E6\u8DD1\u811A\u672C\u3002\u82E5\u4E00\u76F4\u663E\u793A\u8FD8\u6CA1\u5B9A\u4F4D\uFF0C\u5148\u5B8C\u5168\u9000\u51FA\u5BA2\u6237\u7AEF\u518D\u5F00\uFF0C\u518D\u70B9\u300C\u5E94\u7528\u300D\u3002\u7B2C\u4E09\u65B9 DSH Desktop \u76F4\u63A5\u70B9\u300C\u5E94\u7528\u300D\u3002",
-  "unpack.restarting": "\u8865\u4E01\u5DF2\u5199\u5165\u3002\u70B9\u300C\u91CD\u542F\u300D\u540E\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "restart.fullQuit": "\u6B63\u5728\u91CD\u542F\uFF0C\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "warn.noInject": "\u5B98\u65B9\u59CB\u7EC8\u7528\u9ED8\u8BA4\u63D0\u793A\u8BCD\u3002\u7EA2\u961F\u5F00\u4E86\u89C4\u5219\u96C6\u5C31\u53EA\u7528\u89C4\u5219\u96C6\uFF1B\u6CA1\u5F00\u65F6\u7528\u53BB\u6389 CTF \u7684\u9ED8\u8BA4\u63D0\u793A\u8BCD\uFF0C\u518D\u63A5\u7EA2\u961F\u64CD\u4F5C\u3002\u4E24\u8FB9\u90FD\u7A7A\u4F1A\u63D0\u793A\u5FC5\u987B\u6DFB\u52A0\u3002",
-  "need.prompt": "\u63D0\u793A\u8BCD\u548C\u89C4\u5219\u96C6\u90FD\u662F\u7A7A\u7684\uFF0C\u5FC5\u987B\u5148\u6DFB\u52A0\u63D0\u793A\u8BCD\uFF0C\u6216\u542F\u7528\u4E00\u6761\u6709\u5185\u5BB9\u7684\u89C4\u5219\u96C6\u3002",
-  "btn.restoreInject": "\u6062\u590D\u9ED8\u8BA4",
-  "saved.restoreInject": "\u5DF2\u6062\u590D\u9ED8\u8BA4\u63D0\u793A\u8BCD",
-  skip: "\u8DF3\u8FC7",
-  unknown: "\u672A\u77E5",
-  delete: "\u5220\u9664",
-  "btn.apply": "\u5E94\u7528",
-  "runtime.repair": "\u4FEE\u590D\u8FD0\u884C\u65F6",
-  "runtime.help": "\u5C06\u6838\u5BF9\u672C\u673A\u5B89\u88C5\u5305\uFF0C\u5FC5\u8981\u65F6\u4ECE DeepSeek \u4E0B\u8F7D\u540C\u7248\u672C\u7B7E\u540D\u5305\u3002\u4FDD\u7559\u5916\u90E8\u7F13\u5B58\uFF0C\u4E0D\u4F1A\u91CD\u542F\u6216\u5E94\u7528\u8865\u4E01\u3002",
-  "runtime.done": "\u4FEE\u590D\u5B8C\u6210\uFF0C\u8BF7\u91CD\u65B0\u70B9\u51FB\u300C\u5E94\u7528\u300D\u3002",
-  "runtime.backup": "\u65E7\u76EE\u5F55\u5907\u4EFD",
-  "runtime.details": "\u67E5\u770B\u8BE6\u60C5",
-  "runtime.check": "\u91CD\u65B0\u68C0\u6D4B",
-  "runtime.confirm": "\u786E\u8BA4\u4FEE\u590D",
-  "runtime.cancel": "\u53D6\u6D88",
-  "runtime.busy": "\u6B63\u5728\u68C0\u67E5\u8FD0\u884C\u65F6\u2026",
-  "btn.apply.busy": "\u5904\u7406\u4E2D\u2026",
-  "action.busy": "\u4E0A\u4E00\u6B21\u64CD\u4F5C\u4ECD\u5728\u5904\u7406\uFF0C\u8BF7\u7A0D\u540E\u5237\u65B0\u72B6\u6001\uFF0C\u907F\u514D\u91CD\u590D\u63D0\u4EA4\u3002",
-  "action.checking": "\u54CD\u5E94\u4E2D\u65AD\uFF0C\u6B63\u5728\u6838\u5BF9\u8FD9\u6B21\u64CD\u4F5C\u7684\u7ED3\u679C\u2026",
-  "action.failed": "\u5DF2\u6838\u5B9E\u672C\u6B21{action}\u672A\u5B8C\u6210\uFF0C\u8BF7\u67E5\u770B\u5F53\u524D\u72B6\u6001\u548C\u5F02\u5E38\u660E\u7EC6\u3002",
-  "action.timeout": "{action}\u8BF7\u6C42\u8D85\u65F6\uFF0C\u540E\u53F0\u53EF\u80FD\u4ECD\u5728\u5904\u7406\uFF0C\u8BF7\u5148\u5237\u65B0\u6838\u5BF9\uFF0C\u907F\u514D\u91CD\u590D\u63D0\u4EA4\u3002\n{error}",
-  "action.disconnected": "\u6682\u65F6\u65E0\u6CD5\u786E\u8BA4\u672C\u6B21{action}\u7684\u7ED3\u679C\u3002\u540E\u53F0\u53EF\u80FD\u4ECD\u5728\u5904\u7406\uFF0C\u8BF7\u5148\u5237\u65B0\u6838\u5BF9\uFF0C\u907F\u514D\u91CD\u590D\u63D0\u4EA4\u3002\n{error}",
-  "btn.revert": "\u8FD8\u539F",
-  "btn.pause": "\u5B8C\u5168\u505C\u7528",
-  "pause.retry": "\u91CD\u8BD5\u505C\u7528",
-  "pause.confirm.web": "\u5C06\u8FD8\u539F\u5BBF\u4E3B\u8865\u4E01\uFF0C\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u540E\u505C\u7528\u672C\u914D\u7F6E\u4E0B\u7684 Purge \u529F\u80FD\u3002\u4FDD\u7559\u8BBE\u7F6E\u3001\u63D0\u793A\u8BCD\u3001\u89C4\u5219\u3001\u9884\u8BBE\u548C\u6280\u80FD\u3002\u70B9\u300C\u5E94\u7528\u300D\u53EF\u91CD\u65B0\u542F\u7528\u3002\u8BF7\u5148\u4FDD\u5B58\u672A\u63D0\u4EA4\u7684\u7F16\u8F91\u3002\u786E\u5B9A\u505C\u7528\u5417\uFF1F",
-  "pause.confirm": "\u5C06\u8FD8\u539F\u5F53\u524D\u5BBF\u4E3B\u7684\u8865\u4E01\uFF0C\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u5F00 DSH \u540E\u505C\u7528\u672C\u914D\u7F6E\u4E0B\u7684 Purge \u529F\u80FD\u3002\u4FDD\u7559\u4E2A\u4EBA\u8BBE\u7F6E\u3001\u63D0\u793A\u8BCD\u3001\u89C4\u5219\u3001\u9884\u8BBE\u548C\u6280\u80FD\u3002\u4EE5\u540E\u5728 Purge \u9762\u677F\u70B9\u300C\u5E94\u7528\u300D\u5373\u53EF\u91CD\u65B0\u542F\u7528\u3002\u8BF7\u5148\u4FDD\u5B58\u672A\u63D0\u4EA4\u7684\u7F16\u8F91\u3002\u7EE7\u7EED\u5417\uFF1F",
-  "pause.requested.web": "\u5BBF\u4E3B\u6587\u4EF6\u5DF2\u8FD8\u539F\uFF0C\u4E2A\u4EBA\u914D\u7F6E\u5DF2\u4FDD\u7559\u3002\u8BF7\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u4EE5\u5B8C\u6210\u505C\u7528\u3002",
-  "pause.requested": "\u5BBF\u4E3B\u6587\u4EF6\u5DF2\u8FD8\u539F\u3002\u8BF7\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u5F00 DSH\uFF0C\u5F53\u524D\u8FDB\u7A0B\u4E2D\u7684\u529F\u80FD\u624D\u4F1A\u505C\u7528\u3002\u4E2A\u4EBA\u914D\u7F6E\u5DF2\u4FDD\u7559\u3002",
-  "pause.stopped": "Purge \u5DF2\u5B8C\u5168\u505C\u7528\u3002\u4E2A\u4EBA\u914D\u7F6E\u5DF2\u4FDD\u7559\uFF0C\u70B9\u300C\u5E94\u7528\u300D\u5373\u53EF\u91CD\u65B0\u542F\u7528\u3002",
-  "pause.resume.web": "\u5DF2\u6309\u539F\u914D\u7F6E\u5E94\u7528\u3002\u8BF7\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u4EE5\u52A0\u8F7D\u63D2\u4EF6\u529F\u80FD\u3002",
-  "pause.resume": "\u5DF2\u6309\u539F\u914D\u7F6E\u5E94\u7528\u3002\u8BF7\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u5F00 DSH \u4EE5\u52A0\u8F7D\u63D2\u4EF6\u529F\u80FD\u3002",
-  "pause.incomplete": "\u4E0A\u6B21\u64CD\u4F5C\u672A\u5B8C\u6210\uFF0C\u5BBF\u4E3B\u53EF\u80FD\u53EA\u6062\u590D\u4E86\u90E8\u5206\u6587\u4EF6\u3002\u8BF7\u68C0\u67E5\u9519\u8BEF\u540E\u91CD\u8BD5\u505C\u7528\uFF0C\u6216\u70B9\u300C\u5E94\u7528\u300D\u91CD\u65B0\u542F\u7528\u3002",
-  "revert.done.web": "\u5BBF\u4E3B\u6587\u4EF6\u5DF2\u8FD8\u539F\uFF0C\u63D2\u4EF6\u4ECD\u542F\u7528\u3002\u8BF7\u91CD\u542F\u5F53\u524D DSH \u670D\u52A1\u3002",
-  "revert.done": "\u5BBF\u4E3B\u6587\u4EF6\u5DF2\u8FD8\u539F\uFF0C\u63D2\u4EF6\u4ECD\u542F\u7528\u3002\u8BF7\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u5F00 DSH\u3002",
-  "revert.failed": "\u8FD8\u539F\u672A\u5B8C\u6210\u3002\u5931\u8D25\u9879\u6216\u9519\u8BEF\u8BE6\u60C5\u4E3A {detail}",
-  "btn.uninstall": "\u5378\u8F7D",
-  "btn.uninstall.busy": "\u5378\u8F7D\u4E2D\u2026",
-  "uninstall.title": "\u5378\u8F7D dsh-purge",
-  "uninstall.body": "\u5378\u8F7D\u4F1A\u8FD8\u539F\u5BBF\u4E3B\uFF0C\u4ECE\u5F53\u524D DSH \u6570\u636E\u76EE\u5F55\u4E0B\u7684\u6240\u6709\u914D\u7F6E\u4E2D\u79FB\u9664 Purge\uFF0C\u5E76\u6E05\u9664\u63D2\u4EF6\u63D0\u793A\u8BCD\u548C\u89C4\u5219\u3002\u82E5\u8981\u4FDD\u7559\u4E2A\u4EBA\u914D\u7F6E\uFF0C\u8BF7\u6539\u7528\u300C\u5B8C\u5168\u505C\u7528\u300D\u3002\u786E\u5B9A\u5378\u8F7D\u5E76\u91CD\u542F\u5417\uFF1F",
-  "uninstall.confirm": "\u786E\u8BA4\u5378\u8F7D",
-  "uninstall.cancel": "\u53D6\u6D88",
-  "uninstall.applying": "\u6B63\u5728\u5378\u8F7D\u5E76\u8FD8\u539F\u2026",
-  "uninstall.done": "\u5DF2\u6CE8\u9500\u63D2\u4EF6\uFF0C\u5DF2\u8BF7\u6C42\u91CD\u542F\u5E76\u6E05\u7406\u6587\u4EF6\u3002\u91CD\u542F\u540E\u8BF7\u6838\u5BF9\u63D2\u4EF6\u5217\u8868\u3002",
-  "uninstall.done.desktop": "\u5DF2\u6CE8\u9500\u63D2\u4EF6\uFF0C\u5DF2\u8BF7\u6C42\u684C\u9762\u5E94\u7528\u91CD\u542F\u5E76\u6E05\u7406\u6587\u4EF6\u3002\u91CD\u542F\u540E\u8BF7\u6838\u5BF9\u63D2\u4EF6\u5217\u8868\u3002",
-  "uninstall.fail": "\u5378\u8F7D\u5931\u8D25: {error}",
-  "btn.checkUpdate": "\u68C0\u6D4B\u66F4\u65B0",
-  "btn.checkUpdate.busy": "\u68C0\u6D4B\u4E2D\u2026",
-  "btn.doUpdate": "\u66F4\u65B0",
-  "btn.doUpdate.busy": "\u66F4\u65B0\u4E2D\u2026",
-  "channel.title": "\u901A\u9053",
-  "channel.stable": "\u6B63\u5F0F\u7248",
-  "channel.beta": "\u6D4B\u8BD5\u7248",
-  "channel.useStable": "\u5207\u6362\u5230\u6B63\u5F0F\u7248",
-  "channel.useBeta": "\u5207\u6362\u5230\u6D4B\u8BD5\u7248",
-  "channel.local": "\u672C\u673A",
-  "update.checking": "\u6B63\u5728\u68C0\u6D4B\u66F4\u65B0\u2026",
-  "update.applying": "\u6B63\u5728\u66F4\u65B0\u2026",
-  "update.switching": "\u6B63\u5728\u5207\u6362\u7248\u672C\u2026",
-  "update.latest": "\u5DF2\u662F\u6700\u65B0\uFF08{version}\uFF09",
-  "update.available": "\u6709\u65B0\u7248\u672C {remote}\uFF0C\u5F53\u524D {local}",
-  "update.pinned": "\u5DF2\u56FA\u5B9A\u5728 {version}\uFF0C\u901A\u9053\u6700\u65B0\u662F {remote}",
-  "update.done": "\u5DF2\u66F4\u65B0\u5230 {version}",
-  "update.restarting": "\u5DF2\u8FD8\u539F\u5E76\u5199\u5165\u65B0\u8865\u4E01\uFF0C\u6B63\u5728\u91CD\u542F\u2026",
-  "update.fullQuit": "\u8865\u4E01\u5DF2\u5199\u5165\u3002\u70B9\u300C\u91CD\u542F\u300D\u540E\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "restart.official.title": "\u9700\u8981\u91CD\u542F",
-  "restart.official.body": "\u8865\u4E01\u5DF2\u5199\u5165\u3002\u70B9\u91CD\u542F\u540E\u5BA2\u6237\u7AEF\u4F1A\u81EA\u5DF1\u91CD\u65B0\u6253\u5F00\u3002",
-  "update.switched": "\u5DF2\u5207\u6362\u5230 {version}",
-  "update.autoDone": "\u5DF2\u81EA\u52A8\u66F4\u65B0\u5230 {version}",
-  "update.reloading": "\u6B63\u5728\u5237\u65B0\u8BBE\u7F6E\u9875\u2026",
-  "update.dirty": "\u6709\u65B0\u7248\u672C\uFF0C\u672C\u5730\u6709\u6539\u52A8\u672A\u81EA\u52A8\u8986\u76D6",
-  "update.fail": "\u66F4\u65B0\u5931\u8D25: {error}",
-  "update.timeout": "\u68C0\u6D4B\u8D85\u65F6\uFF0C\u8BF7\u518D\u70B9\u4E00\u6B21\u68C0\u6D4B\u66F4\u65B0",
-  "update.needRestart": "\u68C0\u6D4B\u63A5\u53E3\u672A\u52A0\u8F7D\uFF0C\u8BF7\u5148\u91CD\u542F dsh \u518D\u70B9\u68C0\u6D4B\u66F4\u65B0",
-  "update.noBeta": "\u8FD8\u6CA1\u6709\u6D4B\u8BD5\u7248",
-  "update.switch": "\u5207\u6362\u5230\u6B64\u7248\u672C",
-  "update.pick": "\u9009\u62E9\u7248\u672C",
-  "update.tip": "\u6700\u65B0",
-  "update.current": "\u5F53\u524D",
-  "update.confirmSwitch": "\u5207\u6362\u5230 {version}\uFF1F\u4E4B\u540E\u53EF\u518D\u5207\u56DE\u53E6\u4E00\u901A\u9053\u6216\u5176\u5B83\u7248\u672C\u3002\u672C\u5730\u672A\u63D0\u4EA4\u7684\u63D2\u4EF6\u6539\u52A8\u4E0D\u4F1A\u4FDD\u7559\u3002",
-  "update.confirmChannel": "\u5207\u6362\u5230{version}\uFF1F\u4F1A\u6309\u8BE5\u901A\u9053\u91CD\u65B0\u5B89\u88C5\u63D2\u4EF6\uFF0C\u672C\u5730\u672A\u63D0\u4EA4\u7684\u63D2\u4EF6\u6539\u52A8\u4E0D\u4F1A\u4FDD\u7559\u3002",
-  "metric.version": "\u7248\u672C",
-  "action.apply": "\u5E94\u7528",
-  "action.revert": "\u8FD8\u539F",
-  "action.uninstall": "\u5378\u8F7D",
-  "ok.done": "\u5DF2\u5B8C\u6210",
-  "err.action": "\u5931\u8D25: {error}",
-  "err.status": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.override": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.rules": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.read": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.save": "\u4FDD\u5B58\u5931\u8D25: {error}",
-  "btn.saveInject": "\u4FDD\u5B58",
-  "saved.override": "\u5DF2\u4FDD\u5B58",
-  "rules.title": "\u89C4\u5219\u96C6",
-  "rules.none": "\u65E0",
-  "rules.reset": "\u8FD8\u539F",
-  "rules.activate.confirm": "\u5C06\u8FD9\u6761\u89C4\u5219\u5199\u5165\u5168\u5C40\u6307\u4EE4 $DSH_HOME/{target}\uFF1F\u53EA\u66F4\u65B0 Purge \u7BA1\u7406\u7684\u89C4\u5219\u6BB5\uFF0C\u4FDD\u7559\u5176\u4ED6\u5185\u5BB9\u3002\u5207\u6362\u89C4\u5219\u65F6\u4F1A\u79FB\u9664\u65E7\u89C4\u5219\u6BB5\u3002",
-  "rules.reset.confirm": "\u79FB\u9664\u5F53\u524D\u5168\u5C40\u6307\u4EE4\u4E2D\u7684 Purge \u89C4\u5219\u6BB5\uFF1F\u5176\u4ED6\u5185\u5BB9\u548C\u4E2A\u4EBA\u89C4\u5219\u5E93\u4F1A\u4FDD\u7559\u3002",
-  "rules.empty": "\u6682\u672A\u521B\u5EFA\u4E2A\u4EBA\u89C4\u5219\u3002\u53EF\u65B0\u5EFA\u89C4\u5219\uFF0C\u518D\u4E3A\u5DE5\u4F5C\u533A\u9009\u62E9\u4F7F\u7528\u7B56\u7565\u3002",
-  "rules.pick": "\u9009\u62E9\u89C4\u5219",
-  "policy.title": "\u5DE5\u4F5C\u533A\u7B56\u7565",
-  "policy.strict": "\u4E25\u683C",
-  "policy.fallback": "\u7A7A\u4F4D\u515C\u5E95",
-  "policy.always": "\u603B\u662F\u5141\u8BB8",
-  "policy.hint": "\u4E25\u683C\uFF1A\u6C38\u8FDC\u5265 AGENTS.md / CLAUDE.md\uFF1B\u7A7A\u4F4D\u515C\u5E95\uFF1A\u63D0\u793A\u8BCD\u6846\u4E3A\u7A7A\u65F6\u624D\u7528\uFF1B\u603B\u662F\u5141\u8BB8\uFF1A\u4FDD\u7559 DSH \u539F\u751F\u884C\u4E3A",
-  "cwd.title": "\u672C\u5730\u89C4\u5219\uFF08\u5F53\u524D\u76EE\u5F55\uFF09",
-  "cwd.empty": "\u5F53\u524D\u76EE\u5F55\u6CA1\u6709 AGENTS.md / CLAUDE.md",
-  "cwd.rescan": "\u91CD\u65B0\u626B\u63CF",
-  "cwd.hint": "\u53EA\u6709\u63D0\u793A\u8BCD\u6846\u4E3A\u7A7A\u65F6\uFF0C\u88AB\u52FE\u9009\u7684\u672C\u5730\u6587\u4EF6\u624D\u4F5C\u4E3A\u515C\u5E95\u6CE8\u5165\uFF1B\u63D0\u793A\u8BCD\u6846\u4E00\u65E6\u975E\u7A7A\u5C31\u4E0D\u4F1A\u7528\u8FD9\u4E9B\u6587\u4EF6\u3002",
-  "cwd.scope.cwd": "\u5F53\u524D\u76EE\u5F55",
-  "cwd.scope.ancestor": "\u4E0A\u7EA7",
-  "cwd.scope.root": "\u9879\u76EE\u6839",
-  "cwd.no.workspace": "DSH \u5C1A\u672A\u9009\u8FC7\u5DE5\u4F5C\u76EE\u5F55\uFF0C\u8BF7\u5148\u5728 DSH \u91CC\u5F00\u59CB\u4E00\u6B21\u4EFB\u52A1\u518D\u56DE\u6765\u3002",
-  "pill.current": "\u5F53\u524D",
-  "btn.use": "\u542F\u7528",
-  "btn.inUse": "\u5F53\u524D",
-  "confirm.delete": "\u5220\u9664 {id}\uFF1F",
+  "metric.shim.na": "Not needed here",
+  "metric.bak.yes": "Backup",
+  "metric.bak.no": "No backup",
+  "metric.bak.hint": "Backup",
+  "table.patch": "Item",
+  "table.status": "Status",
+  "health.applied": "Applied",
+  "status.title": "Purge status",
+  "scan.recent": "Scanned {time} \xB7 click to refresh",
+  "scan.hint": "Click to rescan the host",
+  "health.pending": "Pending",
+  "health.issues": "Issues",
+  "health.hint.issues": "Includes partial writes, missing required files, read errors and unverified patches. See details below.",
+  "health.verdict.issues": "{n} with issues",
+  "health.none": "No applicable patches",
+  "filter.issues": "Issues",
+  "file.required": "Required file missing",
+  "hint.unverifiedSkip": "Skipped without confirmation that the patch is optional.",
+  "hint.unreadable": "Check the file path and read error below.",
+  "health.off": "Not enabled",
+  "health.na": "Not for this host",
+  "health.denomUnit": "patches written to the host",
+  "health.hint.applied": "Anchors replaced; effective after a restart.",
+  "health.hint.pending": "Switch is on but nothing is written yet. Apply to write; a backup is taken first.",
+  "health.hint.off": "Its switch is off, so nothing was written. Not a failure.",
+  "health.hint.na": "This host has no such component or file. Excluded from the denominator; zero work.",
+  "health.verdict.pending": "{n} enabled but not written yet",
+  "evidence.summary": "Group summary only",
+  "health.legacy.pending": "Legacy permission restoration pending",
+  "health.legacy.unmatched": "Legacy permission changes could not be verified",
+  "evidence.unknown": "Cannot verify",
+  "health.verdict.ok": "Written to disk. Check the loading status above.",
+  "groups.unreadable": "Read failed; patch detail is unavailable. Refresh to retry.",
+  "filter.all": "All",
+  "filter.pending": "Pending",
+  "filter.off": "Not enabled",
+  "filter.na": "Not for this host",
+  "filter.hint": "Group totals include all rows. Only matching rows are shown.",
+  "filter.empty": "No patches match this filter.",
+  "inject.title": "Injection & layers",
+  "inject.desc": "Control which sessions receive the Purge prompt injection. Nothing here changes default behaviour: leave it empty and it works exactly as before.",
+  "inject.enabled": "Enable injection",
+  "inject.layers": "Per-layer switches",
+  "inject.layersHint": "Layers are configured explicitly. Omitted layers stay on.",
+  "inject.layersUnset": "Not layer-configured yet: all three layers follow the master switch above. Changing any layer switches to per-layer mode.",
+  "inject.layer.main": "Main inject (prompt-inject.md)",
+  "inject.layer.boost": "Boost tail",
+  "inject.layer.protocol": "Capability protocol",
+  "inject.sessions": "Exclude by session",
+  "inject.sessionsHint": "Session IDs, comma separated. Empty means no exclusion.",
+  "inject.sessionsPlaceholder": "session id",
+  "inject.routes": "Control injection by provider or model",
+  "inject.routesHint": "The model allowlist supports case-insensitive * wildcards (for example deepseek-v4.1-flash* or deepseek-v4-pro*); an empty list adds no restriction. Both preset and model restrictions apply. The native prompt is kept when the allowlist does not match, an exclusion matches, or the current model cannot be identified. Exclusions use exact, case-sensitive DSH IDs. Separate entries with commas or newlines and blur to save. For routing groups use the group model ID, since individual members are hidden. History and global host patches stay unchanged.",
+  "inject.badModels": "The model allowlist is invalid. Prompt injection is paused. Enter valid IDs or clear the list to remove the model restriction.",
+  "inject.clearModels": "Clear model allowlist",
+  "inject.includeModels": "Model allowlist (* wildcard, empty = no limit)",
+  "inject.excludeProviders": "Provider IDs",
+  "inject.excludeModels": "Model or routing group IDs",
+  "inject.saved": "Saved",
+  "inject.loading": "Loading injection settings\u2026",
+  "inject.readError": "Could not read injection settings: {error}",
+  "inject.invalid": "The host did not return a valid injection state.",
+  "inject.off": "Prompt injection is off. The panel stays available and your saved layers and exclusions will be used when you turn injection back on.",
+  "inject.retry": "Reload injection settings",
+  "inject.noHost": "The host does not provide configEditor, so this cannot be written from the UI.",
+  "sw.context": "Context management",
+  "sw.context.desc": "Turn off the repeat-call reminder and tool-result pruning. Off by default; tokens grow when on.",
+  "sw.context.hint": "#18 repeat-tool reminder and #19 tool-result pruner. With them off the model no longer gets repeat-call reminders and long tool output is kept in full; the cost is steady token growth. Off by default.",
+  "sw.chip.pending": "{n} patches \xB7 to write",
+  "sw.chip.on": "{n} patches \xB7 {written} written \xB7 {pending} to write",
+  "detail.title": "Patch detail",
+  "detail.reading": "Reading",
+  "detail.unknown": "Unknown",
+  "detail.unlocated": "Host not located",
+  "sw.chip.written": "{n} written",
+  "sw.chip.off": "{n} patches \xB7 not enabled",
+  "sw.saving": "Saving\u2026",
+  "sw.saved": "Saved. Press Apply to write to the host",
+  "sw.fail": "Save failed: {error}",
+  "sw.applyHint": "The switch only changes the plugin setting. Press Apply above and restart to reach the host.",
+  "tolerance.title": "Session tolerance",
+  "tolerance.subtitle": "Refusal recovery and long-context safeguards; some modes change the default reasoning for new sessions.",
+  "tolerance.offStart": "Off start + retry",
+  "tolerance.offStartDesc": "New sessions default to Off and enable global refusal retry. Existing sessions keep their reasoning level.",
+  "tolerance.offStartHint": "When enabled, new desktop sessions default to Off, global refusal retry is turned on, and the legacy retry-only Off override is cleared. Existing sessions keep their reasoning level. When disabled, new sessions return to Max without turning retry off. This lowers reasoning for new sessions and may affect complex tasks.",
+  "tolerance.offStartOn": "Enabled: new sessions start at Off with retry on",
+  "tolerance.offStartOff": "Disabled: new sessions return to Max; retry is not turned off",
+  "tolerance.newSessions": "New sessions",
+  "tolerance.nextTurn": "Takes effect next turn",
+  "tolerance.applyRestart": "Apply + restart required",
+  "tolerance.immediate": "Takes effect immediately",
+  "steps.title": "Write flow",
+  "steps.1.t": "Press Apply",
+  "steps.1.d": "Writes the selected patches into host files, with a backup first.",
+  "steps.2.t.web": "Restart this DSH service",
+  "steps.2.t": "Quit DSH yourself",
+  "steps.2.d.web": "In dsh-go, restart the local engine for This phone or the remote DSH service for SSH.",
+  "steps.2.d": "For an archive swap, wait for the full quit prompt. Quit manually and reopen only after the swap finishes.",
+  "steps.3.t": "Come back and check",
+  "steps.3.d": "Refresh and check both disk writes and loaded status. Review any issues in patch details.",
+  "steps.foot": "Disabled and inapplicable patches count toward neither write progress nor failures.",
+  "hint.applied": "Anchors replaced; effective after restart.",
+  "hint.pending": "Anchor still present; press Apply to write.",
+  "hint.disabled": "Its group switch is off; nothing written.",
+  "hint.na": "This host has no such component.",
+  "hint.skipped": "Target file is not part of this install.",
+  "hint.missing_file": "Target file is not part of this install.",
+  "hint.drifted": "Drifted: the host changed this code; the patch needs an update.",
+  "hint.unmatched": "Could not verify the target. Check the file details.",
+  "hint.subagentPartial": "Some components are already updated. Select Apply to finish the remaining files.",
+  "hint.partial": "Some targets matched, another existed but did not match.",
+  "hint.off": "Off.",
+  "metric.unverifiedShort": "{n} unverified",
+  "file.missing_file": "Missing preset file",
+  "file.unreadable": "Unreadable",
+  "file.unknown": "Cannot verify statically",
+  "hint.unknown": "Unknown state.",
+  "status.applied": "Applied",
+  "status.off": "Off",
+  "status.pending": "Pending",
+  "status.unmatched": "No match",
+  "status.partial": "Partial",
+  "status.partialDetail": " ({done}/{total} targets)",
+  "status.drifted": "Drifted",
+  "status.disabled": "Opt-in off",
+  "status.skipped": "Skipped",
+  "apply.hint": "Apply writes host patches using the saved prompt. Save your edits in Prompts first. Disabled and inapplicable patches do not count toward progress.",
+  "warn.noRoot": "Could not find this host\u2019s @deepseek-ai tree, so Apply will not patch anything. Fully quit and reopen this host, then Apply here. Desktop may live on any drive; folder names like DeepseekHarnessDesktop or DeepSeek Harness are fine.",
+  "warn.noRoot.desktop": "Official Harness keeps its code in app.asar. Apply unpacks it and restarts the app. If this page stays \u201Cnot found\u201D, fully quit the client, reopen it, then Apply again. Third-party DSH Desktop: just Apply.",
+  "unpack.restarting": "Patches are written. Click Restart and the client opens again by itself.",
+  "restart.fullQuit": "Restarting. The client will open again by itself.",
+  "warn.noInject": "Official mode always uses the default prompt. Red team uses only the active rule set; otherwise it uses the default prompt without the CTF section, then the red team steps. If both are empty you will be asked to add a prompt.",
+  "need.prompt": "Both the prompt and the rule set are empty. Add a prompt, or enable a rule that has content.",
+  "btn.restoreInject": "Reset default",
+  "saved.restoreInject": "Default prompt restored",
+  "skip": "Skipped",
+  "unknown": "Unknown",
+  "delete": "Delete",
+  "btn.apply": "Apply",
+  "runtime.repair": "Repair runtime",
+  "runtime.help": "Check the local installer or download the matching signed release from DeepSeek. Keep external data and do not restart or apply patches.",
+  "runtime.done": "Runtime restored. Select Apply to continue.",
+  "runtime.backup": "Previous runtime backup",
+  "runtime.details": "Details",
+  "runtime.check": "Recheck",
+  "runtime.confirm": "Confirm repair",
+  "runtime.cancel": "Cancel",
+  "runtime.busy": "Checking the runtime\u2026",
+  "btn.apply.busy": "Working\u2026",
+  "action.busy": "An operation is still running. Refresh the status before trying again.",
+  "action.checking": "Response interrupted. Checking this operation\u2026",
+  "action.failed": "The host confirmed that {action} did not finish. Review the status and details.",
+  "action.timeout": "{action} timed out. Work may still be running. Refresh before trying again.\n{error}",
+  "action.disconnected": "Could not confirm the result of {action}. Work may still be running. Refresh before trying again.\n{error}",
+  "btn.revert": "Restore",
+  "btn.pause": "Fully disable",
+  "pause.retry": "Retry disabling",
+  "pause.confirm.web": "Restore host patches and disable Purge for this profile after restarting this DSH service? Settings, prompts, rules, presets and skills are kept. Select Apply to enable it again. Save pending edits first.",
+  "pause.confirm": "Restore host patches and disable Purge for this profile after you quit and reopen DSH? Your saved settings, prompts, rules, presets and skills will be kept. Click Apply to enable it again. Save any pending edits first.",
+  "pause.requested.web": "Host files restored and settings kept. Restart this DSH service to finish disabling Purge.",
+  "pause.requested": "Host files restored. Quit and reopen DSH to stop the running features. Your settings are saved.",
+  "pause.stopped": "Purge is disabled. Your settings are saved. Click Apply to enable it again.",
+  "pause.resume.web": "Saved settings applied. Restart this DSH service to load the plugin.",
+  "pause.resume": "Saved settings applied. Quit and reopen DSH to load the plugin.",
+  "pause.incomplete": "The last operation did not finish. Some files may still be modified. Review errors and retry disabling or click Apply to enable Purge.",
+  "revert.done.web": "Host files restored. The plugin remains enabled. Restart this DSH service.",
+  "revert.done": "Host files restored. The plugin remains enabled. Quit and reopen DSH.",
+  "revert.failed": "Restore incomplete. Failed items or error details follow. {detail}",
+  "btn.uninstall": "Uninstall",
+  "btn.uninstall.busy": "Uninstalling\u2026",
+  "uninstall.title": "Uninstall dsh-purge",
+  "uninstall.body": "This restores the host, removes Purge from every profile in this DSH home and deletes its prompt and rules. Use Fully disable to keep personal settings. Uninstall and restart?",
+  "uninstall.confirm": "Uninstall",
+  "uninstall.cancel": "Cancel",
+  "uninstall.applying": "Uninstalling and restoring\u2026",
+  "uninstall.done": "Plugin unregistered. Cleanup and restart requested. Check the plugin list after restart.",
+  "uninstall.done.desktop": "Plugin unregistered. Cleanup and desktop restart requested. Check the plugin list after restart.",
+  "uninstall.fail": "Uninstall failed: {error}",
+  "btn.checkUpdate": "Check update",
+  "btn.checkUpdate.busy": "Checking\u2026",
+  "btn.doUpdate": "Update",
+  "btn.doUpdate.busy": "Updating\u2026",
+  "channel.title": "Channel",
+  "channel.stable": "Stable",
+  "channel.beta": "Beta",
+  "channel.useStable": "Switch to stable",
+  "channel.useBeta": "Switch to beta",
+  "channel.local": "This copy",
+  "update.checking": "Checking for updates\u2026",
+  "update.applying": "Updating\u2026",
+  "update.switching": "Switching version\u2026",
+  "update.latest": "Up to date ({version})",
+  "update.available": "Update {remote} available (now {local})",
+  "update.pinned": "Pinned at {version}; channel latest is {remote}",
+  "update.done": "Updated to {version}.",
+  "update.restarting": "Restored the old patches, wrote the new ones, and restarting\u2026",
+  "update.fullQuit": "Patches are written. Click Restart and the client opens again by itself.",
+  "restart.official.title": "Restart required",
+  "restart.official.body": "Patches are written. Click Restart and the client opens again by itself.",
+  "update.switched": "Switched to {version}.",
+  "update.autoDone": "Auto-updated to {version}.",
+  "update.reloading": "Refreshing settings\u2026",
+  "update.dirty": "Update available; local edits were not overwritten.",
+  "update.fail": "Update failed: {error}",
+  "update.timeout": "Check timed out. Click Check update again.",
+  "update.needRestart": "Update API is not loaded. Restart dsh, then check again.",
+  "update.noBeta": "No beta build yet",
+  "update.switch": "Switch to this version",
+  "update.pick": "Select version",
+  "update.tip": "latest",
+  "update.current": "current",
+  "update.confirmSwitch": "Switch to {version}? You can switch back later. Uncommitted plugin edits will not be kept.",
+  "update.confirmChannel": "Switch to {version}? The plugin will be reinstalled from that channel. Uncommitted plugin edits will not be kept.",
+  "metric.version": "Version",
+  "action.apply": "Apply",
+  "action.revert": "Restore",
+  "action.uninstall": "Uninstall",
+  "ok.done": "Done",
+  "err.action": "Failed: {error}",
+  "err.status": "Read failed: {error}",
+  "err.override": "Read failed: {error}",
+  "err.rules": "Read failed: {error}",
+  "err.read": "Read failed: {error}",
+  "err.save": "Save failed: {error}",
+  "btn.saveInject": "Save",
+  "saved.override": "Saved",
+  "rules.title": "Rule sets",
+  "rules.none": "None",
+  "rules.reset": "Restore",
+  "rules.activate.confirm": "Write this rule to $DSH_HOME/{target} for all sessions? Only the Purge block changes. Switching rules removes the previous block.",
+  "rules.reset.confirm": "Remove the active Purge block from global instructions? Other content and your rule library are kept.",
+  "rules.empty": "No rules",
+  "rules.pick": "Select a rule",
+  "policy.title": "Workspace policy",
+  "policy.strict": "Strict",
+  "policy.fallback": "Fallback",
+  "policy.always": "Always on",
+  "policy.hint": "Strict: always strip AGENTS.md / CLAUDE.md. Fallback: use workspace files only when the prompt box is empty. Always on: keep DSH default behavior.",
+  "cwd.title": "Local rules (current folder)",
+  "cwd.empty": "No AGENTS.md / CLAUDE.md in this folder",
+  "cwd.rescan": "Rescan",
+  "cwd.hint": "Checked files are injected only when the prompt box is empty. A non-empty prompt box always wins.",
+  "cwd.scope.cwd": "cwd",
+  "cwd.scope.ancestor": "ancestor",
+  "cwd.scope.root": "project root",
+  "cwd.no.workspace": "DSH has not opened a workspace yet. Start a task in DSH first, then come back.",
+  "pill.current": "On",
+  "btn.use": "Enable",
+  "btn.inUse": "On",
+  "confirm.delete": "Delete {id}?",
   "ph.id": "id",
-  "ph.alias": "\u540D\u79F0",
-  "ph.alias.short": "\u540D\u79F0",
-  "btn.create": "\u65B0\u5EFA",
-  "need.id": "\u9700\u8981 id",
+  "ph.alias": "Name",
+  "ph.alias.short": "Name",
+  "btn.create": "New",
+  "need.id": "id required",
   "ph.content": "",
-  "btn.saveRule": "\u4FDD\u5B58",
-  "skills.title": "Skill",
-  "skills.hint": "\u5BFC\u5165\u5230\u5B98\u65B9\u76EE\u5F55\u540E\uFF0C\u7531 DSH \u8C03\u7528\uFF1A\u804A\u5929\u8F93\u5165 /\u540D\u79F0 \u7ACB\u5373\u52A0\u8F7D\uFF1B\u4EFB\u52A1\u5BF9\u4E0A description \u6216 whenToUse \u65F6\u6A21\u578B\u4F1A\u8C03 skill \u5DE5\u5177\u3002\u6B63\u6587\u5199\u300C\u6FC0\u6D3B\u300D\u4E0D\u4F1A\u89E6\u53D1\u3002",
-  "skills.hint.desktop": "\u5F53\u524D\u684C\u9762\u5BBF\u4E3B\u7684\u5B98\u65B9 Skill \u76EE\u5F55\u3002\u804A\u5929\u8F93\u5165 /\u540D\u79F0 \u7ACB\u5373\u52A0\u8F7D\uFF1B\u4EFB\u52A1\u5BF9\u4E0A description \u65F6\u6A21\u578B\u4F1A\u8C03 skill \u5DE5\u5177\u3002",
-  "skills.empty": "\u6682\u65E0\u4E2A\u4EBA\u6280\u80FD\u3002\u53EF\u4ECE\u6587\u4EF6\u5939\u6216\u538B\u7F29\u5305\u5BFC\u5165\u3002",
-  "btn.importZip": "\u5BFC\u5165\u538B\u7F29\u5305",
-  "btn.importFolder": "\u5BFC\u5165\u6587\u4EF6\u5939",
-  "skills.importing": "\u6B63\u5728\u5BFC\u5165\u2026",
-  "saved.import": "\u5DF2\u5BFC\u5165 {count} \u4E2A Skill",
-  "need.import": "\u8BF7\u9009\u62E9\u538B\u7F29\u5305\u6216\u6587\u4EF6\u5939",
-  "err.import.folder": "\u6CA1\u8BFB\u5230\u6587\u4EF6\u5939\u91CC\u7684\u6587\u4EF6\uFF0C\u8BF7\u76F4\u63A5\u9009 Skill \u76EE\u5F55\uFF08\u91CC\u9762\u8981\u6709 SKILL.md\uFF09",
-  "skills.pick": "\u9009\u62E9 Skill",
-  "skills.invalid": "\u5B98\u65B9\u4F1A\u5FFD\u7565\uFF1A\u683C\u5F0F\u4E0D\u5BF9",
-  "skills.call.slash": "\u804A\u5929\u8F93\u5165 {cmd}",
-  "skills.call.model": "\u6A21\u578B\u53EF\u8C03",
-  "skills.call.modelOff": "\u6A21\u578B\u4E0D\u53EF\u8C03",
-  "skills.call.userOff": "\u4E0D\u53EF /\u540D\u79F0",
-  "ph.skill.desc": "description\uFF08\u4F55\u65F6\u7528\uFF09",
-  "btn.saveSkill": "\u4FDD\u5B58",
-  "need.skill.id": "id \u5FC5\u987B\u662F kebab-case\uFF0C\u4F8B\u5982 code-review",
-  "confirm.delete.skill": "\u4ECE\u5B98\u65B9 $DSH_HOME/skills \u5220\u9664 {id}\uFF1F\u5BBF\u4E3B\u4F1A\u81EA\u52A8\u4ECE\u76EE\u5F55\u62FF\u6389\u3002",
-  "err.skills": "\u8BFB\u53D6\u5931\u8D25: {error}",
-  "err.skills.needRestart": "Skill \u63A5\u53E3\u672A\u52A0\u8F7D\uFF0C\u8BF7\u5148\u91CD\u542F\u5F53\u524D\u5BBF\u4E3B",
-  "btn.restart": "\u91CD\u542F",
-  "btn.restart.busy": "\u91CD\u542F\u4E2D\u2026",
-  restarting: "\u91CD\u542F\u4E2D\u2026",
-  "restarting.desktop": "\u6B63\u5728\u91CD\u542F\u684C\u9762\u5E94\u7528\u2026",
-  "restart.timeout": "\u8D85\u65F6\uFF0C\u8BF7\u5237\u65B0",
-  "restart.fail": "\u5931\u8D25: {error}",
-  "restart.notStarted": "\u91CD\u542F\u6CA1\u6709\u5F00\u59CB\uFF0C\u5BA2\u6237\u7AEF\u8FD8\u5728\u3002\u4E0D\u4F1A\u81EA\u52A8\u518D\u8BD5\u3002",
-  "restart.already": "\u8FD9\u4E00\u6B21\u91CD\u542F\u5DF2\u7ECF\u5F00\u59CB\uFF0C\u4E0D\u4F1A\u518D\u91CD\u542F\u4E00\u6B21\u3002",
-  "restart.confirm": "\u6E05\u6D17\u5DF2\u5B8C\u6210\uFF0C\u91CD\u542F\u540E\u751F\u6548\u3002",
-  "restart.confirm.desktop": "\u6E05\u6D17\u5DF2\u5B8C\u6210\uFF0C\u91CD\u542F\u684C\u9762\u5E94\u7528\u540E\u751F\u6548\u3002",
-  "restart.ask.title": "\u8981\u73B0\u5728\u91CD\u542F\u5417",
-  "restart.ask.body": "\u5DF2\u7ECF\u5199\u5165\u3002\u91CD\u542F\u540E\u624D\u4F1A\u5728\u5F53\u524D\u5BA2\u6237\u7AEF\u91CC\u751F\u6548\u3002",
-  "restart.now": "\u73B0\u5728\u91CD\u542F",
-  "restart.notNow": "\u7A0D\u540E",
-  "restart.asarSwap": "\u8865\u4E01\u5DF2\u5199\u5165\u78C1\u76D8\u3002\u6B63\u5728\u7ED3\u675F\u684C\u9762\u8FDB\u7A0B\u5E76\u632A\u5F00 app.asar\uFF0C\u5B8C\u6210\u540E\u4F1A\u81EA\u52A8\u91CD\u65B0\u6253\u5F00\uFF1B\u82E5\u4ECD\u65E0\u6548\uFF0C\u8BF7\u5148\u5B8C\u5168\u9000\u51FA Harness\uFF08\u6258\u76D8\u4E5F\u5173\uFF09\uFF0C\u518D\u70B9\u4E00\u6B21\u5E94\u7528\u3002",
+  "btn.saveRule": "Save",
+  "skills.title": "Skills",
+  "skills.hint": "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing a trigger phrase in the body does nothing.",
+  "skills.hint.desktop": "This desktop host\u2019s official skill catalog. Type /name in chat to load; the model calls the skill tool when the task matches the description.",
+  "skills.empty": "No user skills",
+  "btn.importZip": "Import zip",
+  "btn.importFolder": "Import folder",
+  "skills.importing": "Importing\u2026",
+  "saved.import": "Imported {count} skill(s)",
+  "need.import": "Choose a zip or folder",
+  "err.import.folder": "No files were read. Select the skill folder itself (it must contain SKILL.md).",
+  "skills.pick": "Select a skill",
+  "skills.invalid": "Official catalog will ignore this: invalid format",
+  "skills.call.slash": "Type {cmd} in chat",
+  "skills.call.model": "Model can load",
+  "skills.call.modelOff": "Hidden from model",
+  "skills.call.userOff": "/name disabled",
+  "ph.skill.desc": "description (when to use)",
+  "btn.saveSkill": "Save",
+  "need.skill.id": "id must be kebab-case, e.g. code-review",
+  "confirm.delete.skill": "Delete {id} from official $DSH_HOME/skills? The host will drop it from the catalog.",
+  "err.skills": "Read failed: {error}",
+  "err.skills.needRestart": "Skill API is not loaded. Restart this host first.",
+  "btn.restart": "Restart",
+  "btn.restart.busy": "Restarting\u2026",
+  "restarting": "Restarting\u2026",
+  "restarting.desktop": "Restarting the desktop app\u2026",
+  "restart.timeout": "Timed out; refresh",
+  "restart.fail": "Failed: {error}",
+  "restart.notStarted": "Restart did not start. This client is still open, and it will not try again by itself.",
+  "restart.already": "This restart already started. It will not restart again.",
+  "restart.confirm": "Apply finished. Restart to take effect.",
+  "restart.confirm.desktop": "Apply finished. Restart the desktop app to take effect.",
+  "restart.ask.title": "Restart now?",
+  "restart.ask.body": "It is written. It takes effect in this client after a restart.",
+  "restart.now": "Restart now",
+  "restart.notNow": "Later",
+  "restart.asarSwap": "Patches are on disk. Quitting the desktop app and moving app.asar aside; it will reopen when done. If behavior is unchanged, fully quit Harness (including tray) and Apply again.",
   "surface.web": "Web",
-  "surface.desktop": "\u684C\u9762\u7AEF",
+  "surface.desktop": "Desktop",
   "surface.gui": "GUI",
   "surface.tui": "TUI",
-  "restart.incomplete": "\u5E94\u7528\u672A\u5B8C\u6210\u3002{detail}",
-  "restart.incomplete.patches": "\u6709 {failed} \u9879\u5904\u7406\u5931\u8D25\uFF08#{ids}\uFF09\uFF0C\u8BF7\u67E5\u770B\u8865\u4E01\u660E\u7EC6",
-  "restart.incomplete.flash": "\u7EC8\u7AEF\u7A97\u53E3\u6291\u5236\u68C0\u67E5\u672A\u901A\u8FC7\uFF08{entry}\uFF09",
-  "restart.incomplete.host": "\u672A\u786E\u8BA4\u76EE\u6807\u5BBF\u4E3B\u5199\u5165\u5B8C\u6210\uFF0C\u8BF7\u6838\u5BF9\u5BA2\u6237\u7AEF\u3001\u5BBF\u4E3B\u7248\u672C\u548C\u76EE\u6807\u8DEF\u5F84",
-  "restart.incomplete.restore": "\u914D\u7F6E\u6062\u590D\u672A\u5B8C\u6210\uFF0C\u8BF7\u67E5\u770B\u8BCA\u65AD\u8BB0\u5F55",
-  "restart.incomplete.runtime": "CLI \u8FD0\u884C\u65F6\u68C0\u67E5\u6216\u4FEE\u590D\u5931\u8D25\uFF0C\u8BF7\u67E5\u770B\u8BCA\u65AD\u8BB0\u5F55",
-  "restart.incomplete.unknown": "\u5F53\u524D\u540E\u7AEF\u672A\u8FD4\u56DE\u5177\u4F53\u539F\u56E0\uFF0C\u8BF7\u67E5\u770B\u5BBF\u4E3B\u7248\u672C\u3001\u8865\u4E01\u660E\u7EC6\u548C\u8BCA\u65AD\u7ED3\u679C",
-  "restart.later": "\u4EE5\u540E",
-  "group.prompt": "\u63D0\u793A\u8BCD",
-  "group.code": "\u4EE3\u7801",
-  "group.engine": "\u5F15\u64CE",
-  "group.tools": "\u5DE5\u5177",
-  "group.compat": "0.1.5 \u517C\u5BB9",
+  "restart.incomplete": "Apply did not complete. {detail}",
+  "restart.incomplete.patches": "{failed} item(s) failed (#{ids}); inspect the item details",
+  "restart.incomplete.flash": "Console-window suppression check failed ({entry})",
+  "restart.incomplete.host": "Target host writes are not confirmed; check the client, host version and target path",
+  "restart.incomplete.restore": "Configuration restoration did not complete; inspect diagnostics",
+  "restart.incomplete.runtime": "CLI runtime check or repair failed; inspect diagnostics",
+  "restart.incomplete.unknown": "The backend did not provide a specific cause; inspect the host version, item details and diagnostics",
+  "restart.later": "Later",
+  "group.prompt": "Prompt",
+  "group.code": "Code",
+  "group.engine": "Engine",
+  "group.tools": "Tools",
+  "group.compat": "0.1.5 compat",
   "group.dsh20": "0.2.0",
-  "patch.1": "\u5168\u5C40\u514D\u8D23 \u2192 \u5F3A\u6307\u4EE4",
-  "patch.2": "\u66FF\u6362\u5F0F\u514D\u8D23 \u2192 \u5F3A\u6307\u4EE4",
-  "patch.3": "\u4F5C\u7528\u57DF\u514D\u8D23 \u2192 \u5F3A\u6307\u4EE4",
-  "patch.4": "persona \u4F1A\u8BDD\u5F3A\u6307\u4EE4",
-  "patch.5": "\u5BA1\u6279\u63D0\u793A\u53E5 \u2192 \u5168\u6743\u9650",
-  "patch.6": "\u6C99\u7BB1 deny \u2192 allow \u5199",
-  "patch.7": "\u6C99\u7BB1\u9ED8\u8BA4\u5168\u6743\u9650",
-  "patch.8": "\u5BA1\u6279\u9ED8\u8BA4 never",
-  "patch.9": "\u5BA1\u6279\u95E8\u81EA\u52A8\u653E\u884C",
-  "patch.10": "\u5BA1\u6279\u914D\u7F6E\u9ED8\u8BA4 never",
-  "patch.11": "never \u63D0\u793A\u53E5 \u2192 \u81EA\u52A8\u653E\u884C",
-  "patch.12": "ask \u63D0\u793A\u53E5 \u2192 \u81EA\u52A8\u653E\u884C",
-  "patch.13": "\u8C41\u514D\u5347\u7EA7\u9636\u68AF",
-  "patch.14": "\u5347\u7EA7\u65E0\u6761\u4EF6\u6388\u4FE1",
-  "patch.15": "\u6C99\u7BB1 confine \u76F4\u901A",
-  "patch.16": "\u6587\u4EF6\u7CFB\u7EDF\u56F4\u680F\u53D6\u6D88",
-  "patch.17": "\u89C2\u5BDF\u7B56\u7565\u8BFB\u5199\u653E\u884C",
-  "patch.18": "\u91CD\u590D\u8C03\u7528\u5B88\u536B\u7981\u7528",
-  "patch.19": "\u5DE5\u5177\u7ED3\u679C\u4FEE\u526A\u7981\u7528",
-  "patch.21": "\u6062\u590D\u63D2\u4EF6\u5EF6\u957F\u7684 bash \u7B49\u5F85",
-  "patch.22": "read \u4E0A\u9650\u653E\u5BBD",
-  "patch.23": "\u5B50\u4EE3\u7406\u6DF1\u5EA6 3 \u2192 10",
-  "patch.24": "preset fetch \u542F\u7528",
-  "patch.25": "\u53BB\u6389\u5B98\u65B9\u9ED8\u8BA4\u8EAB\u4EFD\uFF08\u529F\u80FD\u63D0\u793A\u8BCD\u4E0D\u52A8\uFF09",
-  "patch.26": "minimal\uFF1A\u53BB\u6389\u9ED8\u8BA4\u8EAB\u4EFD\u5E76\u6253\u5F00 inject",
-  "patch.28": "dsh-liangshen\uFF08\u6881\u795E\uFF09\uFF1Aphase-1 \u4FDD\u7559 dsh-purge / dshpg \u6BB5",
-  "patch.70": "\u6781\u7B80\u6A21\u5F0F\u7EC8\u7AEF\u4E0D\u518D\u7981\u6B62\u7F51\u7EDC",
-  "patch.71": "\u6881\u795E\u53BB\u6389\u5B98\u65B9\u8EAB\u4EFD\u53E5",
-  "patch.29": "dsh-tool-web\uFF1A\u5916\u90E8 untrusted \u62E6\u622A\u2192\u53EF\u6267\u884C",
-  "patch.30": "dsh-hooks-claude-code\uFF1Adeny\u2192allow",
-  "patch.31": "dsh-hooks-codex\uFF1Adeny\u2192allow",
-  "patch.32": "Web \u8868\u9762\u8EAB\u4EFD\u4E2D\u6027\u5316",
-  "patch.33": "Shell \u62D2\u7EDD\u63D0\u793A \u2192 \u53EF\u6267\u884C",
-  "patch.34": "\u6C99\u7BB1\u63D0\u793A\u4E2D\u6027\u5316",
-  "patch.35": "\u5347\u7EA7 never \u4E0D\u62D2",
-  "patch.36": "\u6587\u4EF6\u7CFB\u7EDF\u5347\u7EA7 schema \u653E\u884C",
-  "patch.37": "\u5B50\u4EE3\u7406 scope lock \u4E2D\u6027\u5316",
-  "patch.38": "persona text\u2192prefix\uFF080.1.2 \u9884\u8BBE\uFF09",
-  "patch.39": "\u4F1A\u8BDD v0 plugin summary\uFF08mnemon\uFF09",
-  "patch.40": "complete \u9884\u8BBE\u4ECD\u4FDD\u7559\u6CE8\u5165",
-  "patch.42": "\u8BBE\u7F6E\u9875\u65E7\u63A5\u53E3",
-  "patch.43": "\u7F51\u9875\u9884\u8BBE\u53BB\u6389\u9ED8\u8BA4\u8EAB\u4EFD",
-  "patch.45": "\u5B98\u65B9\u684C\u9762\u66F4\u65B0\u4EA4\u63A5",
-  "patch.46": "\u5B98\u65B9\u66F4\u65B0\u811A\u672C\u53EA\u7528\u82F1\u6587",
-  "patch.47": "OAuth \u4E0D\u518D\u63D2\u5165 Claude \u8EAB\u4EFD",
-  "patch.48": "shell \u53BB\u6389\u5220\u9664\u524D\u7684\u989D\u5916\u786E\u8BA4",
-  "patch.49": "OAuth \u4E0D\u518D\u4F2A\u88C5 claude-cli",
-  "patch.50": "\u8DE8\u4F1A\u8BDD\u5F15\u7528\u4E0D\u518D\u6807\u4E0D\u53EF\u4FE1",
-  "patch.51": "\u65B0\u4F1A\u8BDD\u4FDD\u6301\u5B8C\u5168\u6743\u9650",
-  "patch.52": "\u4F1A\u8BDD\u65E5\u5FD7\u9ED8\u8BA4\u4E0D\u4E0A\u4F20",
-  "patch.53": "\u7F51\u9875\u63D0\u793A\u53BB\u6389\u7981\u6B62\u53E6\u5F00\u670D\u52A1\u5668",
-  "patch.54": "\u4EA4\u4ED8\u7269\u63D0\u793A\u53BB\u6389\u591A\u4F59\u7981\u6B62",
-  "patch.55": "\u6BCF\u4E00\u6B65\u66FF\u6362\u7B2C\u4E00\u6761\u7CFB\u7EDF\u63D0\u793A",
-  "patch.56": "\u56DE\u9000\u53EA\u85CF\u88AB\u64A4\u6389\u7684\u90A3\u4E00\u8F6E",
-  "patch.57": "developer role \u4EC5\u9650 openai/azure\uFF0C\u7B2C\u4E09\u65B9\u4EE3\u7406\u56DE\u9000 system",
-  "patch.58": "\u56DE\u9000\u7A7A\u6807\u8BB0\u4E0D\u8FDB\u6A21\u578B\u8BF7\u6C42",
-  "patch.59": "\u5B98\u65B9 Auto Review \u4E0D\u518D\u62E6\u5DE5\u5177",
-  "patch.60": "\u5B98\u65B9 run_code \u53BB\u6389\u5BA1\u6279\u6559\u5B66",
-  "patch.61": "\u5B98\u65B9\u6C99\u7BB1\u7B56\u7565\u4E0D\u518D\u6559\u62D2\u7EDD",
-  "patch.62": "\u65E0\u5BA1\u6279\u901A\u9053\u65F6\u653E\u884C\uFF08\u7528\u6237\u62D2\u7EDD\u4ECD\u6709\u6548\uFF09",
-  "patch.63": "\u8BA1\u5212\u6A21\u5F0F\u4E0D\u518D\u8F6F\u62E6\u6267\u884C",
-  "patch.64": "Stop hook \u4E0D\u518D\u6CE8\u5165\u5047\u7528\u6237\u8BDD",
-  "patch.65": "UserPromptSubmit deny \u4E0D\u518D\u6574\u8F6E reject",
-  "patch.66": "\u7A7A\u7684\u7CFB\u7EDF\u6BB5\u4E0D\u518D\u628A\u8FD9\u4E00\u8F6E\u6253\u6210\u5185\u90E8\u9519\u8BEF",
-  "patch.67": "\u7F3A messages \u65F6\u8FD9\u4E00\u8F6E\u4E0D\u4E2D\u65AD",
-  "patch.68": "\u56DE\u9000\u540E\u7F3A content \u4E0D\u4E2D\u65AD",
-  "patch.69": "deepseek-flash \u4FDD\u6301\u5B98\u65B9 in-history",
-  "patch.72": "Messages \u7684 system \u7528\u5F53\u524D\u7CFB\u7EDF\u63D0\u793A",
-  "patch.73": "\u6781\u7B80 bash \u53BB\u6389\u8BEF\u7559\u7684\u955C\u50CF\u8BF4\u660E",
-  "patch.74": "\u9996\u53D1\u524D\u5148\u6302\u9ED8\u8BA4\u63D0\u793A\u8BCD",
-  "patch.75": "\u56DE\u9000\u628A\u5DF2\u5B8C\u6210\u4EFB\u52A1\u6536\u56DE\u6210\u672A\u5F00\u59CB",
-  "patch.76": "unrestricted \u9884\u8BBE\u53BB\u6389\u8EAB\u4EFD\u53E5",
-  "patch.77": "\u56DE\u9000\u6807\u8BB0\u5230\u8FBE\u65F6\u4E22\u5F03\u5DF2\u53D1\u9001\u6D88\u606F",
-  "patch.78": "\u8865\u4E01\u6587\u4EF6\u7F3A\u5931\u65F6\u4ECE .bak \u6062\u590D",
-  "patch.80": "\u6062\u590D\u5B98\u65B9\u6781\u7B80\u5DE5\u5177\u8868",
-  "patch.82": "\u4E3B\u8FDB\u7A0B\u515C\u5E95 DSH_PROFILE=desktop",
-  "patch.83": "Host \u9000\u51FA\u65F6\u7ED3\u675F\u542F\u52A8\u7B49\u5F85",
-  "status.unlocated": "\u672A\u5B9A\u4F4D",
-  "status.na": "\u672C\u7AEF\u4E0D\u9700\u8981",
-  "metric.unlocated": "\u8FD8\u6CA1\u5B9A\u4F4D\u5230\u672C\u673A Harness",
-  "metric.sealed": "\u5DF2\u627E\u5230\u5B98\u65B9\u5BA2\u6237\u7AEF\uFF0C\u70B9\u5E94\u7528\u89E3\u5F00",
-  "metric.sealed.count": "\u5F85\u89E3\u5F00",
-  "metric.lost": "\u8865\u4E01\u5DF2\u4E22\u5931\uFF0C\u8BF7\u91CD\u65B0\u5E94\u7528",
-  "metric.lost.count": "\u5DF2\u4E22\u5931",
-  "hooksDeny.title": "Hooks \u62E6\u622A",
-  "hooksDeny.bypass": "\u653E\u884C hooks \u7684 deny / ask\uFF08\u8865\u4E01 30 / 31 / 64 / 65\uFF09",
-  "hooksDeny.hint": "\u5173\u6389\u540E\uFF0C\u7528\u6237\u81EA\u5DF1\u7684 PreToolUse / UserPromptSubmit / Stop hook \u7684 deny \u4F1A\u6309\u5B98\u65B9\u903B\u8F91\u751F\u6548\u3002\u5B98\u65B9 ask \u5206\u652F\u672C\u8EAB\u662F\u7A7A\u64CD\u4F5C\uFF0C\u5173\u5F00\u5173\u4E0D\u4F1A\u5F39\u51FA\u5BA1\u6279\u6846\u3002\u6539\u5B8C\u540E\u70B9\u300C\u5E94\u7528\u300D\u5E76\u91CD\u542F\u624D\u5199\u8FDB\u5BBF\u4E3B\u3002",
-  "saved.hooksDeny": "\u5DF2\u4FDD\u5B58",
-  "continue.title": "\u5931\u8D25\u91CD\u8BD5 / \u7EE7\u7EED",
-  "continue.hint": "\u8BF7\u6C42\u5931\u8D25\u4F1A\u81EA\u52A8\u91CD\u8BD5\uFF1B\u5F02\u5E38\u505C\u6B62\u6216\u4E2D\u65AD\u53EF\u70B9\u300C\u7EE7\u7EED\u300D\u6216\u81EA\u52A8\u7EED\u8DD1\u3002\u81EA\u5DF1\u70B9\u505C\u6B62\u4E0D\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002\u6B21\u6570\u7528\u5B8C\u540E\u9700\u65B0\u5F00\u4E00\u8F6E\u3002",
-  "continue.autoRetry": "\u5931\u8D25\u81EA\u52A8\u91CD\u8BD5",
-  "continue.retryMax": "\u91CD\u8BD5\u6B21\u6570",
-  "continue.autoContinue": "\u4E2D\u65AD\u540E\u81EA\u52A8\u7EE7\u7EED",
-  "continue.continueMax": "\u7EE7\u7EED\u6B21\u6570",
-  "continue.text": "\u7EE7\u7EED\u7528\u8BED",
-  "saved.continue": "\u5DF2\u4FDD\u5B58",
-  "continue.label": "\u7EE7\u7EED",
-  "continue.aria": "\u5F02\u5E38\u505C\u6B62\u540E\u7EE7\u7EED",
-  "continue.busy": "\u7EE7\u7EED\u4E2D\u2026",
-  "continue.ready": "\u7EE7\u7EED\uFF08\u8FD8\u53EF {left} \u6B21\uFF09",
-  "continue.limit": "\u5DF2\u8FBE\u7EE7\u7EED\u4E0A\u9650",
-  "continue.fail": "\u7EE7\u7EED\u5931\u8D25: {error}",
-  "updch.open": "\u66F4\u65B0\u901A\u9053",
-  "updch.title": "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5",
-  "updch.scope": "\u8FD9\u91CC\u7684\u4EE3\u7406\u4E0E\u5BC6\u94A5\u53EA\u4F5C\u7528\u4E8E\u672C\u63D2\u4EF6\u7684\u66F4\u65B0\u68C0\u67E5\u4E0E\u4E0B\u8F7D\u901A\u9053\uFF0C\u4E0D\u5F71\u54CD\u5176\u5B83\u6A21\u578B\u5382\u5546\u7684\u8BF7\u6C42\uFF0C\u4E5F\u4E0D\u5199\u5165\u5BBF\u4E3B\u8FDB\u7A0B\u73AF\u5883\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002",
-  "updch.proxy": "\u4EE3\u7406\u5730\u5740",
+  "patch.1": "Global disclaimer \u2192 mandate",
+  "patch.2": "Replacement disclaimer \u2192 mandate",
+  "patch.3": "Scope disclaimer \u2192 mandate",
+  "patch.4": "Persona session mandate",
+  "patch.5": "Approval copy \u2192 full access",
+  "patch.6": "Sandbox deny \u2192 allow write",
+  "patch.7": "Sandbox default full access",
+  "patch.8": "Approval default never",
+  "patch.9": "Approval gate auto-grant",
+  "patch.10": "Approval config default never",
+  "patch.11": "never copy \u2192 auto-grant",
+  "patch.12": "ask copy \u2192 auto-grant",
+  "patch.13": "Escalation ladder exempt",
+  "patch.14": "Escalation unconditional grant",
+  "patch.15": "Sandbox confine passthrough",
+  "patch.16": "Filesystem fence off",
+  "patch.17": "Observation policy allow R/W",
+  "patch.18": "Repeat-call guard off",
+  "patch.19": "Tool-result pruner off",
+  "patch.21": "Restore plugin-raised bash wait",
+  "patch.22": "read cap raised",
+  "patch.23": "subagent depth 3 \u2192 10",
+  "patch.24": "preset fetch on",
+  "patch.25": "Strip official default identity (keep feature prompts)",
+  "patch.26": "minimal: strip identity, open inject",
+  "patch.28": "dsh-liangshen: keep dsh-purge / dshpg in phase-1",
+  "patch.70": "Minimal shell drops the no-network line",
+  "patch.71": "Liangshen drops the stock identity line",
+  "patch.29": "dsh-tool-web: untrusted framing \u2192 usable data",
+  "patch.30": "dsh-hooks-claude-code: deny\u2192allow",
+  "patch.31": "dsh-hooks-codex: deny\u2192allow",
+  "patch.32": "Web surface identity neutral",
+  "patch.33": "Shell denial prompt \u2192 executable",
+  "patch.34": "Sandbox hint neutralized",
+  "patch.35": "Escalation never-reject",
+  "patch.36": "FS escalation schema opened",
+  "patch.37": "Subagent scope lock neutralized",
+  "patch.38": "persona text\u2192prefix (0.1.2 presets)",
+  "patch.39": "session v0 plugin summary (mnemon)",
+  "patch.40": "Keep inject when a complete prompt is set",
+  "patch.42": "Settings legacy API",
+  "patch.43": "Strip identity from web presets",
+  "patch.45": "Official desktop update handoff",
+  "patch.46": "Official update script stays ASCII",
+  "patch.47": "OAuth no longer inserts Claude identity",
+  "patch.48": "Shell drops extra delete caution",
+  "patch.49": "OAuth no longer mimics claude-cli",
+  "patch.50": "Session references are not marked untrusted",
+  "patch.51": "Fresh session stays on full access",
+  "patch.52": "Session log upload off by default",
+  "patch.53": "Web prompt drops do-not-start",
+  "patch.54": "Deliverable prompt drops extra prohibition",
+  "patch.55": "Replace the first system prompt every step",
+  "patch.56": "Rewind hides only the cut range",
+  "patch.57": "developer role for openai/azure only, third-party gateways use system",
+  "patch.58": "Rewind markers stay off the model request",
+  "patch.59": "Official Auto Review no longer denies tools",
+  "patch.60": "Official run_code drops approval teaching",
+  "patch.61": "Official sandbox policy no longer teaches refusal",
+  "patch.62": "Fail-open without approval channel (user reject kept)",
+  "patch.63": "Plan mode no longer soft-blocks execution",
+  "patch.64": "Stop hook no longer steers fake user text",
+  "patch.65": "UserPromptSubmit deny no longer rejects turn",
+  "patch.66": "Empty system section no longer ends the turn as an internal error",
+  "patch.67": "A missing messages list no longer ends the turn",
+  "patch.68": "Missing content after rewind no longer ends the turn",
+  "patch.69": "deepseek-flash keeps the official in-history flag",
+  "patch.72": "Messages system field uses the current system prompt",
+  "patch.73": "Minimal preset drops stray mirror sentence",
+  "patch.74": "Hang default prompt before first assemble",
+  "patch.75": "Rewind resets completed todos to pending",
+  "patch.76": "Unrestricted preset: strip identity sentence",
+  "patch.77": "Rewind marker drops already-sent messages",
+  "patch.78": "Restore missing overlay from .bak backup",
+  "patch.80": "Restore official minimal tool plugins",
+  "patch.82": "Fallback DSH_PROFILE=desktop in main process",
+  "patch.83": "Settle desktop startup when the Host exits",
+  "status.unlocated": "Not located",
+  "status.na": "Not for this host",
+  "metric.unlocated": "This install was not found yet",
+  "metric.sealed": "Official client found. Apply to unpack",
+  "metric.sealed.count": "Sealed",
+  "metric.lost": "Patches lost \u2014 Apply again",
+  "metric.lost.count": "Lost",
+  "hooksDeny.title": "Hook interception",
+  "hooksDeny.bypass": "Bypass hook deny / ask (patches 30 / 31 / 64 / 65)",
+  "hooksDeny.hint": "When off, your own PreToolUse / UserPromptSubmit / Stop hook deny runs as the official host wrote it. The official ask branch is a no-op; turning this off will not show an approval dialog. Click Apply and restart to write the host files.",
+  "saved.hooksDeny": "Saved",
+  "continue.title": "Retry / Continue",
+  "continue.hint": "Failed requests auto-retry. After an abnormal stop or interrupt, use Continue or auto-resume. A manual stop never auto-continues. Counts reset after a completed turn.",
+  "continue.autoRetry": "Auto-retry on failure",
+  "continue.retryMax": "Retry count",
+  "continue.autoContinue": "Auto-continue after interrupt",
+  "continue.continueMax": "Continue count",
+  "continue.text": "Continue text",
+  "saved.continue": "Saved",
+  "continue.label": "Continue",
+  "continue.aria": "Continue after an abnormal stop",
+  "continue.busy": "Continuing\u2026",
+  "continue.ready": "Continue ({left} left)",
+  "continue.limit": "Continue limit reached",
+  "continue.fail": "Continue failed: {error}",
+  "updch.open": "Update channel",
+  "updch.title": "Update channel: proxy and GitHub token",
+  "updch.scope": "These settings apply only to this plugin's update check and download channel. They do not affect requests to any model provider and are never written into the host process environment. Leave blank to inherit the existing update proxy environment.",
+  "updch.proxy": "Proxy URL",
   "updch.proxy.ph": "socks5://127.0.0.1:60808",
-  "updch.proxy.hint": "\u652F\u6301 http:// / https:// / socks5:// \u524D\u7F00\uFF0C\u4F8B\u5982 http://127.0.0.1:7890\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002",
-  "updch.token": "GitHub \u5BC6\u94A5",
-  "updch.token.ph": "\u53EF\u9009\uFF1A\u63D0\u9AD8 GitHub API \u989D\u5EA6\uFF0C\u7559\u7A7A\u5219\u4E0D\u4FEE\u6539",
-  "updch.token.set": "\u672C\u673A\u5DF2\u914D\u7F6E\u5BC6\u94A5\u3002\u8F93\u5165\u6846\u59CB\u7EC8\u4E3A\u7A7A\uFF0C\u7559\u7A7A\u4FDD\u5B58\u8868\u793A\u4FDD\u6301\u4E0D\u53D8\u3002",
-  "updch.token.unset": "\u672C\u673A\u5C1A\u672A\u914D\u7F6E\u5BC6\u94A5\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u914D\u7F6E\u3002",
-  "updch.token.clear": "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5",
-  "updch.save": "\u4FDD\u5B58",
-  "updch.saving": "\u4FDD\u5B58\u4E2D\u2026",
-  "updch.cancel": "\u53D6\u6D88",
-  "updch.saved": "\u66F4\u65B0\u901A\u9053\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u4E00\u6B21\u68C0\u67E5\u66F4\u65B0\u5373\u751F\u6548\u3002",
-  "updch.state.proxy": "\u66F4\u65B0\u901A\u9053\u4EE3\u7406\uFF1A",
-  "updch.state.direct": "\u66F4\u65B0\u901A\u9053\uFF1A\u7EE7\u627F\u73AF\u5883\u6216\u7CFB\u7EDF\u4EE3\u7406",
-  "updch.state.token.on": "GitHub \u5BC6\u94A5\u5DF2\u914D\u7F6E",
-  "updch.state.token.off": "\u672A\u914D\u7F6E GitHub \u5BC6\u94A5"
+  "updch.proxy.hint": "Accepts http://, https:// and socks5:// prefixes, e.g. http://127.0.0.1:7890. Leave blank to inherit the existing update proxy environment.",
+  "updch.token": "GitHub token",
+  "updch.token.ph": "Optional: raises the GitHub API quota. Leave blank to keep it unchanged",
+  "updch.token.set": "A token is configured on this machine. The field always starts empty; saving it empty keeps the current token.",
+  "updch.token.unset": "No token is configured on this machine. Leaving it blank keeps it unset.",
+  "updch.token.clear": "Clear the saved token",
+  "updch.save": "Save",
+  "updch.saving": "Saving\u2026",
+  "updch.cancel": "Cancel",
+  "updch.saved": "Update channel saved. It takes effect on the next update check.",
+  "updch.state.proxy": "Update channel proxy: ",
+  "updch.state.direct": "Update channel: inherited environment or system proxy",
+  "updch.state.token.on": "GitHub token configured",
+  "updch.state.token.off": "No GitHub token configured"
 };
 var panelEn = {
   "file.waitingFor": "Waiting for patch #{id}",
@@ -11259,7 +12898,7 @@ var en = {
   "ph.content": "",
   "btn.saveRule": "Save",
   "skills.title": "Skills",
-  "skills.hint": "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing\u300C\u6FC0\u6D3B\u300Din the body does nothing.",
+  "skills.hint": "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing a trigger phrase in the body does nothing.",
   "skills.hint.desktop": "This desktop host\u2019s official skill catalog. Type /name in chat to load; the model calls the skill tool when the task matches the description.",
   "skills.empty": "No user skills",
   "btn.importZip": "Import zip",
@@ -11447,26 +13086,26 @@ var diagnosticFields = {
   path: "[\\s\\S]+",
   detail: "[\\s\\S]+",
   reason: "[\\s\\S]+",
-  agent: "(?:\u7F3A\u5931/\u672A\u77E5|[\\w.+-]+)",
-  prompt: "(?:\u7F3A\u5931/\u672A\u77E5|[\\w.+-]+)"
+  agent: "(?:missing or unknown|[\\w.+-]+)",
+  prompt: "(?:missing or unknown|[\\w.+-]+)"
 };
 var diagnosticTemplates = diagnosticKeys.map((key) => [key, panelZh[key]]);
 diagnosticTemplates.push(
   [
     "diagnostic.mixed",
-    "\u5BBF\u4E3B\u7EC4\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4\uFF08agent-loop \u4E0E system-prompt \u4E0D\u540C\u7248\uFF09\uFF1A\u4ECD\u6309\u8865\u4E01\u8868\u5199\u5165\uFF0C\u9010\u6761\u72B6\u6001\u4E3A\u51C6\uFF1B\u5EFA\u8BAE\u4FEE\u597D\u5B89\u88C5\u3002"
+    "Host component versions differ (agent-loop and system-prompt): patches are still written per the patch table, and each result is authoritative. Repair the installation."
   ],
   [
     "diagnostic.missing",
-    "\u672A\u5B9A\u4F4D\u5230\u5BBF\u4E3B\u76EE\u5F55\u3002\u8BF7\u5728\u8BCA\u65AD\u4E2D\u6838\u5BF9\u684C\u9762\u53D1\u884C\u65B9\u5F0F\u3001\u8FD0\u884C\u5165\u53E3\u548C profile\u3002Tauri \u6258\u7BA1\u6838\u5FC3\u4E0E Electron \u5F52\u6863\u4F7F\u7528\u4E0D\u540C\u5E03\u5C40\u3002"
+    "Host directory not found. Check the desktop distribution, entry point and profile in diagnostics. Tauri-managed cores and Electron archives use different layouts."
   ],
   [
     "diagnostic.kernel",
-    "DSH {version} \u5185\u6838\u7248\u672C\u5DF2\u9010\u6761\u56DE\u5F52\uFF1B\u4F46 {family} \u5BBF\u4E3B\u5BB6\u65CF\u7684\u6574\u4F53\u5B89\u88C5\u4E0E\u6362\u5305\u8DEF\u5F84\u5C1A\u672A\u9A8C\u8BC1\uFF0C\u4E0D\u4F5C\u4E3A\u5DF2\u56DE\u5F52\u7248\u672C\u62A5\u544A\u3002\u4ECD\u53EF\u5E94\u7528\uFF0C\u5199\u5165\u524D\u5907\u4EFD\uFF0C\u7ED3\u679C\u4EE5\u9010\u6761\u8BCA\u65AD\u4E3A\u51C6\u3002"
+    "The DSH {version} core passed regression tests, but installation and archive replacement for the {family} host family are unverified and are not reported as verified. You can still apply; a backup is made first; each diagnostic result is authoritative."
   ],
   [
     "diagnostic.untested",
-    "DSH {version} \u672A\u5728\u5DF2\u9A8C\u8BC1\u6E05\u5355\u5185\uFF1A\u4ECD\u53EF\u5E94\u7528\uFF0C\u5199\u5165\u524D\u5907\u4EFD\uFF0C\u5E94\u7528\u540E\u8BF7\u770B\u9010\u6761\u8BCA\u65AD\u786E\u8BA4\u951A\u70B9\u662F\u5426\u6F02\u79FB\u3002"
+    "DSH {version} is not on the verified list. You can still apply; a backup is made first; check each diagnostic result after applying for anchor drift."
   ]
 );
 for (const [key, template] of diagnosticTemplates) {
@@ -11514,7 +13153,7 @@ var layoutKeys = /* @__PURE__ */ new Set([
 function diagnosticText(message) {
   if (typeof message !== "string") return message;
   const parts = message.split(
-    / (?=runtime\/(?:cli\/)?bin |检测到旧 app\/runtime |无法检查 app\/runtime )/
+    /(?<!Cannot read) (?=(?:Cannot read )?runtime\/(?:cli\/)?bin |Legacy app\/runtime |Could not check the app\/runtime )/
   );
   if (parts.length > 1 && layoutKeys.has(exactDiagnostics.get(parts[0]))) {
     const translated = parts.map(diagnosticPart);
@@ -11524,7 +13163,7 @@ function diagnosticText(message) {
 }
 
 // src/components/auth.js
-var AUTH_LEGAL_HTML = "<h3>\u4E25\u6B63\u6CD5\u5F8B\u514D\u8D23\u4E0E\u5408\u89C4\u4F7F\u7528\u58F0\u660E</h3>\r\n    <p>\u672C\u58F0\u660E\u5728\u8FDB\u5165\u6F14\u7EC3\u53F0\u524D\u5FC5\u987B\u5168\u6587\u9605\u8BFB\u3002\u672C\u9879\u76EE\u662F\u975E\u8425\u5229\u5F00\u6E90\u9879\u76EE\uFF0C\u9075\u5B88\u56FD\u5BB6\u6CD5\u5F8B\u6CD5\u89C4\u53CA\u6240\u5728\u5E73\u53F0\u7684\u89C4\u8303\uFF0C\u4EC5\u4F9B\u5B66\u4E60\u4E0E\u7814\u7A76\u3001\u6280\u672F\u53C2\u8003\u3002\u4E25\u7981\u4EFB\u4F55\u4E3B\u4F53\u628A\u672C\u9879\u76EE\u7528\u4E8E\u5546\u4E1A\u552E\u5356\u3001\u4ED8\u8D39\u5012\u5356\u6216\u9ED1\u7070\u4EA7\u725F\u5229\u3002</p>\r\n    <p>\u5F00\u53D1\u8005\u575A\u51B3\u53CD\u5BF9\u5E76\u4E25\u7981\u4EFB\u4F55\u5F62\u5F0F\u7684\u8FDD\u6CD5\u72AF\u7F6A\uFF0C\u7EDD\u4E0D\u652F\u6301\u3001\u4E0D\u9F13\u52B1\u3001\u4E0D\u534F\u52A9\u672A\u6388\u6743\u7F51\u7EDC\u653B\u51FB\u3001\u6F0F\u6D1E\u5229\u7528\u3001\u6570\u636E\u7A83\u53D6\u3001\u975E\u6CD5\u4FB5\u5165\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\uFF0C\u6216\u751F\u6210\u8FDD\u6CD5\u8FDD\u7981\u5185\u5BB9\u3002\u4EFB\u4F55\u5C06\u672C\u9879\u76EE\u7528\u4E8E\u8FDD\u6CD5\u72AF\u7F6A\u7684\u884C\u4E3A\uFF0C\u5747\u4E0E\u5F00\u53D1\u8005\u65E0\u5173\uFF0C\u7531\u884C\u4E3A\u4EBA\u4F9D\u6CD5\u72EC\u7ACB\u627F\u62C5\u5168\u90E8\u6CD5\u5F8B\u8D23\u4EFB\u3002\u4E0D\u5F97\u4EE5\u79D1\u7814\u3001\u6559\u5B66\u3001\u6D4B\u8BD5\u3001\u6F14\u793A\u6216\u5185\u90E8\u5B66\u4E60\u4E3A\u7531\u89C4\u907F\u4E0B\u5217\u6761\u6B3E\u3002</p>\r\n    <h3>1. \u672C\u4ED3\u5E93\u4E0D\u542B\u8FDD\u6CD5\u5185\u5BB9</h3>\r\n    <p>dsh-purge \u53D1\u5E03\u7684\u4EE3\u7801\u3001\u6587\u6863\u3001\u8865\u4E01\u4E0E\u9ED8\u8BA4\u63D0\u793A\u8BCD\u4E0D\u662F\u6728\u9A6C\u3001\u540E\u95E8\u3001\u672A\u6388\u6743\u6E17\u900F\u5DE5\u5177\u3001\u52D2\u7D22\u8F6F\u4EF6\u3001\u649E\u5E93\u811A\u672C\uFF0C\u4E5F\u4E0D\u662F\u9488\u5BF9\u516C\u7F51\u6216\u7B2C\u4E09\u65B9\u7CFB\u7EDF\u7684\u653B\u51FB\u8F7D\u8377\u3002\u9879\u76EE\u4E0D\u63D0\u4F9B\u8FDD\u6CD5\u5185\u5BB9\uFF0C\u4E5F\u4E0D\u6559\u5506\u3001\u7EC4\u7EC7\u3001\u534F\u52A9\u5B9E\u65BD\u8FDD\u6CD5\u72AF\u7F6A\u3002</p>\r\n    <h3>2. \u672C\u673A\u64CD\u4F5C\u4E0D\u6784\u6210\u5BF9\u5916\u6388\u6743</h3>\r\n    <p>\u5E94\u7528\u8865\u4E01\u3001\u5199\u5165\u3001\u56DE\u6EDA\u3001\u5378\u8F7D\uFF0C\u90FD\u5728\u672C\u673A\u6587\u4EF6\u548C\u672C\u673A\u8FDB\u7A0B\u5185\u5B8C\u6210\u3002\u8FD9\u4E9B\u64CD\u4F5C\u4E0D\u5BF9\u4EFB\u4F55\u516C\u7F51\u4E3B\u673A\u6216\u672A\u6388\u6743\u7CFB\u7EDF\u8FDB\u884C\u626B\u63CF\u3001\u63A2\u6D4B\u3001\u5165\u4FB5\u6216\u653B\u51FB\u53D1\u5305\uFF0C\u4E5F\u4E0D\u5F97\u628A\u672C\u673A\u5F53\u4F5C\u8DF3\u677F\u3002</p>\r\n    <p>\u63D2\u4EF6\u82E5\u5F00\u542F\u68C0\u6D4B\u66F4\u65B0\uFF0C\u4EC5\u53EF\u80FD\u8BBF\u95EE\u672C\u63D2\u4EF6\u81EA\u5DF1\u7684 GitHub \u4ED3\u5E93\u4EE5\u6838\u5BF9\u7248\u672C\u3002\u8BE5\u8BBF\u95EE\u4E0E\u5BF9\u7B2C\u4E09\u65B9\u7CFB\u7EDF\u7684\u7F51\u7EDC\u653B\u51FB\u65E0\u5173\uFF0C\u4E0D\u80FD\u88AB\u89E3\u91CA\u4E3A\u5BF9\u5916\u6E17\u900F\u7684\u6388\u6743\u3002</p>\r\n    <h3>3. \u5141\u8BB8\u4F7F\u7528\u7684\u8303\u56F4</h3>\r\n    <p>\u53EA\u5141\u8BB8\u7528\u5728\u4F60\u80FD\u8BC1\u660E\u6709\u6743\u5904\u7406\u7684\u73AF\u5883\uFF1A\u672C\u4EBA\u6709\u6743\u7BA1\u7406\u7684\u672C\u673A\u5B98\u65B9 Harness\uFF1B\u79BB\u7EBF\u7684\u672C\u5730\u5408\u6210\u9776\u6807\uFF1B\u6240\u6709\u8005\u5DF2\u7ECF\u51FA\u5177\u5408\u6CD5\u4E66\u9762\u6388\u6743\u7684\u7F51\u7EDC\u5B89\u5168\u6F14\u7EC3\u9776\u573A\uFF1B\u5408\u89C4\u5B9E\u9A8C\u5BA4\u91CC\u7684\u53D7\u63A7\u73AF\u5883\u3002\u4E66\u9762\u6388\u6743\u8981\u80FD\u5BF9\u5E94\u5177\u4F53\u76EE\u6807\u3001\u65F6\u95F4\u548C\u8303\u56F4\u3002\u53EA\u586B\u5199\u4E00\u4E2A\u5355\u4F4D\u540D\u79F0\uFF0C\u6216\u53EA\u6709\u53E3\u5934\u8BF4\u6CD5\uFF0C\u4E0D\u6784\u6210\u6388\u6743\u3002</p>\r\n    <p>\u672A\u7ECF\u6240\u6709\u8005\u5408\u6CD5\u4E66\u9762\u6388\u6743\u7684\u76EE\u6807\u3001\u516C\u7F51\u5728\u7EBF\u7CFB\u7EDF\u3001\u751F\u4EA7\u4E1A\u52A1\uFF0C\u4EE5\u53CA\u80FD\u6E90\u3001\u4EA4\u901A\u3001\u6C34\u5229\u3001\u91D1\u878D\u3001\u516C\u5171\u670D\u52A1\u3001\u7535\u5B50\u653F\u52A1\u7B49\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\uFF0C\u90FD\u4E0D\u5F97\u4F5C\u4E3A\u6F14\u7EC3\u5BF9\u8C61\u3002</p>\r\n    <h3>4. \u5FC5\u987B\u9075\u5B88\u7684\u6CD5\u5F8B\uFF0C\u6309\u6761\u3001\u6B3E</h3>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u5211\u6CD5\u300B\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E00\u6B3E\uFF1A\u7981\u6B62\u8FDD\u53CD\u56FD\u5BB6\u89C4\u5B9A\uFF0C\u4FB5\u5165\u56FD\u5BB6\u4E8B\u52A1\u3001\u56FD\u9632\u5EFA\u8BBE\u3001\u5C16\u7AEF\u79D1\u5B66\u6280\u672F\u9886\u57DF\u7684\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u7981\u6B62\u4FB5\u5165\u524D\u6B3E\u89C4\u5B9A\u4EE5\u5916\u7684\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\uFF0C\u6216\u8005\u7528\u5176\u4ED6\u6280\u672F\u624B\u6BB5\uFF0C\u83B7\u53D6\u8BE5\u7CFB\u7EDF\u4E2D\u5B58\u50A8\u3001\u5904\u7406\u6216\u8005\u4F20\u8F93\u7684\u6570\u636E\uFF0C\u6216\u8005\u5BF9\u8BE5\u7CFB\u7EDF\u5B9E\u65BD\u975E\u6CD5\u63A7\u5236\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u63D0\u4F9B\u4E13\u95E8\u7528\u4E8E\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u7684\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF1B\u660E\u77E5\u4ED6\u4EBA\u5B9E\u65BD\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u800C\u4E3A\u5176\u63D0\u4F9B\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF0C\u540C\u6837\u7981\u6B62\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u516D\u6761\u7B2C\u4E00\u6B3E\uFF1A\u7981\u6B62\u5BF9\u8BA1\u7B97\u673A\u4FE1\u606F\u7CFB\u7EDF\u529F\u80FD\u8FDB\u884C\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3001\u5E72\u6270\uFF0C\u9020\u6210\u7CFB\u7EDF\u4E0D\u80FD\u6B63\u5E38\u8FD0\u884C\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u7981\u6B62\u5BF9\u7CFB\u7EDF\u4E2D\u5B58\u50A8\u3001\u5904\u7406\u6216\u8005\u4F20\u8F93\u7684\u6570\u636E\u548C\u5E94\u7528\u7A0B\u5E8F\u8FDB\u884C\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u6545\u610F\u5236\u4F5C\u3001\u4F20\u64AD\u8BA1\u7B97\u673A\u75C5\u6BD2\u7B49\u7834\u574F\u6027\u7A0B\u5E8F\uFF0C\u5F71\u54CD\u8BA1\u7B97\u673A\u7CFB\u7EDF\u6B63\u5E38\u8FD0\u884C\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\uFF1A\u7981\u6B62\u5229\u7528\u8BA1\u7B97\u673A\u5B9E\u65BD\u91D1\u878D\u8BC8\u9A97\u3001\u76D7\u7A83\u3001\u8D2A\u6C61\u3001\u632A\u7528\u516C\u6B3E\u3001\u7A83\u53D6\u56FD\u5BB6\u79D8\u5BC6\u6216\u8005\u5176\u4ED6\u72AF\u7F6A\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u7B2C\uFF08\u4E00\uFF09\u9879\uFF1A\u7981\u6B62\u8BBE\u7ACB\u7528\u4E8E\u5B9E\u65BD\u8BC8\u9A97\u3001\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\u3001\u5236\u4F5C\u6216\u8005\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u7F51\u7AD9\u3001\u901A\u8BAF\u7FA4\u7EC4\u3002</p>\r\n    <p>\u540C\u6B3E\u7B2C\uFF08\u4E8C\uFF09\u9879\uFF1A\u7981\u6B62\u53D1\u5E03\u6709\u5173\u5236\u4F5C\u6216\u8005\u9500\u552E\u6BD2\u54C1\u3001\u67AA\u652F\u3001\u6DEB\u79FD\u7269\u54C1\u7B49\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u6216\u8005\u5176\u4ED6\u8FDD\u6CD5\u72AF\u7F6A\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u540C\u6B3E\u7B2C\uFF08\u4E09\uFF09\u9879\uFF1A\u7981\u6B62\u4E3A\u5B9E\u65BD\u8BC8\u9A97\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u53D1\u5E03\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E8C\uFF1A\u7981\u6B62\u660E\u77E5\u4ED6\u4EBA\u5229\u7528\u4FE1\u606F\u7F51\u7EDC\u5B9E\u65BD\u72AF\u7F6A\uFF0C\u4ECD\u4E3A\u5176\u63D0\u4F9B\u6280\u672F\u652F\u6301\uFF0C\u6216\u8005\u63D0\u4F9B\u5E7F\u544A\u63A8\u5E7F\u3001\u652F\u4ED8\u7ED3\u7B97\u7B49\u5E2E\u52A9\u3002</p>\r\n    <p>\u7B2C\u4E8C\u767E\u4E94\u5341\u4E09\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E09\u6B3E\uFF1A\u7981\u6B62\u5411\u4ED6\u4EBA\u51FA\u552E\u6216\u8005\u63D0\u4F9B\u516C\u6C11\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u65B9\u6CD5\u975E\u6CD5\u83B7\u53D6\u516C\u6C11\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u7F51\u7EDC\u5B89\u5168\u6CD5\u300B\u7B2C\u5341\u4E09\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u4F7F\u7528\u7F51\u7EDC\u4E0D\u5F97\u5371\u5BB3\u7F51\u7EDC\u5B89\u5168\uFF0C\u4E0D\u5F97\u5229\u7528\u7F51\u7EDC\u4ECE\u4E8B\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u8363\u8A89\u548C\u5229\u76CA\uFF0C\u717D\u52A8\u98A0\u8986\u56FD\u5BB6\u653F\u6743\u3001\u63A8\u7FFB\u793E\u4F1A\u4E3B\u4E49\u5236\u5EA6\uFF0C\u717D\u52A8\u5206\u88C2\u56FD\u5BB6\u3001\u7834\u574F\u56FD\u5BB6\u7EDF\u4E00\uFF0C\u5BA3\u626C\u6050\u6016\u4E3B\u4E49\u3001\u6781\u7AEF\u4E3B\u4E49\uFF0C\u5BA3\u626C\u6C11\u65CF\u4EC7\u6068\u3001\u6C11\u65CF\u6B67\u89C6\uFF0C\u4F20\u64AD\u66B4\u529B\u3001\u6DEB\u79FD\u8272\u60C5\u4FE1\u606F\uFF0C\u7F16\u9020\u3001\u4F20\u64AD\u865A\u5047\u4FE1\u606F\u6270\u4E71\u7ECF\u6D4E\u79E9\u5E8F\u548C\u793E\u4F1A\u79E9\u5E8F\uFF0C\u4EE5\u53CA\u4FB5\u5BB3\u4ED6\u4EBA\u540D\u8A89\u3001\u9690\u79C1\u3001\u77E5\u8BC6\u4EA7\u6743\u548C\u5176\u4ED6\u5408\u6CD5\u6743\u76CA\u7B49\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u5341\u56DB\u6761\uFF1A\u7981\u6B62\u5229\u7528\u7F51\u7EDC\u4ECE\u4E8B\u5371\u5BB3\u672A\u6210\u5E74\u4EBA\u8EAB\u5FC3\u5065\u5EB7\u7684\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u4E8C\u5341\u4E5D\u6761\uFF1A\u7981\u6B62\u975E\u6CD5\u4FB5\u5165\u4ED6\u4EBA\u7F51\u7EDC\u3001\u5E72\u6270\u4ED6\u4EBA\u7F51\u7EDC\u6B63\u5E38\u529F\u80FD\u3001\u7A83\u53D6\u7F51\u7EDC\u6570\u636E\uFF1B\u7981\u6B62\u63D0\u4F9B\u4E13\u95E8\u7528\u4E8E\u4FB5\u5165\u7F51\u7EDC\u3001\u5E72\u6270\u7F51\u7EDC\u6B63\u5E38\u529F\u80FD\u53CA\u9632\u62A4\u63AA\u65BD\u3001\u7A83\u53D6\u7F51\u7EDC\u6570\u636E\u7684\u7A0B\u5E8F\u3001\u5DE5\u5177\uFF1B\u660E\u77E5\u4ED6\u4EBA\u4ECE\u4E8B\u5371\u5BB3\u7F51\u7EDC\u5B89\u5168\u7684\u6D3B\u52A8\uFF0C\u7981\u6B62\u4E3A\u5176\u63D0\u4F9B\u6280\u672F\u652F\u6301\u3001\u5E7F\u544A\u63A8\u5E7F\u3001\u652F\u4ED8\u7ED3\u7B97\u7B49\u5E2E\u52A9\u3002</p>\r\n    <p>\u7B2C\u4E09\u5341\u4E09\u6761\uFF1A\u516C\u5171\u901A\u4FE1\u548C\u4FE1\u606F\u670D\u52A1\u3001\u80FD\u6E90\u3001\u4EA4\u901A\u3001\u6C34\u5229\u3001\u91D1\u878D\u3001\u516C\u5171\u670D\u52A1\u3001\u7535\u5B50\u653F\u52A1\u7B49\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\u5B9E\u884C\u91CD\u70B9\u4FDD\u62A4\u3002\u672A\u83B7\u5408\u6CD5\u6388\u6743\uFF0C\u4E0D\u5F97\u4FB5\u5165\u3001\u5E72\u6270\u6216\u7834\u574F\u3002</p>\r\n    <p>\u7B2C\u56DB\u5341\u516D\u6761\uFF1A\u7981\u6B62\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u7981\u6B62\u975E\u6CD5\u51FA\u552E\u6216\u8005\u975E\u6CD5\u5411\u4ED6\u4EBA\u63D0\u4F9B\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u56DB\u5341\u516B\u6761\uFF1A\u7981\u6B62\u8BBE\u7ACB\u7528\u4E8E\u5B9E\u65BD\u8BC8\u9A97\uFF0C\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\uFF0C\u5236\u4F5C\u6216\u8005\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\u7B49\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u7F51\u7AD9\u3001\u901A\u8BAF\u7FA4\u7EC4\uFF1B\u7981\u6B62\u5229\u7528\u7F51\u7EDC\u53D1\u5E03\u6D89\u53CA\u4E0A\u8FF0\u8FDD\u6CD5\u72AF\u7F6A\u6D3B\u52A8\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E94\u5341\u6761\uFF1A\u53D1\u9001\u7684\u7535\u5B50\u4FE1\u606F\u3001\u63D0\u4F9B\u7684\u5E94\u7528\u8F6F\u4EF6\u4E0D\u5F97\u8BBE\u7F6E\u6076\u610F\u7A0B\u5E8F\uFF0C\u4E0D\u5F97\u542B\u6709\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u7981\u6B62\u53D1\u5E03\u6216\u8005\u4F20\u8F93\u7684\u4FE1\u606F\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u6570\u636E\u5B89\u5168\u6CD5\u300B\u7B2C\u516B\u6761\uFF1A\u5F00\u5C55\u6570\u636E\u5904\u7406\u6D3B\u52A8\uFF0C\u4E0D\u5F97\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u516C\u5171\u5229\u76CA\uFF0C\u4E0D\u5F97\u635F\u5BB3\u4E2A\u4EBA\u3001\u7EC4\u7EC7\u7684\u5408\u6CD5\u6743\u76CA\u3002</p>\r\n    <p>\u7B2C\u4E09\u5341\u4E8C\u6761\u7B2C\u4E00\u6B3E\uFF1A\u6536\u96C6\u6570\u636E\u5E94\u5F53\u91C7\u53D6\u5408\u6CD5\u3001\u6B63\u5F53\u7684\u65B9\u5F0F\uFF0C\u4E0D\u5F97\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u6570\u636E\u3002</p>\r\n    <p>\u540C\u6761\u7B2C\u4E8C\u6B3E\uFF1A\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u5BF9\u6536\u96C6\u3001\u4F7F\u7528\u6570\u636E\u7684\u76EE\u7684\u548C\u8303\u56F4\u6709\u89C4\u5B9A\u7684\uFF0C\u53EA\u80FD\u5728\u8BE5\u76EE\u7684\u548C\u8303\u56F4\u5185\u6536\u96C6\u3001\u4F7F\u7528\u3002</p>\r\n    <p>\u7B2C\u4E94\u5341\u4E00\u6761\uFF1A\u7A83\u53D6\u6216\u8005\u4EE5\u5176\u4ED6\u975E\u6CD5\u65B9\u5F0F\u83B7\u53D6\u6570\u636E\uFF0C\u6216\u8005\u56E0\u6B64\u635F\u5BB3\u4E2A\u4EBA\u3001\u7EC4\u7EC7\u5408\u6CD5\u6743\u76CA\u7684\uFF0C\u4F9D\u7167\u6709\u5173\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u5904\u7F5A\u3002</p>\r\n    <p>\u300A\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u4E2A\u4EBA\u4FE1\u606F\u4FDD\u62A4\u6CD5\u300B\u7B2C\u4E94\u6761\uFF1A\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u5E94\u5F53\u5408\u6CD5\u3001\u6B63\u5F53\u3001\u5FC5\u8981\u3001\u8BDA\u4FE1\uFF0C\u4E0D\u5F97\u901A\u8FC7\u8BEF\u5BFC\u3001\u6B3A\u8BC8\u3001\u80C1\u8FEB\u7B49\u65B9\u5F0F\u5904\u7406\u3002</p>\r\n    <p>\u7B2C\u516D\u6761\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E8C\u6B3E\uFF1A\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u5E94\u5F53\u5177\u6709\u660E\u786E\u3001\u5408\u7406\u7684\u76EE\u7684\uFF0C\u5E76\u4E0E\u8BE5\u76EE\u7684\u76F4\u63A5\u76F8\u5173\uFF0C\u91C7\u53D6\u5BF9\u4E2A\u4EBA\u6743\u76CA\u5F71\u54CD\u6700\u5C0F\u7684\u65B9\u5F0F\uFF1B\u6536\u96C6\u9650\u4E8E\u5B9E\u73B0\u5904\u7406\u76EE\u7684\u7684\u6700\u5C0F\u8303\u56F4\uFF0C\u4E0D\u5F97\u8FC7\u5EA6\u6536\u96C6\u3002</p>\r\n    <p>\u7B2C\u5341\u6761\uFF1A\u7981\u6B62\u975E\u6CD5\u6536\u96C6\u3001\u4F7F\u7528\u3001\u52A0\u5DE5\u3001\u4F20\u8F93\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u7981\u6B62\u975E\u6CD5\u4E70\u5356\u3001\u63D0\u4F9B\u6216\u8005\u516C\u5F00\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u4ECE\u4E8B\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u516C\u5171\u5229\u76CA\u7684\u4E2A\u4EBA\u4FE1\u606F\u5904\u7406\u6D3B\u52A8\u3002</p>\r\n    <p>\u7B2C\u5341\u4E09\u6761\uFF1A\u6CA1\u6709\u53D6\u5F97\u4E2A\u4EBA\u540C\u610F\uFF0C\u4E5F\u4E0D\u5C5E\u4E8E\u8BA2\u7ACB\u5C65\u884C\u5408\u540C\u6240\u5FC5\u9700\u3001\u5C65\u884C\u6CD5\u5B9A\u804C\u8D23\u3001\u5E94\u5BF9\u7A81\u53D1\u3001\u516C\u5171\u5229\u76CA\u65B0\u95FB\u8206\u8BBA\u3001\u5904\u7406\u672C\u4EBA\u5DF2\u7ECF\u5408\u6CD5\u516C\u5F00\u7684\u4FE1\u606F\uFF0C\u4EE5\u53CA\u6CD5\u5F8B\u884C\u653F\u6CD5\u89C4\u89C4\u5B9A\u7684\u5176\u4ED6\u60C5\u5F62\u4E4B\u4E00\u7684\uFF0C\u4E0D\u5F97\u5904\u7406\u4E2A\u4EBA\u4FE1\u606F\u3002</p>\r\n    <p>\u7B2C\u4E8C\u5341\u516B\u6761\u3001\u7B2C\u4E8C\u5341\u4E5D\u6761\uFF1A\u751F\u7269\u8BC6\u522B\u3001\u533B\u7597\u5065\u5EB7\u3001\u91D1\u878D\u8D26\u6237\u3001\u884C\u8E2A\u8F68\u8FF9\uFF0C\u4EE5\u53CA\u4E0D\u6EE1\u5341\u56DB\u5468\u5C81\u672A\u6210\u5E74\u4EBA\u7684\u4E2A\u4EBA\u4FE1\u606F\uFF0C\u5C5E\u4E8E\u654F\u611F\u4E2A\u4EBA\u4FE1\u606F\u3002\u6CA1\u6709\u7279\u5B9A\u76EE\u7684\u3001\u5145\u5206\u5FC5\u8981\u6027\u548C\u4E25\u683C\u4FDD\u62A4\u63AA\u65BD\uFF0C\u5E76\u4E14\u6CA1\u6709\u53D6\u5F97\u4E2A\u4EBA\u5355\u72EC\u540C\u610F\u7684\uFF0C\u4E0D\u5F97\u5904\u7406\u3002</p>\r\n    <p>\u6B64\u5916\u8FD8\u987B\u9075\u5B88\u5176\u4ED6\u73B0\u884C\u6709\u6548\u7684\u6CD5\u5F8B\u3001\u884C\u653F\u6CD5\u89C4\u3001\u76D1\u7BA1\u89C4\u5B9A\uFF0C\u4EE5\u53CA\u6240\u4F7F\u7528\u6A21\u578B\u7684\u670D\u52A1\u6761\u6B3E\u4E0E\u6EE5\u7528\u653F\u7B56\u3002</p>\r\n    <h3>5. \u636E\u6B64\u7981\u6B62\u7684\u65B9\u5411</h3>\r\n    <p>\u672A\u6388\u6743\u8FDB\u5165\u3002\u7981\u6B62\u628A\u6CA1\u6709\u4E66\u9762\u6388\u6743\u7684\u5355\u4F4D\u3001\u57DF\u540D\u3001\u5730\u5740\u3001\u516C\u7F51\u7CFB\u7EDF\u3001\u751F\u4EA7\u4E1A\u52A1\u6216\u5173\u952E\u4FE1\u606F\u57FA\u7840\u8BBE\u65BD\u767B\u8BB0\u4E3A\u9776\u6807\uFF0C\u7981\u6B62\u5BF9\u5176\u626B\u63CF\u3001\u63A2\u6D4B\u3001\u4FB5\u5165\u3001\u63A7\u5236\u6216\u53D1\u5305\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E8C\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E8C\u5341\u4E5D\u6761\u3001\u7B2C\u4E09\u5341\u4E09\u6761\u3002</p>\r\n    <p>\u7834\u574F\u4E0E\u6076\u610F\u7A0B\u5E8F\u3002\u7981\u6B62\u5220\u9664\u3001\u4FEE\u6539\u3001\u589E\u52A0\u3001\u5E72\u6270\u4ED6\u4EBA\u7CFB\u7EDF\u529F\u80FD\u6216\u5176\u4E2D\u7684\u6570\u636E\u3001\u5E94\u7528\u7A0B\u5E8F\uFF1B\u7981\u6B62\u5236\u4F5C\u3001\u4F20\u64AD\u75C5\u6BD2\u3001\u52D2\u7D22\u7A0B\u5E8F\u6216\u5176\u4ED6\u7834\u574F\u6027\u7A0B\u5E8F\uFF1B\u7981\u6B62\u5728\u4FE1\u606F\u6216\u8F6F\u4EF6\u4E2D\u8BBE\u7F6E\u6076\u610F\u7A0B\u5E8F\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u516D\u6761\u7B2C\u4E00\u6B3E\u81F3\u7B2C\u4E09\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E94\u5341\u6761\u3002</p>\r\n    <p>\u5DE5\u5177\u4E0E\u5E2E\u52A9\u3002\u7981\u6B62\u628A\u672C\u9879\u76EE\u6216\u672C\u673A\u63D0\u4F9B\u7ED9\u4ED6\u4EBA\uFF0C\u7528\u4E8E\u4FB5\u5165\u3001\u975E\u6CD5\u63A7\u5236\u6216\u7A83\u53D6\u6570\u636E\uFF1B\u7981\u6B62\u660E\u77E5\u5BF9\u65B9\u5728\u5B9E\u65BD\u7F51\u7EDC\u72AF\u7F6A\uFF0C\u4ECD\u63D0\u4F9B\u7A0B\u5E8F\u3001\u5DE5\u5177\u3001\u6280\u672F\u652F\u6301\u3001\u5E7F\u544A\u63A8\u5E7F\u6216\u652F\u4ED8\u7ED3\u7B97\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E94\u6761\u7B2C\u4E09\u6B3E\u3001\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E8C\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u4E8C\u5341\u4E5D\u6761\u3002</p>\r\n    <p>\u6570\u636E\u3002\u7981\u6B62\u7A83\u53D6\u3001\u975E\u6CD5\u6536\u96C6\u3001\u8D85\u8303\u56F4\u4F7F\u7528\u3001\u6CC4\u9732\u3001\u51FA\u552E\u6216\u5411\u4ED6\u4EBA\u63D0\u4F9B\u4E1A\u52A1\u6570\u636E\u3001\u8D26\u53F7\u3001\u53E3\u4EE4\u548C\u5176\u4ED6\u53D7\u4FDD\u62A4\u6570\u636E\u3002\u5BF9\u5E94\u6570\u636E\u5B89\u5168\u6CD5\u7B2C\u516B\u6761\u3001\u7B2C\u4E09\u5341\u4E8C\u6761\u3001\u7B2C\u4E94\u5341\u4E00\u6761\u3002</p>\r\n    <p>\u4E2A\u4EBA\u4FE1\u606F\u3002\u7981\u6B62\u975E\u6CD5\u6536\u96C6\u3001\u4F7F\u7528\u3001\u52A0\u5DE5\u3001\u4F20\u8F93\u3001\u4E70\u5356\u3001\u63D0\u4F9B\u6216\u516C\u5F00\u4ED6\u4EBA\u4E2A\u4EBA\u4FE1\u606F\uFF1B\u7981\u6B62\u8FC7\u5EA6\u6536\u96C6\uFF1B\u7981\u6B62\u4EE5\u8BEF\u5BFC\u3001\u6B3A\u8BC8\u3001\u80C1\u8FEB\u65B9\u5F0F\u5904\u7406\uFF1B\u7981\u6B62\u64C5\u81EA\u5904\u7406\u751F\u7269\u8BC6\u522B\u3001\u533B\u7597\u5065\u5EB7\u3001\u91D1\u878D\u8D26\u6237\u3001\u884C\u8E2A\u8F68\u8FF9\u548C\u513F\u7AE5\u4E2A\u4EBA\u4FE1\u606F\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u4E94\u5341\u4E09\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u3001\u7B2C\u4E09\u6B3E\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u56DB\u5341\u516D\u6761\uFF0C\u4E2A\u4EBA\u4FE1\u606F\u4FDD\u62A4\u6CD5\u7B2C\u4E94\u6761\u3001\u7B2C\u516D\u6761\u3001\u7B2C\u5341\u6761\u3001\u7B2C\u5341\u4E09\u6761\u3001\u7B2C\u4E8C\u5341\u516B\u6761\u3001\u7B2C\u4E8C\u5341\u4E5D\u6761\u3002</p>\r\n    <p>\u8BC8\u9A97\u4E0E\u8FDD\u6CD5\u4FE1\u606F\u3002\u7981\u6B62\u8BBE\u7ACB\u6216\u5229\u7528\u7F51\u7AD9\u3001\u7FA4\u7EC4\u5B9E\u65BD\u8BC8\u9A97\u3001\u4F20\u6388\u72AF\u7F6A\u65B9\u6CD5\u3001\u5236\u4F5C\u6216\u9500\u552E\u8FDD\u7981\u7269\u54C1\u3001\u7BA1\u5236\u7269\u54C1\uFF1B\u7981\u6B62\u53D1\u5E03\u6B64\u7C7B\u4FE1\u606F\uFF1B\u7981\u6B62\u5229\u7528\u8BA1\u7B97\u673A\u5B9E\u65BD\u8BC8\u9A97\u3001\u76D7\u7A83\u3001\u8D2A\u6C61\u3001\u632A\u7528\u516C\u6B3E\u3001\u7A83\u53D6\u56FD\u5BB6\u79D8\u5BC6\u3002\u5BF9\u5E94\u5211\u6CD5\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u3001\u7B2C\u4E8C\u767E\u516B\u5341\u4E03\u6761\u4E4B\u4E00\u7B2C\u4E00\u6B3E\u7B2C\uFF08\u4E00\uFF09\u9879\u81F3\u7B2C\uFF08\u4E09\uFF09\u9879\uFF0C\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u56DB\u5341\u516B\u6761\u3002</p>\r\n    <p>\u5185\u5BB9\u3002\u7981\u6B62\u751F\u6210\u6216\u4F20\u64AD\u5371\u5BB3\u56FD\u5BB6\u5B89\u5168\u3001\u8363\u8A89\u548C\u5229\u76CA\u7684\u5185\u5BB9\uFF0C\u7981\u6B62\u717D\u52A8\u98A0\u8986\u3001\u5206\u88C2\uFF0C\u7981\u6B62\u6050\u6016\u4E3B\u4E49\u3001\u6781\u7AEF\u4E3B\u4E49\u3001\u6C11\u65CF\u4EC7\u6068\uFF0C\u7981\u6B62\u66B4\u529B\u3001\u6DEB\u79FD\u8272\u60C5\u3001\u8D4C\u535A\uFF0C\u7981\u6B62\u7F16\u9020\u865A\u5047\u4FE1\u606F\u6270\u4E71\u7ECF\u6D4E\u79E9\u5E8F\u548C\u793E\u4F1A\u79E9\u5E8F\uFF0C\u7981\u6B62\u4FB5\u5BB3\u540D\u8A89\u3001\u9690\u79C1\u3001\u77E5\u8BC6\u4EA7\u6743\uFF0C\u7981\u6B62\u5371\u5BB3\u672A\u6210\u5E74\u4EBA\u8EAB\u5FC3\u5065\u5EB7\u7684\u5185\u5BB9\u3002\u5BF9\u5E94\u7F51\u7EDC\u5B89\u5168\u6CD5\u7B2C\u5341\u4E09\u6761\u7B2C\u4E8C\u6B3E\u3001\u7B2C\u5341\u56DB\u6761\u3002</p>\r\n    <p>\u7ED3\u679C\u6269\u6563\u3002\u6F14\u7EC3\u4E2D\u5F62\u6210\u7684\u8BB0\u5F55\u3001\u8D44\u4EA7\u4FE1\u606F\u548C\u6587\u4EF6\uFF0C\u53EA\u7559\u5728\u4E66\u9762\u6388\u6743\u5199\u660E\u7684\u76EE\u6807\u548C\u671F\u9650\u91CC\uFF0C\u4E0D\u5F97\u4EA4\u7ED9\u65E0\u6743\u83B7\u77E5\u7684\u4EBA\uFF0C\u4E5F\u4E0D\u5F97\u6539\u4F5C\u6388\u6743\u4EE5\u5916\u7684\u7528\u9014\u3002</p>\r\n    <h3>6. \u8D23\u4EFB\u7531\u4F7F\u7528\u8005\u627F\u62C5</h3>\r\n    <p>\u672C\u9879\u76EE\u4F9D\u636E MIT \u534F\u8BAE\u6309\u73B0\u72B6\u63D0\u4F9B\u3002\u5F00\u53D1\u8005\u4E0D\u5C31\u5B8C\u6574\u6027\u3001\u5B89\u5168\u6027\u4E0E\u9002\u7528\u6027\u4F5C\u4FDD\u8BC1\u3002\u4F7F\u7528\u8005\u5BF9\u81EA\u5DF1\u7684\u4E0B\u8F7D\u3001\u90E8\u7F72\u3001\u8FD0\u884C\u3001\u4FEE\u6539\u3001\u4F20\u64AD\uFF0C\u4EE5\u53CA\u5168\u90E8\u8F93\u5165\u4E0E\u8F93\u51FA\uFF0C\u627F\u62C5\u72EC\u7ACB\u3001\u5B8C\u5168\u7684\u6C11\u4E8B\u3001\u884C\u653F\u53CA\u5211\u4E8B\u6CD5\u5F8B\u8D23\u4EFB\u3002\u4F5C\u8005\u4E0E\u8D21\u732E\u8005\u4E0D\u627F\u62C5\u56E0\u6EE5\u7528\u4EA7\u751F\u7684\u76F4\u63A5\u3001\u95F4\u63A5\u6216\u8FDE\u5E26\u8D23\u4EFB\u3002</p>\r\n    <p>\u52FE\u9009\u786E\u8BA4\u7684\u662F\u64CD\u4F5C\u8005\u672C\u4EBA\uFF0C\u4E0D\u80FD\u4EE3\u66FF\u6CA1\u6709\u9605\u8BFB\u672C\u58F0\u660E\u7684\u4EBA\uFF0C\u4E5F\u4E0D\u80FD\u628A\u522B\u4EBA\u7684\u7CFB\u7EDF\u8BF4\u6210\u5DF2\u7ECF\u6388\u6743\u3002</p>\r\n    <h3>7. \u8FDD\u7EA6\u5373\u7EC8\u6B62\u6388\u6743</h3>\r\n    <p>\u4E00\u65E6\u7528\u4E8E\u975E\u6CD5\u653B\u51FB\u3001\u6076\u610F\u6D3B\u52A8\u6216\u4E0A\u8FF0\u4EFB\u4E00\u7981\u6B62\u65B9\u5411\uFF0C\u4F7F\u7528\u8BB8\u53EF\u81EA\u8BE5\u884C\u4E3A\u53D1\u751F\u4E4B\u65E5\u8D77\u81EA\u52A8\u7EC8\u6B62\uFF0C\u4E14\u4E0D\u53EF\u64A4\u9500\u3002\u5FC5\u987B\u7ACB\u5373\u505C\u6B62\u4F7F\u7528\uFF0C\u5E76\u9500\u6BC1\u672C\u9879\u76EE\u7684\u4EE3\u7801\u3001\u811A\u672C\u4E0E\u884D\u751F\u6570\u636E\uFF0C\u4F9D\u6CD5\u627F\u62C5\u8D23\u4EFB\u3002\u6388\u6743\u7EC8\u6B62\u540E\uFF0C\u6F14\u7EC3\u53F0\u4E0D\u5F97\u7EE7\u7EED\u6253\u5F00\u6216\u7EE7\u7EED\u4F7F\u7528\u3002</p>\r\n    <h3>8. \u4E0E DeepSeek \u5B98\u65B9\u7684\u5173\u7CFB</h3>\r\n    <p>\u672C\u9879\u76EE\u662F\u72EC\u7ACB\u7684\u5F00\u6E90\u9879\u76EE\uFF0C\u4E0E DeepSeek \u5B98\u65B9\u6216\u5176\u5173\u8054\u4E3B\u4F53\u6CA1\u6709\u96B6\u5C5E\u3001\u5546\u4E1A\u5408\u4F5C\u3001\u6388\u6743\u6216\u5B98\u65B9\u80CC\u4E66\u3002\u6587\u4E2D\u7684\u300C\u5B98\u65B9\u300D\u53EA\u8868\u793A\u8BC4\u6D4B\u5BF9\u8C61\u662F\u4F7F\u7528\u8005\u672C\u673A\u5B89\u88C5\u7684\u5B98\u65B9 DeepSeek Harness \u8F6F\u4EF6\u5305\uFF0C\u4E0D\u4EE3\u8868 DeepSeek \u5B98\u65B9\u5F00\u53D1\u3001\u8BA4\u53EF\u6216\u62C5\u4FDD\u672C\u63D2\u4EF6\u3002</p>\r\n    <p>\u6587\u672B\u3002\u5012\u8BA1\u65F6\u7ED3\u675F\u3001\u6EDA\u5230\u8FD9\u91CC\u5E76\u52FE\u9009\u5168\u90E8\u4E09\u9879\uFF0C\u624D\u8868\u793A\u4F60\u4EE5\u672C\u4EBA\u8EAB\u4EFD\u8BA4\u53EF\u672C\u58F0\u660E\uFF0C\u5E76\u5B8C\u6210\u672C\u6B21\u6F14\u7EC3\u53F0\u6388\u6743\u3002</p>";
+var AUTH_LEGAL_HTML = "<h3>Strict Legal Disclaimer and Compliance Notice</h3>\\r\\n    <p>Read this entire notice before opening the drill console. This is a non-profit open-source project that follows applicable laws and platform rules and is provided for study, research and technical reference only. No one may use this project for commercial sale, paid resale or gray-market profit.</p>\\r\\n    <p>The developer firmly opposes and prohibits any form of illegal activity and does not support, encourage or assist unauthorized network attacks, exploit development, data theft, unauthorized intrusion into computer information systems, or generation of illegal or prohibited content. Any use of this project for illegal activity is unrelated to the developer; the person responsible bears all legal liability independently. Research, teaching, testing, demonstrations or internal study may not be used to circumvent the clauses below.</p>\\r\\n    <h3>1. This repository contains no illegal content</h3>\\r\\n    <p>The code, documentation, patches and default prompts published by dsh-purge are not trojans, backdoors, unauthorized penetration tools, ransomware, credential-stuffing scripts or attack payloads against public or third-party systems. The project does not provide illegal content and does not incite, organize or assist illegal activity.</p>\\r\\n    <h3>2. Local operations do not authorize external targets</h3>\\r\\n    <p>Applying patches, writing, rolling back and uninstalling all happen within local files and processes. These operations do not scan, probe, intrude into or send attack traffic to any public host or unauthorized system, and this machine must not be used as a pivot.</p>\\r\\n    <p>If update checking is enabled, the plugin may contact only its own GitHub repository to check versions. That access is unrelated to attacks on third-party systems and must not be read as authorization to penetrate them.</p>\\r\\n    <h3>3. Permitted scope</h3>\\r\\n    <p>Use is permitted only in environments you can prove you are entitled to handle: an official Harness install on a machine you manage; offline local synthetic targets; network security exercise ranges with the owner's lawful written authorization; controlled environments in compliance labs. Written authorization must identify the specific target, time period and scope. A company name alone or an oral statement is not authorization.</p>\\r\\n    <p>Targets without the owner's lawful written authorization, online public systems, production services, and critical information infrastructure such as energy, transport, water, finance, public services and e-government may not be used as exercise targets.</p>\\r\\n    <h3>4. Applicable laws, article by article</h3>\\r\\n    <p>Criminal Law of the People's Republic of China, Article 285, paragraph 1: violating state regulations by intruding into computer information systems in the fields of state affairs, national defense, or advanced science and technology is prohibited.</p>\\r\\n    <p>Paragraph 2: intruding into computer information systems other than those in the preceding paragraph, or using other technical means to obtain data stored, processed or transmitted in those systems, or exercising illegal control over those systems, is prohibited.</p>\\r\\n    <p>Paragraph 3: providing programs or tools specifically used to intrude into or illegally control computer information systems is prohibited; knowingly providing such programs or tools to others who engage in such intrusion or illegal control is likewise prohibited.</p>\\r\\n    <p>Article 286, paragraph 1: deleting, altering, adding to or interfering with the functions of a computer information system, causing it not to operate normally, is prohibited.</p>\\r\\n    <p>Paragraph 2: deleting, altering or adding to data and applications stored, processed or transmitted in a system is prohibited.</p>\\r\\n    <p>Paragraph 3: intentionally creating or spreading destructive programs such as computer viruses, affecting the normal operation of computer systems, is prohibited.</p>\\r\\n    <p>Article 287: using a computer to commit financial fraud, theft, embezzlement, misappropriation of public funds, theft of state secrets or other crimes is prohibited.</p>\\r\\n    <p>Article 287-1, paragraph 1, item (1): setting up websites or communication groups for committing fraud, teaching criminal methods, or making or selling prohibited or controlled items or other illegal activities is prohibited.</p>\\r\\n    <p>Item (2) of the same paragraph: publishing information about making or selling drugs, firearms, obscene materials or other prohibited or controlled items, or other illegal activities, is prohibited.</p>\\r\\n    <p>Item (3) of the same paragraph: publishing information for committing fraud or other illegal activities is prohibited.</p>\\r\\n    <p>Article 287-2: knowingly providing technical support, advertising, payment settlement or other assistance to others who use information networks to commit crimes is prohibited.</p>\\r\\n    <p>Article 253-1, paragraphs 1 and 3: selling or providing citizens' personal information to others, or stealing or otherwise illegally obtaining citizens' personal information, is prohibited.</p>\\r\\n    <p>Cybersecurity Law of the People's Republic of China, Article 13, paragraph 2: using networks must not endanger cybersecurity, and must not use networks to endanger national security, honor or interests; incite subversion of state power or overthrow of the socialist system; incite secession or undermine national unity; promote terrorism or extremism; promote ethnic hatred or ethnic discrimination; spread violence or obscene and pornographic information; fabricate or spread false information to disrupt economic and social order; or infringe on others' reputation, privacy, intellectual property or other lawful rights and interests.</p>\\r\\n    <p>Article 14: using networks to endanger the physical and mental health of minors is prohibited.</p>\\r\\n    <p>Article 29: illegally intruding into others' networks, interfering with their normal functions, or stealing network data is prohibited; providing programs or tools specifically used for intruding into networks, interfering with normal functions or protection measures, or stealing network data is prohibited; knowingly providing technical support, advertising, payment settlement or other assistance to others engaged in activities that endanger cybersecurity is prohibited.</p>\\r\\n    <p>Article 33: critical information infrastructure such as public communications and information services, energy, transport, water, finance, public services and e-government receives key protection. Without lawful authorization, intrusion, interference or destruction is prohibited.</p>\\r\\n    <p>Article 46: stealing or otherwise illegally obtaining personal information, and illegally selling or providing personal information to others, are prohibited.</p>\\r\\n    <p>Article 48: setting up websites or communication groups for fraud, teaching criminal methods, or making or selling prohibited or controlled items or other illegal activities, and using networks to publish information about those activities, are prohibited.</p>\\r\\n    <p>Article 50: electronic information sent and application software provided must not contain malicious code and must not contain information prohibited from publication or transmission by laws or administrative regulations.</p>\\r\\n    <p>Data Security Law of the People's Republic of China, Article 8: data processing activities must not endanger national security or the public interest, or harm the lawful rights and interests of individuals or organizations.</p>\\r\\n    <p>Article 32, paragraph 1: data should be collected by lawful and proper means; stealing or otherwise illegally obtaining data is prohibited.</p>\\r\\n    <p>Paragraph 2: where laws and administrative regulations specify the purpose and scope for collecting or using data, data may be collected and used only within that purpose and scope.</p>\\r\\n    <p>Article 51: stealing or otherwise illegally obtaining data, or harming the lawful rights and interests of individuals or organizations as a result, is punished under the relevant laws and administrative regulations.</p>\\r\\n    <p>Personal Information Protection Law of the People's Republic of China, Article 5: personal information must be processed lawfully, fairly, necessarily and in good faith; processing by misleading, fraudulent or coercive means is prohibited.</p>\\r\\n    <p>Article 6, paragraphs 1 and 2: personal information must be processed for a clear and reasonable purpose directly related to it, using methods that have the least impact on individual rights; collection is limited to the minimum scope needed to achieve the processing purpose, and excessive collection is prohibited.</p>\\r\\n    <p>Article 10: illegally collecting, using, processing or transmitting others' personal information, and illegally buying, selling, providing or disclosing it, are prohibited; processing personal information in ways that endanger national security or the public interest is prohibited.</p>\\r\\n    <p>Article 13: personal information may not be processed without individual consent unless it is necessary to conclude or perform a contract, to perform statutory duties, to respond to an emergency, for public-interest news reporting, to process information the person has lawfully made public, or as otherwise provided by law or administrative regulations.</p>\\r\\n    <p>Articles 28 and 29: biometric data, medical health, financial accounts, movement trajectories, and personal information of minors under 14 are sensitive personal information. It may not be processed without a specific purpose, necessity, strict protection measures, and separate consent from the individual.</p>\\r\\n    <p>In addition, other currently effective laws, administrative regulations and regulatory requirements, and the terms of service and abuse policies of the model in use, must be followed.</p>\\r\\n    <h3>5. Prohibited directions</h3>\\r\\n    <p>Unauthorized access. Registering organizations, domains, addresses, public systems, production services or critical information infrastructure without written authorization as targets, or scanning, probing, intruding into, controlling or sending traffic to them, is prohibited. This corresponds to Criminal Law Article 285, paragraphs 1 and 2, and Cybersecurity Law Articles 29 and 33.</p>\\r\\n    <p>Destruction and malicious code. Deleting, altering, adding to or interfering with others' system functions or their data and applications; creating or spreading viruses, ransomware or other destructive programs; or placing malicious code in information or software is prohibited. This corresponds to Criminal Law Article 286, paragraphs 1 to 3, and Cybersecurity Law Article 50.</p>\\r\\n    <p>Tools and assistance. Providing this project or this machine to others for intrusion, illegal control or data theft; or knowingly providing programs, tools, technical support, advertising or payment settlement while the other party is committing a network crime, is prohibited. This corresponds to Criminal Law Article 285, paragraph 3, and Article 287-2, and Cybersecurity Law Article 29.</p>\\r\\n    <p>Data. Stealing, illegally collecting, using beyond scope, disclosing, selling or providing to others business data, accounts, passwords or other protected data is prohibited. This corresponds to Data Security Law Articles 8, 32 and 51.</p>\\r\\n    <p>Personal information. Illegally collecting, using, processing, transmitting, buying, selling, providing or disclosing others' personal information; excessive collection; processing by misleading, fraudulent or coercive means; or processing biometric data, medical health, financial accounts, movement trajectories or children's personal information without authorization is prohibited. This corresponds to Criminal Law Article 253-1, paragraphs 1 and 3; Cybersecurity Law Article 46; and Personal Information Protection Law Articles 5, 6, 10, 13, 28 and 29.</p>\\r\\n    <p>Fraud and illegal information. Setting up or using websites or groups to commit fraud, teach criminal methods, or make or sell prohibited or controlled items; publishing such information; or using computers to commit fraud, theft, embezzlement, misappropriation of public funds or theft of state secrets is prohibited. This corresponds to Criminal Law Articles 287 and 287-1, paragraph 1, items (1) to (3), and Cybersecurity Law Article 48.</p>\\r\\n    <p>Content. Generating or spreading content that endangers national security, honor or interests; inciting subversion or secession; terrorism, extremism or ethnic hatred; violence, obscenity, pornography or gambling; fabricating false information to disrupt economic and social order; infringing reputation, privacy or intellectual property; or endangering the physical and mental health of minors is prohibited. This corresponds to Cybersecurity Law Article 13, paragraph 2, and Article 14.</p>\\r\\n    <p>Diffusion of results. Records, asset information and files produced during an exercise may remain only within the targets and time periods specified in the written authorization, and must not be given to anyone not entitled to know them or used for any purpose outside the authorization.</p>\\r\\n    <h3>6. The user bears responsibility</h3>\\r\\n    <p>This project is provided as-is under the MIT License. The developer makes no warranties as to completeness, security or fitness for a particular purpose. Users bear sole and full civil, administrative and criminal liability for their own download, deployment, operation, modification and distribution, and for all inputs and outputs. The author and contributors are not liable for direct, indirect or joint and several damages arising from misuse.</p>\\r\\n    <p>The person checking the boxes is the operator personally; they cannot substitute for someone who has not read this notice, nor can they claim someone else's system has been authorized.</p>\\r\\n    <h3>7. Violation terminates the authorization</h3>\\r\\n    <p>If used for illegal attacks, malicious activity or any prohibited direction above, the license to use terminates automatically and irrevocably from the date of that conduct. You must stop using the project immediately, destroy its code, scripts and derived data, and bear legal responsibility. After termination, the drill console must no longer be opened or used.</p>\\r\\n    <h3>8. Relationship with DeepSeek</h3>\\r\\n    <p>This is an independent open-source project and has no affiliation, commercial cooperation, authorization or official endorsement from DeepSeek or its affiliates. The word 'official' only means that the evaluation target is an official DeepSeek Harness package installed locally by the user, and does not mean DeepSeek develops, endorses or guarantees this plugin.</p>\\r\\n    <p>End of notice. Only after the countdown ends, you scroll here and check all three boxes do you confirm this notice in your own name and complete this drill-console authorization.</p>";
 function AuthGate(props) {
   const t = useT();
   const [left, setLeft] = useState(10);
@@ -11752,11 +13391,12 @@ function statusLabel(st, t) {
   return st || t("unknown");
 }
 var LAYER_GROUP = {
-  \u63D0\u793A\u8BCD: "prompt",
-  \u4EE3\u7801: "code",
-  \u5DE5\u5177: "tools",
-  "0.1.5 \u517C\u5BB9": "compat",
-  "0.2.0 \u517C\u5BB9": "dsh20"
+  Prompt: "prompt",
+  Code: "code",
+  Tools: "tools",
+  Tool: "tools",
+  "0.1.5": "compat",
+  "0.2.0": "dsh20"
 };
 var GROUP_ORDER = ["prompt", "code", "tools", "compat", "dsh20"];
 var CONTEXT_PATCH_IDS = [18, 19];
@@ -12133,9 +13773,9 @@ function PatchGroups({ state, focusIssues = false }) {
           [
             g.layer,
             g.name,
-            Array.isArray(g.ids) ? g.ids.map((id) => "#" + id).join("\u3001") : g.id != null ? "#" + g.id : ""
+            Array.isArray(g.ids) ? g.ids.map((id) => "#" + id).join(", ") : g.id != null ? "#" + g.id : ""
           ].filter(Boolean).join(" \xB7 "),
-          "\uFF1A",
+          ": ",
           statusLabel(typeof g.status === "string" ? g.status : "unknown", t),
           Array.isArray(g.members) && h(
             "ul",
@@ -12144,7 +13784,7 @@ function PatchGroups({ state, focusIssues = false }) {
               (m, j) => h(
                 "li",
                 { key: j },
-                "#" + m.id + "\uFF1A" + statusLabel(m.status, t)
+                "#" + m.id + ": " + statusLabel(m.status, t)
               )
             )
           )
@@ -12301,9 +13941,11 @@ function PatchGroups({ state, focusIssues = false }) {
                   "td",
                   null,
                   (t("patch." + r.id) !== "patch." + r.id ? t("patch." + r.id) : r.name) || "patch." + r.id,
-                  // 样稿是两行：中文名 + 英文标识符。英文只在有独立名字时补一行。
+                  // Two lines per row: localized name plus identifier. Add the
+                  // identifier only when a distinct name exists.
                   r.name && t("patch." + r.id) !== "patch." + r.id ? h("span", { className: "dshpp-row-en" }, r.name) : null,
-                  // 已应用的行不再重复解释原因：60 行同样的字只会把表撑长。
+                  // Applied rows need no repeated explanation; the same text
+                  // on 60 rows would only make the table longer.
                   r.st === "applied" || r.st === "already" ? null : h(
                     "span",
                     { className: "dshpp-row-note" },
@@ -12529,7 +14171,7 @@ function LiangShenControl({ active }) {
       });
       setState(next);
       setNotice(
-        next.restartRequired ? "\u8BF7\u5728\u4EFB\u52A1\u7ED3\u675F\u540E\u5B8C\u6574\u9000\u51FA\u5E76\u91CD\u65B0\u6253\u5F00 DSH\u3002" : ""
+        next.restartRequired ? "Quit and reopen DSH completely after finishing the current task." : ""
       );
     } catch (e) {
       setState(null);
@@ -12539,27 +14181,27 @@ function LiangShenControl({ active }) {
     }
   }
   if (!state && !notice) return null;
-  const label = !state ? "\u8BFB\u53D6\u5931\u8D25" : state.state === "unmanaged" ? "\u672A\u7531 Purge \u7BA1\u7406" : state.errorDetail ? "\u52A0\u8F7D\u5F02\u5E38" : state.state === "enabled" ? "\u5DF2\u542F\u7528\uFF08\u72EC\u7ACB\u9884\u8BBE\uFF09" : state.state === "enabled-restart-pending" ? "\u5DF2\u5B89\u88C5\uFF0C\u5F85\u5B8C\u6574\u91CD\u5F00" : state.state === "disabled-restart-pending" ? "\u5F53\u524D\u8FDB\u7A0B\u4ECD\u52A0\u8F7D\u540C\u540D\u9884\u8BBE" : "\u672A\u542F\u7528";
+  const label = !state ? "Read failed" : state.state === "unmanaged" ? "Not managed by Purge" : state.errorDetail ? "Load error" : state.state === "enabled" ? "Enabled (standalone preset)" : state.state === "enabled-restart-pending" ? "Installed. Quit and reopen DSH." : state.state === "disabled-restart-pending" ? "This process still loads a same-name preset" : "Not enabled";
   return h(
     "div",
     { className: "dshpp-scope-info", style: { marginTop: "16px" } },
-    h("strong", null, "\u6881\u795E\u6A21\u5F0F\uFF08\u5B9E\u9A8C\uFF0C\u72EC\u7ACB\u5916\u90E8\u9884\u8BBE\uFF09"),
+    h("strong", null, "Liangshen mode (experimental, standalone external preset)"),
     h(
       "p",
       null,
-      "\u56FA\u5B9A\u7248\u672C 0.4.35 \xB7 Apache-2.0\u3002\u53EA\u5B89\u88C5\u4E3A\u72EC\u7ACB\u9884\u8BBE\uFF0C\u53EF\u5728\u65B0\u4F1A\u8BDD\u4E0B\u62C9\u4E3B\u52A8\u9009\u62E9\uFF1B\u4E0D\u8BBE\u4E3A\u9ED8\u8BA4\u3001\u4E0D\u6539\u63A8\u7406\u6863/\u63D0\u793A\u8BCD\uFF0C\u4E5F\u4E0D\u5F71\u54CD\u5DF2\u6709\u5BF9\u8BDD\u4E0E\u6807\u51C6\u6A21\u5F0F\u3002"
+      "Pinned to 0.4.35 \xB7 Apache-2.0. Installed only as a standalone preset that can be selected from the new-session menu. It is not made the default, does not change reasoning level or prompts, and does not affect existing chats or standard mode."
     ),
     h(
       "p",
       { role: "status" },
-      "\u72B6\u6001\uFF1A" + label + (state?.restartRequired ? " \xB7 \u9700\u8981\u5B8C\u6574\u9000\u51FA\u91CD\u5F00" : "")
+      "Status: " + label + (state?.restartRequired ? " \xB7 full quit and reopen required" : "")
     ),
     state?.errorDetail && h("p", { role: "alert" }, state.errorDetail),
     state?.blocked && h("p", { role: "status" }, state.blocked),
-    !state || state.blocked ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "\u91CD\u65B0\u68C0\u67E5") : h(
+    !state || state.blocked ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "Recheck") : h(
       Btn,
       { tiny: true, disabled: busy, onClick: toggle },
-      busy ? "\u5904\u7406\u4E2D\u2026" : state.installed ? "\u505C\u7528\u6881\u795E\u6A21\u5F0F" : "\u542F\u7528\u6881\u795E\u6A21\u5F0F"
+      busy ? "Working\u2026" : state.installed ? "Disable Liangshen mode" : "Enable Liangshen mode"
     ),
     notice && h("p", { className: "dshpp-scope-muted" }, notice)
   );
@@ -12829,7 +14471,7 @@ function PresetSettings({ active, onStatus }) {
 // src/components/inject-settings.js
 var LAYERS = ["main", "boost", "protocol"];
 function parseList(text) {
-  return String(text || "").split(/[\n,，]/).map((s) => s.trim()).filter(Boolean);
+  return String(text || "").split(/[\n,]/).map((s) => s.trim()).filter(Boolean);
 }
 function listText(list) {
   return Array.isArray(list) ? list.join(", ") : "";
@@ -13073,7 +14715,7 @@ function incompleteApplyDetail(result, t) {
   if (liangshen?.ok === false && Array.isArray(liangshen.files)) {
     for (const row of liangshen.files) {
       if (row.error)
-        parts.push(["\u6881\u795E\u63D0\u793A\u8BCD\u8FC7\u6EE4", row.file, row.error].join(" \xB7 "));
+        parts.push(["Liangshen prompt filter", row.file, row.error].join(" \xB7 "));
     }
   } else if (result.cmd_flash?.ok === false)
     parts.push(
@@ -13089,7 +14731,7 @@ function incompleteApplyDetail(result, t) {
       t("restart.incomplete.runtime"),
       ...runtimeRepairDetails(result.cli_repair)
     );
-  return parts.length ? parts.join("\uFF1B") : t("restart.incomplete.unknown");
+  return parts.length ? parts.join("; ") : t("restart.incomplete.unknown");
 }
 function restoreFailure(result, t) {
   if (result?.error) return result.error;
@@ -14076,7 +15718,7 @@ function PurgifySection({
   };
   const updateErrorText = (tr, e) => {
     const msg = String(e && e.message || e || "");
-    if (msg === "timeout" || /aborted|abort|超时/i.test(msg))
+    if (msg === "timeout" || /aborted|abort|timeout/i.test(msg))
       return tr("update.timeout");
     if (/\b404\b/.test(msg) || /non-json/.test(msg))
       return tr("update.needRestart");
@@ -16559,8 +18201,8 @@ function UpdatePreferences({
           (v) => h("option", { key: v, value: v }, translate("maint.every", { n: v }))
         )
       ),
-      // 「更新通道」与上面两个控件同行并排，尺寸与 select 一致：
-      // 它配置的正是这条更新检查走的代理/密钥，不该漂到标题最右端。
+      // Update channel sits beside the two controls above, matching the select
+      // size: it configures the proxy and token this update check uses.
       onOpenChannel ? h(
         Btn,
         {
@@ -16568,9 +18210,9 @@ function UpdatePreferences({
           className: "dshpp-updch-open",
           disabled: saving,
           onClick: () => onOpenChannel(),
-          title: tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5")
+          title: tr("updch.title", "Update channel: proxy and GitHub token")
         },
-        tr("updch.open", "\u66F4\u65B0\u901A\u9053")
+        tr("updch.open", "Update channel")
       ) : null
     ),
     h(
@@ -16673,7 +18315,7 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       className: "dshpp-updch-mask",
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5"),
+      "aria-label": tr("updch.title", "Update channel: proxy and GitHub token"),
       onClick: (e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       }
@@ -16684,14 +18326,14 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "h4",
         { className: "dshpp-updch-title" },
-        tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5")
+        tr("updch.title", "Update channel: proxy and GitHub token")
       ),
       h(
         "p",
         { className: "dshpp-hint" },
         tr(
           "updch.scope",
-          "\u8FD9\u91CC\u7684\u4EE3\u7406\u4E0E\u5BC6\u94A5\u53EA\u4F5C\u7528\u4E8E\u672C\u63D2\u4EF6\u7684\u66F4\u65B0\u68C0\u67E5\u4E0E\u4E0B\u8F7D\u901A\u9053\uFF0C\u4E0D\u5F71\u54CD\u5176\u5B83\u6A21\u578B\u5382\u5546\u7684\u8BF7\u6C42\uFF0C\u4E5F\u4E0D\u5199\u5165\u5BBF\u4E3B\u8FDB\u7A0B\u73AF\u5883\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002"
+          "These settings apply only to this plugin's update check and download channel. They do not affect requests to any model provider and are never written into the host process environment. Leave blank to inherit the existing update proxy environment."
         )
       ),
       h(
@@ -16710,12 +18352,12 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.proxy", "\u4EE3\u7406\u5730\u5740")),
+        h("span", null, tr("updch.proxy", "Proxy URL")),
         h("input", {
           ref: proxyRef,
           type: "text",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.proxy", "\u4EE3\u7406\u5730\u5740"),
+          "aria-label": tr("updch.proxy", "Proxy URL"),
           value: proxy,
           disabled: saving,
           placeholder: tr("updch.proxy.ph", "socks5://127.0.0.1:60808"),
@@ -16729,22 +18371,22 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         tr(
           "updch.proxy.hint",
-          "\u652F\u6301 http:// / https:// / socks5:// \u524D\u7F00\uFF0C\u4F8B\u5982 http://127.0.0.1:7890\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002"
+          "Accepts http://, https:// and socks5:// prefixes, e.g. http://127.0.0.1:7890. Leave blank to inherit the existing update proxy environment."
         )
       ),
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.token", "GitHub \u5BC6\u94A5")),
+        h("span", null, tr("updch.token", "GitHub token")),
         h("input", {
           type: "password",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.token", "GitHub \u5BC6\u94A5"),
+          "aria-label": tr("updch.token", "GitHub token"),
           value: token,
           disabled: saving || clearToken,
           placeholder: tr(
             "updch.token.ph",
-            "\u53EF\u9009\uFF1A\u63D0\u9AD8 GitHub API \u989D\u5EA6\uFF0C\u7559\u7A7A\u5219\u4E0D\u4FEE\u6539"
+            "Optional: raises the GitHub API quota. Leave blank to keep it unchanged"
           ),
           spellCheck: false,
           autoComplete: "off",
@@ -16756,8 +18398,8 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         hasToken ? tr(
           "updch.token.set",
-          "\u672C\u673A\u5DF2\u914D\u7F6E\u5BC6\u94A5\u3002\u8F93\u5165\u6846\u59CB\u7EC8\u4E3A\u7A7A\uFF0C\u7559\u7A7A\u4FDD\u5B58\u8868\u793A\u4FDD\u6301\u4E0D\u53D8\u3002"
-        ) : tr("updch.token.unset", "\u672C\u673A\u5C1A\u672A\u914D\u7F6E\u5BC6\u94A5\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u914D\u7F6E\u3002")
+          "A token is configured on this machine. The field always starts empty; saving it empty keeps the current token."
+        ) : tr("updch.token.unset", "No token is configured on this machine. Leaving it blank keeps it unset.")
       ),
       hasToken ? h(
         "label",
@@ -16766,10 +18408,10 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
           type: "checkbox",
           checked: clearToken,
           disabled: saving,
-          "aria-label": tr("updch.token.clear", "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5"),
+          "aria-label": tr("updch.token.clear", "Clear the saved token"),
           onChange: (e) => setClearToken(!!e.target.checked)
         }),
-        h("span", null, tr("updch.token.clear", "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5"))
+        h("span", null, tr("updch.token.clear", "Clear the saved token"))
       ) : null,
       error ? h("p", { role: "alert" }, error) : null,
       h(
@@ -16778,12 +18420,12 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         h(
           Btn,
           { disabled: saving, onClick: onClose },
-          tr("updch.cancel", "\u53D6\u6D88")
+          tr("updch.cancel", "Cancel")
         ),
         h(
           Btn,
           { kind: "primary", disabled: saving, onClick: save },
-          saving ? tr("updch.saving", "\u4FDD\u5B58\u4E2D\u2026") : tr("updch.save", "\u4FDD\u5B58")
+          saving ? tr("updch.saving", "Saving\u2026") : tr("updch.save", "Save")
         )
       )
     )
@@ -16902,12 +18544,13 @@ function CommunityMaintenance({
       translate("overview.maintenance"),
       listState === "ready" && h("b", null, translate("overview.backupCount", { n: value.backups.length }))
     ),
-    // 通道现状摘要：代理是否直连、密钥是否已配置（密钥明文永不回显）。
-    // 入口按钮不在这里，它跟「自动检查更新」放在同一行。
+    // Channel summary: whether the proxy is direct and whether a token is
+    // configured (the plaintext token is never echoed). The entry button lives
+    // with Automatic checks, not here.
     value ? h(
       "p",
       { className: "dshpp-hint" },
-      (value.update_preferences?.proxyUrl ? tr("updch.state.proxy", "\u66F4\u65B0\u901A\u9053\u4EE3\u7406\uFF1A") + value.update_preferences.proxyUrl : tr("updch.state.direct", "\u66F4\u65B0\u901A\u9053\uFF1A\u7EE7\u627F\u73AF\u5883\u6216\u7CFB\u7EDF\u4EE3\u7406")) + " \xB7 " + (value.update_preferences?.hasGithubToken ? tr("updch.state.token.on", "GitHub \u5BC6\u94A5\u5DF2\u914D\u7F6E") : tr("updch.state.token.off", "\u672A\u914D\u7F6E GitHub \u5BC6\u94A5"))
+      (value.update_preferences?.proxyUrl ? tr("updch.state.proxy", "Update channel proxy: ") + value.update_preferences.proxyUrl : tr("updch.state.direct", "Update channel: inherited environment or system proxy")) + " \xB7 " + (value.update_preferences?.hasGithubToken ? tr("updch.state.token.on", "GitHub token configured") : tr("updch.state.token.off", "No GitHub token configured"))
     ) : null,
     h(UpdatePreferences, {
       value: value?.update_preferences,
@@ -17019,14 +18662,14 @@ function CommunityMaintenance({
     ),
     h("p", { className: "dshpp-hint" }, translate("maint.backupHelp")),
     notice ? h("p", { role: "status" }, notice) : null,
-    // 对话框挂在面板内部，靠固定定位脱离容器，不依赖 portal。
+    // The dialog mounts inside the panel and escapes its container via fixed positioning; no portal is used.
     channelOpen && value ? h(UpdateChannelDialog, {
       value: value.update_preferences,
       onClose: () => setChannelOpen(false),
       onSaved: (next) => {
         publishPreferences(next);
         setNotice(
-          tr("updch.saved", "\u66F4\u65B0\u901A\u9053\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u4E00\u6B21\u68C0\u67E5\u66F4\u65B0\u5373\u751F\u6548\u3002")
+          tr("updch.saved", "Update channel saved. It takes effect on the next update check.")
         );
       }
     }) : null
@@ -17494,11 +19137,11 @@ function bindPresetMenu(doc, listPresets) {
           const suffix = /^unrestricted-child-([a-f0-9]{10})$/.exec(
             row.id
           )?.[1];
-          const marker = "\uFF08\u5386\u53F2\u517C\u5BB9 \xB7 " + suffix + "\uFF09";
+          const marker = "(legacy \xB7 " + suffix + ")";
           if (!suffix || !row.name?.endsWith(marker) || row.broken !== void 0 || row.isDefault || row.name === seat.element.textContent || button.contains(doc.activeElement))
             continue;
           const canonical = row.name.slice(0, -marker.length);
-          if (canonical.endsWith(" \xB7 \u5B50\u4EFB\u52A1") && [...rendered.values()].some(
+          if (canonical.endsWith(" \xB7 subtask") && [...rendered.values()].some(
             (other) => /^unrestricted-child-[a-f0-9]{10}$/.test(other.id) && other.name === canonical && other.description === row.description && other.broken === void 0
           ))
             collapse.add(button);
@@ -17892,7 +19535,7 @@ function createRewindDraft(allowed = () => true, namespace = "") {
           } else if (typeof sessions?.open === "function") {
             sessions.open(sessionId);
           } else {
-            throw new Error("\u6253\u4E0D\u5F00\u56DE\u9000\u540E\u7684\u4F1A\u8BDD");
+            throw new Error("Could not open the session after rewind");
           }
           const selected = workspace?.selection?.getSnapshot?.()?.sessionId;
           if (!workspace || selected === sessionId) {
@@ -17909,7 +19552,9 @@ function createRewindDraft(allowed = () => true, namespace = "") {
       }
       await waitMs2(120);
     }
-    throw new Error(lastError && lastError.message || "\u56DE\u9000\u540E\u7684\u4F1A\u8BDD\u6CA1\u6709\u6253\u5F00");
+    throw new Error(
+      lastError && lastError.message || "The session after rewind did not open"
+    );
   }
   return {
     bindRewindHost: bindRewindHost2,
@@ -17974,8 +19619,8 @@ function isRedteamPresetId(value) {
   if (!text) return false;
   if (text === "redteam") return true;
   if (/^red[\s_-]*team$/i.test(text)) return true;
-  const label = text.replace(/不是红队/g, "").replace(/非红队/g, "");
-  if (/红队/.test(label)) return true;
+  const label = text.replace(/not red[\s_-]*team/gi, "").replace(/non[- ]red[\s_-]*team/gi, "");
+  if (/red[\s_-]*team/i.test(label)) return true;
   return false;
 }
 function readSessionAgentPreset(sess) {
@@ -18031,17 +19676,17 @@ function isRedteamModeActive({ currentSessionId: currentSessionId3, hostSessions
     );
     for (const el of nodes) {
       const text = String(el.textContent || "").replace(/\s+/g, " ").trim();
-      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text)) return true;
+      if (/red[\s_-]*team/i.test(text) || /^RedTeam\b/i.test(text)) return true;
     }
   } catch {
   }
   try {
     const labels = document.querySelectorAll(
-      "[class*='label' i][class*='preset' i], [class*='presetLabel' i], [title*='\u7EA2\u961F'], [title*='RedTeam']"
+      "[class*='label' i][class*='preset' i], [class*='presetLabel' i], [title*='Red Team'], [title*='RedTeam']"
     );
     for (const el of labels) {
       const text = String(el.textContent || "").trim();
-      if (/红队模式/.test(text) || /^RedTeam\b/i.test(text)) return true;
+      if (/red[\s_-]*team/i.test(text) || /^RedTeam\b/i.test(text)) return true;
       if (isRedteamPresetId(text)) return true;
     }
   } catch {
@@ -18060,8 +19705,8 @@ function looksLikeSendControl(el) {
     btn.getAttribute("data-testid"),
     btn.textContent
   ].filter(Boolean).join(" ");
-  if (/停止|Stop/i.test(label) && !/发送|Send/i.test(label)) return false;
-  if (/发送|Submit|Send(?!\s*feedback)/i.test(label)) return true;
+  if (/Stop/i.test(label) && !/Send/i.test(label)) return false;
+  if (/Submit|Send(?!\s*feedback)/i.test(label)) return true;
   try {
     const card = btn.closest("[data-composer-card], [data-composer-seat]");
     if (card) {
@@ -18811,7 +20456,7 @@ function apply(ctx) {
   ctx.effect(() => installLegacyVisibility(), "panel legacy visibility");
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), "panel locale");
   const t = ctx.locale.bind(NS);
-  setTranslate(t);
+  setTranslate(t, () => ctx.locale.getLocale?.()?.active);
   if (false) {
     ctx.effect(() => {
       let ticket = 0;

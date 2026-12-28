@@ -31,7 +31,7 @@ async function until(check, label) {
 window.testEntries = async () => {
   const root = createRoot(document.querySelector("main"));
   const select = (id) =>
-    document.querySelector("#" + id + ' select[aria-label="更新检查间隔"]');
+    document.querySelector("#" + id + ' select[aria-label="Update check interval"]');
   const entry = (id, key) =>
     React.createElement(
       "div",
@@ -91,29 +91,31 @@ window.testEntries = async () => {
     const names = [
       ...document.querySelectorAll("#" + entry + " [role=tab]"),
     ].map((el) => el.textContent);
-    if (names.slice(0, 3).join("/") !== "状态/预设/提示词")
+    if (names.slice(0, 3).join("/") !== "Status/Presets/Prompts")
       throw Error("preset tab order");
-    tab(entry, "预设").click();
+    tab(entry, "Presets").click();
   }
   await until(
-    () => button("sidebar", "白名单") && button("bundle", "白名单"),
+    () => button("sidebar", "Allowlist") && button("bundle", "Allowlist"),
     "preset roster",
   );
-  button("sidebar", "白名单").click();
+  button("sidebar", "Allowlist").click();
   await until(() => preset("sidebar", "work"), "allowlist");
   if (preset("sidebar", "work").checked)
     throw Error("unexpected auto-selection");
   preset("sidebar", "work").click();
   await until(
-    () => !button("sidebar", "保存并生效").disabled,
+    () => !button("sidebar", "Save and apply").disabled,
     "save on sidebar",
   );
-  button("sidebar", "保存并生效").click();
+  button("sidebar", "Save and apply").click();
   const dialog = () => document.querySelector(".dshpp-scope-dialog[open]");
   await until(dialog, "restart prompt");
   if (
-    !dialog().textContent.includes("2 个宿主文件") ||
-    !dialog().textContent.includes(__PHONE_WEB__ ? "重启当前 DSH 服务" : "⌘Q")
+    !dialog().textContent.includes("Host files restored · 2") ||
+    !dialog().textContent.includes(
+      __PHONE_WEB__ ? "restart this DSH service" : "⌘Q"
+    )
   )
     throw Error("restart instructions for the current host");
   dialog().querySelector("button").click();
@@ -138,25 +140,25 @@ window.testEntries = async () => {
     document.querySelector("#bundle .dshpp-scope-toolbar").textContent;
   preset("bundle", "work-child-123").click();
   await until(
-    () => counts().includes("已选 1 / 3 · 内部子预设 1 / 1"),
+    () => counts().includes("Selected 1 / 3 · Internal presets 1 / 1"),
     "separate internal preset count",
   );
   checkPosition(top);
   preset("bundle", "work-child-123").click();
   await until(
-    () => counts().includes("内部子预设 0 / 1"),
+    () => counts().includes("Internal presets 0 / 1"),
     "deselect internal preset",
   );
   checkPosition(top);
   if (
     !document
       .querySelector("#bundle .dshpp-presets")
-      .textContent.includes("检测到独占提示词")
+      .textContent.includes("exclusive prompt")
   )
     throw Error("missing complete preset explanation");
   preset("bundle", "play").click();
-  await until(() => !button("bundle", "保存并生效").disabled, "save on bundle");
-  button("bundle", "保存并生效").click();
+  await until(() => !button("bundle", "Save and apply").disabled, "save on bundle");
+  button("bundle", "Save and apply").click();
   await until(() => preset("sidebar", "play")?.checked, "bundle → sidebar");
   if (dialog()) throw Error("repeated restart prompt");
   const afterSave = rowTop();
@@ -214,11 +216,13 @@ window.testEntries = async () => {
     scan();
     await until(() => both(1), "initial 1/2");
     const hint = document.querySelector("#row .dshpp-verdict")?.textContent;
-    if (!hint?.includes(__PHONE_WEB__ ? "重启当前 DSH 服务" : "完整退出"))
+    if (!hint?.includes(
+        __PHONE_WEB__ ? "restart this DSH service" : "Quit and reopen DSH"
+      ))
       throw Error("wrong restart target for pending patches");
-    tab("row", "规则").click();
+    tab("row", "Rules").click();
     await until(
-      () => tab("row", "规则").getAttribute("aria-selected") === "true",
+      () => tab("row", "Rules").getAttribute("aria-selected") === "true",
       "left status",
     );
     second = "applied";

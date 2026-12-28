@@ -1,11 +1,11 @@
-// 细粒度注入开关：验证「默认行为不变」是硬约束。
+// Fine-grained injection switches: verifying that "default behavior is unchanged" is a hard constraint.
 //
-// 本 PR 只新增两类能力，二者在**未配置时都必须让判定结果与 1.7.20 逐字一致**：
-//   1. excludeSessions —— 按会话 id 精确排除
-//   2. layers          —— 按层关闭（main / boost / protocol）
+// This PR adds only two new capabilities, and when unconfigured both must make the decision result identical to 1.7.20:
+//   1. excludeSessions —— exclude by exact session id
+//   2. layers          —— disable per layer (main / boost / protocol)
 //
-// 因此本文件的核心断言是「默认等价性」：对同一组 (config, context)，
-// 只要没写 excludeSessions / layers，新实现与旧实现的 allowed 值必须相同。
+// Therefore the core assertion of this file is "default equivalence": for the same (config, context),
+// as long as excludeSessions / layers are not written, the new implementation and the old one must produce the same allowed value.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -16,7 +16,7 @@ import {
   modelIncluded,
 } from "../lib/preset-injection.js";
 
-/** 1.7.20 的原始判定，逐字保留，作为"默认行为"的参照实现（oracle）。 */
+/** The original 1.7.20 decision, preserved word for word as the reference implementation (oracle) for "default behavior". */
 function legacyAllowed(config, preset) {
   const ids = Array.isArray(config?.excludePresets)
     ? config.excludePresets.filter((x) => typeof x === "string").map((x) => x.trim().toLowerCase()).filter(Boolean)
@@ -26,7 +26,7 @@ function legacyAllowed(config, preset) {
   return config?.enabled !== false && !excluded && !unknown;
 }
 
-/** 构造一个让 sessionAgentPreset 返回指定值的 context。 */
+/** Build a context that makes sessionAgentPreset return the given value. */
 function ctxWithPreset(preset, sessionId) {
   const context = {
     agent: {
@@ -54,7 +54,7 @@ const CONFIGS = [
 
 const PRESETS = ["", "standard", "unrestricted", "ptc", "minimal"];
 
-test("默认等价性：未写 excludeSessions / layers 时，allowed 与 1.7.20 完全一致", () => {
+test("default equivalence: allowed is exactly the same as 1.7.20 when excludeSessions / layers are not set", () => {
   for (const config of CONFIGS) {
     for (const preset of PRESETS) {
       const ctx = ctxWithPreset(preset);
@@ -69,7 +69,7 @@ test("默认等价性：未写 excludeSessions / layers 时，allowed 与 1.7.20
   }
 });
 
-test("默认等价性：三层（main/boost/protocol）的 allowed 在未配置 layers 时都等于旧判定", () => {
+test("default equivalence: the allowed values of all three layers (main/boost/protocol) equal the old decision when layers is not configured", () => {
   for (const config of CONFIGS) {
     for (const preset of PRESETS) {
       const ctx = ctxWithPreset(preset);
@@ -85,49 +85,49 @@ test("默认等价性：三层（main/boost/protocol）的 allowed 在未配置 
   }
 });
 
-test("默认等价性：context 为 undefined 时不抛，且 allowed 与旧判定一致", () => {
+test("default equivalence: an undefined context does not throw, and allowed matches the old decision", () => {
   for (const config of CONFIGS) {
     for (const layer of ["main", "boost", "protocol"]) {
       let actual;
       assert.doesNotThrow(() => { actual = injectionPolicy(config, undefined, layer).allowed; });
-      // 无 context ⇒ preset 为空串
+      // no context ⇒ preset is an empty string
       assert.equal(actual, legacyAllowed(config, ""), `layer=${layer} config=${JSON.stringify(config)}`);
     }
   }
 });
 
-// ---------------- 新增能力 1：按会话排除 ----------------
+// ---------------- New capability 1: exclude by session ----------------
 
-test("excludeSessions：命中时不注入，未命中时行为不变", () => {
+test("excludeSessions: no injection on a match; behavior is unchanged on a miss", () => {
   const config = { enabled: true, excludeSessions: ["s-blocked", " another "] };
   assert.deepEqual(excludedSessionIds(config), ["s-blocked", "another"]);
 
   assert.equal(injectionPolicy(config, ctxWithPreset("standard", "s-blocked")).allowed, false);
   assert.equal(injectionPolicy(config, ctxWithPreset("standard", "another")).allowed, false);
-  // 未列出的会话：与旧行为一致（此处为放行）
+  // a session not listed: same as the old behavior (allow here)
   assert.equal(
     injectionPolicy(config, ctxWithPreset("standard", "s-other")).allowed,
     legacyAllowed(config, "standard"),
   );
 });
 
-test("excludeSessions：默认（不写该字段）不排除任何会话", () => {
+test("excludeSessions: the default (field omitted) excludes no session", () => {
   assert.deepEqual(excludedSessionIds({}), []);
   assert.deepEqual(excludedSessionIds({ excludeSessions: "not-an-array" }), []);
   assert.deepEqual(excludedSessionIds({ excludeSessions: [123, null, "  ", "ok"] }), ["ok"]);
   assert.equal(injectionPolicy({}, ctxWithPreset("standard", "anything")).allowed, true);
 });
 
-test("excludeSessions：拿不到会话 id 时不误伤（不会因此排除）", () => {
+test("excludeSessions: a missing session id does not cause a false exclusion", () => {
   const config = { enabled: true, excludeSessions: ["s-blocked"] };
   assert.equal(sessionIdOf(undefined), "");
   assert.equal(sessionIdOf({}), "");
   assert.equal(injectionPolicy(config, undefined).allowed, true);
 });
 
-// ---------------- 新增能力 2：按层关闭 ----------------
+// ---------------- New capability 2: disable by layer ----------------
 
-test("layers：未配置时所有层都为真（默认行为不变）", () => {
+test("layers: all layers are true when unconfigured (default behavior is unchanged)", () => {
   assert.equal(layerEnabled({}, "main"), true);
   assert.equal(layerEnabled({}, "boost"), true);
   assert.equal(layerEnabled({}, "protocol"), true);
@@ -135,10 +135,10 @@ test("layers：未配置时所有层都为真（默认行为不变）", () => {
   assert.equal(layerEnabled({ layers: "oops" }, "boost"), true);
 });
 
-test("layers：显式关闭某一层只影响该层", () => {
+test("layers: explicitly disabling one layer affects only that layer", () => {
   const config = { enabled: true, layers: { boost: false } };
   assert.equal(layerEnabled(config, "boost"), false);
-  assert.equal(layerEnabled(config, "main"), true, "未写入的层保持开启");
+  assert.equal(layerEnabled(config, "main"), true, "a layer that was not written stays enabled");
   assert.equal(layerEnabled(config, "protocol"), true);
 
   const ctx = ctxWithPreset("standard");
@@ -147,7 +147,7 @@ test("layers：显式关闭某一层只影响该层", () => {
   assert.equal(injectionPolicy(config, ctx, "protocol").allowed, true);
 });
 
-test("layers：全部关闭等价于三层都不注入", () => {
+test("layers: disabling all of them equals injecting none of the three layers", () => {
   const config = { enabled: true, layers: { main: false, boost: false, protocol: false } };
   const ctx = ctxWithPreset("standard");
   for (const layer of ["main", "boost", "protocol"]) {
@@ -155,7 +155,7 @@ test("layers：全部关闭等价于三层都不注入", () => {
   }
 });
 
-test("layers 与 excludeSessions 叠加时同时生效", () => {
+test("layers and excludeSessions both take effect when combined", () => {
   const config = { enabled: true, layers: { boost: false }, excludeSessions: ["s2"] };
   assert.equal(injectionPolicy(config, ctxWithPreset("standard", "s1"), "main").allowed, true);
   assert.equal(injectionPolicy(config, ctxWithPreset("standard", "s1"), "boost").allowed, false);
@@ -163,7 +163,7 @@ test("layers 与 excludeSessions 叠加时同时生效", () => {
   assert.equal(injectionPolicy(config, ctxWithPreset("standard", "s2"), "boost").allowed, false);
 });
 
-test("enabled:false 仍然压过一切（保持原有总开关语义）", () => {
+test("enabled:false still overrides everything (keeps the original master-switch semantics)", () => {
   const config = { enabled: false, layers: { main: true }, excludeSessions: [] };
   const ctx = ctxWithPreset("standard");
   for (const layer of ["main", "boost", "protocol"]) {
@@ -171,9 +171,9 @@ test("enabled:false 仍然压过一切（保持原有总开关语义）", () => 
   }
 });
 
-// ---------------- 新增能力 3：模型白名单 ----------------
+// ---------------- New capability 3: model allowlist ----------------
 
-test("modelIncluded：支持 * 通配、不区分大小写，空名单不限制", () => {
+test("modelIncluded: supports the * wildcard, is case-insensitive, and an empty list imposes no restriction", () => {
   assert.equal(modelIncluded([], "anything"), true);
   assert.equal(modelIncluded(undefined, "anything"), true);
   const patterns = ["deepseek-v4.1-flash*", "deepseek-v4-pro*"];
@@ -190,7 +190,7 @@ test("modelIncluded：支持 * 通配、不区分大小写，空名单不限制"
   assert.equal(modelIncluded(["*"], "anything"), true);
 });
 
-test("includeModels：只放行命中的模型，未命中或缺少模型时保留原生提示词", () => {
+test("includeModels: allows only matching models; a miss or a missing model keeps the native prompt", () => {
   const includeModels = ["deepseek-v4.1-flash*", "deepseek-v4-pro*"];
   const cfg = { enabled: true, includeModels };
   const withModel = (model) => ({ modelSelection: { provider: "rapiapi", model } });
@@ -218,7 +218,7 @@ test("includeModels：只放行命中的模型，未命中或缺少模型时保�
   );
 });
 
-test("includeModels：兼容 agent 路由来源，并与排除项、分层和总开关叠加", () => {
+test("includeModels: compatible with the agent routing source, and combines with exclusions, layers and the master switch", () => {
   const includeModels = ["deepseek-v4.1-flash*", "deepseek-v4-pro*"];
   const cfg = { enabled: true, includeModels };
   const withModel = (model) => ({ modelSelection: { provider: "rapiapi", model } });

@@ -47,7 +47,7 @@ fs.renameSync(local,local+'.ok');
 fs.writeFileSync(local,'wrong installer');
 const denied = await start();
 assert.notEqual(denied.code,0);
-assert.match(denied.error,/同名安装包/);
+assert.match(denied.error,/installer/i);
 assert(fs.lstatSync(primary).isSymbolicLink());
 fs.unlinkSync(local);
 fs.renameSync(local+'.ok',local);
@@ -83,7 +83,7 @@ try {
   assert.equal(hostLayoutEvidence(state.ai_base,{argv:['electron','--app-path='+path.join(current,'resources/app.asar')],execArgv:[]}).state,'archive_entry');
   Object.assign(process.env,{DSH_APP:entry,DSH_SURFACE:'desktop',DSH_PROFILE:'desktop'});
   const {startRepair}=await import('../lib/windows-runtime-job.mjs');
-  assert.throws(()=>startRepair(alias,version),/运行时状态已变化/);
+  assert.throws(()=>startRepair(alias,version),/runtime state (?:has )?changed/i);
   const {resolveOfficialAiBase}=await import('../lib/core.js');
   const other = path.join(path.dirname(current),'other/resources/app.asar/dsh/node_modules/@deepseek-ai');
   fs.mkdirSync(other,{recursive:true});

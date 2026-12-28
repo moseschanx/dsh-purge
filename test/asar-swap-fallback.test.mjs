@@ -11,7 +11,7 @@ import { sourceHandoffScript, scheduleWindowsAsarHandoff as schedule, readWindow
 // This suite exercises the unbuilt source launcher, including its injected broker faults.
 const script = sourceHandoffScript();
 const scheduleWindowsAsarHandoff = (target, io) => schedule(target, {selectWorker:()=>null, ...io});
-const temp = () => fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'purge handoff 中文 ')));
+const temp = () => fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'purge handoff Unicode ✓ ')));
 const powershell=process.env.PURGE_TEST_POWERSHELL || 'powershell.exe';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function until(fn, ms=12000) { const end=Date.now()+ms; while(Date.now()<end) { if(fn())return; await wait(100); } throw Error('handoff timeout'); }

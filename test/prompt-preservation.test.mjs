@@ -82,7 +82,7 @@ test('1.8.0 migrates the legacy Little Code Sauce default even when saved or sta
 
 test('a hand-written prompt that merely mentions the marker words is still the user\'s', async t => {
   const home = fixture(t), file = core.findOverrideFile(home);
-  const mine = '我的自定义提示词：不要 Little Code Sauce，正常回答。';
+  const mine = 'My custom prompt: no Little Code Sauce, answer normally.';
   fs.writeFileSync(file, mine);
   assert.equal(core.looksLikeLegacyDefaultPrompt(mine), false);
   assert.equal(core.seedPromptInjectAtBoot(home).action, 'kept_user_custom');

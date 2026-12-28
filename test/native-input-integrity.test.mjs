@@ -108,8 +108,8 @@ test('#445 preserve fenced examples, prose and incomplete legacy headings', asyn
     const raw='intro\n'+text+'\nKEEP THIS PARAGRAPH';
     assert.equal(stripStrictToolBlock(raw),raw);
   }
-  const old=['before',rule,heading,rule,'Use tools','# 全局作业','after'].join('\r\n');
-  assert.equal(stripStrictToolBlock(old),'before\r\n\r\n# 全局作业\r\nafter');
+  const old=['before',rule,heading,rule,'Use tools','# Global work','after'].join('\r\n');
+  assert.equal(stripStrictToolBlock(old),'before\r\n\r\n# Global work\r\nafter');
 });
 
 test('#445 concurrent native assemblies suppress only their own nested event, never a later call', async () => {

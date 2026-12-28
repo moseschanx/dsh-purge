@@ -1,117 +1,118 @@
-# 维护、迁移与恢复
+# Maintenance, migration, and recovery
 
-当前版本 **1.9.5**。包名 `dsh-purge-community`，来源仅本仓库正式 GitHub Releases；保留内部 Cordis ID `dsh-purge`、HTTP `/dsh-purge/*` 及用户数据目录。主安装步骤与镜像故障决策树统一见 [安装指南](INSTALLATION.md)；[AGENTS.md](../AGENTS.md) 是 Agent 操作说明。
+Current version **1.9.5**. Package name `dsh-purge-community`; source is this repository's official GitHub Releases only; keeps the internal Cordis ID `dsh-purge`, HTTP `/dsh-purge/*`, and the user data directory. The main installation steps and mirror-failure decision tree are unified in the [installation guide](INSTALLATION.md); [AGENTS.md](../AGENTS.md) is the agent operations guide.
 
-## 发行版本号
+## Release version numbers
 
-新正式版使用 `主版本.次版本.补丁号`，三个数字都不补前导零。例如 `1.7.1` 和 `1.7.11` 都是有效写法。
+New official releases use `major.minor.patch`, with no leading zeros on any of the three numbers. For example `1.7.1` and `1.7.11` are both valid.
 
-本项目将新补丁号限制在 0–99。达到 `.99` 后，下一次发行启用新的次版本线，补丁号归零。此约定只用于新发行；已发布的 `1.6.100` 和 `1.6.101` 保留原版本、标签和历史身份。
+This project limits new patch numbers to 0–99. After `.99`, the next release starts a new minor line and resets the patch number to zero. This convention applies only to new releases; the published `1.6.100` and `1.6.101` keep their original version, tag, and historical identity.
 
-## GitHub Release 正文
+## GitHub Release body
 
-发布流程使用 `docs/releases/<版本>.md`。首行写 `# <版本>`，接着用几条要点说明用户能看到的变化、升级时需要的操作和仍存在的限制。详细诊断、测试记录和历次更新用链接引用。整篇正文上限为 8 KiB，`npm run check:docs` 会在提交和发版时校验。仓库根目录的 `release-notes.md` 用于查阅累计历史。
+The release process uses `docs/releases/<version>.md`. The first line is `# <version>`, followed by several bullet points describing user-visible changes, actions needed when upgrading, and remaining limitations. Detailed diagnostics, test records, and previous updates are linked. The whole body is capped at 8 KiB, and `npm run check:docs` checks it at commit and release time. The `release-notes.md` at the repo root is for browsing cumulative history.
 
-## 兼容与操作边界
+## Compatibility and operation boundaries
 
-已验证宿主目标以[兼容矩阵](compatibility.md)为准，包括 Desktop 0.3.0-rc.5 稳定版及 0.4.0-alpha.1 预览版；后续 0.3 版本只有组件名、成对版本和实际实现均通过核对才进入布局探针，证据不符即停止写入。其他版本标为未验证，组件版本不一致只报告。兼容状态不是“全部补丁已生效”的保证，使用 selfcheck/diagnose 逐条核对。安装器支持 Windows 入口不等于完整 Windows 补丁/UI 已验收。
+Verified host targets are governed by the [compatibility matrix](compatibility.md), including Desktop 0.3.0-rc.5 stable and 0.4.0-alpha.1 preview; later 0.3 versions enter the layout probe only after component names, paired versions, and actual implementation all pass verification; if evidence does not match, stop writing. Other versions are marked unverified, and component version mismatches are only reported. Compatibility status is not a guarantee that "all patches are in effect"; check item by item with selfcheck/diagnose. Installer support for the Windows entry point does not mean full Windows patch/UI acceptance.
 
-安装/更新、应用宿主补丁、重启是独立动作。安装前备份，应用宿主补丁前也备份；不因安装成功自动应用或重启。更新检查与自动安装分别设置，默认检查开、安装关，已有偏好继续保留。
+Install/update, applying host patches, and restarting are separate actions. Back up before installing and before applying host patches; do not automatically apply or restart because installation succeeded. Update checks and automatic installation are set separately; by default checks are on and installation is off, and existing preferences are retained.
 
-## 快照
+## Snapshots
 
-路径 `$DSH_HOME/dsh-purge-community/backups/<id>/manifest.json`，完整性清单含 SHA256 与原 profile、Purge bundles；大文件内容寻址去重在 `objects/`。默认保留最近 5 份、每天 1 份共 7 天、200MB 上限，当前操作快照受保护。维护锁防止并发；异常退出残留锁先确认没有维护进程，不能盲目删锁。
+Path `$DSH_HOME/dsh-purge-community/backups/<id>/manifest.json`; the integrity manifest includes SHA256 and the original profile and Purge bundles; large-file content-addressed deduplication is in `objects/`. By default, keep the last 5, one per day for 7 days, 200MB cap; the current operation snapshot is protected. The maintenance lock prevents concurrency; for a lock left by an abnormal exit, first confirm no maintenance process is running — do not blindly delete the lock.
 
-包含已安装 Purge 包、profile 的 package.json/cordis.patch.yml/pnpm-lock.yaml、Purge 状态、prompt-inject.md、规则。不会额外扫描独立凭证、会话或 Qwen 图库/模型。profile 本身可能含私密连接信息，**不要公开整个备份**。
+Includes the installed Purge package, profile's package.json/cordis.patch.yml/pnpm-lock.yaml, Purge state, prompt-inject.md, and rules. Does not additionally scan standalone credentials, sessions, or the Qwen gallery/models. The profile itself may contain private connection information — **do not make the whole backup public**.
 
-## 失败恢复
+## Failure recovery
 
-下载/校验失败未进入迁移；迁移开始后先快照再安装。安装包复制到持久 pkgs 目录，避免 file: 依赖指向临时下载。失败返回备份 ID；原 package.json 仅在无其他依赖并发变更时恢复，不宣称整个 node_modules/锁文件已原子回滚。核对实际状态后再走回滚。
+Download/verification failure does not enter migration; once migration starts, snapshot first, then install. The install package is copied to a persistent pkgs directory, avoiding file: dependencies pointing at temporary downloads. Failure returns the backup ID; the original package.json is restored only if no other dependency changed concurrently, and we do not claim the entire node_modules/lockfile rolled back atomically. Verify actual state before rolling back.
 
-回滚先验证快照、备份当前状态，用当前实例 DSH CLI 安装快照代码，仅恢复 Purge 启用入口，保留现在的提示词、规则和其他插件配置。用户内容若要取回，从快照按文件人工选择；不整份覆盖 profile。安装器失败的原锁文件可供核对，不能覆盖别的插件的新变化。
+Rollback first verifies the snapshot, backs up the current state, installs the snapshot code with the current instance's DSH CLI, restores only the Purge enabled entry, and preserves the current prompts, rules, and other plugin config. If the user wants their content back, select files manually from the snapshot; do not overwrite the whole profile. Original lockfiles from a failed installer are available for comparison and must not overwrite newer changes from other plugins.
 
 ```sh
 purge-community backup
 purge-community rollback <backup-id>
-# 已装插件无法加载时，用另行校验过的发行包 CLI：
-# 设置 PURGE_DSH_CLI / DSH_HOME / DSH_PROFILE 后执行
+# When the installed plugin cannot load, use a separately verified release package CLI:
+# Set PURGE_DSH_CLI / DSH_HOME / DSH_PROFILE, then run
 node package/bin/community.js rollback <backup-id>
 ```
 
-profile 不存在/有多个且未明确选择时停止。Web/Headless 只用当前服务 CLI；见 [实例定位](WEB-MAINTENANCE.md)。不扫描并误操作其他桌面安装。
+Stop if the profile does not exist/is multiple and no explicit choice was made. Web/Headless uses only the current service CLI; see [instance locating](WEB-MAINTENANCE.md). Do not scan and mistakenly operate on other desktop installations.
 
-## 镜像与更新
+## Mirrors and updates
 
-独立迁移器只为 issue #7 的明确公开包缺版本错误执行一次 scoped 官方源重试。官方元数据不完整、私有/未知源、真实发布时间/完整性/信任失败均停止。安装失败日志保留原错误，不清锁、不清全局缓存、不关闭校验、不全局换源。DSH 市场安装前置于插件加载，需选择官方源或换用独立入口。
+The standalone migrator performs one scoped official-source retry only for issue #7's explicit public-package missing-version error. Incomplete official metadata, private/unknown sources, and real release-time/integrity/trust failures all stop. Install-failure logs keep the original error; do not clear locks, clear the global cache, disable verification, or change the source globally. The DSH marketplace install happens before the plugin loads, so choose the official source or switch to the standalone entry point.
 
-## 发布约束
+## Release constraints
 
-同步 package.json、release-notes、README.md、README.zh-CN.md、英文指南、AGENTS.md、维护与安装文档的当前版本。`npm run check:docs` 检查中文副本一致及关键安装边界。CI 运行功能/打包回归和三个操作系统的安装器测试，Windows 入口同时跑 PowerShell 5.1/7；通过后 tag 发布 tgz、稳定别名、SHA256。市场索引跟随正式 release。真实宿主验收与模拟测试分别报告，不把未知平台写成已验证。
+Synchronize the current version across package.json, release-notes, README.md, README.zh-CN.md, the English guide, AGENTS.md, and the maintenance and installation docs. `npm run check:docs` checks consistency of the Chinese copy and key installation boundaries. CI runs functional/packaging regressions and installer tests on three operating systems; the Windows entry simultaneously runs PowerShell 5.1/7; after passing, tag and publish the tgz, stable alias, and SHA256. The marketplace index follows official releases. Report real host acceptance and simulation tests separately; do not write unknown platforms as verified.
 
-## Windows 换包状态与离线恢复（issue #10）
+## Windows repack status and offline recovery (issue #10)
 
-1.6.26 不再通过定时退出后台或杀掉桌面壳换包。用户点「应用」后助手等待所有同安装路径的 DSH 进程退出，保存唯一的原归档备份，验证 SHA256，然后停止；用户自行打开。正在运行的其他安装不受影响。等待期间官方替换归档会报错并保留新归档，须对新版本重新应用。
+1.6.26 no longer repacks by exiting the background or killing the desktop shell on a timer. After the user clicks "Apply", the helper waits for all DSH processes with the same installation path to exit, saves a unique backup of the original archive, verifies SHA256, then stops; the user opens it themselves. Other running installations are unaffected. If the official archive is replaced while waiting, it reports an error and keeps the new archive, and the new version must be applied again.
 
-诊断位于 `resources/app.asar.purge-handoff.json` 和 `.json.log`。`starting` 不是就绪，`waiting_for_quit` 不是完成，磁盘补丁数不是当前进程已加载。助手没有确认就绪、提前结束或超时时，宿主保持运行。不要仅删除 pending 标记就宣布修复，不要禁用防病毒软件、全局调整权限或修改宿主崩溃提示来掩盖错误。
+Diagnostics are in `resources/app.asar.purge-handoff.json` and `.json.log`. `starting` is not ready, `waiting_for_quit` is not complete, and the disk patch count is not the current process having loaded. When the helper has not confirmed readiness, ends early, or times out, the host keeps running. Do not declare a fix by merely deleting the pending marker, and do not disable antivirus, adjust permissions globally, or modify host crash prompts to hide errors.
 
-启动错误另见 `.json.broker.log`、`.json.launch.log`、`.json.launch.log.error`。实机发现 Electron 的 detached PowerShell 会退出 0 却不执行脚本，因此用短 broker 启动独立助手。broker 成功不代表握手成功；最终以状态文件为准。维护回归必须提供真实 Electron，并验证启动进程退出后助手仍存活，直到归档换包完成。
+Startup errors also appear in `.json.broker.log`, `.json.launch.log`, `.json.launch.log.error`. Real machines revealed that Electron's detached PowerShell can exit 0 without executing the script, hence a short broker starts the standalone helper. Broker success does not mean handshake success; the final authority is the status file. Maintenance regressions must provide real Electron and verify that the helper stays alive after the launching process exits until the archive repack completes.
 
-助手始终没有完成时：先保留日志，从系统托盘完整退出 DSH，确认任务管理器没有**该安装路径**的进程。仅当本次「应用」已成功、`resources/app/package.json` 及宿主文件完整时，才在独立 PowerShell 中将 `resources/app.asar` **改名保留**为新的带时间戳 `.bak`，再手动打开 DSH。这绕开的是失效的交接进程，不是重写补丁。若文件仍被占用/权限不足，保持原件并停止；不要删除 app.asar 或强杀所有 Electron。此步骤不能套到刚被官方更新替换的新归档。
+When the helper never completes: keep the logs first, fully quit DSH from the system tray, and confirm Task Manager has no process for **that installation path**. Only when this "Apply" succeeded and `resources/app/package.json` and host files are complete should you rename and preserve `resources/app.asar` as a new timestamped `.bak` in a standalone PowerShell, then open DSH manually. This bypasses the failed handoff process, not rewriting patches. If files are still in use or permission is insufficient, keep the original and stop; do not delete app.asar or force-kill all Electron processes. This step must not be applied to a new archive just replaced by an official update.
 
-回到原宿主：完整退出后，核对状态文件记录的 `backup` 与 `archive_sha256`，用 `Get-FileHash -Algorithm SHA256` 校验该原归档备份，确认没有跨官方版本。保留当前解包目录及现存归档，再将原备份复制回 `resources/app.asar`，手动打开。此过程不恢复 profile，不覆盖当前提示词、规则或其他插件设置。插件版本回滚仍使用前文 `rollback <id>`，两种回滚不要混淆。
+Returning to the original host: after fully quitting, verify the `backup` and `archive_sha256` recorded in the status file, check that original archive backup with `Get-FileHash -Algorithm SHA256`, and confirm it is not from a different official version. Keep the current unpacked directory and existing archive, then copy the original backup back to `resources/app.asar` and open manually. This process does not restore the profile and does not overwrite current prompts, rules, or other plugin settings. Plugin version rollback still uses `rollback <id>` above; do not confuse the two rollbacks.
 
-## 原生设置接口与 #42 迁移（issue #9）
+## Native settings interface and #42 migration (issue #9)
 
-新版在原生 `describe` / `replace` 宿主只补设置更新事件，不制造混合 API。已注入的精确旧版 legacy shim 会在下次「应用」移除，需手动退出重开后生效。用户的 entry Config、settings.yaml/imported/legacy 文档均保留；这次修复不会把历史写入错误存储的数据静默合并。若其他插件此前把数据写入旧文档，先备份后由用户选择性迁移。未知第三方改写的 shim 停止应用，保留原文件、备份与诊断。
+The new version only adds settings update events on the native `describe` / `replace` host, without inventing a hybrid API. An already-injected exact legacy shim of the old version is removed on the next "Apply" and takes effect after a manual quit and reopen. The user's entry Config, settings.yaml/imported/legacy documents are all preserved; this fix does not silently merge data historically written to the wrong storage. If other plugins previously wrote data into old documents, back up first and let the user migrate selectively. Unknown third-party-modified shims stop apply, preserving the original file, backup, and diagnostics.
 
-## 解包后 pnpm 路径缺失
+## Missing pnpm path after unpacking
 
-1.6.9 预发布后发现 Windows 相对 junction 会随启动目录指错。1.6.26 使用绝对目标，安装前修复当前实例的链接，旧错误链接改名留存。若旧更新器已报 pnpm.mjs 不存在，使用独立安装入口固定 1.6.26；不要删除 app/runtime 目录内容或手动清空锁文件。换包前运行时不可用时保留原归档。
+After the 1.6.9 pre-release, it was found that a Windows relative junction points wrong depending on the launch directory. 1.6.26 uses an absolute target, fixes the current instance's link before installation, and renames the old bad link for retention. If the old updater already reports pnpm.mjs missing, use the standalone install entry pinned to 1.6.26; do not delete the contents of the app/runtime directory or manually clear the lockfile. If the runtime is unavailable before repacking, keep the original archive.
 
-## 命令重名、接口 404 与自检黄色项（1.6.26）
+## Command name collision, API 404, and yellow selfcheck items (1.6.26)
 
-#12 的作者已更正最初推测：实测中断点是 `/rewind` 重名，不是 inactive context。新版保留命令原持有者，并通过备用命令继续提供 Purge 功能。无需卸载其他插件或添加进程级轮询。
+The author of #12 has corrected the initial guess: the actual interruption point was a `/rewind` name collision, not an inactive context. The new version keeps the command's original owner and continues to provide Purge functionality through an alternate command. No need to uninstall other plugins or add process-level polling.
 
-#15 将文件原值与有效值混淆。新版把 `inferred`、`unknown` 与 `broken` 分开；面板问号展示证据和范围。CLI 不执行配置表达式、不通过扫描别的安装猜测当前实例。参见 AGENTS §16；不要自动修改用户权限。
-## 预设迁移与回滚（1.6.26）
+#15 confused the raw file value with the effective value. The new version separates `inferred`, `unknown`, and `broken`; panel question marks show the evidence and scope. The CLI does not execute config expressions or guess the current instance by scanning other installations. See AGENTS §16; do not automatically change user permissions.
 
-`tool-subagent: toolFilter is no longer supported` 是预设激活兼容问题，不能用权限自检或“YAML 能解析”代替验收。新版会在注册前将可表达的旧 spawn deny 策略转换为原生子预设，原始用户文件不动。备份位于 `$DSH_HOME/dsh-purge-community/preset-migrations/`，每份带 SHA256 清单；缺少备份权限或已有快照损坏时停止。
+## Preset migration and rollback (1.6.26)
 
-不要使用 `preset install --force` 覆盖自定义文件来消除红框，不要只删除 `toolFilter`。父会话工具完整，子会话仍排除原来的工具，深度、人设和设置保留。现阶段只支持单个 spawn deny 清单，未知工具/已有 agentPreset/allow/多策略需要单独设计，不能自动猜测。
+`tool-subagent: toolFilter is no longer supported` is a preset activation compatibility issue; you cannot substitute permission selfcheck or "YAML parses" for acceptance. The new version converts expressible legacy spawn deny policies into native sub-presets before registration; original user files are untouched. Backups are in `$DSH_HOME/dsh-purge-community/preset-migrations/`, each with a SHA256 manifest; stop if backup permission is missing or an existing snapshot is corrupted.
 
-使用当前 Desktop 的真实 Electron 执行 `test/desktop-presets.mjs`，覆盖原错误复现、真实父/子 Agent 工具目录、重复加载、卸载和备份字节校验。此测试在隔离 home 中创建空白 Agent，不发送模型请求。代码回滚会撤销运行时转换，不需要覆盖用户文件；重新加载旧版本也会重新遇到新宿主的旧参数错误。不要自动重启用户应用。
+Do not use `preset install --force` to overwrite custom files to clear red boxes, and do not just delete `toolFilter`. Parent session tools are complete, child sessions still exclude the original tools, and depth, persona, and settings are retained. At this stage only a single spawn deny list is supported; unknown tools/existing agentPreset/allow/multiple policies need a separate design and cannot be auto-guessed.
+
+Use the current Desktop's real Electron to run `test/desktop-presets.mjs`, covering old-error reproduction, real parent/child Agent tool catalogs, repeated loading, uninstall, and backup byte verification. This test creates a blank Agent in an isolated home and sends no model requests. Code rollback undoes the runtime conversion without overwriting user files; reloading the old version also encounters the new host's old-parameter error again. Do not automatically restart the user's app.
 
 
-## 1.6.26 权限恢复与只读诊断
+## 1.6.26 permission restore and read-only diagnostics
 
-[#20](https://github.com/kingcharleslzy-ai/dsh-purge/issues/20) 的原子替换丢失可执行位已修复。CLI 备份失败会停止写入；旧备份保留。回滚启动器时需同时恢复内容与普通 rwx 权限，不能只复制文本。备份为同目录 `.dsh-purge.bak`；若备份来自已损坏权限的版本，不能据此假定它具有正确执行位。不要对整个应用递归 chmod，也不要为了修复启动器去应用宿主补丁或重启应用。
+[#20](https://github.com/kingcharleslzy-ai/dsh-purge/issues/20) atomic replacement losing the executable bit is fixed. A CLI backup failure stops writing; old backups are kept. Rolling back a launcher requires restoring both content and ordinary rwx permissions, not just copying text. The backup is the same-directory `.dsh-purge.bak`; if the backup comes from a version with already-corrupted permissions, you cannot assume it has the correct execute bit. Do not recursively chmod the whole app, and do not apply host patches or restart the app to fix the launcher.
 
-[#19](https://github.com/kingcharleslzy-ai/dsh-purge/issues/19) 保持排查中。使用 `purge-community host-status` 或状态接口 `host_layout`，分别核对磁盘布局和当前服务入口。磁盘存在 app.asar 不足以证明当前服务从归档加载；归档已移走也不足以证明旧进程已经重载。Web/CLI 路径与 Desktop 路径不同，应保留并对照具体实例证据；不要直接移走归档、覆盖旧备份或反复重启来“消红”。
+[#19](https://github.com/kingcharleslzy-ai/dsh-purge/issues/19) remains under investigation. Use `purge-community host-status` or the status interface `host_layout` to check the disk layout and the current service entry separately. An app.asar existing on disk is insufficient to prove the current service loads from the archive; the archive being moved away is also insufficient to prove the old process reloaded. Web/CLI paths differ from Desktop paths; retain and compare specific instance evidence; do not move the archive, overwrite old backups, or repeatedly restart to "clear red".
 
-本次只调整通用文件操作、CLI错误上报和只读诊断；未更改宿主补丁、换包助手、提示词或权限策略。完整验证见 [1.6.26](releases/1.6.26.md)。
+This time only generic file operations, CLI error reporting, and read-only diagnostics are adjusted; host patches, the repack helper, prompts, and permission policy are unchanged. Full verification in [1.6.26](releases/1.6.26.md).
 
-## 1.6.29：回滚与网络
+## 1.6.29: rollback and network
 
-面板回滚通过归档安装并校验新进程加载，失败恢复本轮前的依赖图。更新代理只作用于插件请求，不修改系统；token 仅发往 GitHub API。环境变量需由实际宿主进程继承。旧版本损坏 link 可用校验后的新版发行包通过独立入口恢复；不要删用户设置或全局缓存。限制及实测方法见 [维护说明](maintenance-issues-34-35.md)。
+Panel rollback installs via the archive and verifies the new process loaded; on failure it restores the dependency graph from before this round. The update proxy applies only to plugin requests and does not modify the system; tokens go only to the GitHub API. Environment variables must be inherited by the actual host process. A broken legacy link can be recovered using a verified new release package through the standalone entry; do not delete user settings or the global cache. Limits and real testing methods in [maintenance notes](maintenance-issues-34-35.md).
 
-## 1.6.39：慢网更新与审计属主
+## 1.6.39: slow-network updates and audit ownership
 
-归档预算使用 `PURGE_DOWNLOAD_TIMEOUT_MS`（默认 180000，范围 30000–900000）；可选 `PURGE_GH_MIRROR` 仅传输社区 TGZ，官方摘要不可用就停止。容器 root home 需明确服务 UID/GID；不要扩大权限或改全局代理。完整步骤、变量及测试边界见 [维护说明](maintenance-issues-44-47.md)。不自动重启。
+The archive budget uses `PURGE_DOWNLOAD_TIMEOUT_MS` (default 180000, range 30000–900000); the optional `PURGE_GH_MIRROR` transports only the community TGZ and stops if official digests are unavailable. A container root home needs an explicit service UID/GID; do not widen permissions or change the global proxy. Full steps, variables, and test boundaries in [maintenance notes](maintenance-issues-44-47.md). No automatic restart.
 
-独立安装器下载与网络排查见 [#52 维护说明](maintenance-issue-52.md)，不要将网络失败误判为安装破坏或要求用户清配置。
+Standalone installer download and network troubleshooting in [#52 maintenance notes](maintenance-issue-52.md); do not misinterpret network failure as install corruption or ask the user to clear config.
 
-## 1.6.41：更新状态核对
+## 1.6.41: update status verification
 
-运行版本与当前 profile 磁盘版本分开核对；旧 pendingVersion 不代表当前安装。未知版本或读取失败继续告警，安装失败不会被成功检查掩盖。旧版已卡住时先手动安装新版，由用户手动退出重开一次；不要删除设置、改更新开关或自动重启。详见 [状态迁移与测试说明](maintenance-update-state.md)。
+Check the running version and the current profile's on-disk version separately; an old pendingVersion does not represent the current install. Unknown versions or read failures keep warning; an install failure is not masked by a successful check. When an old version is stuck, first install the new version manually and have the user quit and reopen once manually; do not delete settings, change update switches, or restart automatically. Details in [status migration and test notes](maintenance-update-state.md).
 
-## 更新通道网络与 Windows 凭据保护（1.6.67 / #122）
+## Update channel network and Windows credential protection (1.6.67 / #122)
 
-代理探测、网络传输、HTTP 认证/限流和凭据文件权限分别报告。瞬时错误仅有限重试，不能隐藏证书、来源或摘要校验错误。Windows 首次读取旧凭据时迁移 ACL；写入前保护暂存目录及文件，原子替换失败保留旧文件。不要关闭防护、扩大普通用户权限或修改全局代理。测试方法和报告者尚待确认的环境见 [详细说明](update-channel-122.md)。
+Proxy probing, network transport, HTTP auth/rate limiting, and credential file permissions are reported separately. Transient errors get only limited retries; certificate, source, or digest verification errors cannot be hidden. On Windows, the ACL is migrated the first time old credentials are read; the staging directory and files are protected before writing, and a failed atomic replace keeps the old file. Do not disable protection, widen regular-user permissions, or change the global proxy. Testing methods and the reporter's still-unconfirmed environment in [details](update-channel-122.md).
 
-## 1.6.75 安装布局、镜像与市场
+## 1.6.75 install layout, mirrors, and marketplace
 
-1.6.75 经维护者知悉 Windows 实机限制后批准发布。修复范围、真实运行证据及 Windows Defender 阻断见 [#130/#132/#137 验收记录](update-layout-130-132-137.md)。不能以组件测试或 pnpm 版本查询通过替代 Windows 完整安装、迁移、回滚通过。不要自动重启、清缓存或修改防护。
+1.6.75 was approved for release after the maintainer learned of real Windows machine limitations. Fix scope, real-run evidence, and the Windows Defender block are in the [#130/#132/#137 acceptance record](update-layout-130-132-137.md). Passing component tests or a pnpm version query does not substitute for full Windows install, migration, and rollback passing. Do not automatically restart, clear caches, or modify protection.
 
-### 请求省略工具列表时的兼容行为
+### Compatibility behavior when the request omits the tool list
 
-默认保留未声明工具列表的旧宿主返回的工具调用。只有确认所用适配器省略列表就表示没有工具时，才应在 `$DSH_HOME/dsh-purge/continue-retry.json` 设置布尔值 `"strictOmittedTools": true`，并保留文件内的其他设置。下次插件加载时生效。该选项只影响有会话 ID 的请求。请求和请求头都没有提供工具列表时，插件会滤除工具调用块，保留正文和用量。只剩空回复时会报告 `EMPTY_RESPONSE`。明确传入的空列表始终表示没有工具，非空列表始终允许工具调用。
+By default, tool calls returned by legacy hosts that do not declare a tool list are kept. Only when you confirm that the adapter in use treats an omitted list as meaning no tools should you set the boolean `"strictOmittedTools": true` in `$DSH_HOME/dsh-purge/continue-retry.json`, preserving other settings in the file. It takes effect on the next plugin load. The option affects only requests with a session ID. When neither the request nor its headers provide a tool list, the plugin filters out tool-call blocks, keeping the body and usage. If only an empty reply remains, it reports `EMPTY_RESPONSE`. An explicitly passed empty list always means no tools, and a non-empty list always allows tool calls.

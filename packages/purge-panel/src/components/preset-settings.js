@@ -76,7 +76,9 @@ function LiangShenControl({ active }) {
       });
       setState(next);
       setNotice(
-        next.restartRequired ? "请在任务结束后完整退出并重新打开 DSH。" : "",
+        next.restartRequired
+          ? "Quit and reopen DSH completely after finishing the current task."
+          : "",
       );
     } catch (e) {
       setState(null);
@@ -87,40 +89,46 @@ function LiangShenControl({ active }) {
   }
   if (!state && !notice) return null;
   const label = !state
-    ? "读取失败"
+    ? "Read failed"
     : state.state === "unmanaged"
-      ? "未由 Purge 管理"
+      ? "Not managed by Purge"
       : state.errorDetail
-        ? "加载异常"
+        ? "Load error"
         : state.state === "enabled"
-          ? "已启用（独立预设）"
+          ? "Enabled (standalone preset)"
           : state.state === "enabled-restart-pending"
-            ? "已安装，待完整重开"
+            ? "Installed. Quit and reopen DSH."
             : state.state === "disabled-restart-pending"
-              ? "当前进程仍加载同名预设"
-              : "未启用";
+              ? "This process still loads a same-name preset"
+              : "Not enabled";
   return h(
     "div",
     { className: "dshpp-scope-info", style: { marginTop: "16px" } },
-    h("strong", null, "梁神模式（实验，独立外部预设）"),
+    h("strong", null, "Liangshen mode (experimental, standalone external preset)"),
     h(
       "p",
       null,
-      "固定版本 0.4.35 · Apache-2.0。只安装为独立预设，可在新会话下拉主动选择；不设为默认、不改推理档/提示词，也不影响已有对话与标准模式。",
+      "Pinned to 0.4.35 · Apache-2.0. Installed only as a standalone preset that can be selected from the new-session menu. It is not made the default, does not change reasoning level or prompts, and does not affect existing chats or standard mode.",
     ),
     h(
       "p",
       { role: "status" },
-      "状态：" + label + (state?.restartRequired ? " · 需要完整退出重开" : ""),
+      "Status: " +
+        label +
+        (state?.restartRequired ? " · full quit and reopen required" : ""),
     ),
     state?.errorDetail && h("p", { role: "alert" }, state.errorDetail),
     state?.blocked && h("p", { role: "status" }, state.blocked),
     !state || state.blocked
-      ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "重新检查")
+      ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "Recheck")
       : h(
           Btn,
           { tiny: true, disabled: busy, onClick: toggle },
-          busy ? "处理中…" : state.installed ? "停用梁神模式" : "启用梁神模式",
+          busy
+            ? "Working…"
+            : state.installed
+              ? "Disable Liangshen mode"
+              : "Enable Liangshen mode",
         ),
     notice && h("p", { className: "dshpp-scope-muted" }, notice),
   );

@@ -103,7 +103,7 @@ test("manual apply route renews stamps and retains pending restart", async (t) =
     const conflict = await apply(409);
     assert.equal(conflict.restart_required, true);
     assert.ok(conflict.error.includes(runningVersion()));
-    assert.match(conflict.error, /0\.0\.2.*重新启动/);
+    assert.match(conflict.error, /0\.0\.2.*restart/);
     assert.equal(writes, before);
     assert.equal(fs.readFileSync(stampPath, "utf8"), stale);
     fs.writeFileSync(path.join(other, "package.json"), JSON.stringify({ name: "dsh-purge-community", version: runningVersion() }));

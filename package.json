@@ -148,7 +148,7 @@
   },
   "dshTarget": "0.2.1-rc.1 (runtime injection + host patches verified)",
   "contributors": [
-    "小杨 / YuJunZhiXue (original dsh-purge author)",
+    "Xiao Yang / YuJunZhiXue (original dsh-purge author)",
     {
       "name": "luowang-ui",
       "url": "https://github.com/luowang-ui"

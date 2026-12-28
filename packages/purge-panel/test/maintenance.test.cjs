@@ -78,10 +78,10 @@ test("mount/remount load existing backups and never preselect a rollback target"
   let tree = await mount(h);
   assert(text(tree).includes("first"));
   assert.equal(
-    tree.root.findByProps({ "aria-label": "选择回滚备份" }).props.value,
+    tree.root.findByProps({ "aria-label": "Choose a backup to restore" }).props.value,
     "",
   );
-  assert(button(tree, "回滚插件").props.disabled);
+  assert(button(tree, "Roll back plugin").props.disabled);
   await unmount(tree);
   rows = [backup("second")];
   tree = await mount(h);
@@ -102,17 +102,17 @@ test("loading, read failure and empty backup lists are distinct; refresh recover
       : reply({ ok: true, backups: [] }),
   );
   const tree = await mount(h);
-  assert(text(tree).includes("正在读取备份"));
-  assert(!text(tree).includes("暂无备份"));
+  assert(text(tree).includes("Loading backups"));
+  assert(!text(tree).includes("No backups yet"));
   await act(async () => {
     resolve(reply({ ok: false, error: "profile ambiguous" }));
     await flush();
   });
-  assert(text(tree).includes("读取备份失败：profile ambiguous"));
-  assert(!text(tree).includes("暂无备份"));
+  assert(text(tree).includes("Could not read backups · profile ambiguous"));
+  assert(!text(tree).includes("No backups yet"));
   mode = "empty";
-  await click(tree, "刷新备份列表");
-  assert(text(tree).includes("暂无备份"));
+  await click(tree, "Refresh backups");
+  assert(text(tree).includes("No backups yet"));
   await unmount(tree);
 });
 test("HTTP 200 business failure shows the update error and rereads recovery backups without replaying writes", async () => {
@@ -136,14 +136,14 @@ test("HTTP 200 business failure shows the update error and rereads recovery back
     return reply({ ok: false, errors: ["CLI not located"] });
   });
   const tree = await mount(h);
-  await click(tree, "检查社区版更新");
-  await click(tree, "安装所选版本");
+  await click(tree, "Check for community updates");
+  await click(tree, "Install selected version");
   assert(text(tree).includes("CLI not located"));
   assert(text(tree).includes("recovery"));
-  assert(!text(tree).includes("备份已创建：undefined"));
+  assert(!text(tree).includes("Backup created · undefined"));
   assert.equal(h.calls.filter((c) => c.body?.op === "update").length, 1);
   assert.equal(
-    tree.root.findByProps({ "aria-label": "选择回滚备份" }).props.value,
+    tree.root.findByProps({ "aria-label": "Choose a backup to restore" }).props.value,
     "",
   );
   await unmount(tree);
@@ -169,11 +169,11 @@ test("successful update reports its version and DSH process restart, not a backu
     assert.doesNotMatch(message, /dsh-go|SSH/);
     return true;
   };
-  await click(tree, "检查社区版更新");
-  await click(tree, "安装所选版本");
-  assert(text(tree).includes("插件已安装：1.6.4"));
-  assert(text(tree).includes("仅刷新浏览器不会加载新版后端"));
-  assert(!text(tree).includes("备份已创建："));
+  await click(tree, "Check for community updates");
+  await click(tree, "Install selected version");
+  assert(text(tree).includes("Plugin installed · 1.6.4"));
+  assert(text(tree).includes("Refreshing the browser does not load the new backend"));
+  assert(!text(tree).includes("Backup created · "));
   await unmount(tree);
 });
 test("dsh-go shows which engine to restart before update or rollback and respects cancel", async () => {
@@ -190,19 +190,19 @@ test("dsh-go shows which engine to restart before update or rollback and respect
     prompts.push(message);
     return false;
   };
-  await click(tree, "检查社区版更新");
-  await click(tree, "安装所选版本");
+  await click(tree, "Check for community updates");
+  await click(tree, "Install selected version");
   await act(async () => {
     tree.root
-      .findByProps({ "aria-label": "选择回滚备份" })
+      .findByProps({ "aria-label": "Choose a backup to restore" })
       .props.onChange({ target: { value: "safe" } });
   });
-  await click(tree, "回滚插件");
+  await click(tree, "Roll back plugin");
   assert.equal(prompts.length, 2);
-  assert.match(prompts[0], /确定安装/);
-  assert.match(prompts[1], /确定回滚/);
+  assert.match(prompts[0], /Back up and install/i);
+  assert.match(prompts[1], /Roll back/i);
   for (const message of prompts)
-    assert.match(message, /dsh-go.*本机引擎.*SSH.*远端 DSH/);
+    assert.match(message, /dsh-go.*local engine.*remote DSH.*SSH/i);
   assert.deepEqual(
     h.calls.filter((c) => c.method === "POST").map((c) => c.body.op),
     ["check"],
@@ -216,8 +216,8 @@ test("no-op, backup success and partial update failure keep their own result sem
       : reply({ ok: true, id: "created" }),
   );
   const tree = await mount(h);
-  await click(tree, "立即备份");
-  assert(text(tree).includes("备份已创建：created"));
+  await click(tree, "Back up now");
+  assert(text(tree).includes("Backup created · created"));
   await unmount(tree);
   const context = { module: { exports: {} }, exports: {}, require };
   context.exports = context.module.exports;
@@ -225,7 +225,7 @@ test("no-op, backup success and partial update failure keep their own result sem
   const { maintenanceNotice, assertMaintenanceResult } = context.module.exports;
   assert(
     maintenanceNotice("update", { ok: true, applied: false }).includes(
-      "未安装新版本",
+      "No new version installed",
     ),
   );
   assert.match(
@@ -234,7 +234,7 @@ test("no-op, backup success and partial update failure keep their own result sem
       applied: true,
       cleanup_warnings: [{ stage: "checkpoint", code: "EPERM" }],
     }),
-    /清理未完成.*checkpoint:EPERM.*残留已保留/,
+    /Cleanup incomplete.*checkpoint:EPERM.*Leftover files were retained/,
   );
   assert.throws(
     () =>
@@ -243,7 +243,7 @@ test("no-op, backup success and partial update failure keep their own result sem
         applied: true,
         error: "one target failed",
       }),
-    /部分目标已更新/,
+    /Some targets were updated/,
   );
 });
 test("late reads from an unmounted panel cannot update a new panel", async () => {
@@ -283,30 +283,30 @@ test("update switches save separate preferences without invoking install or rest
     return reply({ ok: true, update_preferences: prefs });
   });
   const tree = await mount(h);
-  assert(text(tree).includes("等待你手动重启"));
+  assert(text(tree).includes("Restart DSH manually"));
   await act(async () => {
     await tree.root
-      .findByProps({ "aria-label": "自动安装更新" })
+      .findByProps({ "aria-label": "Install updates automatically" })
       .props.onChange({ target: { checked: true } });
     await flush();
   });
   assert.equal(h.calls.at(-1).body.value.autoInstall, true);
   assert.equal(
-    tree.root.findByProps({ "aria-label": "自动检查更新" }).props.checked,
+    tree.root.findByProps({ "aria-label": "Check for updates automatically" }).props.checked,
     true,
   );
   await act(async () => {
     await tree.root
-      .findByProps({ "aria-label": "自动检查更新" })
+      .findByProps({ "aria-label": "Check for updates automatically" })
       .props.onChange({ target: { checked: false } });
     await flush();
   });
   assert.equal(
-    tree.root.findByProps({ "aria-label": "自动安装更新" }).props.checked,
+    tree.root.findByProps({ "aria-label": "Install updates automatically" }).props.checked,
     true,
   );
   assert.equal(
-    tree.root.findByProps({ "aria-label": "更新检查间隔" }).props.disabled,
+    tree.root.findByProps({ "aria-label": "Update check interval" }).props.disabled,
     true,
   );
   assert(
@@ -314,10 +314,10 @@ test("update switches save separate preferences without invoking install or rest
   );
   await act(async () => {
     tree.root
-      .findByProps({ "aria-label": "自动安装更新（查看说明）" })
+      .findByProps({ "aria-label": "Install updates automatically (show help)" })
       .props.onMouseEnter();
   });
-  assert(text(tree).includes("不会自动重启 DSH"));
+  assert(text(tree).includes("Restart DSH manually after installation"));
   await unmount(tree);
 });
 
@@ -332,24 +332,24 @@ test("selfcheck inferred and unknown values show warning labels and explanation 
               state: "unknown",
               layers: [
                 {
-                  title: "当前 profile 的权限选择",
+                  title: "Permission choice for this profile",
                   kind: "config",
                   state: "inferred",
                   ok: false,
                   applied: 0,
                   total: 1,
                   broken: [],
-                  note: "未显式固定，宿主推导已生效",
+                  note: "Not pinned explicitly; host inference applies",
                 },
                 {
-                  title: "宿主运行方式",
+                  title: "Host runtime mode",
                   kind: "layout",
                   state: "unknown",
                   ok: false,
                   applied: 0,
                   total: 1,
                   broken: [],
-                  note: "当前进程未定位宿主",
+                  note: "The current process did not locate the host",
                 },
               ],
             },
@@ -358,22 +358,22 @@ test("selfcheck inferred and unknown values show warning labels and explanation 
   );
   const tree = await mount(h);
   const rendered = text(tree);
-  assert(rendered.includes("2 层需确认"));
-  assert(rendered.includes("宿主推导"));
-  assert(rendered.includes("未确认"));
-  assert(!rendered.includes("层未生效"));
-  assert(!rendered.includes("全部在位"));
+  assert(rendered.includes("Layers to verify · 2"));
+  assert(rendered.includes("Inferred from host"));
+  assert(rendered.includes("Unconfirmed"));
+  assert(!rendered.includes("Layers not active"));
+  assert(!rendered.includes("in place"));
   assert(!rendered.includes("is-bad"));
   await unmount(tree);
 });
 test("selfcheck distinguishes a negative verdict from an unreadable report", async () => {
-  const layer = { title: "示例", ok: false, applied: 0, total: 1 };
+  const layer = { title: "Example", ok: false, applied: 0, total: 1 };
   for (const [result, expected] of [
     [
       { ok: false, layers: [{ ...layer, state: "pending", pending: [8] }] },
-      "待应用 #8",
+      "Pending #8",
     ],
-    [{ ok: false, layers: [{ ...layer, state: "broken" }] }, "1 层未生效"],
+    [{ ok: false, layers: [{ ...layer, state: "broken" }] }, "Layers not active · 1"],
     [
       {
         ok: false,
@@ -386,7 +386,7 @@ test("selfcheck distinguishes a negative verdict from an unreadable report", asy
           },
         ],
       },
-      "DSH 权限设置与自检预期不同",
+      "DSH permissions differ from the self-check baseline",
     ],
     [
       {
@@ -400,14 +400,14 @@ test("selfcheck distinguishes a negative verdict from an unreadable report", asy
           },
         ],
       },
-      "1 层未生效",
+      "Layers not active · 1",
     ],
     [
       { ok: false, layers: [{ ...layer, ok: true }], state: "unknown" },
-      "未确认",
+      "Unconfirmed",
     ],
     [{ ok: false, error: "read failed" }, "read failed"],
-    [{ ok: true, layers: [{}] }, "自检读取失败"],
+    [{ ok: true, layers: [{}] }, "Self-check unavailable"],
   ]) {
     const h = harness(
       ({ url }) => reply(url.endsWith("/boost") ? { enabled: true } : result),
@@ -416,8 +416,8 @@ test("selfcheck distinguishes a negative verdict from an unreadable report", asy
     const tree = await mount(h);
     const rendered = text(tree);
     assert(rendered.includes(expected), expected);
-    assert(!rendered.includes("全部在位"));
-    if (result.layers?.[0]?.title) assert(!rendered.includes("自检读取失败"));
+    assert(!rendered.includes("in place"));
+    if (result.layers?.[0]?.title) assert(!rendered.includes("Self-check unavailable"));
     await unmount(tree);
   }
 });
@@ -429,7 +429,7 @@ test("legacy retry-only rescue remains available in detailed diagnostics", async
         c.url.endsWith("/selfcheck")
           ? {
               ok: true,
-              layers: [{ title: "示例", ok: true, applied: 1, total: 1 }],
+              layers: [{ title: "Example", ok: true, applied: 1, total: 1 }],
             }
           : c.method === "POST"
             ? { ok: true, enabled: true, refusalRetryEffort: "off" }
@@ -443,8 +443,8 @@ test("legacy retry-only rescue remains available in detailed diagnostics", async
     "StatusExtras",
   );
   const tree = await mount(h);
-  assert(text(tree).includes("旧版：拒答 Off 纯文本救援"));
-  await click(tree, "开启");
+  assert(text(tree).includes("Legacy: plain text fallback after refusal"));
+  await click(tree, "Turn on");
   assert.deepEqual(h.calls.find((c) => c.method === "POST").body, {
     rescue: true,
   });
@@ -458,21 +458,21 @@ test("cached releases and failed fallbacks are visible instead of claiming lates
         ? reply({ ok: true, backups: [] })
         : reply(
             failed
-              ? { ok: false, error: "API 额度耗尽；Atom 降级失败：代理超时" }
+              ? { ok: false, error: "API quota exhausted; Atom fallback failed: proxy timeout" }
               : {
                   ok: true,
                   versions: [],
                   hasUpdate: false,
                   stale: true,
-                  degraded: "API 额度耗尽，沿用最近一次成功列表",
+                  degraded: "API quota exhausted; using the last successful list",
                 },
           ),
     );
     const tree = await mount(h);
-    await click(tree, "检查社区版更新");
-    assert(text(tree).includes("额度耗尽"));
-    assert(text(tree).includes(failed ? "代理超时" : "缓存列表"));
-    assert(!text(tree).includes("当前已是最新正式版"));
+    await click(tree, "Check for community updates");
+    assert(text(tree).includes("quota exhausted"));
+    assert(text(tree).includes(failed ? "proxy timeout" : "cached releases"));
+    assert(!text(tree).includes("You have the latest stable release"));
     await unmount(tree);
   }
 });
@@ -495,14 +495,14 @@ test("update status distinguishes loaded code, pending disk version and independ
     pendingVersion: "1.6.41",
     restartRequired: true,
   });
-  assert(text(tree).includes("磁盘版本 1.6.41，当前运行 1.6.40"));
+  assert(text(tree).includes("On disk 1.6.41, running 1.6.40"));
   await render({
     runningVersion: "1.6.41",
     restartRequired: false,
     checkedAt: "2026-10-21T00:00:00Z",
     installError: "web rollback failed",
   });
-  assert(!text(tree).includes("等待你手动重启"));
+  assert(!text(tree).includes("Restart DSH manually"));
   assert(text(tree).includes("web rollback failed"));
   await render({
     restartRequired: true,
@@ -511,11 +511,11 @@ test("update status distinguishes loaded code, pending disk version and independ
     error: "network timeout",
     installError: "web rollback failed",
   });
-  assert(text(tree).includes("安装状态待核对"));
+  assert(text(tree).includes("Installation status unverified"));
   assert(text(tree).includes("package unreadable"));
   assert(text(tree).includes("network timeout"));
   assert(text(tree).includes("web rollback failed"));
-  assert(!text(tree).includes("等待你手动重启"));
+  assert(!text(tree).includes("Restart DSH manually"));
   assert.equal(
     h.calls.length,
     0,
@@ -598,7 +598,7 @@ test("mirror changes save only the transport preference and clearing it is expli
         }),
       );
     });
-    const field = tree.root.findByProps({ placeholder: "https://镜像主机/" });
+    const field = tree.root.findByProps({ placeholder: "https://mirror.example.com/" });
     assert.equal(field.props.value, initial);
     await act(async () => field.props.onChange({ target: { value: next } }));
     await click(tree, "Save");

@@ -10,7 +10,7 @@ import {hostFs} from '../lib/extract-asar.js';
 const originalCli = '\tconst runtimeDir = resolve(import.meta.dirname, "../../../..");\r\n\tawait runDesktopCli(join(dirname(runtimeArchivePath(runtimeDir) ?? runtimeDir), "runtime"));\r\n';
 const posixLinkTest = process.platform === 'win32' ? test.skip : test;
 function fixture() {
- const root=fs.mkdtempSync(path.join(os.tmpdir(),'purge runtime 中文 ')),resources=path.join(root,'resources');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'purge runtime üñíçødé ')),resources=path.join(root,'resources');
  fs.mkdirSync(path.join(resources,'app'),{recursive:true});
  const host=path.join(resources,'app/dsh/node_modules/@deepseek-ai/dsh-desktop-host');
  fs.mkdirSync(path.join(host,'lib'),{recursive:true});fs.writeFileSync(path.join(host,'lib/cli.js'),originalCli);
@@ -283,10 +283,10 @@ test('user runtime must be the link-free local copy for this exact desktop build
  fs.mkdirSync(primary,{recursive:true});
  assert.throws(()=>readVerifiedPnpm(f.root,version),/runtime\.json/);
  fs.writeFileSync(path.join(primary,'runtime.json'),JSON.stringify({desktopVersion:version,arch:'x64',platform:'win32',pnpm:'11.28.5'}));
- assert.throws(()=>readVerifiedPnpm(f.root,version),/不匹配/);
+ assert.throws(()=>readVerifiedPnpm(f.root,version),/mismatch/);
  const host=path.join(f.resources,'app/dsh/node_modules/@deepseek-ai/dsh-desktop-host');
  fs.writeFileSync(path.join(host,'package.json'),JSON.stringify({name:'@deepseek-ai/dsh-desktop-host',version}));
- assert.throws(()=>checkDesktopCli(path.join(host,'lib/cli.js')),/未验证/);
+ assert.throws(()=>checkDesktopCli(path.join(host,'lib/cli.js')),/not verified/);
  const other=primary+'-other';
  fs.renameSync(primary,other);
  fs.symlinkSync(other,primary,process.platform==='win32'?'junction':'dir');
@@ -341,12 +341,12 @@ test('Windows refuses unsafe layouts and restores original CLI on unlink failure
  const cli=path.join(f.resources,'app/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js');
  const junction=process.platform==='win32'?'junction':'dir';
  fs.symlinkSync(f.root,f.link,junction);
- assert.throws(()=>prepareWindowsUpgrade(f.resources),/未识别/);
+ assert.throws(()=>prepareWindowsUpgrade(f.resources),/not recognized/);
  assert.equal(fs.readFileSync(cli,'utf8'),originalCli);
  fs.unlinkSync(f.link);
  fs.symlinkSync(path.join(f.resources,'runtime'),f.link,junction);
  fs.writeFileSync(cli,'unknown');
- assert.throws(()=>prepareWindowsUpgrade(f.resources),/无法唯一识别/);
+ assert.throws(()=>prepareWindowsUpgrade(f.resources),/could not be uniquely identified/);
  assert.equal(fs.readFileSync(cli,'utf8'),'unknown');
  fs.writeFileSync(cli,originalCli);
  hostFs.unlinkSync=(file,...args)=>{if(file===f.link)throw Error('unlink denied');return unlink(file,...args);};
@@ -394,7 +394,7 @@ test('#418 empty runtime releases verified old links only at upgrade, without re
   fs.symlinkSync(runtime,f.link,type);
   fs.symlinkSync(f.root,archived,type);
   assert.equal(ensureAppRuntimeLink(f.resources,'win32').reason,'missing_runtime');
-  assert.throws(() => prepareWindowsUpgrade(f.resources), /未识别/);
+  assert.throws(() => prepareWindowsUpgrade(f.resources), /not recognized/);
   assert(fs.lstatSync(f.link).isSymbolicLink());
   fs.unlinkSync(archived);
   fs.symlinkSync(runtime,archived,type);
@@ -424,7 +424,7 @@ for (const location of ['runtime','runtime/primary-runtime','runtime/x64/deep/ot
     const outer = location.startsWith('runtime');
     if (outer) fs.symlinkSync(path.join(f.resources,'runtime'),f.link,type);
     fs.symlinkSync(path.join(f.root,'missing'),link,type);
-    assert.throws(() => prepareWindowsUpgrade(f.resources), e => e.message.includes('已阻止升级') && e.message.includes(link));
+    assert.throws(() => prepareWindowsUpgrade(f.resources), e => e.message.includes('upgrade blocked') && e.message.includes(link));
     assert(fs.lstatSync(link).isSymbolicLink());
     if (outer) assert(fs.lstatSync(f.link).isSymbolicLink());
   });
@@ -457,7 +457,7 @@ test('#418 a failed scan or a link appearing during migration stops handoff', as
     if (file === f.link) fs.symlinkSync(target,inner,type);
     return result;
   };
-  assert.throws(() => prepareWindowsUpgrade(f.resources), /已阻止升级.*late-link/);
+  assert.throws(() => prepareWindowsUpgrade(f.resources), /upgrade blocked.*late-link/);
   assert(fs.lstatSync(inner).isSymbolicLink());
 });
 
@@ -497,7 +497,7 @@ test('#418 an empty arch directory does not authorize detaching a link to its no
   fs.unlinkSync(f.pnpm);
   fs.mkdirSync(path.join(runtime,process.arch));
   fs.symlinkSync(runtime,f.link,process.platform === 'win32' ? 'junction' : 'dir');
-  assert.throws(() => prepareWindowsUpgrade(f.resources), /已阻止升级/);
+  assert.throws(() => prepareWindowsUpgrade(f.resources), /upgrade blocked/);
   assert(fs.lstatSync(f.link).isSymbolicLink());
 });
 
@@ -553,7 +553,7 @@ test('#447 detect missing and incomplete runtime and never treat an arbitrary ju
   fs.symlinkSync(path.join(f.root,'other'),f.link,process.platform==='win32'?'junction':'dir');
   assert.equal(f.inspect().repairable,false);
   assert.equal(f.inspect().code,'linked_primary');
-  assert.throws(()=>runtimeTreeDigest(f.runtime),/链接/);
+  assert.throws(()=>runtimeTreeDigest(f.runtime),/link/);
 });
 
 test('#447 retain old runtime and junction on failed verification, detach only after successful commit',t=>{
@@ -563,7 +563,7 @@ test('#447 retain old runtime and junction on failed verification, detach only a
   assert.equal(issue.code,'linked_primary');
   assert.equal(issue.repairable,true);
   const digest=runtimeTreeDigest(f.staged);
-  assert.throws(()=>publishRuntime(f.resources,f.root,issue,()=>{throw Error('post-check');}),/post-check.*原运行时/);
+  assert.throws(()=>publishRuntime(f.resources,f.root,issue,()=>{throw Error('post-check');}),/post-check.*original runtime/i);
   assert.equal(fs.readlinkSync(f.link),issue.target);
   assert.equal(fs.readFileSync(path.join(f.runtime,'sentinel'),'utf8'),'original');
   assert.equal(runtimeTreeDigest(f.staged),digest);
@@ -580,7 +580,7 @@ test('#447 preserve both trees and report the location if rollback fails',t=>{
   assert.throws(()=>publishRuntime(f.resources,f.root,f.inspect(),()=>{
     fs.mkdirSync(f.staged);fs.writeFileSync(path.join(f.staged,'conflict'),'collision');
     throw Error('verification failed');
-  }),error=>error.preserveStage && error.message.includes('回滚失败')&&error.message.includes(f.root));
+  }),error=>error.preserveStage && error.message.toLowerCase().includes('rollback failed')&&error.message.includes(f.root));
   assert.equal(fs.readFileSync(path.join(prev,'sentinel'),'utf8'),'original');
   assert.equal(fs.readFileSync(path.join(f.runtime,'sentinel'),'utf8'),'new');
 });

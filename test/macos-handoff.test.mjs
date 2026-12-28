@@ -23,7 +23,7 @@ function fixture() {
   const root = fs.realpathSync(
       fs.mkdtempSync(path.join(os.tmpdir(), "purge-mac-")),
     ),
-    bundle = path.join(root, "空 格.app"),
+    bundle = path.join(root, "With Spaces™.app"),
     resources = path.join(bundle, "Contents/Resources");
   const exe = path.join(bundle, "Contents/MacOS/holder"),
     asar = path.join(resources, "app.asar");
@@ -245,7 +245,7 @@ for (const scenario of ["transient", "permanent", "empty", "unrelated", "deadlin
       assert.equal(fs.existsSync(f.asar),false);
     } else {
       assert.equal(result.phase,"failed");
-      assert.match(result.detail,/无法确认 DSH 已完全退出/);
+      assert.match(result.detail,/Could not confirm that DSH has fully exited/);
       assert.match(result.detail,scenario === "permanent" ? /ETIMEDOUT/ : /Incomplete/);
       assert.equal(fs.readFileSync(f.asar,"utf8"),"original archive");
       assert.equal(fs.existsSync(backup),false);

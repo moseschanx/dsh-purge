@@ -30,7 +30,7 @@ function harness(result, applyStatus = 200) {
     window: {
       location: { origin: "http://test" },
       alert(message) {
-        if (result?.needPrompt && /提示词/.test(message)) return;
+        if (result?.needPrompt && /Add a prompt/.test(message)) return;
         throw Error("unexpected alert");
       },
     },
@@ -63,7 +63,7 @@ function harness(result, applyStatus = 200) {
   vm.runInNewContext(code, context);
   const exports = context.module.exports;
   const tr = (key, values = {}) =>
-    (exports.zh[key] || key).replace(/\{(\w+)\}/g, (_, k) =>
+    (exports.en[key] || key).replace(/\{(\w+)\}/g, (_, k) =>
       String(values[k] ?? ""),
     );
   exports.setTranslate(tr);
@@ -75,11 +75,14 @@ test("legacy incomplete response never invents a CMD failure or claims prompt pe
     { ok: true, complete: false, failed: 0, cmd_flash: { ok: true } },
     h.tr,
   );
-  assert.match(message, /未返回具体原因/);
-  assert.doesNotMatch(message, /CMD|窗口抑制|提示词已写入/);
+  assert.match(message, /did not provide a specific cause/);
+  assert.doesNotMatch(
+    message,
+    /CMD|window suppression|prompt (?:was |has been )?(?:written|saved)/i,
+  );
   assert.match(
     h.incompleteApplyDetail({ complete: false }, h.tr),
-    /未返回具体原因/,
+    /did not provide a specific cause/,
   );
 });
 test("explicit host, restoration and runtime failures remain distinct and visible", () => {
@@ -92,10 +95,10 @@ test("explicit host, restoration and runtime failures remain distinct and visibl
     },
     h.tr,
   );
-  assert.match(message, /目标宿主/);
-  assert.match(message, /配置恢复/);
+  assert.match(message, /Target host writes are not confirmed/);
+  assert.match(message, /Configuration restoration did not complete/);
   assert.match(message, /CLI/);
-  assert.doesNotMatch(message, /窗口抑制/);
+  assert.doesNotMatch(message, /window suppression/);
 });
 test("actual terminal check failures and failed item IDs are retained together", () => {
   const h = harness();
@@ -108,13 +111,13 @@ test("actual terminal check failures and failed item IDs are retained together",
     h.tr,
   );
   assert.match(message, /#12,13/);
-  assert.match(message, /窗口抑制检查未通过（missing）/);
+  assert.match(message, /Console-window suppression check failed \(missing\)/);
   assert.match(
     h.incompleteApplyDetail({ failed: 1, failed_items: "bad" }, h.tr),
     /#\?/,
   );
 });
-test("new diagnostic strings have Chinese and English translations", () => {
+test("new diagnostic strings are present in both locale dictionaries", () => {
   const h = harness();
   for (const key of ["host", "restore", "runtime", "unknown", "flash"])
     for (const dict of [h.zh, h.en])
@@ -124,15 +127,25 @@ for (const [name, result, expected, status = 200] of [
   [
     "timeout",
     Object.assign(new Error("aborted"), { name: "AbortError" }),
-    /请求超时.*后台可能仍在处理/,
+    /Apply timed out\. Work may still be running/,
   ],
-  ["gateway timeout", { error: "gateway" }, /请求超时.*避免重复提交/, 504],
-  ["concurrent action", { code: "host_busy" }, /上一次操作仍在处理/, 409],
-  ["prompt required", { needPrompt: true }, /提示词/, 400],
+  [
+    "gateway timeout",
+    { error: "gateway" },
+    /Apply timed out.*Refresh before trying again/,
+    504,
+  ],
+  [
+    "concurrent action",
+    { code: "host_busy" },
+    /An operation is still running/,
+    409,
+  ],
+  ["prompt required", { needPrompt: true }, /Add a prompt/, 400],
   [
     "legacy unknown",
     { ok: true, complete: false, failed: 0, cmd_flash: { ok: true } },
-    /未返回具体原因/,
+    /did not provide a specific cause/,
   ],
   [
     "confirmed host condition",
@@ -143,7 +156,7 @@ for (const [name, result, expected, status = 200] of [
       cmd_flash: { ok: true },
       host_written: false,
     },
-    /目标宿主/,
+    /Target host writes are not confirmed/,
   ],
 ])
   test(`actual Apply interaction renders ${name} as an error without restart or extra writes`, async () => {
@@ -157,7 +170,7 @@ for (const [name, result, expected, status = 200] of [
     try {
       const apply = tree.root
         .findAllByType("button")
-        .find((b) => b.children.join("") === "应用");
+        .find((b) => b.children.join("") === "Apply");
       assert(apply);
       await act(async () => {
         apply.props.onClick();
@@ -177,7 +190,10 @@ for (const [name, result, expected, status = 200] of [
         ),
       );
       assert.match(notice[0].children.join(""), expected);
-      assert.doesNotMatch(notice[0].children.join(""), /CMD 无感|提示词已写入/);
+      assert.doesNotMatch(
+        notice[0].children.join(""),
+        /silent CMD|window suppression|prompt (?:was |has been )?(?:written|saved)/i,
+      );
       assert.deepEqual(
         h.calls
           .filter((c) => c.method === "POST")
@@ -237,7 +253,7 @@ test("Apply HTTP 500 displays runtime details without restart or leaking respons
   try {
     const apply = tree.root
       .findAllByType("button")
-      .find((b) => b.children.join("") === "应用");
+      .find((b) => b.children.join("") === "Apply");
     await act(async () => {
       apply.props.onClick();
       await flush();

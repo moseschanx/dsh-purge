@@ -1,31 +1,31 @@
-# 上下文压缩
+# Context compaction
 
-默认关闭。DSH 负责自动压缩、手动压缩和重试。Purge 不记录新的压缩诊断，也不拦截摘要请求。日常使用无需配置。
+Off by default. DSH handles automatic compaction, manual compaction, and retries. Purge does not record new compaction diagnostics and does not intercept summary requests. No configuration is needed for everyday use.
 
-| 需求 | 操作 |
+| Need | Action |
 | --- | --- |
-| 尽量在原会话继续 | 在「状态」开启「自动兜底（本地）」 |
-| 排查摘要反复被拒 | 展开「状态 → 高级选项」，勾选「仅记录压缩失败」 |
-| 恢复原生行为 | 关闭当前开启的选项 |
+| Continue in the original session as far as possible | Turn on "Automatic local fallback" under Status |
+| Investigate repeated summary refusals | Expand "Status → Advanced options" and check "Record compaction failures only" |
+| Restore native behavior | Turn off the option that is currently on |
 
-两项互斥，切换后立即生效。白名单模式只处理勾选的预设。新建、未勾选、身份不明的预设以及明确排除的会话和模型维持原生行为。
+The two options are mutually exclusive and take effect immediately when switched. Allowlist mode only handles selected presets. New, unselected, or unidentified presets, as well as explicitly excluded sessions and models, keep native behavior.
 
-## 原会话自动兜底
+## Automatic fallback in the original session
 
-仅在用户选择 `fallback` 时启用。DSH 自己选择需要压缩的范围。原生摘要明确被拒、超过上下文窗口（`CONTEXT_WINDOW_EXCEEDED`）或输出上限（`MAX_TOKENS`）时，插件从该范围提取开头与最近的用户要求、最近的助手正文和已有检查点的片段。不会主动调用其他模型，也不会在超时、限流或取消时替换摘要。
+Enabled only when the user selects `fallback`. DSH itself chooses the range that needs compaction. When the native summary is explicitly refused, exceeds the context window (`CONTEXT_WINDOW_EXCEEDED`), or hits the output limit (`MAX_TOKENS`), the plugin extracts from that range the beginning, the most recent user request, the most recent assistant body, and fragments of existing checkpoints. It does not proactively call other models, and it does not replace the summary on timeout, rate limiting, or cancellation.
 
-摘录会丢失细节。它进入 **DSH 的会话记录和后续模型请求**，不写入守卫的状态文件或交接文件。插件不直接摘录系统提示、工具结果或思考块。DSH 仍检查摘要是否更小、历史范围是否稳定，并负责提交。若无适合的正文、宿主不支持此接口或提交失败，面板不会报告恢复成功。原始事件仍由 DSH 保留。一次压缩不保证一定能腾出足够空间。
+Excerpts lose detail. They enter **DSH's session log and subsequent model requests**, and are not written to the guard's state file or handoff file. The plugin does not directly excerpt system prompts, tool results, or thinking blocks. DSH still checks whether the summary is smaller and whether the history range is stable, and it performs the commit. If there is no suitable body, the host does not support this interface, or the commit fails, the panel does not report a successful recovery. The original events are still retained by DSH. One compaction is not guaranteed to free enough space.
 
-DSH Web 将压缩服务挂在预设内时，插件只在符合条件的会话开始压缩时接入该预设的引擎。同一预设下的并发会话分别判断，最后一个参与的会话结束压缩后撤掉临时处理。没有可用接口时沿用原生行为。
+When DSH Web mounts the compaction service inside a preset, the plugin hooks into that preset's engine only when a qualifying session starts compaction. Concurrent sessions under the same preset are judged separately, and the temporary handling is removed once the last participating session finishes compaction. When no interface is available, native behavior is kept.
 
-宿主提供当前会话用量时，面板显示最近的估算值。开启自动兜底后，用量达到窗口的 90% 时会提醒。实际可用量取决于输出预留和本轮新增内容。
+When the host provides the current session's usage, the panel shows the most recent estimate. With automatic fallback on, it warns when usage reaches 90% of the window. The actual available space depends on the output reservation and this turn's new content.
 
-## 高级选项
+## Advanced options
 
-「仅记录压缩失败」记录明确的摘要拒绝，包括 `CONTENT_REFUSED` 和供应商返回的 `content_filter`。超时、限流和普通网络故障不计入。诊断不会生成摘要、代替原生重试或切换会话。
+"Record compaction failures only" records explicit summary refusals, including `CONTENT_REFUSED` and a provider-returned `content_filter`. Timeouts, rate limiting, and ordinary network failures are not counted. Diagnostics do not generate summaries, replace native retries, or switch sessions.
 
-诊断记录保存在 `$DSH_HOME/dsh-purge/compaction-guard.json`。最多保留 64 条，包含匿名会话标识、失败类别、时间、次数、回合及消息结构计数，不含正文和原始错误。后续压缩成功会清除该会话的记录，也可以手动清除单条。关闭功能不会删除已有文件。
+Diagnostic records are saved in `$DSH_HOME/dsh-purge/compaction-guard.json`. At most 64 entries are kept, containing an anonymous session identifier, failure category, time, count, turn, and message-structure counts, without bodies or raw errors. A later successful compaction clears that session's records, and single records can also be cleared manually. Turning the feature off does not delete an existing file.
 
-## 兼容旧设置
+## Legacy settings compatibility
 
-已保存的 `fallback` 和 `observe` 继续生效。缺失、无效、布尔值及旧版 `guard` 均按 `off` 处理。读取不会改写配置。旧拦截记录仅作为诊断数据读取，旧交接文件留在原目录，插件不再生成或导出交接文件。
+Saved `fallback` and `observe` values continue to apply. Missing, invalid, boolean values, and the legacy `guard` are all treated as `off`. Reading does not rewrite the configuration. Legacy interception records are read only as diagnostic data, old handoff files stay in their original directory, and the plugin no longer generates or exports handoff files.

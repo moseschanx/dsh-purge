@@ -13,14 +13,14 @@ import { readBoost, writeBoost } from "../lib/boost.js";
 import { readThinkingEffort, readTuning, writeThinkingEffort, writeTuning } from "../lib/tuning.js";
 import { createProbe, readProbe } from "../lib/probe.js";
 const rawArgs = process.argv.slice(2);
-// 原版 CLI 的全部动作（apply/revert/uninstall/edit/status）原样保留，
-// purge-community 只做转发，避免两套实现漂移。
+// All original CLI actions (apply/revert/uninstall/edit/status) are preserved as-is;
+// purge-community only forwards them to avoid drift between the two implementations.
 const LEGACY = { apply: "--apply", revert: "--revert", uninstall: "--uninstall", edit: "--edit", "legacy-status": "--status" };
 const [op = "status", argument, argument2] = rawArgs,
   home = process.env.DSH_HOME || findDshHome();
 // Resolve the running/explicit installation, not another machine-wide Desktop.
 const aiBase = currentHost();
-// 懒构造：status / diagnose / selfcheck 不该因为 profile 目录暂时不可用就直接崩。
+// Lazy construction: status / diagnose / selfcheck should not crash just because the profile directory is temporarily unavailable.
 const maintenance = () => new Maintenance({
   home,
   profile: process.env.PURGE_PROFILE_DIR,
@@ -53,21 +53,21 @@ if (LEGACY[op]) {
       };
     } else if (sub === "show") {
       const row = byId(argument2);
-      if (!row) throw Error(`没有漂移的补丁 #${argument2}`);
+      if (!row) throw Error(`No drifted patch #${argument2}`);
       result = row;
     } else if (sub === "clear") {
       const idx = rawArgs.indexOf("--index");
       const wanted = idx >= 0 ? Number(rawArgs[idx + 1]) : undefined;
-      if (idx >= 0 && !Number.isInteger(wanted)) throw Error("--index 需要整数");
+      if (idx >= 0 && !Number.isInteger(wanted)) throw Error("--index requires an integer");
       result = { cleared: true, overrides: clearOverride(home, argument2, wanted) };
     } else if (sub === "apply") {
       const row = byId(argument2);
-      if (!row) throw Error(`没有漂移的补丁 #${argument2}`);
+      if (!row) throw Error(`No drifted patch #${argument2}`);
       const idxFlag = rawArgs.indexOf("--index");
       const wanted = idxFlag >= 0 ? Number(rawArgs[idxFlag + 1]) : NaN;
-      if (idxFlag >= 0 && !Number.isInteger(wanted)) throw Error("--index 需要整数");
+      if (idxFlag >= 0 && !Number.isInteger(wanted)) throw Error("--index requires an integer");
       const target = idxFlag >= 0 ? row.anchors.find((a) => a.index === wanted) : row.anchors[0];
-      if (!target) throw Error("找不到对应的锚点（用 --index 指定）");
+      if (!target) throw Error("No matching anchor found (specify with --index)");
       const text = readFileSync(target.file, "utf8").replace(/\r\n/g, "\n");
       const lines = text.split("\n");
       const oldCount = String(target.head || "").split("\n").length;
@@ -76,7 +76,7 @@ if (LEGACY[op]) {
       let to;
       if (linesFlag >= 0) {
         const [a, b] = String(rawArgs[linesFlag + 1]).split("-").map(Number);
-        if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < a) throw Error("--lines 需要形如 120-132");
+        if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < a) throw Error("--lines must look like 120-132");
         from = a - 1;
         to = b;
       } else {
@@ -86,9 +86,9 @@ if (LEGACY[op]) {
         to = Math.min(lines.length, from + span);
       }
       const candidate = lines.slice(from, to).join("\n");
-      if (!candidate.trim()) throw Error("取到的片段为空，用 --lines 指定范围");
+      if (!candidate.trim()) throw Error("The extracted snippet is empty; specify a range with --lines");
       const occurrences = text.split(candidate).length - 1;
-      if (occurrences !== 1) throw Error(`候选片段在文件里出现 ${occurrences} 次，必须唯一；用 --lines 缩小范围`);
+      if (occurrences !== 1) throw Error(`The candidate snippet appears ${occurrences} times in the file and must be unique; narrow the range with --lines`);
       const preview = {
         patch: row.id,
         name: row.name,
@@ -103,7 +103,7 @@ if (LEGACY[op]) {
         ).changed,
       };
       if (!rawArgs.includes("--yes")) {
-        result = { dryRun: true, ...preview, hint: "确认无误后加 --yes 写入本地重锚覆盖" };
+        result = { dryRun: true, ...preview, hint: "Add --yes to write the local re-anchor override after confirming this is correct" };
       } else {
         writeOverride(home, row.id, target.index, candidate, { host: drift.host });
         logAudit("reanchor", { patch: row.id, index: target.index, host: drift.host }, home);
@@ -112,7 +112,7 @@ if (LEGACY[op]) {
         result = { written: true, ...preview, status: (await core.patchStatus(host))[row.id] };
       }
     } else {
-      throw Error("用法：purge-community reanchor list | show <id> | apply <id> [--index n] [--lines a-b] [--yes] | clear <id>");
+      throw Error("Usage: purge-community reanchor list | show <id> | apply <id> [--index n] [--lines a-b] [--yes] | clear <id>");
     }
   } else if (op === "patches") {
     const sub = (argument || "list").toLowerCase();
@@ -120,10 +120,10 @@ if (LEGACY[op]) {
     const ids = String(argument2 || "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0);
     const optIn = (await import("../lib/core.js")).ALL_PATCHES.filter((p) => p.disabledByDefault).map((p) => p.id);
     if (sub === "enable" || sub === "disable") {
-      if (!ids.length) throw Error(`用法：purge-community patches ${sub} ${optIn.join(",") || "<id,id>"}`);
+      if (!ids.length) throw Error(`Usage: purge-community patches ${sub} ${optIn.join(",") || "<id,id>"}`);
       const known = new Set(optIn);
       const unknown = ids.filter((id) => !known.has(id));
-      if (unknown.length) throw Error(`只有默认关闭的补丁可以手动开关：${[...known].join(",")}（未知：${unknown.join(",")}）`);
+      if (unknown.length) throw Error(`Only patches that are off by default can be toggled manually: ${[...known].join(",")} (unknown: ${unknown.join(",")})`);
       const next = sub === "enable"
         ? [...new Set([...current, ...ids])].sort((a, b) => a - b)
         : current.filter((id) => !ids.includes(id));
@@ -131,14 +131,14 @@ if (LEGACY[op]) {
       const disableGroup = sub === "disable" && ids.includes(18) && ids.includes(19);
       const saved = writeTuning({ extraPatches: next, ...(disableGroup && {contextManagement: false}) }, home);
       logAudit("patches_setting", { action: sub, ids: ids.join(","), effective: saved.extraPatches.join(",") }, home);
-      result = { ok: true, extraPatches: saved.extraPatches, restart_required: false, hint: sub === "enable" ? "点一次「应用」写入宿主，然后退出重开" : "关闭只影响以后的「应用」；要从宿主真正移除，点一次「还原」" };
+      result = { ok: true, extraPatches: saved.extraPatches, restart_required: false, hint: sub === "enable" ? "Select Apply once to write to the host, then quit and reopen" : "Disabling only affects future Apply operations; to actually remove it from the host, select Revert once" };
     } else {
       result = {
         ok: true,
         optIn,
         extraPatches: current,
         hint: "purge-community patches enable 18,19 | disable 18,19",
-        note: "默认关闭：开启会取消重复调用提醒与工具结果修剪，长会话上下文会变大",
+        note: "Off by default: enabling removes the repeat-call reminder and tool-result pruning; context grows in long sessions",
       };
     }
   } else if (op === "retry") {
@@ -163,7 +163,7 @@ if (LEGACY[op]) {
         result = { ok: true, refusalRetry: next.refusalRetry === true, refusalRetryEffort: next.refusalRetryEffort || "inherit", restart_required: false, effective: "next-turn" };
       } else {
         const t = readTuning(home);
-        result = { ok: true, refusalRetry: t.refusalRetry === true, refusalRetryEffort: t.refusalRetryEffort || "inherit", hint: "purge-community retry rescue on|off（仅拒答后纯文本重试；首次请求档位不变）" };
+        result = { ok: true, refusalRetry: t.refusalRetry === true, refusalRetryEffort: t.refusalRetryEffort || "inherit", hint: "purge-community retry rescue on|off (plain-text retry only after refusal; the initial request level is unchanged)" };
       }
     } else {
       const tuning = readTuning(home);
@@ -180,11 +180,11 @@ if (LEGACY[op]) {
     if (["off", "low", "high", "max"].includes(mode)) {
       const saved = writeThinkingEffort(mode, home);
       if (saved.previous !== mode) logAudit("thinking_setting", { key: "reasoningEffort", from: saved.previous || "unknown", to: mode }, home);
-      result = { ok: true, reasoningEffort: mode, scope: "新会话默认档位", effective: "new-conversations", existingConversations: "unchanged", note: "不改插件当前会话；DSH 可能已热加载默认值，未生效则重启" };
+      result = { ok: true, reasoningEffort: mode, scope: "new-session default level", effective: "new-conversations", existingConversations: "unchanged", note: "Does not change the plugin's current session; DSH may hot-load defaults, restart if they do not take effect" };
     } else {
       const current = readThinkingEffort(home);
-      if (!current) throw Error("profile 中没有 agent-default-model.reasoningEffort；请先在界面选择一次模型");
-      result = { ok: true, reasoningEffort: current, hint: "purge-community thinking off|low|high|max（只改新会话默认档，不改当前对话）" };
+      if (!current) throw Error("profile has no agent-default-model.reasoningEffort; choose a model in the UI first");
+      result = { ok: true, reasoningEffort: current, hint: "purge-community thinking off|low|high|max (changes only the new-session default, not the current conversation)" };
     }
   } else if (op === "rewind") {
     const sub = (argument || "status").toLowerCase();
@@ -195,8 +195,8 @@ if (LEGACY[op]) {
       result = { ok: true, rewind: readTuning(home).rewind === true, hint: "purge-community rewind on|off" };
     }
   } else if (op === "inject") {
-    // 注入位置：head / tail / both。改完下一轮对话即生效（section 每轮回读 tuning），
-    // 不需要重启；面板显示的段位会在下一次读取时刷新。
+    // Inject position: head / tail / both. Changes take effect on the next turn (section re-reads tuning every turn),
+    // no restart is needed; the position shown in the panel refreshes on the next read.
     const sub = (argument || "status").toLowerCase();
     const allowed = ["head", "tail", "both"];
     if (allowed.includes(sub)) {
@@ -206,7 +206,7 @@ if (LEGACY[op]) {
     } else if (sub === "status" || !argument) {
       result = { ok: true, injectPosition: readTuning(home).injectPosition || "head", hint: "purge-community inject head|tail|both" };
     } else {
-      result = { ok: false, error: "injectPosition 只接受 head / tail / both", value: sub };
+      result = { ok: false, error: "injectPosition accepts only head / tail / both", value: sub };
       process.exitCode = 2;
     }
   } else if (op === "probe") {
@@ -226,7 +226,7 @@ if (LEGACY[op]) {
     } else if (sub === "status" || sub === "path") {
       result = presetStatus(home);
     } else {
-      throw Error("用法：purge-community preset [status|install [--force]]");
+      throw Error("Usage: purge-community preset [status|install [--force]]");
     }
   } else if (op === "boost") {
     if (argument === "on" || argument === "off") result = { enabled: writeBoost(argument === "on") };
@@ -249,34 +249,34 @@ if (LEGACY[op]) {
     const effort = readThinkingEffort(home);
     const reasons = [], actions = [];
     if (broken.length) {
-      reasons.push("运行补丁或自检项损坏");
-      actions.push("运行 purge-community diagnose 查看损坏项");
+      reasons.push("A runtime patch or self-check item is broken");
+      actions.push("Run purge-community diagnose to inspect broken items");
     }
     if (pending.length) {
-      reasons.push("插件文件已安装，但补丁/预设尚未完整加载");
-      if (report.needsApply) actions.push("在 Purge 面板点「应用」，然后完整退出重开 DSH");
+      reasons.push("Plugin files are installed, but patches/presets have not fully loaded");
+      if (report.needsApply) actions.push("Select Apply in the Purge panel, then quit and reopen DSH");
     }
     if (uncertain.length || report.support_note) {
-      reasons.push(report.support_note || "部分自检项缺少直接证据，详见逐层自检。");
-      actions.push(report.host ? "运行 purge-community selfcheck 查看未确认项" : "请在目标宿主内自检，或用 DSH_BASE 指定其 @deepseek-ai 目录");
+      reasons.push(report.support_note || "Some self-check items lack direct evidence; see the per-layer self-check.");
+      actions.push(report.host ? "Run purge-community selfcheck to inspect unconfirmed items" : "Self-check inside the target host, or use DSH_BASE to point at its @deepseek-ai directory");
     }
     if (tuningError) {
       reasons.push(tuningError);
     } else if (tuning.refusalRetry !== true) {
-      reasons.push("自动拒答重试未开启：模型直接拒绝时不会尝试恢复");
-      actions.push("Purge 面板开启「拒答 Off 纯文本救援」或运行 purge-community retry on");
+      reasons.push("Automatic refusal retry is off: no recovery is attempted when the model refuses directly");
+      actions.push("Enable Plain text fallback after refusal in the Purge panel or run purge-community retry on");
     } else if (tuning.refusalRetryEffort !== "off") {
-      reasons.push("自动重试已开，但救援降档未开启；Max 下可能多次重试仍无交付");
-      actions.push("可尝试 purge-community retry rescue on（首次仍按原档思考）");
+      reasons.push("Automatic retry is on, but the rescue downgrade is off; under Max, repeated retries may still produce no delivery");
+      actions.push("Try purge-community retry rescue on (the first request still thinks at its original level)");
     }
     if (effort === "off") {
-      reasons.push("新会话默认关闭思考：交付更稳，但复杂任务推理深度下降");
-      actions.push("需要思考时运行 purge-community thinking max 或 high");
-    } else if (!effort) reasons.push("未读取到新会话默认推理档；可能配置未落盘或 profile 非 desktop");
-    let verdict = "尚未真正生效";
-    if (["unknown", "inferred"].includes(report.state)) verdict = "证据不足，暂时无法确认是否生效";
+      reasons.push("Thinking is off by default for new sessions: delivery is steadier, but reasoning depth for complex tasks drops");
+      actions.push("Run purge-community thinking max or high when thinking is needed");
+    } else if (!effort) reasons.push("Could not read the new-session default reasoning level; the setting may not be saved or the profile may not be desktop");
+    let verdict = "Not actually in effect yet";
+    if (["unknown", "inferred"].includes(report.state)) verdict = "Insufficient evidence; cannot confirm whether it is in effect";
     if (report.state === "ok") {
-      verdict = tuningError ? "自检通过，运行配置读取失败" : (tuning.refusalRetry === true ? "已生效，自动恢复已开启" : "已生效，但拒答后没有自动恢复");
+      verdict = tuningError ? "Self-check passed, but runtime configuration could not be read" : (tuning.refusalRetry === true ? "In effect, automatic recovery is on" : "In effect, but there is no automatic recovery after a refusal");
     }
     result = {
       ok: report.state === "ok" && !tuningError,
@@ -290,13 +290,13 @@ if (LEGACY[op]) {
         ...(tuningError ? { error: tuningError } : {}),
       },
       reasons, actions,
-      note: "只诊断本机配置/加载/拒答恢复；若自检正常且救援已开仍零交付，请记录 provider、model、是否空回复或接口错误，不能归因于提示词未生效。",
+      note: "Diagnoses only local configuration/loading/refusal recovery; if the self-check is fine and rescue is on but there is still no delivery, record provider, model, whether the reply was empty, or the API error. Do not attribute it to the prompt not taking effect.",
     };
   } else if (op === "selfcheck" || op === "check-bypass") {
     // The extracted installer runs migrate before runtime dependencies are installed.
     const { selfCheck } = await import("../lib/selfcheck.js");
-    // 从 CLI 直接跑（node bin/community.js）时 argv 指向插件自身，currentHost() 认不出宿主；
-    // selfCheck 允许传空 aiBase 走自己的解析，这里把 DSH_HOME 一起传下去，避免用默认值再猜一次。
+    // When run directly from the CLI (node bin/community.js), argv points at the plugin itself and currentHost() cannot identify the host;
+    // selfCheck allows an empty aiBase to use its own resolution, so pass DSH_HOME too rather than guessing the default again.
     const report = await selfCheck(aiBase || "", process.env.DSH_HOME || findDshHome());
     if (hostSurface(report.host) === "desktop") {
       const { manualApplyProfileError } = await import("../lib/manual-apply-profile.js");
@@ -307,20 +307,20 @@ if (LEGACY[op]) {
     if (rawArgs.includes("--json")) result = report;
     else {
       const notApplicable = report.patch.not_applicable || 0;
-      const naNote = notApplicable ? `（另 ${notApplicable} 条明确不适用、已关闭或无需迁移）` : "";
-      const missingNote = report.patch.missing_file ? ` · 目标缺失 ${report.patch.missing_file} 条（详见诊断）` : "";
+      const naNote = notApplicable ? ` (${notApplicable} more explicitly not applicable, disabled, or not needing migration)` : "";
+      const missingNote = report.patch.missing_file ? ` · ${report.patch.missing_file} target files missing (see diagnostics)` : "";
       const lines = [
-        `Purge 破甲自检 · ${report.host || "(未定位宿主)"}`,
-        `  DSH ${report.host_version} · ${report.level} · 宿主补丁 ${report.patch.applied}/${report.patch.total}${naNote}${missingNote}`,
+        `Purge self-check · ${report.host || "(host not located)"}`,
+        `  DSH ${report.host_version} · ${report.level} · host patches ${report.patch.applied}/${report.patch.total}${naNote}${missingNote}`,
         "",
       ];
-      if (report.apply_blocked) lines.push("本次自检只读。" + report.apply_blocked);
+      if (report.apply_blocked) lines.push("This self-check is read-only. " + report.apply_blocked);
       if (report.support_note) lines.push(report.support_note);
       for (const layer of report.layers) {
         const mark = ["pending", "inferred", "unknown"].includes(layer.state) ? "⏳" : layer.ok ? "✓" : "✗";
         const tail = layer.note
           || (layer.broken.length ? JSON.stringify(layer.broken) : "")
-          || (layer.pending && layer.pending.length ? `待应用 #${layer.pending.join("/#")}` : "");
+          || (layer.pending && layer.pending.length ? `Pending #${layer.pending.join("/#")}` : "");
         lines.push(`  ${mark} ${layer.title}  ${layer.applied}/${layer.required ?? layer.total}${tail ? "  " + tail : ""}`);
         for (const file of layer.patch_evidence?.[71]?.files || [])
           lines.push(`    #71 ${file.status}  ${file.path}`);
@@ -329,12 +329,12 @@ if (LEGACY[op]) {
       lines.push(
         "",
         report.state === "pending"
-          ? `结论：有 ${pendingCount} 条补丁待应用 —— 点一次「应用」，然后退出重开 DSH 即可。`
+          ? `Conclusion: ${pendingCount} patches are pending — select Apply once, then quit and reopen DSH.`
           : report.state === "broken"
-            ? "结论：有层真的没生效（✗），见上面。"
+            ? "Conclusion: some layers did not take effect (✗); see above."
             : ["unknown", "inferred"].includes(report.state)
-              ? "结论：未发现已确认故障，但存在推导值或未确认项，见逐层说明。"
-              : "结论：所有层都在位。",
+              ? "Conclusion: no confirmed failure found, but there are inferred values or unconfirmed items; see the per-layer notes."
+              : "Conclusion: all layers are in place.",
       );
       if (rawArgs.includes("--text")) {
         console.log(lines.join("\n"));
@@ -350,7 +350,7 @@ if (LEGACY[op]) {
     const drift = target
       ? await patchDrift(target, undefined, {surface:hostSurface(target),dshHome:home})
       : {host:"",state:"unknown",checked:0,drifted:[],optionalDrift:[],chained:[],missing:[],
-          note:"未定位当前实例；请明确 DSH_BASE 或 PURGE_DSH_CLI，不扫描其他安装"};
+          note:"Current instance not located; specify DSH_BASE or PURGE_DSH_CLI; other installations are not scanned"};
     result = { name: "Purge Community", package: PACKAGE, compatibility: compatibility(target), ...drift };
   } else if (op === "status") {
     const target = diagnosticHost();
@@ -360,7 +360,7 @@ if (LEGACY[op]) {
       compatibility: compatibility(target),
       ...(target ? {patch_evidence:{71:await liangshenStatusForHost(home, hostSurface(target))}} : {}),
       host_selection: target ? "explicit-or-running" : "unresolved",
-      ...(target ? {} : { hint: "未取得当前实例入口；请指定 DSH_BASE / PURGE_DSH_CLI，或查看正在运行宿主的面板诊断。这不是插件未安装的证明。" }),
+      ...(target ? {} : { hint: "Could not obtain the current instance entry point; specify DSH_BASE / PURGE_DSH_CLI, or check the running host's panel diagnostics. This does not prove the plugin is not installed." }),
       backups: (() => { try { return maintenance().list(); } catch { return []; } })(),
     };
   } else if (op === "backup") result = await maintenance().backup("cli");
@@ -368,14 +368,14 @@ if (LEGACY[op]) {
   else if (op === "usage") result = maintenance().usage();
   else if (op === "rollback") result = await maintenance().rollback(argument);
   else if (op === "install" || op === "migrate") {
-    if (!argument) throw Error("需要安装包路径");
+    if (!argument) throw Error("An installer package path is required");
     result = await maintenance().install(path.resolve(argument), {
       reason: op === "migrate" ? "before-migration" : "before-update",
       migrate: op === "migrate",
     });
   } else
     throw Error(
-      "用法：purge-community status | host-status | diagnose | selfcheck [--json] | boost on|off | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <备份ID> | migrate <tgz> | apply | revert | uninstall | edit",
+      "Usage: purge-community status | host-status | diagnose | selfcheck [--json] | boost on|off | rewind on|off | patches [list|enable ids|disable ids] | probe [new] | audit [--limit n] | preset [status|install] | backup [prune|usage] | rollback <backup ID> | migrate <tgz> | apply | revert | uninstall | edit",
     );
   console.log(JSON.stringify(result, null, 2));
 } catch (e) {

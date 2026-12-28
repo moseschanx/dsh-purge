@@ -5,10 +5,10 @@ import { noticeNode } from "./primitives.js";
 
 const LAYERS = ["main", "boost", "protocol"];
 
-// 逗号或换行分隔的文本 -> 字符串数组
+// Comma- or newline-separated text -> string array
 function parseList(text) {
   return String(text || "")
-    .split(/[\n,，]/)
+    .split(/[\n,]/)
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -17,7 +17,7 @@ function listText(list) {
   return Array.isArray(list) ? list.join(", ") : "";
 }
 
-// 把服务端返回的 config 写进表单状态
+// Copy the config returned by the server into form state
 function applyConfig(cfg, setters) {
   const sessions = listText(cfg.excludeSessions);
   setters.setEnabled(cfg.enabled !== false);
@@ -42,10 +42,11 @@ function applyConfig(cfg, setters) {
 }
 
 /**
- * 注入层设置。
+ * Injection layer settings.
  *
- * 写盘走宿主 configEditor（官方 Loader 路径），不做任何手写文件的后备方案。
- * 宿主不提供该服务时给出明确提示，而不是静默失败。
+ * Writes go through the host configEditor (the official Loader path); there is
+ * no raw-file fallback. When the host does not provide the service, show a
+ * clear message instead of failing silently.
  */
 export function InjectSettings() {
   const t = useT();
@@ -63,7 +64,7 @@ export function InjectSettings() {
   });
   const [layered, setLayered] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  // 记录上次成功写入的列表值，避免失焦时无变化也触发 Loader 协调。
+  // Remember the last list value written so a blur with no change does not trigger Loader coordination.
   const lastSavedSessions = useRef("");
   const revision = useRef();
 
@@ -133,7 +134,7 @@ export function InjectSettings() {
       setNotice({ kind: "ok", text: t("inject.saved") });
     } catch (e) {
       const msg = String(e && e.message ? e.message : e);
-      // configEditor 不可用属于宿主能力缺失，不是用户操作错误，单独提示。
+      // A missing configEditor is a host capability gap, not a user error; call it out separately.
       const hint = /configEditor service unavailable/i.test(msg)
         ? " " + t("inject.noHost")
         : "";

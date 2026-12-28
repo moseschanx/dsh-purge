@@ -1,13 +1,13 @@
-# 更新检查与自动安装
+# Update checks and automatic installation
 
-维护区有两个独立开关：`autoCheck`（默认 true）和 `autoInstall`（默认 false，若旧 `autoUpdateOnStart=true` 则保留该偏好）。检查启动延迟 30 秒，间隔 `intervalHours` 为 1–168 小时整数，默认 6。
+The maintenance area has two independent switches: `autoCheck` (default true) and `autoInstall` (default false; if the legacy `autoUpdateOnStart=true`, that preference is kept). The check starts after a 30-second delay, and the interval `intervalHours` is an integer from 1–168 hours, default 6.
 
-关闭检查会暂停安装但不清空安装偏好；这两项与 `autoApplyOnStart` 无关。设置保存在 `$DSH_HOME/dsh-purge/update-preferences.json`，读取默认值不写迁移文件。旧 profile、提示词、其他插件配置和通道锁定不变。
+Turning off checking pauses installation but does not clear the install preference; these two are unrelated to `autoApplyOnStart`. Settings are saved in `$DSH_HOME/dsh-purge/update-preferences.json`; reading defaults does not write a migration file. Existing profiles, prompts, other plugin config, and channel locks are unchanged.
 
-自动安装只针对未锁定的社区正式版本，沿用 SHA256 校验、备份和安装失败恢复。网络检查返回后再次读取开关；此时已关闭或插件已卸载，不开始安装。已开始的安装不强行终止，完成后持久化结果。
+Automatic install targets only unlocked official community versions, keeping SHA256 verification, backup, and install-failure recovery. After the network check returns, the switch is read again; if it is now off or the plugin has been uninstalled, installation does not start. An install already started is not forcibly terminated, and the result is persisted after completion.
 
-`update-status.json` 记录检查时间、错误、可用版本及待重启版本。如果检查失败或只能读取过期缓存，`hasUpdate` 为 `null`，`availableVersion` 保留上一次确认值；此次检查的原因记录在 `error` 中。如果 GitHub 官方最新发行元数据仍可读取，提示中会单独显示该版本号；该信息不能确认安装包。安装成功后等待用户手动重启，暂停下一次自动安装；新进程加载对应版本后清除待重启标记。更新流程没有重启或客户端刷新动作；面板明确提示手动重启。
+`update-status.json` records the check time, errors, available version, and pending-restart version. If the check fails or only a stale cache can be read, `hasUpdate` is `null` and `availableVersion` keeps the last confirmed value; the reason for this check is recorded in `error`. If the official GitHub latest release metadata is still readable, that version number is shown separately in the prompt; that information cannot confirm the install package. After a successful install, wait for the user to restart manually and pause the next automatic install; once a new process loads the corresponding version, clear the pending-restart marker. The update flow has no restart or client refresh action; the panel explicitly prompts for a manual restart.
 
-未知字段、非法间隔或损坏的偏好文件会报错，不会悄悄恢复默认并安装。检查失败仍会在下个周期重试，但不冒充已是最新版。锁定版本时不会自动越过 pin。
+Unknown fields, invalid intervals, or a corrupted preference file report an error; they do not quietly restore defaults and install. A failed check is retried in the next cycle, but does not pretend to be the latest version. A pinned version is not automatically crossed.
 
-验证包括生命周期取消、请求去重、关闭开关、部分更新、错误信息与设置保留。真实发行包安装/回滚沿用既有维护测试；未在用户正在工作的 DSH 中自动安装来测试。
+Verification includes lifecycle cancellation, request deduplication, switching off, partial updates, error messages, and settings retention. Real release package install/rollback uses the existing maintenance tests; it is not tested by automatically installing into a DSH the user is actively working in.
