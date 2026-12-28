@@ -121,7 +121,7 @@ export function apply(ctx) {
   ctx.effect(() => installLegacyVisibility(), "panel legacy visibility");
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), "panel locale");
   const t = ctx.locale.bind(NS);
-  setTranslate(t);
+  setTranslate(t, () => ctx.locale.getLocale?.()?.active);
   if (__COMMUNITY__) {
     ctx.effect(() => {
       let ticket = 0;

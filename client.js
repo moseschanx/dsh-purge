@@ -9585,12 +9585,20 @@ var rd = __toESM(require("react-dom"), 1);
 // src/shared/locale.js
 var NS = "settings.dsh-purge-panel";
 var bound;
+var localeOf;
+function activeLocale() {
+  const value = localeOf?.();
+  return typeof value === "string" ? value.toLowerCase() : "zh";
+}
+function fallbackText(key) {
+  return activeLocale().startsWith("zh") ? zh[key] : en[key];
+}
 function translate(key, params) {
   const errorNotice = typeof params?.error === "string" && Object.hasOwn(zh, key) && zh[key].includes("{error}");
   if (errorNotice) params = { ...params, error: diagnosticText(params.error) };
   const hit = bound?.(key, params);
   if (!errorNotice && !Object.hasOwn(panelZh, key)) return hit ?? key;
-  const text = hit && hit !== key ? hit : zh[key];
+  const text = hit && hit !== key ? hit : fallbackText(key);
   if (!params || !text.includes("{") || hit && hit !== key && hit !== bound(key))
     return text;
   return text.replace(
@@ -9598,8 +9606,9 @@ function translate(key, params) {
     (match, name2) => Object.hasOwn(params, name2) ? String(params[name2]) : match
   );
 }
-function setTranslate(t) {
+function setTranslate(t, getLocale) {
   bound = t;
+  localeOf = typeof getLocale === "function" ? getLocale : null;
 }
 function useT() {
   return translate;
@@ -9607,7 +9616,7 @@ function useT() {
 function compatibilityLevelText(t, level) {
   const key = "compat.level." + (level || "unknown");
   const hit = t(key);
-  return hit && hit !== key ? hit : zh[key] || level || t("unknown");
+  return hit && hit !== key ? hit : fallbackText(key) || level || t("unknown");
 }
 var panelZh = {
   "file.waitingFor": "\u7B49\u5F85\u524D\u7F6E\u8865\u4E01 #{id}",
@@ -11259,7 +11268,7 @@ var en = {
   "ph.content": "",
   "btn.saveRule": "Save",
   "skills.title": "Skills",
-  "skills.hint": "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing\u300C\u6FC0\u6D3B\u300Din the body does nothing.",
+  "skills.hint": "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing a trigger phrase in the body does nothing.",
   "skills.hint.desktop": "This desktop host\u2019s official skill catalog. Type /name in chat to load; the model calls the skill tool when the task matches the description.",
   "skills.empty": "No user skills",
   "btn.importZip": "Import zip",
@@ -16568,9 +16577,9 @@ function UpdatePreferences({
           className: "dshpp-updch-open",
           disabled: saving,
           onClick: () => onOpenChannel(),
-          title: tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5")
+          title: tr("updch.title", "Update channel: proxy and GitHub token")
         },
-        tr("updch.open", "\u66F4\u65B0\u901A\u9053")
+        tr("updch.open", "Update channel")
       ) : null
     ),
     h(
@@ -16673,7 +16682,7 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       className: "dshpp-updch-mask",
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5"),
+      "aria-label": tr("updch.title", "Update channel: proxy and GitHub token"),
       onClick: (e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       }
@@ -16684,14 +16693,14 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "h4",
         { className: "dshpp-updch-title" },
-        tr("updch.title", "\u66F4\u65B0\u901A\u9053\uFF1A\u4EE3\u7406\u4E0E GitHub \u5BC6\u94A5")
+        tr("updch.title", "Update channel: proxy and GitHub token")
       ),
       h(
         "p",
         { className: "dshpp-hint" },
         tr(
           "updch.scope",
-          "\u8FD9\u91CC\u7684\u4EE3\u7406\u4E0E\u5BC6\u94A5\u53EA\u4F5C\u7528\u4E8E\u672C\u63D2\u4EF6\u7684\u66F4\u65B0\u68C0\u67E5\u4E0E\u4E0B\u8F7D\u901A\u9053\uFF0C\u4E0D\u5F71\u54CD\u5176\u5B83\u6A21\u578B\u5382\u5546\u7684\u8BF7\u6C42\uFF0C\u4E5F\u4E0D\u5199\u5165\u5BBF\u4E3B\u8FDB\u7A0B\u73AF\u5883\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002"
+          "These settings apply only to this plugin's update check and download channel. They do not affect requests to any model provider and are never written into the host process environment. Leave blank to inherit the existing update proxy environment."
         )
       ),
       h(
@@ -16710,12 +16719,12 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.proxy", "\u4EE3\u7406\u5730\u5740")),
+        h("span", null, tr("updch.proxy", "Proxy URL")),
         h("input", {
           ref: proxyRef,
           type: "text",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.proxy", "\u4EE3\u7406\u5730\u5740"),
+          "aria-label": tr("updch.proxy", "Proxy URL"),
           value: proxy,
           disabled: saving,
           placeholder: tr("updch.proxy.ph", "socks5://127.0.0.1:60808"),
@@ -16729,22 +16738,22 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         tr(
           "updch.proxy.hint",
-          "\u652F\u6301 http:// / https:// / socks5:// \u524D\u7F00\uFF0C\u4F8B\u5982 http://127.0.0.1:7890\u3002\u7559\u7A7A\u7EE7\u627F\u5DF2\u6709\u66F4\u65B0\u4EE3\u7406\u73AF\u5883\u3002"
+          "Accepts http://, https:// and socks5:// prefixes, e.g. http://127.0.0.1:7890. Leave blank to inherit the existing update proxy environment."
         )
       ),
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.token", "GitHub \u5BC6\u94A5")),
+        h("span", null, tr("updch.token", "GitHub token")),
         h("input", {
           type: "password",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.token", "GitHub \u5BC6\u94A5"),
+          "aria-label": tr("updch.token", "GitHub token"),
           value: token,
           disabled: saving || clearToken,
           placeholder: tr(
             "updch.token.ph",
-            "\u53EF\u9009\uFF1A\u63D0\u9AD8 GitHub API \u989D\u5EA6\uFF0C\u7559\u7A7A\u5219\u4E0D\u4FEE\u6539"
+            "Optional: raises the GitHub API quota. Leave blank to keep it unchanged"
           ),
           spellCheck: false,
           autoComplete: "off",
@@ -16756,8 +16765,8 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         hasToken ? tr(
           "updch.token.set",
-          "\u672C\u673A\u5DF2\u914D\u7F6E\u5BC6\u94A5\u3002\u8F93\u5165\u6846\u59CB\u7EC8\u4E3A\u7A7A\uFF0C\u7559\u7A7A\u4FDD\u5B58\u8868\u793A\u4FDD\u6301\u4E0D\u53D8\u3002"
-        ) : tr("updch.token.unset", "\u672C\u673A\u5C1A\u672A\u914D\u7F6E\u5BC6\u94A5\u3002\u7559\u7A7A\u8868\u793A\u4E0D\u914D\u7F6E\u3002")
+          "A token is configured on this machine. The field always starts empty; saving it empty keeps the current token."
+        ) : tr("updch.token.unset", "No token is configured on this machine. Leaving it blank keeps it unset.")
       ),
       hasToken ? h(
         "label",
@@ -16766,10 +16775,10 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
           type: "checkbox",
           checked: clearToken,
           disabled: saving,
-          "aria-label": tr("updch.token.clear", "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5"),
+          "aria-label": tr("updch.token.clear", "Clear the saved token"),
           onChange: (e) => setClearToken(!!e.target.checked)
         }),
-        h("span", null, tr("updch.token.clear", "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u5BC6\u94A5"))
+        h("span", null, tr("updch.token.clear", "Clear the saved token"))
       ) : null,
       error ? h("p", { role: "alert" }, error) : null,
       h(
@@ -16778,12 +16787,12 @@ function UpdateChannelDialog({ value, onClose, onSaved }) {
         h(
           Btn,
           { disabled: saving, onClick: onClose },
-          tr("updch.cancel", "\u53D6\u6D88")
+          tr("updch.cancel", "Cancel")
         ),
         h(
           Btn,
           { kind: "primary", disabled: saving, onClick: save },
-          saving ? tr("updch.saving", "\u4FDD\u5B58\u4E2D\u2026") : tr("updch.save", "\u4FDD\u5B58")
+          saving ? tr("updch.saving", "Saving\u2026") : tr("updch.save", "Save")
         )
       )
     )
@@ -16907,7 +16916,7 @@ function CommunityMaintenance({
     value ? h(
       "p",
       { className: "dshpp-hint" },
-      (value.update_preferences?.proxyUrl ? tr("updch.state.proxy", "\u66F4\u65B0\u901A\u9053\u4EE3\u7406\uFF1A") + value.update_preferences.proxyUrl : tr("updch.state.direct", "\u66F4\u65B0\u901A\u9053\uFF1A\u7EE7\u627F\u73AF\u5883\u6216\u7CFB\u7EDF\u4EE3\u7406")) + " \xB7 " + (value.update_preferences?.hasGithubToken ? tr("updch.state.token.on", "GitHub \u5BC6\u94A5\u5DF2\u914D\u7F6E") : tr("updch.state.token.off", "\u672A\u914D\u7F6E GitHub \u5BC6\u94A5"))
+      (value.update_preferences?.proxyUrl ? tr("updch.state.proxy", "Update channel proxy: ") + value.update_preferences.proxyUrl : tr("updch.state.direct", "Update channel: inherited environment or system proxy")) + " \xB7 " + (value.update_preferences?.hasGithubToken ? tr("updch.state.token.on", "GitHub token configured") : tr("updch.state.token.off", "No GitHub token configured"))
     ) : null,
     h(UpdatePreferences, {
       value: value?.update_preferences,
@@ -17026,7 +17035,7 @@ function CommunityMaintenance({
       onSaved: (next) => {
         publishPreferences(next);
         setNotice(
-          tr("updch.saved", "\u66F4\u65B0\u901A\u9053\u5DF2\u4FDD\u5B58\uFF0C\u4E0B\u4E00\u6B21\u68C0\u67E5\u66F4\u65B0\u5373\u751F\u6548\u3002")
+          tr("updch.saved", "Update channel saved. It takes effect on the next update check.")
         );
       }
     }) : null
@@ -18811,7 +18820,7 @@ function apply(ctx) {
   ctx.effect(() => installLegacyVisibility(), "panel legacy visibility");
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), "panel locale");
   const t = ctx.locale.bind(NS);
-  setTranslate(t);
+  setTranslate(t, () => ctx.locale.getLocale?.()?.active);
   if (true) {
     ctx.effect(() => {
       let ticket = 0;

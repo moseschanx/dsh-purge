@@ -3,6 +3,20 @@
 export const NS = "settings.dsh-purge-panel";
 
 let bound;
+let localeOf;
+
+function activeLocale() {
+  const value = localeOf?.();
+  // Unknown locale keeps the historical Chinese fallback; the host supplies
+  // the real active locale once the panel is mounted.
+  return typeof value === "string" ? value.toLowerCase() : "zh";
+}
+
+// Fall back in the active language's own dictionary so an English UI never
+// drops into Chinese when the host lookup misses a key.
+function fallbackText(key) {
+  return activeLocale().startsWith("zh") ? zh[key] : en[key];
+}
 
 export function translate(key, params) {
   // Localize known errors when formatting a notice, leaving raw API errors intact.
@@ -17,7 +31,7 @@ export function translate(key, params) {
   // Existing labels use the key itself to signal missing translations.
   // The panel labels below were always available before locale binding.
   if (!errorNotice && !Object.hasOwn(panelZh, key)) return hit ?? key;
-  const text = hit && hit !== key ? hit : zh[key];
+  const text = hit && hit !== key ? hit : fallbackText(key);
   if (
     !params ||
     !text.includes("{") ||
@@ -29,8 +43,9 @@ export function translate(key, params) {
   );
 }
 
-export function setTranslate(t) {
+export function setTranslate(t, getLocale) {
   bound = t;
+  localeOf = typeof getLocale === "function" ? getLocale : null;
 }
 
 export function useT() {
@@ -40,7 +55,7 @@ export function useT() {
 export function compatibilityLevelText(t, level) {
   const key = "compat.level." + (level || "unknown");
   const hit = t(key);
-  return hit && hit !== key ? hit : zh[key] || level || t("unknown");
+  return hit && hit !== key ? hit : fallbackText(key) || level || t("unknown");
 }
 
 const panelZh = {
@@ -2029,7 +2044,7 @@ export const en = {
   "btn.saveRule": "Save",
   "skills.title": "Skills",
   "skills.hint":
-    "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing「激活」in the body does nothing.",
+    "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing a trigger phrase in the body does nothing.",
   "skills.hint.desktop":
     "This desktop host’s official skill catalog. Type /name in chat to load; the model calls the skill tool when the task matches the description.",
   "skills.empty": "No user skills",

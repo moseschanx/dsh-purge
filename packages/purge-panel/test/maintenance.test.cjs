@@ -564,7 +564,7 @@ test("saving a token does not erase masked proxy credentials or auto-update pref
   await act(async () =>
     field.props.onChange({ target: { value: "fixture-token" } }),
   );
-  await click(tree, "保存");
+  await click(tree, "Save");
   assert(saved);
   assert.equal(h.calls.length, 1);
   assert.deepEqual(h.calls[0].body, {
@@ -601,7 +601,7 @@ test("mirror changes save only the transport preference and clearing it is expli
     const field = tree.root.findByProps({ placeholder: "https://镜像主机/" });
     assert.equal(field.props.value, initial);
     await act(async () => field.props.onChange({ target: { value: next } }));
-    await click(tree, "保存");
+    await click(tree, "Save");
     assert.equal(h.calls.length, 1);
     assert.deepEqual(h.calls[0].body, {
       op: "preferences",

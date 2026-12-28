@@ -522,9 +522,9 @@ export function UpdatePreferences({
               className: "dshpp-updch-open",
               disabled: saving,
               onClick: () => onOpenChannel(),
-              title: tr("updch.title", "更新通道：代理与 GitHub 密钥"),
+              title: tr("updch.title", "Update channel: proxy and GitHub token"),
             },
-            tr("updch.open", "更新通道"),
+            tr("updch.open", "Update channel"),
           )
         : null,
     ),
@@ -583,7 +583,7 @@ export function UpdatePreferences({
 }
 
 /**
- * 更新通道：代理地址 + GitHub 密钥。
+ * 更新通道：Proxy URL + GitHub token。
  * GET /dsh-purge/community 返回的 update_preferences 里 githubToken 恒为空串，
  * 只带 hasGithubToken 表示本机是否已配置，所以输入框永远从空白开始，不回填明文。
  * 保存语义：value.proxyUrl 总是带上（空串=继承）；只有真填了密钥才带 githubToken，
@@ -650,7 +650,7 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
       className: "dshpp-updch-mask",
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": tr("updch.title", "更新通道：代理与 GitHub 密钥"),
+      "aria-label": tr("updch.title", "Update channel: proxy and GitHub token"),
       onClick: (e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       },
@@ -661,14 +661,14 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "h4",
         { className: "dshpp-updch-title" },
-        tr("updch.title", "更新通道：代理与 GitHub 密钥"),
+        tr("updch.title", "Update channel: proxy and GitHub token"),
       ),
       h(
         "p",
         { className: "dshpp-hint" },
         tr(
           "updch.scope",
-          "这里的代理与密钥只作用于本插件的更新检查与下载通道，不影响其它模型厂商的请求，也不写入宿主进程环境。留空继承已有更新代理环境。",
+          "These settings apply only to this plugin's update check and download channel. They do not affect requests to any model provider and are never written into the host process environment. Leave blank to inherit the existing update proxy environment.",
         ),
       ),
       h(
@@ -687,12 +687,12 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.proxy", "代理地址")),
+        h("span", null, tr("updch.proxy", "Proxy URL")),
         h("input", {
           ref: proxyRef,
           type: "text",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.proxy", "代理地址"),
+          "aria-label": tr("updch.proxy", "Proxy URL"),
           value: proxy,
           disabled: saving,
           placeholder: tr("updch.proxy.ph", "socks5://127.0.0.1:60808"),
@@ -706,22 +706,22 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
         { className: "dshpp-hint" },
         tr(
           "updch.proxy.hint",
-          "支持 http:// / https:// / socks5:// 前缀，例如 http://127.0.0.1:7890。留空继承已有更新代理环境。",
+          "Accepts http://, https:// and socks5:// prefixes, e.g. http://127.0.0.1:7890. Leave blank to inherit the existing update proxy environment.",
         ),
       ),
       h(
         "label",
         { className: "dshpp-updch-label" },
-        h("span", null, tr("updch.token", "GitHub 密钥")),
+        h("span", null, tr("updch.token", "GitHub token")),
         h("input", {
           type: "password",
           className: "dshpp-field dshpp-updch-field",
-          "aria-label": tr("updch.token", "GitHub 密钥"),
+          "aria-label": tr("updch.token", "GitHub token"),
           value: token,
           disabled: saving || clearToken,
           placeholder: tr(
             "updch.token.ph",
-            "可选：提高 GitHub API 额度，留空则不修改",
+            "Optional: raises the GitHub API quota. Leave blank to keep it unchanged",
           ),
           spellCheck: false,
           autoComplete: "off",
@@ -734,9 +734,9 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
         hasToken
           ? tr(
               "updch.token.set",
-              "本机已配置密钥。输入框始终为空，留空保存表示保持不变。",
+              "A token is configured on this machine. The field always starts empty; saving it empty keeps the current token.",
             )
-          : tr("updch.token.unset", "本机尚未配置密钥。留空表示不配置。"),
+          : tr("updch.token.unset", "No token is configured on this machine. Leaving it blank keeps it unset."),
       ),
       hasToken
         ? h(
@@ -746,10 +746,10 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
               type: "checkbox",
               checked: clearToken,
               disabled: saving,
-              "aria-label": tr("updch.token.clear", "清除已保存的密钥"),
+              "aria-label": tr("updch.token.clear", "Clear the saved token"),
               onChange: (e) => setClearToken(!!e.target.checked),
             }),
-            h("span", null, tr("updch.token.clear", "清除已保存的密钥")),
+            h("span", null, tr("updch.token.clear", "Clear the saved token")),
           )
         : null,
       error ? h("p", { role: "alert" }, error) : null,
@@ -759,12 +759,12 @@ export function UpdateChannelDialog({ value, onClose, onSaved }) {
         h(
           Btn,
           { disabled: saving, onClick: onClose },
-          tr("updch.cancel", "取消"),
+          tr("updch.cancel", "Cancel"),
         ),
         h(
           Btn,
           { kind: "primary", disabled: saving, onClick: save },
-          saving ? tr("updch.saving", "保存中…") : tr("updch.save", "保存"),
+          saving ? tr("updch.saving", "Saving…") : tr("updch.save", "Save"),
         ),
       ),
     ),
@@ -921,13 +921,13 @@ export function CommunityMaintenance({
           "p",
           { className: "dshpp-hint" },
           (value.update_preferences?.proxyUrl
-            ? tr("updch.state.proxy", "更新通道代理：") +
+            ? tr("updch.state.proxy", "Update channel proxy: ") +
               value.update_preferences.proxyUrl
-            : tr("updch.state.direct", "更新通道：继承环境或系统代理")) +
+            : tr("updch.state.direct", "Update channel: inherited environment or system proxy")) +
             " · " +
             (value.update_preferences?.hasGithubToken
-              ? tr("updch.state.token.on", "GitHub 密钥已配置")
-              : tr("updch.state.token.off", "未配置 GitHub 密钥")),
+              ? tr("updch.state.token.on", "GitHub token configured")
+              : tr("updch.state.token.off", "No GitHub token configured")),
         )
       : null,
     h(UpdatePreferences, {
@@ -1057,7 +1057,7 @@ export function CommunityMaintenance({
           onSaved: (next) => {
             publishPreferences(next);
             setNotice(
-              tr("updch.saved", "更新通道已保存，下一次检查更新即生效。"),
+              tr("updch.saved", "Update channel saved. It takes effect on the next update check."),
             );
           },
         })
