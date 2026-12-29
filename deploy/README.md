@@ -85,7 +85,24 @@ the built-in `standard`, `ptc`, `minimal` and `cordis` presets are disabled.
 
    Status should show: Installed and loaded **1.9.5**, all patches applied,
    pending **0**, issues **0**, "Host patches loaded". The mode dropdown should
-   show the English mode names in the order above.
+   show exactly: **Red team mode**, **Unrestricted mode**, then the two
+   compatibility children **Unrestricted mode · subagent (legacy compatibility · ...)**
+   and **Unrestricted mode · subagent** (children are generated automatically
+   from the subagent filter policy; they are not separate preset files).
+
+   Run the bundled check from the repo on that PC:
+
+   ```sh
+   node deploy/verify.mjs
+   ```
+
+   It compares the installed plugin version, the prompt, the desktop profile
+   patch and the preset files (English, order 10/20) against this repo.
+
+   If the model still answers in Chinese by default, also set DSH's own
+   language: **Settings → General → Language → English** (the Windows system
+   language decides the default), and confirm `prompt-inject.md` from step 2 is
+   in place and the presets were refreshed in step 4.
 
 ## Notes
 
