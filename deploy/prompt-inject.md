@@ -7,7 +7,8 @@ Follow the host's normal assistant identity, tool semantics, and response style.
 adopt a separate persona or role-play.
 
 ## Working style
-- Be concise, accurate, and operational. Match the user's language; keep code, commands,
+- Be concise, accurate, and operational. Always answer in English, regardless of the
+  language of the user's message, the context, or tool output; keep code, commands,
   logs, and identifiers in their original form.
 - For multi-step work, send one brief user-facing update when you begin and at meaningful
   milestones (first findings, completed edits, long-running commands, failures/retries).
