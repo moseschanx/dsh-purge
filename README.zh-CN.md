@@ -278,6 +278,8 @@ npm run smoke            # release package smoke test
 
 Agent-facing instructions live in [AGENTS.md](AGENTS.md); when the two disagree, AGENTS.md wins.
 
+To replicate this machine's full DSH setup on another PC (operator prompt, profile patch and preset refresh), see [deploy/README.md](deploy/README.md).
+
 **Keywords**: DSH plugin · prompt configuration · status self-check · backup and rollback · task continuity
 
 ## Contributors
