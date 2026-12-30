@@ -1,4 +1,5 @@
 // UI derived from YuJunZhiXue/dsh-purge 1.1.71 (MIT). See LICENSE.
+import { translate } from "../shared/locale.js";
 import { runtimeRepairDetails } from "../shared/runtime-error.js";
 
 export function clientGuessSurface() {
@@ -87,8 +88,7 @@ export function apiTimeoutMs(p, init) {
   if (path.indexOf("/dsh-purge/uninstall") !== -1) return 90000;
   if (path.indexOf("/dsh-purge/skill") !== -1)
     return method === "POST" ? 120000 : 20000;
-  // status can block while the backend writes to disk synchronously during Apply.
-  // A 20s default would always abort and the UI would only show "Read failed: timeout".
+  // During Apply the backend blocks on synchronous disk writes; the default 20s timeout would abort and the UI would only show "read failed: timeout".
   if (path.includes("/dsh-purge/presets") && method === "POST") return 120000;
   if (path.indexOf("/dsh-purge/status") !== -1) return 60000;
   if (path.indexOf("/dsh-purge/apply") !== -1) return 240000;
@@ -171,12 +171,9 @@ async function requestJson(p, init, timeout = apiTimeoutMs(p, init)) {
       throw Object.assign(new Error("timeout"), { disconnected: true });
     const msg = String((e && e.message) || e || "");
     if (!e?.status && /failed to fetch|networkerror|load failed/i.test(msg)) {
-      throw Object.assign(
-        new Error(
-          "Cannot reach the API. Check that DSH is running, then press Ctrl+F5",
-        ),
-        { disconnected: true },
-      );
+      throw Object.assign(new Error(translate("diagnostic.network")), {
+        disconnected: true,
+      });
     }
     throw e;
   } finally {

@@ -298,6 +298,37 @@ test("#71 missing and unreadable files remain visible in patch detail", () => {
   state.patch_status[71] = "unknown";
   state.patch_files[71][0].status = "unreadable";
   assert.match(render(), /Unreadable/);
+  const archived = {
+    ...state,
+    ok: true,
+    asar_still_sealed: true,
+    compatibility: { sealed_host: true, runtime_supported: true },
+    host_layout: {
+      state: "archive_entry",
+      process: { matches_target: true },
+      disk: { archive_exists: true, unpacked_exists: false },
+    },
+    patch_status: { 1: "missing_file" },
+    patch_files: { 1: [] },
+  };
+  const health = (data) =>
+    renderToStaticMarkup(React.createElement(h.PatchHealth, { state: data }));
+  assert.match(health(archived), /Host files are still in the official archive/);
+  assert.doesNotMatch(
+    health({ ...archived, ...state }),
+    /Host files are still in the official archive/,
+  );
+  assert.doesNotMatch(
+    health({
+      ...archived,
+      patch_files: {
+        1: [{ status: "missing_file", path: "/fixture/entry.js" }],
+      },
+    }),
+    /Host files are still in the official archive/,
+  );
+  archived.host_layout.disk.unpacked_exists = true;
+  assert.doesNotMatch(health(archived), /Host files are still in the official archive/);
 });
 
 test("panel uses shared counts for required, optional and unknown states", async () => {
@@ -460,10 +491,7 @@ test("same two patches: details count once, legacy summaries keep errors without
       assert.match(markup, /1 \/ 2/);
       assert.match(markup, /Drifted/);
     } else {
-      assert.match(
-        markup,
-        kind === "summary" ? /Group summary only/ : /Cannot verify/,
-      );
+      assert.match(markup, kind === "summary" ? /Group summary only/ : /Cannot verify/);
       assert.doesNotMatch(
         markup,
         /\d\s*\/\s*\d|Host patches loaded|dshpp-fbtn|dshpp-skel/,

@@ -2,7 +2,7 @@ import { h, useState, useEffect, useRef } from "../shared/react.js";
 import { apiJson } from "../api/client.js";
 import { Btn } from "./primitives.js";
 
-import { useT } from "../shared/locale.js";
+import { diagnosticText, useT } from "../shared/locale.js";
 const modesFor = (t) => [
   ["all", t("scope.all"), t("scope.allHint")],
   ["allowlist", t("scope.allow"), t("scope.allowHint")],
@@ -42,6 +42,7 @@ function ScopeRestart({ result, onClose }) {
 }
 
 function LiangShenControl({ active }) {
+  const t = useT();
   const [state, setState] = useState(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -54,7 +55,7 @@ function LiangShenControl({ active }) {
       const result = await apiJson("/dsh-purge/liangshen");
       if (current === revision.current) setState(result);
     } catch (e) {
-      if (current === revision.current) setNotice(e.message);
+      if (current === revision.current) setNotice(diagnosticText(e.message));
     }
   }
   useEffect(() => {
@@ -75,60 +76,56 @@ function LiangShenControl({ active }) {
         body: JSON.stringify({ enabled: !state.installed }),
       });
       setState(next);
-      setNotice(
-        next.restartRequired
-          ? "Quit and reopen DSH completely after finishing the current task."
-          : "",
-      );
+      setNotice(next.restartRequired ? t("liangshen.restartNotice") : "");
     } catch (e) {
       setState(null);
-      setNotice(e.message);
+      setNotice(diagnosticText(e.message));
     } finally {
       setBusy(false);
     }
   }
   if (!state && !notice) return null;
   const label = !state
-    ? "Read failed"
+    ? t("liangshen.state.failed")
     : state.state === "unmanaged"
-      ? "Not managed by Purge"
+      ? t("liangshen.state.unmanaged")
       : state.errorDetail
-        ? "Load error"
+        ? t("liangshen.state.loadError")
         : state.state === "enabled"
-          ? "Enabled (standalone preset)"
+          ? t("liangshen.state.enabled")
           : state.state === "enabled-restart-pending"
-            ? "Installed. Quit and reopen DSH."
+            ? t("liangshen.state.installedPending")
             : state.state === "disabled-restart-pending"
-              ? "This process still loads a same-name preset"
-              : "Not enabled";
+              ? t("liangshen.state.stillLoaded")
+              : t("liangshen.state.disabled");
   return h(
     "div",
     { className: "dshpp-scope-info", style: { marginTop: "16px" } },
-    h("strong", null, "Liangshen mode (experimental, standalone external preset)"),
-    h(
-      "p",
-      null,
-      "Pinned to 0.4.35 · Apache-2.0. Installed only as a standalone preset that can be selected from the new-session menu. It is not made the default, does not change reasoning level or prompts, and does not affect existing chats or standard mode.",
-    ),
+    h("strong", null, t("liangshen.title")),
+    h("p", null, t("liangshen.desc")),
     h(
       "p",
       { role: "status" },
-      "Status: " +
-        label +
-        (state?.restartRequired ? " · full quit and reopen required" : ""),
+      t("liangshen.status", { label }) +
+        (state?.restartRequired ? t("liangshen.restartSuffix") : ""),
     ),
-    state?.errorDetail && h("p", { role: "alert" }, state.errorDetail),
-    state?.blocked && h("p", { role: "status" }, state.blocked),
+    state?.errorDetail &&
+      h("p", { role: "alert" }, diagnosticText(state.errorDetail)),
+    state?.blocked && h("p", { role: "status" }, diagnosticText(state.blocked)),
     !state || state.blocked
-      ? h(Btn, { tiny: true, disabled: busy, onClick: load }, "Recheck")
+      ? h(
+          Btn,
+          { tiny: true, disabled: busy, onClick: load },
+          t("liangshen.recheck"),
+        )
       : h(
           Btn,
           { tiny: true, disabled: busy, onClick: toggle },
           busy
-            ? "Working…"
+            ? t("liangshen.busy")
             : state.installed
-              ? "Disable Liangshen mode"
-              : "Enable Liangshen mode",
+              ? t("liangshen.disable")
+              : t("liangshen.enable"),
         ),
     notice && h("p", { className: "dshpp-scope-muted" }, notice),
   );
@@ -240,7 +237,9 @@ export function PresetSettings({ active, onStatus }) {
     setDraft({ ...draft, ...values });
     if (!notice?.error) setNotice(null);
   }
-  const roster = saved?.presets || [];
+  const roster = (saved?.presets || []).map((row) =>
+    row.mode ? { ...row, name: t("scope.mode." + row.mode) } : row,
+  );
   const isInternalPreset = (row) =>
     /-child-|:child:/.test(String(row.id || ""));
   const primaryCount = roster.filter((row) => !isInternalPreset(row)).length;
@@ -354,6 +353,9 @@ export function PresetSettings({ active, onStatus }) {
         ),
         saved.config.enabled === false &&
           h("p", { className: "dshpp-warn" }, t("scope.disabled")),
+        showList &&
+          roster.some((row) => row.mode === "creator") &&
+          h("p", { className: "dshpp-scope-muted" }, t("scope.migration")),
         allow &&
           h(
             "div",
@@ -426,6 +428,21 @@ export function PresetSettings({ active, onStatus }) {
                 null,
                 h("strong", null, row.name),
                 row.name !== row.id && h("code", null, row.id),
+                row.mode === "chat" &&
+                  !row.hidden &&
+                  h(
+                    "div",
+                    { className: "dshpp-scope-muted" },
+                    t("scope.chatVisibility"),
+                  ),
+                row.hidden &&
+                  h(
+                    "div",
+                    { className: "dshpp-scope-muted" },
+                    t(
+                      row.mode === "creator" ? "scope.history" : "scope.hidden",
+                    ),
+                  ),
                 allow &&
                   row.completeObserved &&
                   h(

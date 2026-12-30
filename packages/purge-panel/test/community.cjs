@@ -153,7 +153,7 @@ vm.runInNewContext(
 const ctx = {
   locale: {
     register: (_, v) => {
-      dict = v.zh;
+      dict = v.en;
       return () => {};
     },
     bind:
@@ -358,10 +358,20 @@ win.confirm = () => true;
     toleranceSwitch("Off start + retry").props["aria-checked"],
     "true",
   );
+  responses["/dsh-purge/boost"] = { ok: true, contextManagement: true };
+  await toggleTolerance("Context management");
+  assert.deepEqual(writes.at(-1), {
+    path: "/dsh-purge/boost",
+    body: { contextManagement: true },
+  });
+  assert.equal(
+    toleranceSwitch("Off start + retry").props["aria-checked"],
+    "true",
+  );
   responses["/dsh-purge/boost"] = {
-    ...boost,
+    ok: true,
     offStartRetry: false,
-    thinkingEffort: "max",
+    thinkingEffort: "low",
     refusalRetry: true,
     refusalRetryEffort: "",
   };
@@ -374,15 +384,7 @@ win.confirm = () => true;
     toleranceSwitch("Off start + retry").props["aria-checked"],
     "false",
   );
-  responses["/dsh-purge/boost"] = {
-    ...boost,
-    contextManagement: true,
-  };
-  await toggleTolerance("Context management");
-  assert.deepEqual(writes.at(-1), {
-    path: "/dsh-purge/boost",
-    body: { contextManagement: true },
-  });
+  assert(JSON.stringify(tree.toJSON()).includes("New sessions use low"));
   assert.equal(toleranceSwitch("Context management").props["aria-checked"], "true");
   responses["/dsh-purge/boost"] = {
     ...boost,

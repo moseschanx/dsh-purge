@@ -10,13 +10,14 @@
 | Item | Value |
 | --- | --- |
 | Plugin version | see [package.json](../package.json); published packages in [release records](https://github.com/kingcharleslzy-ai/dsh-purge/releases) |
-| Declared range | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.4.0-0 \|\| 0.4.0-alpha.1 \|\| 0.4.0-rc.1"` |
+| Declared range and per-release status | `dsh.compatibility.dsh` and `dsh.compatibility.dshReleases` in [package.json](../package.json) |
 | profiles | `desktop`, `web` |
-| Per-release status field | `dsh.compatibility.dshReleases` |
 
 | Host release | Status | Basis / notes |
 | --- | --- | --- |
-| 0.4.0-rc.1 | `compatible` | The adaptation in [#633](https://github.com/kingcharleslzy-ai/dsh-purge/issues/633) is not included in 1.9.1. Official stable and develop file copies on macOS arm64 and Windows x64 verified signatures, tamper rejection, repeated apply, and restoring 67 files byte-for-byte. Web verified settings reload and preset isolation. Desktop app launch not verified. |
+| 0.4.1-alpha.1 | `compatible` | The adaptation in [#694](https://github.com/kingcharleslzy-ai/dsh-purge/issues/694) is not included in 1.9.9. Isolated official macOS arm64 and Windows x64 dev builds verified 7 old sessions, repeated apply, and restoring 66 files. Classifies Creator and Legacy modes by the original choice; Agent Mode keeps the PTC selection. |
+| 0.4.0-rc.2 | `compatible` | 1.9.8 did not include the [#681](https://github.com/kingcharleslzy-ai/dsh-purge/issues/681) fix. Official macOS arm64 and Windows x64 stable copies passed signature verification, tamper rejection, legacy file migration, repeated apply, and restoring 67 files. Preset isolation passed; no restart or model call. |
+| 0.4.0-rc.1 | `compatible` | 1.9.1 did not include the [#633](https://github.com/kingcharleslzy-ai/dsh-purge/issues/633) fix. Both stable/develop passed signature verification, tamper rejection, repeated apply, and restoring 67 files. Web reload and preset isolation; [Windows](https://github.com/kingcharleslzy-ai/dsh-purge/pull/634) verified toggling while idle and mid-session. After a real restart, [Mac arm64](https://github.com/kingcharleslzy-ai/dsh-purge/issues/633#issuecomment-8142210051) and [Windows x64](https://github.com/kingcharleslzy-ai/dsh-purge/pull/661) both loaded 1.9.4 from the unpacked directory, 61/61. On Windows the panel before restart was 1.7.33. Models not tested. |
 | 0.4.0-alpha.1 | `compatible` | Supported since 1.8.24. Official develop channel isolated copies on macOS arm64 and Windows x64 verified signed native files, replacement rejection, 52 applies, no rewrite on repeated apply, and restoring 65 files. Web verified settings reload and preset isolation. [Acceptance scope #596](https://github.com/kingcharleslzy-ai/dsh-purge/pull/596) |
 | 0.3.0-rc.5 | `compatible` | Supported since 1.8.23. Official stable macOS arm64 and Windows x64 in isolated copies verified 3 signed native files, replacement rejection, 52 applies, no rewrite on repeated apply, and restoring 65 files. Also verified Web settings save both ways and reload. [Acceptance scope #589](https://github.com/kingcharleslzy-ai/dsh-purge/pull/589) |
 | 0.3.0-rc.4 | `compatible` | Supported since 1.8.13. macOS arm64 official stable/develop signed packages: verified 3 native modules by archive header, relative paths, and full SHA-256 after signing; verified replacement rejection, unpack, patch apply, repeated apply, and restore (66 files); Windows stable/develop verified managed records' signatures, runtime extraction/tamper rejection, and restore. npm rc.4 Web replay 56/56, repeated apply zero rewrites, 64 files restored byte-for-byte. Does not assume later versions are compatible. |
@@ -31,7 +32,7 @@
 | 0.2.1-rc.3 / rc.2 / rc.1 | `compatible` | verified in the same batch |
 | 0.2.1-rc.4 | `unknown` | not declared in manifest |
 | Other 0.2.x, unlisted 0.3.x (e.g. 0.3.0 final) | Apply allowed, but `selfcheck` marks it "unverified" | Unlisted desktop archives must pass signature and file checks; full compatibility cannot be inferred from that; check `diagnose` first, and do not treat "can write to disk" as "adapted" |
-| >=0.4.0-0 (except 0.4.0-alpha.1, 0.4.0-rc.1) / <0.2.1-rc.1 | outside declared range | Adjacent versions, even if structural probing passes, are not automatically marked verified |
+| Other 0.4.x and later / <0.2.1-rc.1 | Outside declared range | Adjacent versions are not automatically marked as verified even if structural probing passes |
 
 ### 0.3.0-rc.1 and rc.2 upgrade boundary
 

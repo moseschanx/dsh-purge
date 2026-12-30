@@ -3,6 +3,8 @@ import {
   validCount as count,
 } from "../shared/category-counts.js";
 import { apiUrl } from "../api/client.js";
+import { isEnglish } from "../shared/locale.js";
+import { createDrillH } from "../shared/drill-en.js";
 import React from "react";
 import {
   platformDisplay,
@@ -18,7 +20,7 @@ export const __dshPurgeDrill = (() => {
   var exports = module.exports;
   Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 
-  const h = React.createElement;
+  const h = createDrillH(React.createElement, isEnglish);
 
   /*
    * The drill console is its own floating window: position:fixed, placed with left/top/width/height.
@@ -55,7 +57,7 @@ export const __dshPurgeDrill = (() => {
   display:inline-flex;align-items:center;gap:5px;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent}
 .rt-tab:hover{color:var(--dsw-alias-label-primary)}
 .rt-tab.on{color:var(--dsw-alias-label-primary);background:transparent;font-weight:600;border-bottom-color:var(--dsw-alias-brand-primary,#6dbf8c)}
-/* Unread dot: this tab has new content (new assets/hits/scores/steps…); it clears once the tab has been opened */
+/* A red dot marks new assets, findings, scores or steps. Opening the tab clears it. */
 .rt-tab-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;flex:none;
   box-shadow:0 0 0 2px color-mix(in srgb, #ef4444 22%, transparent)}
 .rt-body{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -87,7 +89,7 @@ export const __dshPurgeDrill = (() => {
 .rt-tag-active{color:#f59e0b;border-color:#f59e0b55;background:#f59e0b1a}
 .rt-tag-live{color:#10b981;border-color:#10b98155;background:#10b9811a}
 .rt-tag-warn{color:#ef4444;border-color:#ef444455;background:#ef44441a}
-/* Discipline banner: pinned to the top of the block when delivery requirements are unmet (not a Behinder/Godzilla shell, no suo5 tunnel) */
+/* Pin the warning to the top of the section if the shell type or suo5 tunnel fails the delivery requirements. */
 .rt-hint{border-radius:6px;padding:7px 9px;margin-bottom:8px;font-size:11.5px;line-height:1.6;
   border:1px dashed #ef444488;background:#ef44440f;color:var(--dsw-alias-label-primary)}
 .rt-hint b{color:#ef4444}
@@ -95,7 +97,7 @@ export const __dshPurgeDrill = (() => {
 .rt-expand{grid-column:1/-1;padding:8px 4px 10px;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .rt-kv{display:flex;gap:8px;margin-bottom:3px;align-items:baseline}
 .rt-kv b{color:var(--dsw-alias-label-primary);font-weight:600;min-width:64px;flex:none}
-/* The graph view was removed (see AssetsTab: asset relations live in the Domains view and the redteam_attack_path tool) */
+/* AssetsTab now shows asset relationships in the Domains view and via redteam_attack_path. The graph view was removed. */
 .rt-pane{flex:1;min-height:0;overflow:auto;padding:12px}
 .rt-card{border:1px solid color-mix(in srgb,var(--dsw-alias-border-l1,#444) 75%,transparent);border-radius:8px;padding:10px;margin-bottom:10px;
   background:color-mix(in srgb,var(--dsw-alias-bg-layer-2,#2a2a2a) 48%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -148,12 +150,12 @@ export const __dshPurgeDrill = (() => {
 .rt-score-row.head{cursor:default;color:var(--dsw-alias-label-secondary);font-size:11.5px;font-weight:600;
   position:sticky;top:0;background:var(--dsw-alias-bg-layer-1);z-index:1}
 .rt-score-detail{grid-column:1/-1;padding:8px 4px 10px;font-size:12px;color:var(--dsw-alias-label-secondary)}
-/* Score targets are grouped by the merged 8 categories: category header + rows sorted by score */
+/* Group score targets under the eight merged category headings and sort each group by ascending score. */
 .rt-score-group{display:flex;align-items:center;gap:8px;padding:7px 10px 5px;margin-top:2px;
   font-size:12px;font-weight:600;border-top:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2)}
 .rt-score-group:first-child{border-top:none}
 .rt-score-group .rt-sg-sub{font-weight:400;font-size:11px;color:var(--dsw-alias-label-secondary)}
-/* ── Sessions & entry points: each card has four parts (title row / key facts / available commands / notes) so nothing is crammed into one line ── */
+/* ── Sessions & entry points — separate rows for the title, key facts, available commands and notes ── */
 .rt-sess-facts{display:flex;flex-direction:column;gap:2px;margin-top:5px}
 .rt-sess-fact{display:flex;gap:6px;font-size:11.5px;line-height:1.5}
 .rt-sess-fact>b{flex:none;min-width:62px;font-weight:600;color:var(--dsw-alias-label-secondary)}
@@ -304,10 +306,10 @@ export const __dshPurgeDrill = (() => {
 .rt-subtab.on{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);font-weight:600}
 .rt-sevbar{width:3px;border-radius:2px;align-self:stretch;flex:none;margin-right:2px}
 /* ── Collapse hierarchy ─────────────────────────────────────────────────────────
-   L1 section head .rt-sec: full width, no radius or border, left colour bar, dark fill — always flat
-   L2 content card .rt-atest/.rt-hit/.rt-cred/.rt-evi: inset, bordered, rounded — raised
-   L3 detail / long text .rt-clip-body / .rt-evi-body: no border, lightest fill, monospace
-   L4 child container .rt-sec-body: left indent + vertical guide line, showing it belongs to the head above
+   L1 section headers (.rt-sec) span the full width. A dark fill, a color strip on the left and square, borderless edges keep them flat.
+   L2 content cards (.rt-atest/.rt-hit/.rt-cred/.rt-evi) have an inset, a border and rounded corners to stand out.
+   L3 details and long text (.rt-clip-body / .rt-evi-body) use monospace type on the lightest background, without borders.
+   L4 child containers (.rt-sec-body) use a left indent and a vertical guide to connect them to the header above.
    ──────────────────────────────────────────────────────────────────────────── */
 .rt-sec-wrap{margin:0}
 .rt-sec{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;cursor:pointer;
@@ -330,7 +332,7 @@ export const __dshPurgeDrill = (() => {
 .rt-sec.t-past{border-left-color:#94a3b8}
 .rt-sec-body{margin-left:12px;border-left:1px solid var(--dsw-alias-border-l1);padding:7px 0 3px 10px}
 .rt-sec-body>.rt-atest:last-child,.rt-sec-body>.rt-hit:last-child{margin-bottom:2px}
-/* Long-text collapse (L3): previews two lines with a fade; expanded it scrolls within a height cap */
+/* Long text (L3) fades after two lines in the preview and scrolls within a fixed maximum height when expanded. */
 .rt-clip{margin-top:6px}
 .rt-clip-head{display:flex;align-items:center;gap:6px}
 .rt-clip-label{font-size:11px;color:var(--dsw-alias-label-secondary);font-weight:600}
@@ -397,7 +399,7 @@ export const __dshPurgeDrill = (() => {
 .rt-rep-req-head{display:flex;align-items:center;gap:7px;padding:4px 8px;font-size:11.5px;font-weight:600;
   background:var(--dsw-alias-bg-layer-1);border-bottom:1px solid var(--dsw-alias-border-l1)}
 .rt-rep-http{margin:0;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;background:var(--dsw-alias-bg-base)}
-/* ── In the report, "how this step was done": actions / commands / credentials / tunnels ───────────── */
+/* ── Report details for each step — actions / commands / credentials / tunnels ───────────── */
 .rt-rep-trace{margin-top:8px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;padding:8px 10px;
   background:var(--dsw-alias-bg-base)}
 .rt-rep-trace-head{display:flex;align-items:center;gap:7px;margin-bottom:5px}
@@ -433,7 +435,7 @@ export const __dshPurgeDrill = (() => {
 .rt-ap-pts{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700;color:#065f46;background:#a7f3d0;
   border:1px solid #10b98155;border-radius:10px;padding:0 7px;white-space:nowrap}
 .rt-ap-pts.off{color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1)}
-/* Hits capped by service or self-hosted and not scored: grey the value (+0) so they do not look like extra points */
+/* Show +0 in gray for hits excluded by a service cap or a self-created account so they look unscored. */
 .rt-ap-pts.uncounted{color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1)}
 .rt-ap-nth{font-size:10.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
 .rt-ap-hit{border:1px solid var(--dsw-alias-border-l1);border-left:3px solid #10b981;border-radius:6px;
@@ -483,16 +485,16 @@ export const __dshPurgeDrill = (() => {
 .rt-hcol-sub.off{opacity:.6}
 .rt-hit-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;font-size:11.5px;padding:4px 7px;border-radius:5px;
   background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);margin-bottom:3px}
-/* Assets and content both wrap: long domains, secrets and results wrap instead of being cut with an ellipsis */
+/* Wrap long domains, passwords and results in full in both asset and content columns. */
 .rt-hit-asset{font-family:ui-monospace,Menlo,monospace;font-weight:600;flex:0 1 auto;max-width:100%;
   overflow-wrap:anywhere;word-break:break-word}
 .rt-hit-txt{flex:1 1 100%;color:var(--dsw-alias-label-primary);line-height:1.55;
   white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .rt-hit-txt.none{color:var(--dsw-alias-state-error-primary)}
 .rt-hit-row .rt-hit-time{flex:none;margin-left:auto}
-/* Self-registered or self-created accounts: kept for the record but unscored; the whole row is dimmed */
+/* Dim the whole row for self-registered or self-created accounts. Keep them on record without awarding points. */
 .rt-hit-row.self-created{opacity:.72;border-left:3px solid #ef444488}
-/* Duplicate accounts or database privileges on the same asset and port: the service is already maxed out, so they score nothing and are kept for the record only */
+/* Duplicate accounts or database privileges on the same asset and port stay on record with no extra points once the service reaches its cap. */
 .rt-hit-row.service-capped{opacity:.72;border-left:3px solid #f59e0b88}
 .rt-hit-row.service-capped .rt-hit-idx{background:#f59e0b}
 .rt-rep-group{margin-bottom:14px}
@@ -505,12 +507,12 @@ export const __dshPurgeDrill = (() => {
   display:inline-flex;align-items:center;justify-content:center}
 .rt-rep-stage-name{font-weight:700;font-size:13px}
 .rt-rep-stage-n{font-size:11px;color:var(--dsw-alias-label-secondary)}
-/* Even collapsed, the score for this stage must be visible, so the score stays in the head */
+/* Keep the stage score in the header so it stays visible when collapsed. */
 .rt-rep-pts{font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;border:1px solid transparent;flex:none}
 .rt-rep-body{padding-left:6px}
 /* ── Knowledge base (POC/EXP) ──────────────────────────────────────────── */
 .rt-kb-filter{display:flex;align-items:center;gap:7px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l1)}
-/* Knowledge base category overview: one row of tags; click one to filter by that category */
+/* Show category tags in a single row. Click a tag to filter the knowledge base. */
 .rt-kb-cats{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l1)}
 /* Knowledge base group header (one per category when grouped) */
 .rt-kb-cat{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--dsw-alias-bg-layer-2);
@@ -547,7 +549,7 @@ export const __dshPurgeDrill = (() => {
 .rt-kb-body{padding:0 9px 9px}
 .rt-kb-actions{display:flex;gap:6px;margin:7px 0}
 .rt-kb-body .rt-kv span{overflow-wrap:anywhere;word-break:break-word}
-/* Local nuclei template hits: show the full path so it can be copied into a command and run */
+/* Show the full path for each local nuclei template match so it can be copied into a command. */
 .rt-kb-tpl{margin-top:12px;border-top:1px dashed var(--dsw-alias-border-l1);padding-top:8px}
 .rt-kb-tpl-row{display:flex;align-items:center;gap:7px;font-size:11.5px;padding:3px 7px;border-radius:5px;
   background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);margin-bottom:3px}
@@ -998,7 +1000,7 @@ export const __dshPurgeDrill = (() => {
             total: r.total,
             items: r.items || [],
           });
-          /* New C ranges or counts may come from this collection run: have the parent refetch the snapshot so the left classification updates immediately */
+          /* A collection run can add C ranges or change counts. Refresh the parent snapshot to update the sidebar immediately. */
           if (onData) onData();
         },
         (e) => {
@@ -4289,7 +4291,7 @@ export const __dshPurgeDrill = (() => {
       );
 
     /* The attack chain only says "how far it got and how many points": no tactics checklist or tool list,
-         those are execution details that would drown the score and asset information in the chain. */
+         Tactics checklists and tool lists would obscure the scores and assets. */
 
     /* ── A: vertical attack chain ─────────────────────────────────────────── */
     const stageA = (st, i) => {
@@ -4765,8 +4767,8 @@ export const __dshPurgeDrill = (() => {
             setErr((r && r.error) || "Generation failed");
             return;
           }
-          /* An older host returns only flat items with no stage grouping (or the stage rows are missing): group them by attack chain ourselves,
-             otherwise the report page would wrongly say "nothing deliverable yet". Grouping data comes from scoreChain. */
+          /* Older hosts may return a flat list or omit stage rows. Use scoreChain to group the results
+             so the report does not incorrectly display "Nothing deliverable yet." */
           if (
             (!r.stages || r.stages.length === 0) &&
             (r.items || []).length > 0
@@ -4800,7 +4802,7 @@ export const __dshPurgeDrill = (() => {
     React.useEffect(load, [eng, refreshKey]);
 
     /* The copy result must be real: when the clipboard API fails (insecure context / blurred / denied), report it honestly,
-         otherwise the user thinks the copy worked and pastes an empty buffer into Yakit. */
+         Otherwise the UI may claim success and leave the user pasting an empty buffer into Yakit. */
     const copy = (text, label) =>
       copyWithFeedback(text, label, (okFlag, message) => {
         setMsg(okFlag ? { ok: message } : { err: message });
@@ -4948,8 +4950,8 @@ export const __dshPurgeDrill = (() => {
           total: x.shot_total,
           title: "Evidence screenshot",
         }),
-        /* ── Reproduction steps: recorded actions (with the real commands and output) + credentials + tunnels + WebShell ─────
-           This is where the report earns its keep: how the accounts were obtained and how the tunnel was built, so the user can reproduce it. */
+        /* ── Reproduction steps — recorded actions, commands and output, credentials, tunnels and WebShell ─────
+           The report documents how accounts were obtained and tunnels established so users can reproduce each step. */
         h(
           "details",
           {
@@ -7274,8 +7276,8 @@ export const __dshPurgeDrill = (() => {
     React.useEffect(load, [eng, refreshKey]);
 
     /* builtin must be carried all the way into the form: the points/name/basis of a built-in score point are locked by the score rules,
-         so the UI must grey the inputs out and say why — previously it was "editable, says saved, reverts after a refresh",
-         which users took for a bug. */
+         Disable the corresponding fields and explain why. Previously the form appeared to save edits
+         that vanished on refresh, which users took for a bug. */
     const startEdit = (p) =>
       setForm({
         id: p.id,
@@ -7316,8 +7318,8 @@ export const __dshPurgeDrill = (() => {
             setMsg({ err: (r && r.error) || "Save failed" });
             return;
           }
-          /* overridden === false means the backend **did not accept** the submitted points (built-in points are locked by the rules).
-             Do not just say "Saved" here — that would make the user think the points were changed. */
+          /* overridden === false means the backend **rejected** the submitted points because the rules lock them.
+             A generic "Saved" message would imply that the points changed. */
           if (r.overridden === false) {
             setMsg({
               err:
@@ -7374,7 +7376,7 @@ export const __dshPurgeDrill = (() => {
     const items = (data && data.items) || [];
 
     /* Rendered in groups by the merged 8 categories (the backend ruleGroups are already ordered, tiers ascending by points).
-         Compat: when the backend gives no ruleGroups (older host), fall back to a flat list. */
+         Fall back to a flat list on older hosts that omit ruleGroups. */
     const groups =
       data && data.ruleGroups && data.ruleGroups.length
         ? data.ruleGroups
@@ -7514,7 +7516,7 @@ export const __dshPurgeDrill = (() => {
           ),
         );
         if (!open) continue;
-        /* Hit records: one row each — the first line gives "index + asset + time + copy", the content wraps on its own line */
+        /* Each hit has one row with an index, asset, timestamp and copy button. The content wraps below them. */
         const hitNodes = p.hits.map((hh, hi) =>
           h(
             "div",
@@ -7791,7 +7793,7 @@ export const __dshPurgeDrill = (() => {
               },
             },
             /* Built-in score points (builtin): points / name / category are locked by the score rules, so the inputs are greyed out.
-             Only enabled/disabled can change. That removes the "edit, it says saved, refresh reverts it" confusion. */
+             and keep only the enable/disable control editable so users never see saved changes disappear on refresh. */
             form.builtin
               ? h(
                   "div",
@@ -8112,7 +8114,7 @@ export const __dshPurgeDrill = (() => {
     const collapse = useCollapse("testing:" + eng);
 
     /* A 5 second poll needs an in-flight guard: when the network is slow or the backend stalls, requests pile up,
-         and an old response overwrites newer state (the numbers appear to jump back and forth). */
+         overlapping requests can let stale responses overwrite newer state and make the counts jump. */
     const inflight = React.useRef(false);
     const seq = React.useRef(0);
     const load = () => {
@@ -8298,7 +8300,10 @@ export const __dshPurgeDrill = (() => {
                 color: "var(--dsw-alias-label-secondary)",
               },
             },
-            "Updated at " + at.toLocaleTimeString("zh-CN", { hour12: false }),
+            "Updated at " +
+              at.toLocaleTimeString(isEnglish() ? "en-US" : "zh-CN", {
+                hour12: false,
+              }),
           )
         : null,
       h(
@@ -9356,7 +9361,7 @@ export const __dshPurgeDrill = (() => {
         (r) => {
           setBusy(false);
           if (!r || r.ok === false) {
-            /* Dev mode or the registry is unreachable: show the current version only and do not bother the user with an error */
+            /* Show only the current version in development mode or when the registry is unreachable. */
             if (!silent) setErr((r && r.error) || "Update check failed");
             api({ op: "version" }).then(
               (v) => {
@@ -9401,7 +9406,7 @@ export const __dshPurgeDrill = (() => {
           setMsg({
             ok: "Installed " + (r.installed || "") + ". Restarting the current host…",
           });
-          /* The restart disconnects this page: count down so the user refreshes later */
+          /* Restarting disconnects this page. Show a countdown until the user can refresh. */
           setCountdown(6);
           clearCountdown();
           countdownRef.current = setInterval(() => {
@@ -10327,7 +10332,7 @@ export const __dshPurgeDrill = (() => {
               ++listSeq.current;
               setEng(e.target.value);
               loadSnapshot(e.target.value);
-              /* Sync the current target: the native skill catalog resolves skill roots from it */
+              /* Sync the current target so the native skill catalog can resolve its skill roots. */
               api({
                 op: "activateEngagement",
                 engagement: e.target.value,

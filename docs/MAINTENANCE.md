@@ -1,6 +1,6 @@
 # Maintenance, migration, and recovery
 
-Current version **1.9.5**. Package name `dsh-purge-community`; source is this repository's official GitHub Releases only; keeps the internal Cordis ID `dsh-purge`, HTTP `/dsh-purge/*`, and the user data directory. The main installation steps and mirror-failure decision tree are unified in the [installation guide](INSTALLATION.md); [AGENTS.md](../AGENTS.md) is the agent operations guide.
+Current version **1.9.11**. Package `dsh-purge-community`, sourced only from this repository's official GitHub Releases; the internal Cordis ID `dsh-purge`, the HTTP `/dsh-purge/*` routes, and the user data directory are kept. The main installation steps and the mirror-failure decision tree are in the [installation guide](INSTALLATION.md); [AGENTS.md](../AGENTS.md) holds the agent operating instructions.
 
 ## Release version numbers
 
@@ -72,15 +72,14 @@ After the 1.6.9 pre-release, it was found that a Windows relative junction point
 
 The author of #12 has corrected the initial guess: the actual interruption point was a `/rewind` name collision, not an inactive context. The new version keeps the command's original owner and continues to provide Purge functionality through an alternate command. No need to uninstall other plugins or add process-level polling.
 
-#15 confused the raw file value with the effective value. The new version separates `inferred`, `unknown`, and `broken`; panel question marks show the evidence and scope. The CLI does not execute config expressions or guess the current instance by scanning other installations. See AGENTS §16; do not automatically change user permissions.
+#15 conflated the file's original value with its effective value. Newer versions separate `inferred`, `unknown`, and `broken`; the panel question mark shows evidence and scope. The CLI does not evaluate config expressions and does not guess the current instance by scanning other installations. See AGENTS §16; do not change user permissions automatically.
+## Preset migration and rollback (1.6.26)
 
 ## Preset migration and rollback (1.6.26)
 
 `tool-subagent: toolFilter is no longer supported` is a preset activation compatibility issue; you cannot substitute permission selfcheck or "YAML parses" for acceptance. The new version converts expressible legacy spawn deny policies into native sub-presets before registration; original user files are untouched. Backups are in `$DSH_HOME/dsh-purge-community/preset-migrations/`, each with a SHA256 manifest; stop if backup permission is missing or an existing snapshot is corrupted.
 
-Do not use `preset install --force` to overwrite custom files to clear red boxes, and do not just delete `toolFilter`. Parent session tools are complete, child sessions still exclude the original tools, and depth, persona, and settings are retained. At this stage only a single spawn deny list is supported; unknown tools/existing agentPreset/allow/multiple policies need a separate design and cannot be auto-guessed.
-
-Use the current Desktop's real Electron to run `test/desktop-presets.mjs`, covering old-error reproduction, real parent/child Agent tool catalogs, repeated loading, uninstall, and backup byte verification. This test creates a blank Agent in an isolated home and sends no model requests. Code rollback undoes the runtime conversion without overwriting user files; reloading the old version also encounters the new host's old-parameter error again. Do not automatically restart the user's app.
+Run `test/desktop-presets.mjs` with the current desktop's real Electron; it covers reproducing the original bug, real parent/child agent tool directories, repeated loading, uninstall, and backup byte verification. The test creates blank agents in an isolated home and sends no model requests. Code rollback undoes the runtime conversion without overwriting user files; reloading an old version runs into the new host's old-parameter error again. Do not restart the user's app automatically.
 
 
 ## 1.6.26 permission restore and read-only diagnostics
@@ -93,17 +92,17 @@ This time only generic file operations, CLI error reporting, and read-only diagn
 
 ## 1.6.29: rollback and network
 
-Panel rollback installs via the archive and verifies the new process loaded; on failure it restores the dependency graph from before this round. The update proxy applies only to plugin requests and does not modify the system; tokens go only to the GitHub API. Environment variables must be inherited by the actual host process. A broken legacy link can be recovered using a verified new release package through the standalone entry; do not delete user settings or the global cache. Limits and real testing methods in [maintenance notes](maintenance-issues-34-35.md).
+Panel rollback installs from the archive and verifies that the new process loads it; on failure it restores the dependency graph from before this round. The update proxy applies only to plugin requests and does not change the system; the token is sent only to the GitHub API. Environment variables must be inherited by the actual host process. A broken link from an old version can be recovered through a standalone entry using a verified new release package; do not delete user settings or the global cache. For limits and measured methods, see [maintenance notes](maintenance-issues-34-35.md).
 
 ## 1.6.39: slow-network updates and audit ownership
 
-The archive budget uses `PURGE_DOWNLOAD_TIMEOUT_MS` (default 180000, range 30000–900000); the optional `PURGE_GH_MIRROR` transports only the community TGZ and stops if official digests are unavailable. A container root home needs an explicit service UID/GID; do not widen permissions or change the global proxy. Full steps, variables, and test boundaries in [maintenance notes](maintenance-issues-44-47.md). No automatic restart.
+The archive budget uses `PURGE_DOWNLOAD_TIMEOUT_MS` (default 180000, range 30000–900000); the optional `PURGE_GH_MIRROR` transfers only the community TGZ, and if the official digest is unavailable it stops. A container root home needs an explicit service UID/GID; do not widen permissions or change the global proxy. Full steps, variables, and test boundaries are in [maintenance notes](maintenance-issues-44-47.md). No auto-restart.
 
 Standalone installer download and network troubleshooting in [#52 maintenance notes](maintenance-issue-52.md); do not misinterpret network failure as install corruption or ask the user to clear config.
 
 ## 1.6.41: update status verification
 
-Check the running version and the current profile's on-disk version separately; an old pendingVersion does not represent the current install. Unknown versions or read failures keep warning; an install failure is not masked by a successful check. When an old version is stuck, first install the new version manually and have the user quit and reopen once manually; do not delete settings, change update switches, or restart automatically. Details in [status migration and test notes](maintenance-update-state.md).
+The running version and the current profile's disk version are checked separately; an old pendingVersion does not represent the current install. Unknown versions or read failures keep warning, and install failures are not hidden by a successful check. When an old version is stuck, manually install the new version first and have the user quit and reopen once; do not delete settings, change update switches, or auto-restart. See [state migration and test notes](maintenance-update-state.md).
 
 ## Update channel network and Windows credential protection (1.6.67 / #122)
 

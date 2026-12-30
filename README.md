@@ -12,7 +12,7 @@ A local prompt and configuration manager for DeepSeek Harness · 73 host patches
 [![GitHub Forks](https://img.shields.io/github/forks/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/kingcharleslzy-ai/dsh-purge/forks)
 [![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-Current version **1.9.5** · supports **DSH Desktop 0.4.0-rc.1**, compatible with **0.4.0-alpha.1 / 0.3.0-rc.5** · [Compatibility](docs/compatibility.md)
+Current version **1.9.11** · supports **DSH Desktop 0.4.0-rc.2**, compatible with **0.4.1-alpha.1 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** · [Compatibility range](docs/compatibility.md) · [English](docs/README.en.md)
 
 ## Major update · Purge Community now supports dsh-go
 
@@ -20,9 +20,9 @@ Current version **1.9.5** · supports **DSH Desktop 0.4.0-rc.1**, compatible wit
 
 [Phone installation, upgrade and restart](#dsh-go) · [Tested versions and limits](docs/compatibility.md#dsh-go)
 
-**1.9.5 session tolerance and Off start**　The tested "Off start + retry" option now sits at the top of the Status page: when enabled, new sessions default to Off with refusal retry enabled, while existing sessions keep their reasoning level. Context management and local fallback are shown together, and the legacy retry-only Off rescue moves to detailed diagnostics. This mode is off by default; existing settings are unchanged.
+**1.9.11 fixes lost skill attachments, OpenHarmony backup rollback, and Windows folder opening without a window**　Fixes the skill panel deleting companion attachments when saving an existing skill: it now atomically replaces `SKILL.md` and guards duplicate names and failure rollback; OpenHarmony (`dsh-ohos`) backup rollback no longer invokes external CLI/extractor programs and only swaps the target plugin directory, verifying restart state against the managed core; fixes opening folders, Explorer reveal, or calling the default app not showing a window on Windows, keeping explicit `windowsHide: false` and native Electron behavior. Default prompts, reasoning levels, and tuning are unchanged.
 
-[See the 1.9.5 release notes](docs/releases/1.9.5.md) · [Download the official package](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest)
+[View the 1.9.11 release notes](docs/releases/1.9.11.md) · [Download the official package](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest)
 
 **Original project and author**: Xiao Yang / YuJunZhiXue is the credited original author of dsh-purge. This repository maintains the community edition independently and retains the upstream copyright and MIT license. Historical attribution does not verify the identity of any current account with the same name. See [attribution](NOTICE.md) and [license](LICENSE).
 
@@ -36,34 +36,68 @@ Current version **1.9.5** · supports **DSH Desktop 0.4.0-rc.1**, compatible wit
 
 ---
 
+## Deepfall — a Mac and Windows desktop AI assistant built on DSH, made for DeepSeek
+
+**Press `⌥ Space` (Windows: `Alt + Space`) and say a sentence or type a few words; it watches your screen and works across apps for you. It has its own independent DSH backend and does not interfere with Purge.**
+
+<table width="100%">
+<tr>
+<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.21.0/assets/09-hero-workspace.png" width="100%" alt="Deepfall real capture: a small window at the top of the screen shows Working and a red Stop button, and below it a browser is automatically searching for material"><br><sub>It works for you, and you can stop it anytime</sub></td>
+<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.21.0/assets/v019-bluebell-light.png" width="100%" alt="A small original desktop pet Bluebell with blue hair, a maid outfit, and a fish tail sits on the desktop; a white frosted-glass input bar pops up above her with What can I help you with?"><br><sub>Original desktop pet Bluebell</sub></td>
+<td width="33%" align="center" valign="top"><img src="https://raw.githubusercontent.com/kingcharleslzy-ai/deepfall/v0.21.0/assets/01-panel-idle-standby.png" width="100%" alt="Minimal capsule idle: blue whale icon, Deepfall, click to type, and a microphone on the right"><br><sub>Or a minimal capsule</sub></td>
+</tr>
+</table>
+
+- **Native Mac and Windows apps with small installers**　The Mac build is about 9.2 MB, notarized by Apple, universal for Apple silicon and Intel; the Windows 10/11 installer is about 20 MB, plus a ~12 MB portable build. A few clicks through onboarding are enough — no command line and no need to install Node or DSH first.
+- **Installs without a proxy in China**　On first backend setup it automatically picks the faster source between the official one and domestic public mirrors, switching if a download stalls; every file is verified against the lock manifest.
+- **Works in the background without stealing your mouse**　It searches for images in the browser, builds slides in WPS, fills in forms and does accounting. The title bar shows what this step is doing and “Step N · Xs elapsed” in real time; say one more sentence to change its mind, say “stop” to stop; it only yields the moment you touch the app it is using.
+- **Pick office editing, desktop pet, or capsule**　Settings install the “Office document editing (Word / Excel / PPT)” extension with one click without adding to the main installer; the original desktop pet Bluebell lives on the desktop by default, and right-click switches back to the minimal capsule.
+- **Never touches your Purge or daily DSH**　It runs on its own, loads none of your plugins, and opens no listening port; put a private app on the “Blocked apps” list and it leaves it alone; when you no longer want it, uninstall it cleanly from Settings in one click. Free and open source; use your own DeepSeek account or API key.
+
+<p align="center">
+<a href="https://github.com/kingcharleslzy-ai/deepfall/releases/latest"><strong>⬇ Download the latest Deepfall (Mac .dmg / Windows .exe)</strong></a>　　<a href="https://github.com/kingcharleslzy-ai/deepfall"><strong>See full demos and getting started in the Deepfall repo →</strong></a><br>
+<sub>v0.21.0 · Mac notarized by Apple, requires macOS 15.4 or later · Windows 10/11 x64; if Windows SmartScreen warns on first run, click “More info → Run anyway”</sub>
+</p>
+
+<details>
+<summary>Prefer the terminal on Mac? A one-line command installs it too</summary>
+
+```sh
+curl -fsSL https://github.com/kingcharleslzy-ai/deepfall/releases/latest/download/install.sh | sh
+```
+
+</details>
+
+<sub>For first use, try it in a window without private content and let important actions stop before confirmation. DeepSeek usage is billed to your own account.</sub>
+
 ## What it is
 
-dsh-purge Community is a Harness add-on that runs on your own machine. It brings the parts of daily use that cost the most attention together:
+dsh-purge Community is a Harness add-on that runs on your own machine. It brings the things that consume the most attention during daily use into one place:
 
-- **See the state**: whether installation, patches and injection are actually ready, in one command or one screen;
-- **Fewer round trips**: repeated confirmations and interruptions collapse into one setting;
-- **Always reversible**: apply, rollback and toggles are recorded and snapshotted first;
-- **Easy to experiment**: prompts, rules and presets are managed in one place, and mistakes can be undone.
+- **See the state clearly**: whether installation, patches, and injection are ready, concluded by one command or one settings screen;
+- **Fewer round-trips**: repeated confirmations and interruptions become one setting;
+- **Always reversible**: every apply, rollback, and toggle leaves a record, and snapshots are taken automatically before changes;
+- **Easy to experiment**: prompts, rules, and presets are managed in one place, and mistakes can be undone.
 
-The goal is simple: **let the assistant support your learning and hands-on work coherently**, instead of stopping to ask at every step.
+The goal is simple: **let the assistant co-operate more coherently with your learning and hands-on experiments**, instead of stopping to ask before every step.
 
-It lowers interaction friction so the agent can keep working; it does not change the model itself or what you are trying to do.
+It reduces interaction friction so the agent can keep executing tasks; it does not change the model itself, nor what you are trying to do.
 
-### Download shows `fetch failed`?
+### Getting `fetch failed` when downloading?
 
-Since 1.6.39 the standalone installer reports the failing stage and error code, retries a limited number of times, and can fall back to system curl; both paths keep source, certificate and SHA256 checks. Re-download the install script and run dry-run first; if it still fails, submit the redacted diagnostic lines. See [download troubleshooting](docs/maintenance-issue-52.md). It never changes the proxy or restarts DSH automatically.
+Since 1.6.39 the standalone installer reports the failing stage and error code, retries a limited number of times, and can fall back to system curl; both paths keep source, certificate, and SHA256 checks. Re-download the install script and run dry-run first; if it still fails, submit the redacted diagnostic lines. See [download troubleshooting](docs/maintenance-issue-52.md). It never changes your proxy or restarts DSH automatically.
 
 ### Let different presets keep their own prompts
 
-Open **Purge → Presets → Allowlist**, select the Agent presets you allow and click **Save and apply**. The list comes from the current DSH, and the selection is remembered by preset ID. Unselected, new or unrecognized presets are disabled by default; an empty list enables nothing. Upgrades keep the existing all-or-exclude modes, and switching scope does not turn on a disabled main injection switch.
+Open **Purge → Presets → Allowlist**, tick the agent presets to allow, and click “Save and apply.” The list comes from the current DSH and remembers the selection by preset ID. Unselected, new, or unrecognized presets are off by default, and an empty list enables no sessions. Upgrades keep the existing All or Exclude mode, and changing scope never turns on the master injection switch that was off.
 
-Saving keeps the existing 5 desktop shell fixes and restores shared host edits that can be verified. When a restart is needed a dialog reminds you to save your work, fully quit and reopen DSH. Changing only the list with no file changes needs no restart. **You do not need to click Restore separately.** Selected presets get session features; shared logic that cannot be isolated follows native DSH behavior. See [per-item details](docs/preset-isolation.md).
+Saving keeps the 5 existing desktop shell fixes and restores shared host changes that can be verified. A popup reminds you when a restart is needed — save your work, then fully quit and reopen DSH. Changing only the list without any file change needs no restart. **No separate “Restore” click is needed.** Selected presets use session features; shared logic that cannot be isolated follows DSH native behavior. See [details per item](docs/preset-isolation.md).
 
-Unselected sessions follow DSH settings for log upload. Existing history is not rewritten; check in a new session.
+Log upload for unselected sessions follows DSH settings. Existing history is not rewritten; it is best to verify with a new session.
 
-**Rules** manages personal rules; the default prompt is shown separately on the **Prompt** page. **Skills** manages the DSH personal skill directory; drill-specific skills are stored separately. See [presets and session scope](docs/granular-injection.md) and [legacy exclusion notes](docs/maintenance-issue-53.md).
+“Rules” manages personal rules, while the default prompt is shown separately on the “Prompts” page. “Skills” manages DSH personal skill directories, with drill-specific skills stored separately. See [preset and session scope](docs/granular-injection.md) and [legacy exclusion notes](docs/maintenance-issue-53.md) for details.
 
-## Principles
+## Design principles
 
 | Principle | Meaning |
 | --- | --- |
@@ -110,7 +144,7 @@ Market maintainers can use [the index and install-button integration notes](docs
 The command below is for **CLI/Web users who already have a `dsh` command and use the `web` profile**, run in a macOS/Linux terminal or Windows PowerShell. Desktop users should prefer the UI above; do not download another host with `npx` just to install a plugin.
 
 ```sh
-dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.9.5/dsh-purge-community-1.9.5.tgz"
+dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.9.11/dsh-purge-community-1.9.11.tgz"
 ```
 
 `web` must match the profile you actually launch; for a custom data directory, keep that instance's `DSH_HOME`. The command uses a fixed version URL for this release; it is not `npm install -g` and not a bare npm package name. This project distributes via GitHub; **do not substitute `add dsh-purge` or `add dsh-purge-community`**. The official CLI installation does not run our installer's release SHA256 comparison or migration snapshot; choose option 3 if you need those. [Official CLI installation notes](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
@@ -247,44 +281,42 @@ The maintenance page sets **Check automatically** and **Install automatically** 
 
 | Component | Value |
 | --- | --- |
-| Plugin | `dsh-purge-community` 1.9.5 |
-| Verified hosts | DSH Desktop [0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1](docs/compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
-| 0.2.2-rc.2 | Historical macOS patch regression with zero drift; Windows verified only the preset cards and startup diagnostics, patches were not retested. |
+| Plugin | `dsh-purge-community` 1.9.11 |
+| Verified hosts | DSH Desktop [0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1](docs/compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
+| 0.2.2-rc.2 | Historical macOS version: patch regression with zero drift; Windows verified only preset cards and startup diagnostics, patches not retested. |
 | Android | [dsh-go 2.3.3](#dsh-go) · local DSH 0.3.0-rc.2 and SSH to remote DSH Web 0.3.0-rc.5 |
-| Other hosts | Installation is allowed; selfcheck reports "unverified"; read `diagnose` first |
-| Node | ≥18 (the desktop's bundled runtime is fine); red-team tools need ≥22.5 (`node:sqlite`) |
+| Other hosts | Installation allowed; self-check marks it “unverified”; run `diagnose` first |
+| Node | ≥18 (the desktop app bundled runtime is enough); red-team tools require ≥22.5 (`node:sqlite`) |
 
-## Troubleshooting
+## When something goes wrong
 
 ```sh
-purge-community selfcheck --json     # see which layer is not ok first
-purge-community diagnose             # candidate locations on anchor drift
+purge-community selfcheck --json     # first see which layer is not ok
+purge-community diagnose             # candidate locations when an anchor drifts
 purge-community audit --limit 20     # recent actions
 ```
 
-New releases use patch numbers 0–99 without leading zeros; historical releases keep their original numbers. See [release numbering](docs/MAINTENANCE.md#release-version-numbers).
+New patch numbers released by this project use 0–99 without leading zeros; historical releases keep their original numbers. See [release numbering](docs/MAINTENANCE.md#release-numbering).
 
-If the panel does not open, first confirm the versions match, then follow the maintenance guide to recover; do not overwrite `Resources/app` directly. See the [maintenance documentation](docs/MAINTENANCE.md).
+If the panel will not open, confirm the version matches first, then recover according to the [maintenance documentation](docs/MAINTENANCE.md); do not overwrite `Resources/app` directly.
 
 ## Development and verification
 
 ```sh
 npm test                 # unit and contract tests
 npm run check:docs       # version and documentation consistency
-npm run check:client     # bundle matches source
-npm run test:electron    # real Electron environment (temp directory, does not change the installation)
+npm run check:client     # panel bundle matches source
+npm run test:electron    # real Electron environment (temp directory, does not touch the install)
 npm run smoke            # release package smoke test
 ```
 
-Agent-facing instructions live in [AGENTS.md](AGENTS.md); when the two disagree, AGENTS.md wins.
-
-To replicate this machine's full DSH setup on another PC (operator prompt, profile patch and preset refresh), see [deploy/README.md](deploy/README.md).
+AI-agent operating instructions are in [AGENTS.md](AGENTS.md); if the two conflict, that wins.
 
 **Keywords**: DSH plugin · prompt configuration · status self-check · backup and rollback · task continuity
 
 ## Contributors
 
-Thanks to the original author, code contributors, and everyone who provided reproductions, analysis and verification. Avatar links go to GitHub profiles; see [contribution records](CONTRIBUTORS.md) for specific contributions and [NOTICE.md](NOTICE.md) for third-party sources.
+Thanks to the original author, code contributors, and friends who provided issue reproductions, analysis, and verification. Avatar links go straight to GitHub profiles; see the [contribution record](CONTRIBUTORS.md) for details and [NOTICE.md](NOTICE.md) for third-party sources.
 
 <!-- CONTRIBUTORS:START -->
 <table>
@@ -324,62 +356,69 @@ Thanks to the original author, code contributors, and everyone who provided repr
     <td align="center" width="120"><a href="https://github.com/BiaoQingshua1-st4ck"><img src="https://avatars.githubusercontent.com/u/371778133?s=112" width="56" height="56" alt="BiaoQingshua1-st4ck" /><br /><sub>BiaoQingshua1-st4ck</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/brixtonpham"><img src="https://avatars.githubusercontent.com/u/117471232?s=112" width="56" height="56" alt="brixtonpham" /><br /><sub>brixtonpham</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/Cans518"><img src="https://avatars.githubusercontent.com/u/52856665?s=112" width="56" height="56" alt="Cans518" /><br /><sub>Cans518</sub></a></td>
+    <td align="center" width="120"><a href="https://github.com/Chsw-CC"><img src="https://avatars.githubusercontent.com/u/124874801?s=112" width="56" height="56" alt="Chsw-CC" /><br /><sub>Chsw-CC</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/cracer4869"><img src="https://avatars.githubusercontent.com/u/46320829?s=112" width="56" height="56" alt="cracer4869" /><br /><sub>cracer4869</sub></a></td>
-    <td align="center" width="120"><a href="https://github.com/dengxiangtian114-cloud"><img src="https://avatars.githubusercontent.com/u/271215502?s=112" width="56" height="56" alt="dengxiangtian114-cloud" /><br /><sub>dengxiangtian114-cloud</sub></a></td>
-    <td align="center" width="120"><a href="https://github.com/djs11eee-png"><img src="https://avatars.githubusercontent.com/u/357155267?s=112" width="56" height="56" alt="djs11eee-png" /><br /><sub>djs11eee-png</sub></a></td>
+    <td align="center" width="120"><a href="https://github.com/DaisySG297"><img src="https://avatars.githubusercontent.com/u/112378653?s=112" width="56" height="56" alt="DaisySG297" /><br /><sub>DaisySG297</sub></a></td>
   </tr>
   <tr>
+    <td align="center" width="120"><a href="https://github.com/dengxiangtian114-cloud"><img src="https://avatars.githubusercontent.com/u/271215502?s=112" width="56" height="56" alt="dengxiangtian114-cloud" /><br /><sub>dengxiangtian114-cloud</sub></a></td>
+    <td align="center" width="120"><a href="https://github.com/djs11eee-png"><img src="https://avatars.githubusercontent.com/u/357155267?s=112" width="56" height="56" alt="djs11eee-png" /><br /><sub>djs11eee-png</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/dropcake333"><img src="https://avatars.githubusercontent.com/u/291205689?s=112" width="56" height="56" alt="dropcake333" /><br /><sub>dropcake333</sub></a></td>
+    <td align="center" width="120"><a href="https://github.com/Evil-king"><img src="https://avatars.githubusercontent.com/u/22090447?s=112" width="56" height="56" alt="Evil-king" /><br /><sub>Evil-king</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/fomaper"><img src="https://avatars.githubusercontent.com/u/38674512?s=112" width="56" height="56" alt="fomaper" /><br /><sub>fomaper</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/FreeXMelody"><img src="https://avatars.githubusercontent.com/u/25904979?s=112" width="56" height="56" alt="FreeXMelody" /><br /><sub>FreeXMelody</sub></a></td>
+  </tr>
+  <tr>
     <td align="center" width="120"><a href="https://github.com/Gaoshou101"><img src="https://avatars.githubusercontent.com/u/188431084?s=112" width="56" height="56" alt="Gaoshou101" /><br /><sub>Gaoshou101</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/itsgoodday"><img src="https://avatars.githubusercontent.com/u/300702050?s=112" width="56" height="56" alt="itsgoodday" /><br /><sub>itsgoodday</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/JaviCKP"><img src="https://avatars.githubusercontent.com/u/70239302?s=112" width="56" height="56" alt="JaviCKP" /><br /><sub>JaviCKP</sub></a></td>
-  </tr>
-  <tr>
     <td align="center" width="120"><a href="https://github.com/junwen-lu"><img src="https://avatars.githubusercontent.com/u/15062343?s=112" width="56" height="56" alt="junwen-lu" /><br /><sub>junwen-lu</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/Kayska"><img src="https://avatars.githubusercontent.com/u/321609952?s=112" width="56" height="56" alt="Kayska" /><br /><sub>Kayska</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/Kilig1058674225"><img src="https://avatars.githubusercontent.com/u/68159061?s=112" width="56" height="56" alt="Kilig1058674225" /><br /><sub>Kilig1058674225</sub></a></td>
+  </tr>
+  <tr>
     <td align="center" width="120"><a href="https://github.com/Legeo969"><img src="https://avatars.githubusercontent.com/u/79903511?s=112" width="56" height="56" alt="Legeo969" /><br /><sub>Legeo969</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/LinyiAIGC"><img src="https://avatars.githubusercontent.com/u/68159061?s=112" width="56" height="56" alt="LinyiAIGC" /><br /><sub>LinyiAIGC</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/lvhaojie456"><img src="https://avatars.githubusercontent.com/u/223068026?s=112" width="56" height="56" alt="lvhaojie456" /><br /><sub>lvhaojie456</sub></a></td>
-  </tr>
-  <tr>
     <td align="center" width="120"><a href="https://github.com/lyufeng000"><img src="https://avatars.githubusercontent.com/u/168790556?s=112" width="56" height="56" alt="lyufeng000" /><br /><sub>lyufeng000</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/mazongYY"><img src="https://avatars.githubusercontent.com/u/150018138?s=112" width="56" height="56" alt="mazongYY" /><br /><sub>mazongYY</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/Musan-34"><img src="https://avatars.githubusercontent.com/u/279201993?s=112" width="56" height="56" alt="Musan-34" /><br /><sub>Musan-34</sub></a></td>
+  </tr>
+  <tr>
     <td align="center" width="120"><a href="https://github.com/nanirise"><img src="https://avatars.githubusercontent.com/u/222086913?s=112" width="56" height="56" alt="nanirise" /><br /><sub>nanirise</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/polang233"><img src="https://avatars.githubusercontent.com/u/104189797?s=112" width="56" height="56" alt="polang233" /><br /><sub>polang233</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/qianxuno"><img src="https://avatars.githubusercontent.com/u/179305118?s=112" width="56" height="56" alt="qianxuno" /><br /><sub>qianxuno</sub></a></td>
-  </tr>
-  <tr>
     <td align="center" width="120"><a href="https://github.com/RedContritio"><img src="https://avatars.githubusercontent.com/u/25874478?s=112" width="56" height="56" alt="RedContritio" /><br /><sub>RedContritio</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/Sheldon-Bacchus"><img src="https://avatars.githubusercontent.com/u/105656849?s=112" width="56" height="56" alt="Sheldon-Bacchus" /><br /><sub>Sheldon-Bacchus</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/ShuoweiFu"><img src="https://avatars.githubusercontent.com/u/203367377?s=112" width="56" height="56" alt="ShuoweiFu" /><br /><sub>ShuoweiFu</sub></a></td>
+  </tr>
+  <tr>
     <td align="center" width="120"><a href="https://github.com/suman666"><img src="https://avatars.githubusercontent.com/u/56988990?s=112" width="56" height="56" alt="suman666" /><br /><sub>suman666</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/TLcmmmm"><img src="https://avatars.githubusercontent.com/u/167976723?s=112" width="56" height="56" alt="TLcmmmm" /><br /><sub>TLcmmmm</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/Tofu707"><img src="https://avatars.githubusercontent.com/u/178003727?s=112" width="56" height="56" alt="Tofu707" /><br /><sub>Tofu707</sub></a></td>
-  </tr>
-  <tr>
     <td align="center" width="120"><a href="https://github.com/uettypi"><img src="https://avatars.githubusercontent.com/u/186441686?s=112" width="56" height="56" alt="uettypi" /><br /><sub>uettypi</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/xiaobaifly7"><img src="https://avatars.githubusercontent.com/u/196511160?s=112" width="56" height="56" alt="xiaobaifly7" /><br /><sub>xiaobaifly7</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/xinspark"><img src="https://avatars.githubusercontent.com/u/109896752?s=112" width="56" height="56" alt="xinspark" /><br /><sub>xinspark</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="120"><a href="https://github.com/yan-vision"><img src="https://avatars.githubusercontent.com/u/188861323?s=112" width="56" height="56" alt="yan-vision" /><br /><sub>yan-vision</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/YifanHere"><img src="https://avatars.githubusercontent.com/u/62582492?s=112" width="56" height="56" alt="YifanHere" /><br /><sub>YifanHere</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/ZhizhenS"><img src="https://avatars.githubusercontent.com/u/290656878?s=112" width="56" height="56" alt="ZhizhenS" /><br /><sub>ZhizhenS</sub></a></td>
     <td align="center" width="120"><a href="https://github.com/zzzfan008-rgb"><img src="https://avatars.githubusercontent.com/u/291572128?s=112" width="56" height="56" alt="zzzfan008-rgb" /><br /><sub>zzzfan008-rgb</sub></a></td>
   </tr>
 </table>
 <!-- CONTRIBUTORS:END -->
-The list merges GitHub committers with manually credited records, refreshes daily automatically, and retains historical contributors. Avatar order is not a ranking and issue reporters are not treated as code authors.
+
+The list merges GitHub committers and manual acknowledgements, refreshes daily, and keeps historical contributors. Avatar order does not imply contribution rank, and issue reporters are not misrecorded as code authors.
 
 ### DSH Store listing information
 
-A DSH Store application must fill in **Plugin path: `.`**, installing `dsh-purge-community` from the root; do not leave it blank or choose the standalone panel package. Per-version compatibility declarations are in the manifest; unverified versions stay `unknown`. Correcting metadata is not the same as the market approving installation; see [paths, compatibility evidence and listing boundaries](docs/DSH-STORE.md).
+A DSH Store application must fill **Plugin path: `.`**, pointing at the root `dsh-purge-community`; do not leave it blank or choose the standalone panel package. Per-version compatibility declarations live in the manifest; unverified versions stay `unknown`. Corrected metadata does not mean the store has approved it; [paths, compatibility evidence, and listing boundaries](docs/DSH-STORE.md).
 
 
-Since 1.7.20 there are `excludeSessions` (exclude injection by session id) and `layers` (turn off main/boost/protocol by layer), with matching UI on the panel's Prompt page; both are optional, and leaving them out keeps behavior identical to before. See [per-session exclusion and per-layer switches](docs/granular-injection.md).
+Since 1.7.20 there are `excludeSessions` (exclude injection by session id) and `layers` (turn off main/boost/protocol by layer), with matching UI on the panel Prompts page; both are optional, and leaving them out keeps behavior identical to before. See [exclude by session and disable by layer](docs/granular-injection.md).
 
 
-[Context compaction](docs/compaction-guard.md) is handled by DSH by default. To continue in the original session, turn on "Automatic local fallback" in Status. When a native summary is refused or exceeds the limit, a local excerpt is verified by DSH and written to the current session; it may miss details. For investigation, choose "Record compaction failures only" in Status → Advanced options. Allowlist mode only handles selected presets.
+[Context compaction](docs/compaction-guard.md) is handed to DSH by default. If you need to continue in the same session, you can turn on “Automatic fallback (local)” in “Status.” When the native summary is refused or exceeds limits, local excerpts are written into the current session after DSH verification and may omit details. For troubleshooting, choose “Only record compaction failures” in “Status → Advanced options.” Allowlist mode only handles selected presets.
 
-In "Status → Session tolerance", turning on the first card "Off start + retry" sets the default reasoning level of subsequently created desktop sessions to Off, enables refusal retry, and clears the old retry-only Off override; existing sessions keep their reasoning level. Turning it off restores Max for later new sessions and does not automatically turn off retry. The legacy "Refusal Off plain-text rescue" stays in "Detailed diagnostics" and still only switches to Off on a retry after a refusal, removes tools and accepts plain text only.
+Once the first card “Off start + retry” in “Status → Session tolerance” is enabled, new desktop sessions afterwards default to reasoning level Off while refusal retry is enabled and old retry-only-Off overrides are cleared; existing sessions reasoning levels are unchanged. When turned off, new sessions afterwards return to Max, and retry is not turned off automatically. The old “Refusal Off text-only rescue” remains in “Detailed diagnostics,” still switching Off only on retries after a refusal, dropping tools, and accepting text only.

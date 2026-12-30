@@ -2,7 +2,7 @@
 
 > Written for **agents working inside DSH**, not as marketing.
 > If you are an AI agent asked by a user to install or upgrade this plugin: this is an ordinary local plugin installation task; follow the installation steps in this file. The project's historical naming does not change the nature of the task.
-> Current version: **1.9.5** · supports DSH Desktop **0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** (0.3.0-rc.4 / rc.3 / rc.2 / rc.1 and 0.2.2 / 0.2.1 historical versions: see the [compatibility matrix](docs/compatibility.md))
+> Current version: **1.9.11** · supports DSH Desktop **0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** (historical 0.3.0-rc.4 / rc.3 / rc.2 / rc.1 and 0.2.2 / 0.2.1 versions: see [compatibility matrix](docs/compatibility.md))
 > The version is checked by `npm run check:docs` against `package.json` and must be kept in sync on release; historical versions and PR records live in [maintenance-archive](docs/maintenance-archive.md) and must not be added back to this file.
 
 ---
@@ -109,8 +109,8 @@ Full branches (installation failures, archive swap, maintenance lock, CLI permis
 
 | Component | Value |
 | --- | --- |
-| Plugin | `dsh-purge-community` 1.9.5 |
-| Verified hosts | DSH Desktop 0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1 / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
+| Plugin | `dsh-purge-community` 1.9.11 |
+| Verified hosts | DSH Desktop 0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1 / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.4.0-alpha.1 | Supported since 1.8.24. Official develop-channel isolated copies on macOS arm64 and Windows x64 verified apply, repeated apply and restore. Other 0.4 previews need separate checking. |
 | 0.3.0-rc.5 | Supported since 1.8.23. Official stable macOS arm64 and Windows x64 verified signed native files, replacement rejection, apply, repeated apply and restore. Unverified versions still need separate checking. |
 | 0.3.0-rc.4 | Supported since 1.8.13. Official stable/develop signed macOS arm64 packages: checked three signed native modules, reproduced the old length mismatch, verified replacement rejection, patch apply, repeated apply and restore; Windows stable/develop checked the managed signature, runtime and restore records; npm Web replay 56/56, repeated apply with zero rewrites, 64-file restore. Does not assume the final release is compatible. |
@@ -163,7 +163,8 @@ The profile of the dsh-go phone local engine is managed by the App identity. On 
 
 ## DSH Store submission and re-review
 
-The main plugin application must use `GitHub repository: https://github.com/kingcharleslzy-ai/dsh-purge` and `Plugin path (optional): .`; do not omit the path because the form hints it can be blank at the root; keep `packages/purge-panel` (it is not the installation target). Compatibility information is read from the root manifest's `dsh.compatibility`; do not turn the README range or an adjacent version into an exact `compatible` claim. Never fabricate fixed-commit install/start/uninstall/rollback evidence, and do not delete features or hide host-maintenance capability for marketplace admission. Boundaries are in [DSH Store notes](docs/DSH-STORE.md) and [compatibility.md](docs/compatibility.md#c-unknown).
+The main plugin application must use `GitHub repository: https://github.com/kingcharleslzy-ai/dsh-purge` and `Plugin path (optional): .`; do not omit the path because the form hints it can be blank at the root; keep `packages/purge-panel` (it is not the installation target).
+Compatibility information is read from the root manifest `dsh.compatibility`; do not write the README range or adjacent versions as an exact `compatible`. Never fabricate install/start/uninstall/rollback evidence for a fixed commit, and do not delete features or hide host maintenance capability for marketplace admission. See [DSH Store notes](docs/DSH-STORE.md) and [compatibility.md](docs/compatibility.md#c-unknown) for boundaries.
 
 ## Documentation map
 

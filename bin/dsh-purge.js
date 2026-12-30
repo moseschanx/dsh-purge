@@ -29,7 +29,9 @@ function printStatus(state) {
   out.push(`  inject file       ${state.override_path}`);
   for (const row of state.liangshen_prompt?.files || []) out.push(["  Liangshen prompt",row.status,row.file,row.error].filter(Boolean).join(" "));
   if (state.host_layout) out.push("  runtime entry evidence   " + state.host_layout.note);
-  if (state.asar_handoff?.phase === "failed") out.push("  Archive switch failed; disk counts cannot confirm loading " + (state.asar_handoff.detail || ""));
+  const handoff = state.asar_handoff;
+  if (handoff?.phase && !["not_scheduled", "unknown_target"].includes(handoff.phase))
+    out.push("  handoff " + handoff.phase + " · disk counts cannot confirm loading " + (handoff.detail || ""));
   out.push(`  inject status       ${state.override_status}`);
   out.push("");
   out.push(`  patches ${state.patches_applied}/${core.ALL_PATCHES.length} cleaned, ${state.patches_pending} pending`);
@@ -133,6 +135,10 @@ export async function main(args = process.argv.slice(2), dependencies = {}) {
     if (failed) {
       console.error("Apply incomplete. Fix the errors above; a restart cannot repair failed writes.");
       process.exitCode = 1;
+    } else if (selected?.swap?.manualQuit) {
+      console.log("Files written; handoff acknowledged. Fully quit DSH, wait for the handoff to finish, then reopen and check the loaded state.");
+    } else if (selected) {
+      console.log("Files written. Reopen DSH to verify the actually loaded state.");
     } else console.log("All done. Restart dsh to take effect.");
   } else if (mode === "--revert") {
     let failed = false;
