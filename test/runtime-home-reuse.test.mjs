@@ -9,6 +9,7 @@ import { Context, Service } from "@deepseek-ai/cordis";
 import { apply } from "../lib/index.js";
 import { pauseState } from "../lib/pause-state.mjs";
 import { bindRuntimeHome, runtimeHome } from "../lib/runtime-home.mjs";
+import { installBundledSkills } from "../lib/redteam/index.js";
 import { readTuning, writeTuning } from "../lib/tuning.js";
 import * as core from "../lib/core.js";
 
@@ -53,6 +54,16 @@ function setEnv(t, fx) {
     else Object.defineProperty(process, "resourcesPath", { value: savedResources, configurable: true });
   });
 }
+
+test("an explicit DSH home keeps startup writes out of the default home", t => {
+  const fx = fixture(t);
+  setEnv(t, fx);
+  const selected = path.join(fx.user, ".dsh-agent-harness");
+  process.env.DSH_HOME = selected;
+  const result = installBundledSkills();
+  assert.deepEqual(result.targets, [path.join(selected, "redteam", "skills")]);
+  assert.equal(fs.existsSync(path.join(fx.home, "redteam")), false);
+});
 
 function countAsarOpens(t) {
   const state = { count: 0 };

@@ -50,7 +50,7 @@ function translate(key, params) {
   if (errorNotice) params = { ...params, error: diagnosticText(params.error) };
   const hit = bound?.(key, params);
   if (!errorNotice && !Object.hasOwn(panelZh, key)) return hit ?? key;
-  const text = hit && hit !== key ? hit : fallbackText(key);
+  const text = hit && hit !== key ? hit : en[key] ?? key;
   if (!params || !text.includes("{") || hit && hit !== key && hit !== bound(key))
     return text;
   return text.replace(
@@ -70,7 +70,7 @@ function isEnglish() {
 function compatibilityLevelText(t, level) {
   const key = "compat.level." + (level || "unknown");
   const hit = t(key);
-  return hit && hit !== key ? hit : fallbackText(key) || level || t("unknown");
+  return hit && hit !== key ? hit : en[key] || level || t("unknown");
 }
 var panelZh = {
   "locale.lang": "zh",

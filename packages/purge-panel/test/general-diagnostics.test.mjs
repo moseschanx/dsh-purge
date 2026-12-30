@@ -4,6 +4,7 @@ import React from "react";
 import { ALL_PATCHES } from "../../../lib/patches/index.mjs";
 import {
   diagnosticText as display,
+  compatibilityLevelText,
   en,
   isEnglish,
   zh,
@@ -174,11 +175,16 @@ test("all locale keys match across zh and en with zero Han leaks and full patch 
     assert.ok(Object.hasOwn(en, `patch.${patch.id}`), `en patch.${patch.id}`);
   }
   assert.doesNotMatch(AUTH_LEGAL_HTML_EN, /\p{Script=Han}/u);
-  assert.match(AUTH_LEGAL_HTML, /\p{Script=Han}/u);
+  assert.doesNotMatch(AUTH_LEGAL_HTML, /\p{Script=Han}/u);
+});
+
+test("the panel defaults to English before the host binds its locale", () => {
+  assert.equal(isEnglish(), true);
+  assert.equal(compatibilityLevelText((key) => key, "sealed"), "host archive located");
+  assert.equal(compatibilityLevelText(() => undefined, "future"), "future");
 });
 
 test("isEnglish and drill-en follow live language switches with zero Chinese overhead", () => {
-  assert.equal(isEnglish(), false);
   for (const [k, v] of DRILL_EXACT) {
     assert.doesNotMatch(v, /\p{Script=Han}/u, `DRILL_EXACT[${k}]`);
   }

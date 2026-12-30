@@ -17,7 +17,7 @@ export function translate(key, params) {
   // Existing labels use the key itself to signal missing translations.
   // The panel labels below were always available before locale binding.
   if (!errorNotice && !Object.hasOwn(panelZh, key)) return hit ?? key;
-  const text = hit && hit !== key ? hit : fallbackText(key);
+  const text = hit && hit !== key ? hit : en[key] ?? key;
   if (
     !params ||
     !text.includes("{") ||
@@ -44,7 +44,7 @@ export function isEnglish() {
 export function compatibilityLevelText(t, level) {
   const key = "compat.level." + (level || "unknown");
   const hit = t(key);
-  return hit && hit !== key ? hit : fallbackText(key) || level || t("unknown");
+  return hit && hit !== key ? hit : en[key] || level || t("unknown");
 }
 
 const panelZh = {

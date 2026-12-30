@@ -45,4 +45,4 @@
   config:
     provider: deepseek-official
     model: deepseek-flash
-    reasoningEffort: max
+    reasoningEffort: high
