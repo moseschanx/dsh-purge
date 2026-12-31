@@ -58,7 +58,7 @@ function setEnv(t, fx) {
 test("an explicit DSH home keeps startup writes out of the default home", t => {
   const fx = fixture(t);
   setEnv(t, fx);
-  const selected = path.join(fx.user, ".dsh-agent-harness");
+  const selected = path.join(fx.user, ".ah");
   process.env.DSH_HOME = selected;
   const result = installBundledSkills();
   assert.deepEqual(result.targets, [path.join(selected, "redteam", "skills")]);
