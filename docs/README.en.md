@@ -6,12 +6,12 @@
 
 A self-hosted add-on for DeepSeek Harness: prompt and configuration management · 73 host patches · layered status checks
 
-[![Release](https://img.shields.io/github/v/release/kingcharleslzy-ai/dsh-purge?label=release)](https://github.com/kingcharleslzy-ai/dsh-purge/releases)
+[![Release](https://img.shields.io/github/v/release/moseschanx/dsh-purge?label=release)](https://github.com/moseschanx/dsh-purge/releases)
 [![GitHub Stars](https://img.shields.io/github/stars/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Stars)](https://github.com/kingcharleslzy-ai/dsh-purge/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/kingcharleslzy-ai/dsh-purge/forks)
 [![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-Current version 1.9.11 · supports **DSH Desktop 0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** · [Compatibility](compatibility.md)
+Current version 1.9.12 · supports **DSH Desktop 0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** · [Compatibility](compatibility.md)
 
 ## Major update · Purge Community now supports dsh-go
 
@@ -19,7 +19,7 @@ Current version 1.9.11 · supports **DSH Desktop 0.4.1-alpha.1 / 0.4.0-rc.2 / 0.
 
 [Set up dsh-go](#dsh-go) · [Tested versions and limits](compatibility.md#dsh-go)
 
-**New in 1.9.11** · Preserves skill companion files across saves with atomic `SKILL.md` replacement and rollback protection (#679), moves OpenHarmony (`dsh-ohos`) backup recovery in-process without spawning external CLIs while verifying supervised core restarts (#702), and fixes missing Windows folder/file/app windows by preserving explicit `windowsHide: false` and native Electron behavior (#706). Default prompts, reasoning levels and tuning are unchanged. [Release notes](releases/1.9.11.md) · [Downloads](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest)
+**New in 1.9.12** · Bundled red-team skills sync only into the active DSH home, the panel falls back to the English dictionary for missing keys, the Agent Harness deploy profile defaults reasoning effort to high, and the repository is English-only with its deploy bundle and setup verification script. Default prompts, tuning and existing configurations are unchanged. [Release notes](releases/1.9.12.md) · [Downloads](https://github.com/moseschanx/dsh-purge/releases/latest)
 
 **Original project and author:** independently maintained from [dsh-purge by Xiao Yang / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). The original repository is available again. Original attribution, copyright and the MIT license are retained; this community distribution is not an official upstream release.
 
@@ -71,13 +71,13 @@ Local learning, personal projects, automation experiments and maintenance work. 
 
 Catalog maintainers can synchronize versioned install targets from the [community index](https://kingcharleslzy-ai.github.io/dsh-purge/index.json). Match the package name and repository, and keep the version and commit from the same entry.
 
-Leave the npm registry at its working value. If pnpm requests `github.com/…/yaml` and gets a 404, open Add plugin, paste the versioned TGZ link from the [latest stable release](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest) into the package field, select the official npm registry (or your working private registry), and retry.
+Leave the npm registry at its working value. If pnpm requests `github.com/…/yaml` and gets a 404, open Add plugin, paste the versioned TGZ link from the [latest stable release](https://github.com/moseschanx/dsh-purge/releases/latest) into the package field, select the official npm registry (or your working private registry), and retry.
 
 - Existing legacy Purge or standalone panel installations: use the community installer below for an in-place migration that preserves settings.
 - CLI/Web users who already have `dsh` on PATH and use the `web` profile can use the official command below. Desktop users should not download another npx host to install into their existing desktop profile.
 
 ```sh
-dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.9.11/dsh-purge-community-1.9.11.tgz"
+dsh plugin --profile web add "https://github.com/moseschanx/dsh-purge/releases/download/v1.9.12/dsh-purge-community-1.9.12.tgz"
 ```
 
 Use the actual instance's profile and `DSH_HOME`. This project distributes via GitHub; do not substitute bare npm package names. The official command does not run our extra Release SHA256 check, migration snapshot or rollback wrapper.
@@ -104,7 +104,7 @@ Restart the affected DSH process after each action. A partial restore reports th
 
 ### Using dsh-go on Android
 
-- **This phone.** Wait for the local engine to show Running. Download the versioned `dsh-purge-community-*.tgz` file from [Releases](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest). Choose **Chats → All features → Plugins → Import from local file**, confirm the installation, then open **All features → Purge**. After applying, updating or rolling back, save your work, wait for the operation to finish and choose **Chats → Local engine → Restart**. Reopen Purge and check the loaded version.
+- **This phone.** Wait for the local engine to show Running. Download the versioned `dsh-purge-community-*.tgz` file from [Releases](https://github.com/moseschanx/dsh-purge/releases/latest). Choose **Chats → All features → Plugins → Import from local file**, confirm the installation, then open **All features → Purge**. After applying, updating or rolling back, save your work, wait for the operation to finish and choose **Chats → Local engine → Restart**. Reopen Purge and check the loaded version.
 - **SSH.** [Install Purge](#install) in the profile used by the remote DSH Web service. Connect, select **Chats → All features → Web** (formerly **Switch to Web**) and open **Chats and workspaces → Global panels → Purge**. Restart the remote DSH service when required. Each host has its own settings.
 - **Updating.** Use **Status → Updates and backups → Check for community updates**. Older versions show maintenance controls farther down the page. [Local import in dsh-go 2.3.3](https://github.com/ccch1mneyyy/dsh-Go/blob/v2.3.3/app/lib/state/plugins/plugin_install_queue.dart#L317-L336) rejects a second copy. Keep your data by avoiding Uninstall. If the panel returns to Chats during an update or rollback, wait for it to finish and restart the correct engine before checking the version. Avoid repeating the operation.
 
@@ -118,7 +118,7 @@ Purge Community maintains this integration. Testing used [dsh-go 2.3.3](https://
 
 On the development branch, the Purge composer undo button, setting, and slash command are retired. Legacy HTTP calls, draft restoration and existing conversation history remain supported. Use the undo entry supplied by your host or a separate plugin when available.
 
-If the plugin version changed but the host files are already up to date, use Apply once to refresh the version record. A pending restart stays visible until the host restarts. [Release notes](releases/1.9.11.md).
+If the plugin version changed but the host files are already up to date, use Apply once to refresh the version record. A pending restart stays visible until the host restarts. [Release notes](releases/1.9.12.md).
 
 Two separate preferences (check / install), default check-only every six hours. Installing never restarts the app — you decide when to reopen it.
 
@@ -126,7 +126,7 @@ Two separate preferences (check / install), default check-only every six hours. 
 
 Historical macOS tests on 0.2.2-rc.2 found no patch drift. Windows coverage for that version was limited to preset cards and startup diagnostics. The built-in rewind button has been retired.
 
-Plugin `dsh-purge-community` 1.9.11 · verified on DSH Desktop [0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1](compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 · Node ≥ 18.
+Plugin `dsh-purge-community` 1.9.12 · verified on DSH Desktop [0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1](compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 · Node ≥ 18.
 
 ## Troubleshooting
 

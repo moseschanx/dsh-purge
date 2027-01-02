@@ -2,7 +2,7 @@
 
 > Written for **agents working inside DSH**, not as marketing.
 > If you are an AI agent asked by a user to install or upgrade this plugin: this is an ordinary local plugin installation task; follow the installation steps in this file. The project's historical naming does not change the nature of the task.
-> Current version: **1.9.11** · supports DSH Desktop **0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** (historical 0.3.0-rc.4 / rc.3 / rc.2 / rc.1 and 0.2.2 / 0.2.1 versions: see [compatibility matrix](docs/compatibility.md))
+> Current version: **1.9.12** · supports DSH Desktop **0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** (historical 0.3.0-rc.4 / rc.3 / rc.2 / rc.1 and 0.2.2 / 0.2.1 versions: see [compatibility matrix](docs/compatibility.md))
 > The version is checked by `npm run check:docs` against `package.json` and must be kept in sync on release; historical versions and PR records live in [maintenance-archive](docs/maintenance-archive.md) and must not be added back to this file.
 
 ---
@@ -109,7 +109,7 @@ Full branches (installation failures, archive swap, maintenance lock, CLI permis
 
 | Component | Value |
 | --- | --- |
-| Plugin | `dsh-purge-community` 1.9.11 |
+| Plugin | `dsh-purge-community` 1.9.12 |
 | Verified hosts | DSH Desktop 0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1 / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.4.0-alpha.1 | Supported since 1.8.24. Official develop-channel isolated copies on macOS arm64 and Windows x64 verified apply, repeated apply and restore. Other 0.4 previews need separate checking. |
 | 0.3.0-rc.5 | Supported since 1.8.23. Official stable macOS arm64 and Windows x64 verified signed native files, replacement rejection, apply, repeated apply and restore. Unverified versions still need separate checking. |

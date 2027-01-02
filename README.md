@@ -6,13 +6,13 @@
 
 A local prompt and configuration manager for DeepSeek Harness · 73 host patches · layered status self-checks · full-page settings in the sidebar
 
-[![Release](https://img.shields.io/github/v/release/kingcharleslzy-ai/dsh-purge?label=release)](https://github.com/kingcharleslzy-ai/dsh-purge/releases)
+[![Release](https://img.shields.io/github/v/release/moseschanx/dsh-purge?label=release)](https://github.com/moseschanx/dsh-purge/releases)
 [![Checks](https://github.com/kingcharleslzy-ai/dsh-purge/actions/workflows/community.yml/badge.svg)](https://github.com/kingcharleslzy-ai/dsh-purge/actions/workflows/community.yml)
 [![GitHub Stars](https://img.shields.io/github/stars/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Stars)](https://github.com/kingcharleslzy-ai/dsh-purge/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/kingcharleslzy-ai/dsh-purge/forks)
 [![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-Current version **1.9.11** · supports **DSH Desktop 0.4.0-rc.2**, compatible with **0.4.1-alpha.1 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** · [Compatibility range](docs/compatibility.md) · [English](docs/README.en.md)
+Current version **1.9.12** · supports **DSH Desktop 0.4.0-rc.2**, compatible with **0.4.1-alpha.1 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5** · [Compatibility range](docs/compatibility.md) · [English](docs/README.en.md)
 
 ## Major update · Purge Community now supports dsh-go
 
@@ -20,9 +20,9 @@ Current version **1.9.11** · supports **DSH Desktop 0.4.0-rc.2**, compatible wi
 
 [Phone installation, upgrade and restart](#dsh-go) · [Tested versions and limits](docs/compatibility.md#dsh-go)
 
-**1.9.11 fixes lost skill attachments, OpenHarmony backup rollback, and Windows folder opening without a window**　Fixes the skill panel deleting companion attachments when saving an existing skill: it now atomically replaces `SKILL.md` and guards duplicate names and failure rollback; OpenHarmony (`dsh-ohos`) backup rollback no longer invokes external CLI/extractor programs and only swaps the target plugin directory, verifying restart state against the managed core; fixes opening folders, Explorer reveal, or calling the default app not showing a window on Windows, keeping explicit `windowsHide: false` and native Electron behavior. Default prompts, reasoning levels, and tuning are unchanged.
+**1.9.12 adds Agent Harness home isolation and makes the repository English-only**　Bundled red-team skills now sync only into the active DSH home (no side copy into the default home), the panel falls back to the English dictionary for missing keys, and the Agent Harness deploy profile defaults reasoning effort to high. The deploy bundle and setup verification script ship with the repository. Default prompts, tuning and existing configurations are unchanged.
 
-[View the 1.9.11 release notes](docs/releases/1.9.11.md) · [Download the official package](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest)
+[View the 1.9.12 release notes](docs/releases/1.9.12.md) · [Download the official package](https://github.com/moseschanx/dsh-purge/releases/latest)
 
 **Original project and author**: Xiao Yang / YuJunZhiXue is the credited original author of dsh-purge. This repository maintains the community edition independently and retains the upstream copyright and MIT license. Historical attribution does not verify the identity of any current account with the same name. See [attribution](NOTICE.md) and [license](LICENSE).
 
@@ -144,7 +144,7 @@ Market maintainers can use [the index and install-button integration notes](docs
 The command below is for **CLI/Web users who already have a `dsh` command and use the `web` profile**, run in a macOS/Linux terminal or Windows PowerShell. Desktop users should prefer the UI above; do not download another host with `npx` just to install a plugin.
 
 ```sh
-dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.9.11/dsh-purge-community-1.9.11.tgz"
+dsh plugin --profile web add "https://github.com/moseschanx/dsh-purge/releases/download/v1.9.12/dsh-purge-community-1.9.12.tgz"
 ```
 
 `web` must match the profile you actually launch; for a custom data directory, keep that instance's `DSH_HOME`. The command uses a fixed version URL for this release; it is not `npm install -g` and not a bare npm package name. This project distributes via GitHub; **do not substitute `add dsh-purge` or `add dsh-purge-community`**. The official CLI installation does not run our installer's release SHA256 comparison or migration snapshot; choose option 3 if you need those. [Official CLI installation notes](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
@@ -247,7 +247,7 @@ First check the host dsh-go currently selects. **Choosing "This phone" operates 
 
 | Usage | First install and opening the panel | After apply, upgrade or rollback |
 | --- | --- | --- |
-| Phone local engine | Choose "This phone", wait for the engine to run. Download the versioned `dsh-purge-community-*.tgz` from [Releases](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest). Choose it in "Chats → All features → Plugins → Import from local file" and confirm enabling. Open Purge from "All features". | Save your work first and wait for the operation to finish. Open the local engine in Chats and tap "Restart". Once it shows Running, reopen Purge and verify the version and status. |
+| Phone local engine | Choose "This phone", wait for the engine to run. Download the versioned `dsh-purge-community-*.tgz` from [Releases](https://github.com/moseschanx/dsh-purge/releases/latest). Choose it in "Chats → All features → Plugins → Import from local file" and confirm enabling. Open Purge from "All features". | Save your work first and wait for the operation to finish. Open the local engine in Chats and tap "Restart". Once it shows Running, reopen Purge and verify the version and status. |
 | SSH to a computer | [Install Purge](#install) on the computer for the profile the current DSH Web service uses. Connect dsh-go to that service, open "Chats → All features → Web", and tap "Chats and workspaces → Global panels → Purge" in the top-left. Older clients can enter from "Switch to Web". | Restart the connected remote DSH service, then reopen the panel from the phone. Other instances do not need a restart. |
 
 **If you already have an older version, update from Purge.** Open **Status → Updates and backups → Check for community updates**, choose the stable version and confirm installation. The maintenance area of older panels is near the bottom of the page. dsh-go 2.3.3's [local import is for first install only](https://github.com/ccch1mneyyy/dsh-Go/blob/v2.3.3/app/lib/state/plugins/plugin_install_queue.dart#L317-L336); if it says a package with that name is installed, do not use Purge **Uninstall** to clear the data.
@@ -281,7 +281,7 @@ The maintenance page sets **Check automatically** and **Install automatically** 
 
 | Component | Value |
 | --- | --- |
-| Plugin | `dsh-purge-community` 1.9.11 |
+| Plugin | `dsh-purge-community` 1.9.12 |
 | Verified hosts | DSH Desktop [0.4.1-alpha.1 / 0.4.0-rc.2 / 0.4.0-rc.1 / 0.4.0-alpha.1 / 0.3.0-rc.5 / 0.3.0-rc.4 / 0.3.0-rc.3 / 0.3.0-rc.2 / 0.3.0-rc.1](docs/compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.2.2-rc.2 | Historical macOS version: patch regression with zero drift; Windows verified only preset cards and startup diagnostics, patches not retested. |
 | Android | [dsh-go 2.3.3](#dsh-go) · local DSH 0.3.0-rc.2 and SSH to remote DSH Web 0.3.0-rc.5 |

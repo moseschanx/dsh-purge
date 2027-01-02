@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge-community",
-  "version": "1.9.11",
+  "version": "1.9.12",
   "description": "DSH add-on for prompt and rule management, status self-checks, local backups, and rollback.",
   "type": "module",
   "main": "lib/index.js",
@@ -103,7 +103,7 @@
     "install": {
       "preferred": "tarball",
       "marketSource": "release",
-      "tarball": "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.9.11/dsh-purge-community-1.9.11.tgz",
+      "tarball": "https://github.com/moseschanx/dsh-purge/releases/download/v1.9.12/dsh-purge-community-1.9.12.tgz",
       "git": "https://github.com/kingcharleslzy-ai/dsh-purge.git"
     },
     "compatibility": {

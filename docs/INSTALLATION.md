@@ -1,6 +1,6 @@
 # Installation, upgrade, and troubleshooting
 
-Current version **1.9.11**. For users and agents helping with installation. Supported installer environments: Linux CLI/Web; macOS Desktop; PowerShell 5.1/7 on Windows 11. Full Windows host patches and UI acceptance are separate from installer tests; do not claim everything works because installation passed.
+Current version **1.9.12**. For users and agents helping with installation. Supported installer environments: Linux CLI/Web; macOS Desktop; PowerShell 5.1/7 on Windows 11. Full Windows host patches and UI acceptance are separate from installer tests; do not claim everything works because installation passed.
 
 ## Before installing
 
@@ -36,7 +36,7 @@ The numeric UID shown by proot may also be mapped; trust the actual read result 
 | What you are doing | DSH field | What to enter |
 | --- | --- | --- |
 | Finding the plugin in Discover | Add index source | `https://kingcharleslzy-ai.github.io/dsh-purge/index.json` |
-| Installing directly under Add plugin | Package name or address | Open the [latest stable release](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest) and copy the download link for the versioned `dsh-purge-community-<version>.tgz` from Assets |
+| Installing directly under Add plugin | Package name or address | Open the [latest stable release](https://github.com/moseschanx/dsh-purge/releases/latest) and copy the download link for the versioned `dsh-purge-community-<version>.tgz` from Assets |
 | Downloading plugin dependencies (such as `yaml`) | Install source (npm registry) | Usually leave the original value; the public npm source is `https://registry.npmjs.org/`, and users of a private source keep their working configuration |
 
 When you click Install from a market card, DSH already knows which plugin to install, so you do not need to fill in Package name or address again.

@@ -1,3 +1,17 @@
+# 1.9.12
+
+English-only fork release for the Agent Harness build. Changes since 1.9.11:
+
+## Changes
+- **Agent Harness home isolation**: bundled red-team skills sync only into the active DSH home; no extra copy into the default home when `DSH_HOME` names another home. The runtime-home test covers the `.ah` directory.
+- **Panel English fallback**: missing panel keys fall back to the English dictionary directly (`en[key] ?? key`); compatibility labels use the same fallback.
+- **Agent Harness deploy profile**: the deploy profile defaults reasoning effort to high; the deploy bundle and setup verification script ship with the repository.
+- **English-only**: repository docs, agent instructions and panel strings are English-only.
+
+## Verification
+- `npm run check:docs`, `npm run check:client`, `node scripts/smoke.mjs` and the root test suite were run locally on macOS (arm64). Root tests with a clean temporary home: 1121 tests, 1080 passed, 41 skipped, 0 failed.
+- This fork release does not include the Windows `official-installer.exe` built by the upstream release workflow; Windows host-update handoff acceptance is not claimed for it.
+
 # 1.9.11
 
 本版修复技能面板保存丢失配套附件、鸿蒙（`dsh-ohos`）备份回滚依赖外部 CLI、以及 Windows 打开文件夹/定位文件不显示窗口三个问题，并同步更新英文诊断词条；不改变默认提示词、推理档或 tuning，也不改写用户配置、代理和白名单。
